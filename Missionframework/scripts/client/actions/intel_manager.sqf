@@ -1,7 +1,6 @@
 scriptName "intel_manager";
 // TODO Remove this loop by adding the actions to the units/intel objects on spawn
-waitUntil {!isNil "KPLIB_permissions"};
-waitUntil {!(KPLIB_permissions isEqualTo []) || !KPLIB_param_permissions};
+waitUntil {sleep 1; !KPLIB_param_permissions || {([] call KPLIB_fnc_command_getPermissions) isNotEqualTo []}};
 
 private _near_people = [];
 private _near_intel = [];
@@ -9,7 +8,7 @@ private _actionned_captive_units = [];
 private _actionned_intel_items = [];
 
 while {true} do {
-    if ([5] call KPLIB_fnc_hasPermission) then {
+    if ([5] call KPLIB_fnc_command_hasPermission) then {
         _near_people = (getPosATL player) nearEntities [["Man"], 5];
         _near_intel = (getPosATL player) nearEntities [KPLIB_intelObjectClasses, 5];
         {

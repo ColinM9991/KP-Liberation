@@ -1,7 +1,6 @@
 scriptName "unflip_manager";
 
-waitUntil {!isNil "KPLIB_permissions"};
-waitUntil {!(KPLIB_permissions isEqualTo []) || !KPLIB_param_permissions};
+waitUntil {sleep 1; !KPLIB_param_permissions || {([] call KPLIB_fnc_command_getPermissions) isNotEqualTo []}};
 
 private [ "_unflippable_vehicles", "_detected_vehicles", "_next_vehicle", "_next_vehicle_already_in_list", "_idact_next" ];
 
@@ -10,7 +9,7 @@ veh_action_distance = 10;
 
 while { true } do {
 
-    if ([5] call KPLIB_fnc_hasPermission) then {
+    if ([5] call KPLIB_fnc_command_hasPermission) then {
 
         _detected_vehicles = ((getpos player) nearEntities [["Tank","APC","IFV","Car"], veh_action_distance]) select {
             (count crew _x) == 0 &&

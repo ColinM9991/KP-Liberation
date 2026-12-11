@@ -131,7 +131,7 @@ _player addAction [
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_hasPermission}
+            || {[3] call KPLIB_fnc_command_hasPermission}
         }
     "
 ];
@@ -154,7 +154,7 @@ _player addAction [
         }
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[5] call KPLIB_fnc_hasPermission}
+            || {[5] call KPLIB_fnc_command_hasPermission}
         }
     "
 ];
@@ -174,7 +174,7 @@ _player addAction [
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_hasPermission}
+            || {[3] call KPLIB_fnc_command_hasPermission}
         }
         && {(_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo []}
     "
@@ -195,7 +195,7 @@ _player addAction [
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_hasPermission}
+            || {[3] call KPLIB_fnc_command_hasPermission}
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 4)}
@@ -217,7 +217,7 @@ _player addAction [
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_hasPermission}
+            || {[3] call KPLIB_fnc_command_hasPermission}
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 5)}
@@ -239,7 +239,7 @@ _player addAction [
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_hasPermission}
+            || {[3] call KPLIB_fnc_command_hasPermission}
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 6)}
@@ -307,7 +307,7 @@ _player addAction [
 // Permissions
 _player addAction [
     ["<t color='#FF8000'>", localize "STR_COMMANDER_ACTION", "</t><img size='2' image='\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa'/>"] joinString "",
-    "scripts\client\commander\open_permissions.sqf",
+    {[] call KPLIB_fnc_command_openPermissions;},
     nil,
     -840,
     false,
@@ -321,10 +321,10 @@ _player addAction [
 ];
 
 // Reassign Zeus
-if (player == ([] call KPLIB_fnc_getCommander)) then {
+if (player == ([] call KPLIB_fnc_command_getCommander)) then {
     _player addAction [
         ["<t color='#FF0000'>", localize "STR_REASSIGN_ZEUS", "</t>"] joinString "",
-        {[] call KPLIB_fnc_requestZeus},
+        {[] call KPLIB_fnc_command_requestZeus},
         nil,
         -870,
         false,

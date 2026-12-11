@@ -41,6 +41,7 @@ if (isServer) then {
 };
 
 if (hasInterface) then {
+    ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_resources_updateSiteMarkers;}] call CBA_fnc_addEventHandler;
     ["KPLIB_resources_event_productionChanged", KPLIB_fnc_resources_updateSiteMarkers] call CBA_fnc_addEventHandler;
 };
 

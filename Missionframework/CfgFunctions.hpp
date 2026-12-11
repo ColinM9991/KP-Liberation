@@ -4,6 +4,7 @@ class KPLIB {
     #include "modules\campaign\CfgFunctions.hpp"
     #include "modules\fob\CfgFunctions.hpp"
     #include "modules\resources\CfgFunctions.hpp"
+    #include "modules\command\CfgFunctions.hpp"
     #include "modules\build\CfgFunctions.hpp"
     #include "modules\enemy\CfgFunctions.hpp"
 
@@ -34,7 +35,6 @@ class KPLIB {
         class forceBluforCrew           {};
         class getAdaptiveVehicle        {};
         class getBluforRatio            {};
-        class getCommander              {};
         class getCrateHeight            {};
         class getGroupType              {};
         class getLoadout                {};
@@ -56,8 +56,6 @@ class KPLIB {
         class getStoragePositions       {};
         class getUnitPositionId         {};
         class getWeaponComponents       {};
-        class handlePlacedZeusObject    {};
-        class hasPermission             {};
         class isCapitalActive           {};
         class lambs_enableReinforcements{};
         class potatoScan                {};
@@ -76,14 +74,6 @@ class KPLIB {
         class spawnSavedObjects         {};
         class spawnVehicle              {};
         class swapInventory             {};
-    };
-    class functions_curator {
-        file = "functions\curator";
-
-        class initCuratorHandlers       {
-            postInit = 1;
-        };
-        class requestZeus               {};
     };
     class functions_ui {
         file = "functions\ui";

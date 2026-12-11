@@ -9,7 +9,7 @@ _managed_areas = [];
 
 while {true} do {
 
-    if ([5] call KPLIB_fnc_hasPermission) then {
+    if ([5] call KPLIB_fnc_command_hasPermission) then {
 
         _nearammoboxes = ((getpos player) nearEntities [KPLIB_crates, 10]);
         _neartransporttrucks = ((getpos player) nearEntities [KPLIB_transport_classes, 10]);

@@ -1,0 +1,43 @@
+/*
+    File: CfgFunctions.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Functions of the command module.
+*/
+
+class Command {
+    file = "modules\command\fnc";
+
+    class command_preInit {
+        preInit = 1;
+    };
+    class command_load {};
+    class command_save {};
+    class command_start {};
+    class command_getCommander {};
+    class command_getPermissions {};
+    class command_hasPermission {};
+    class command_updateOwnPermissions {};
+    class command_setPermissions {};
+    class command_addPlayer {};
+    class command_addConnectedPlayers {};
+    class command_initPlayer {};
+    class command_enforceWhitelist {};
+    class command_checkVehiclePermission {};
+    class command_openPermissions {};
+    class command_createPermissionRow {};
+    class command_togglePermission {};
+    class command_refreshPermissionRow {};
+    class command_savePermissions {};
+    class command_requestZeus {};
+    class command_createZeus {};
+    class command_initAssignedZeus {};
+    class command_handlePlacedZeusObject {};
+    class command_syncZeusObjects {};
+    class command_startHighCommand {};
+    class command_updateHighCommand {};
+};

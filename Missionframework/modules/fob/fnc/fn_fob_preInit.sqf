@@ -34,6 +34,8 @@ if (isServer) then {
 };
 
 if (hasInterface) then {
+    ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_fob_initMarkers;}] call CBA_fnc_addEventHandler;
+
     {
         _x params ["_event", "_notification"];
 

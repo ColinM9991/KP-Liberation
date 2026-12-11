@@ -34,7 +34,6 @@ execVM "scripts\server\base\startvehicle_spawn.sqf";
 execVM "scripts\server\battlegroup\counter_battlegroup.sqf";
 execVM "scripts\server\battlegroup\random_battlegroups.sqf";
 execVM "scripts\server\battlegroup\readiness_increase.sqf";
-execVM "scripts\server\game\apply_default_permissions.sqf";
 execVM "scripts\server\game\cleanup_vehicles.sqf";
 if (!KPLIB_param_vanillaFog) then {execVM "scripts\server\game\fucking_set_fog.sqf";};
 execVM "scripts\server\game\manage_time.sqf";
@@ -72,7 +71,6 @@ execVM "scripts\server\game\playtime.sqf";
 ["KPLIB_persistence_event_save", {_this call KPLIB_fnc_collectSaveData}] call CBA_fnc_addEventHandler;
 [] call KPLIB_fnc_persistence_init;
 execVM "scripts\server\game\spawn_radio_towers.sqf";
-execVM "scripts\server\game\zeus_synchro.sqf";
 [] call KPLIB_fnc_core_initFpsMarker;
 if (KPLIB_use_liberation_civilians) then {
 	manage_one_civilian_patrol = compileFinal preprocessFileLineNumbers "scripts\server\patrols\manage_one_civilian_patrol.sqf";
@@ -84,7 +82,6 @@ execVM "scripts\server\patrols\manage_patrols.sqf";
 execVM "scripts\server\patrols\reinforcements_resetter.sqf";
 if (KPLIB_param_logistic) then {execVM "scripts\server\resources\manage_logistics.sqf";};
 
-if (KPLIB_param_highCommand) then {KPLIB_fsm_highcommand = [] call KPLIB_fnc_highcommand;};
 
 // Select FOB templates
 switch (KPLIB_presetEnemy) do {

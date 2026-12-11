@@ -146,7 +146,6 @@ private ["_supplyValue", "_ammoValue", "_fuelValue"];
     ["weights", [infantry_weight, armor_weight, air_weight]],
     ["aiGroups", _aiGroups],
     ["enemyReadiness", KPLIB_enemyReadiness],
-    ["permissions", KPLIB_permissions],
     ["vehicleUnlocks", KPLIB_vehicle_to_military_base_links],
     ["civRep", KPLIB_civ_rep],
     ["clearances", KPLIB_clearances],
