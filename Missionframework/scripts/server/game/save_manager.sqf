@@ -352,7 +352,7 @@ if (!isNil "_saveData") then {
             _object setVectorDirAndUp [_vecDir, _vecUp];
 
             // Process KP object init
-            [_object] call KPLIB_fnc_addObjectInit;
+            [_object] call KPLIB_fnc_core_addObjectInit;
 
             // Set enemy vehicle as captured
             if ((toLower _class) in KPLIB_o_allVeh_classes) then {
@@ -365,7 +365,7 @@ if (!isNil "_saveData") then {
             };
 
             // Determine if cargo should be cleared
-            [_object] call KPLIB_fnc_clearCargo;
+            [_object] call KPLIB_fnc_core_clearCargo;
 
             // Add blufor crew, if it had crew or is a UAV
             if ((unitIsUAV _object) || _hascrew) then {
@@ -470,7 +470,7 @@ if (!isNil "_saveData") then {
             _x params ["_spawnPos", "_units"];
             _grp = createGroup [KPLIB_side_player, true];
             {
-                [_x, [_spawnPos, _grp] select (_forEachIndex > 0), _grp] call KPLIB_fnc_createManagedUnit;
+                [_x, [_spawnPos, _grp] select (_forEachIndex > 0), _grp] call KPLIB_fnc_core_createManagedUnit;
             } forEach _units;
         } forEach _aiGroups;
     } else {
@@ -483,7 +483,7 @@ if (!isNil "_saveData") then {
             {
                 _pos = [(_x select 1) select 0, (_x select 1) select 1, ((_x select 1) select 2) + 0.2];
                 _dir = _x select 2;
-                _unit = [(_x select 0), _pos, _grp] call KPLIB_fnc_createManagedUnit;
+                _unit = [(_x select 0), _pos, _grp] call KPLIB_fnc_core_createManagedUnit;
                 _unit setDir _dir;
                 _unit setPosATL _pos;
             } forEach _x;

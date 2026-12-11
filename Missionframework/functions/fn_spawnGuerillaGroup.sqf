@@ -36,7 +36,7 @@ private _unit = objNull;
 private _weapon = [];
 for "_i" from 1 to _amount do {
     // Create unit
-    _unit = [selectRandom KPLIB_r_units, _pos, _grp, "PRIVATE", 5] call KPLIB_fnc_createManagedUnit;
+    _unit = [selectRandom KPLIB_r_units, _pos, _grp, "PRIVATE", 5] call KPLIB_fnc_core_createManagedUnit;
 
     // Clear inventory
     removeAllWeapons _unit;

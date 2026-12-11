@@ -14,10 +14,10 @@ _veh setDir (getDir _roadObj);
 } forEach ((getAllHitPointsDamage _veh) select 0);
 
 private _grp = createGroup [KPLIB_side_enemy, true];
-private _hvt = [KPLIB_o_officer, getPos _roadObj, _grp, "CAPTAIN", 30] call KPLIB_fnc_createManagedUnit;
+private _hvt = [KPLIB_o_officer, getPos _roadObj, _grp, "CAPTAIN", 30] call KPLIB_fnc_core_createManagedUnit;
 
 for "_i" from 1 to 4 do {
-    [selectRandom KPLIB_o_militiaInfantry, _grp, _grp] call KPLIB_fnc_createManagedUnit;
+    [selectRandom KPLIB_o_militiaInfantry, _grp, _grp] call KPLIB_fnc_core_createManagedUnit;
     sleep 0.1;
 };
 

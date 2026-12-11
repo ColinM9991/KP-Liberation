@@ -8,7 +8,7 @@ if (isServer && alive _informant) then {
     sleep 6;
 
     if ((random 100) <= KPLIB_civinfo_task_chance) then {
-        private _hc = [] call KPLIB_fnc_getLessLoadedHC;
+        private _hc = [] call KPLIB_fnc_core_getLessLoadedHC;
 
         if (isNull _hc) then {
             [] spawn civinfo_task;

@@ -28,7 +28,7 @@ while { KPLIB_endgame == 0 } do {
         if ( random 100 < 33) then {
             _civnumber = 1 + (floor (random 2));
             while { count units _grp < _civnumber } do {
-                [selectRandom KPLIB_c_units, markerPos _spawnsector, _grp, "PRIVATE", 0.5] call KPLIB_fnc_createManagedUnit;
+                [selectRandom KPLIB_c_units, markerPos _spawnsector, _grp, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
             };
             _grpspeed = "LIMITED";
         } else {
@@ -41,7 +41,7 @@ while { KPLIB_endgame == 0 } do {
 
             _spawnpos = getpos _nearestroad;
 
-            [selectRandom KPLIB_c_units, _spawnpos, _grp, "PRIVATE", 0.5] call KPLIB_fnc_createManagedUnit;
+            [selectRandom KPLIB_c_units, _spawnpos, _grp, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
             _civveh = (selectRandom KPLIB_c_vehicles) createVehicle _spawnpos;
             _civveh setpos _spawnpos;
             _civveh addEventHandler ["HandleDamage", { private [ "_damage" ]; if (( side (_this select 3) != KPLIB_side_player ) && ( side (_this select 3) != KPLIB_side_enemy )) then { _damage = 0 } else { _damage = _this select 2 }; _damage } ];
@@ -92,7 +92,7 @@ while { KPLIB_endgame == 0 } do {
         _waypoint setWaypointType "CYCLE";
 
         if ( local _grp ) then {
-            _headless_client = [] call KPLIB_fnc_getLessLoadedHC;
+            _headless_client = [] call KPLIB_fnc_core_getLessLoadedHC;
             if ( !isNull _headless_client ) then {
                 _grp setGroupOwner ( owner _headless_client );
             };

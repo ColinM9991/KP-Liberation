@@ -31,7 +31,7 @@ if ((side _grp) != KPLIB_side_player) then {
 
     _grp = createGroup [KPLIB_side_player, true];
     while {count units _grp < 3} do {
-        [KPLIB_b_crewUnit, getPos _veh, _grp] call KPLIB_fnc_createManagedUnit;
+        [KPLIB_b_crewUnit, getPos _veh, _grp] call KPLIB_fnc_core_createManagedUnit;
     };
     ((units _grp) select 0) moveInDriver _veh;
     ((units _grp) select 1) moveInGunner _veh;

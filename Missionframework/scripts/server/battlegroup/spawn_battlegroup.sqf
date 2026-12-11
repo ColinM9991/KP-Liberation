@@ -34,7 +34,7 @@ if !(_spawn_marker isEqualTo "") then {
             // Create infantry groups with up to 8 units per squad
             private _grp = createGroup [KPLIB_side_enemy, true];
             for "_i" from 0 to 7 do {
-                [selectRandom _infClasses, markerPos _spawn_marker, _grp] call KPLIB_fnc_createManagedUnit;
+                [selectRandom _infClasses, markerPos _spawn_marker, _grp] call KPLIB_fnc_core_createManagedUnit;
             };
             [_grp] call KPLIB_fnc_LAMBS_enableReinforcements;
             [_grp] call battlegroup_ai;
@@ -80,7 +80,7 @@ if !(_spawn_marker isEqualTo "") then {
 
     {
         if (local _x) then {
-            _headless_client = [] call KPLIB_fnc_getLessLoadedHC;
+            _headless_client = [] call KPLIB_fnc_core_getLessLoadedHC;
             if (!isNull _headless_client) then {
                 _x setGroupOwner (owner _headless_client);
             };

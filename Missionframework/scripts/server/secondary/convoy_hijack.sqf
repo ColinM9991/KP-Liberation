@@ -77,7 +77,7 @@ _waypoint setWaypointCompletionRadius 50;
 
 private _troops_group = createGroup [KPLIB_side_enemy, true];
 {
-    [_x, _spawnpos, _troops_group, "PRIVATE", 0.5] call KPLIB_fnc_createManagedUnit;
+    [_x, _spawnpos, _troops_group, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
 } foreach ([] call KPLIB_fnc_getSquadComp);
 {_x moveInCargo _troop_vehicle} foreach (units _troops_group);
 

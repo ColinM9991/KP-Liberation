@@ -32,7 +32,7 @@ while { KPLIB_endgame == 0 } do {
         _grp = createGroup [KPLIB_side_enemy, true];
         _squad = [] call KPLIB_fnc_getSquadComp;
         {
-            [_x, _sector_spawn_pos, _grp, "PRIVATE", 0.5] call KPLIB_fnc_createManagedUnit;
+            [_x, _sector_spawn_pos, _grp, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
         } foreach _squad;
     } else {
 
@@ -53,7 +53,7 @@ while { KPLIB_endgame == 0 } do {
     _patrol_continue = true;
 
     if ( local _grp ) then {
-        _headless_client = [] call KPLIB_fnc_getLessLoadedHC;
+        _headless_client = [] call KPLIB_fnc_core_getLessLoadedHC;
         if ( !isNull _headless_client ) then {
             _grp setGroupOwner ( owner _headless_client );
         };

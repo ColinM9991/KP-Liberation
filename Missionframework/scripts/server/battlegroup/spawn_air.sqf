@@ -18,7 +18,7 @@ for "_i" from 1 to _planes_number do {
     _plane = createVehicle [_class, _spawnPos, [], 0, "FLY"];
     createVehicleCrew _plane;
     _plane flyInHeight (120 + (random 180));
-    [_plane] call KPLIB_fnc_addObjectInit;
+    [_plane] call KPLIB_fnc_core_addObjectInit;
 
     (crew _plane) joinSilent _grp;
     sleep 1;

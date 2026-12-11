@@ -22,8 +22,8 @@ if (KPLIB_sectors_fob isEqualTo []) then {
             _fobbox = ([KPLIB_b_fobBox, KPLIB_b_fobTruck] select KPLIB_param_fobVehicle) createVehicle (getposATL base_boxspawn);
             _fobbox setdir getDir base_boxspawn;
             _fobbox setposATL (getposATL base_boxspawn);
-            [_fobbox, true] call KPLIB_fnc_clearCargo;
-            [_fobbox] call KPLIB_fnc_addObjectInit;
+            [_fobbox, true] call KPLIB_fnc_core_clearCargo;
+            [_fobbox] call KPLIB_fnc_core_addObjectInit;
 
             // If the FOB box has fallen into the sea or is destroyed, start again with spawning a new one
             waitUntil {
@@ -55,7 +55,7 @@ if (KPLIB_sectors_fob isEqualTo []) then {
             80,
             "FLY"
         ];
-        [_crate, true] call KPLIB_fnc_clearCargo;
+        [_crate, true] call KPLIB_fnc_core_clearCargo;
         _crate setVariable ["KPLIB_crate_value", 100, true];
         [_crate, 500] remoteExec ["setMass", _crate];
         [objNull, _crate] call BIS_fnc_curatorObjectEdited;

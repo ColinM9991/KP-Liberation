@@ -33,7 +33,7 @@ if (!isNull _storage) then {
     private _height = [typeOf _crate] call KPLIB_fnc_getCrateHeight;
 
     // Remove possible cargo from crate
-    [_crate, true] call KPLIB_fnc_clearCargo;
+    [_crate, true] call KPLIB_fnc_core_clearCargo;
 
     // Check for enough space in storage
     private _crates_count = count (attachedObjects _storage);

@@ -23,4 +23,10 @@ class Core {
     class core_isClassUAV {};
     class core_isRadio {};
     class core_checkClass {};
+    class core_getLessLoadedHC {};
+    class core_addObjectInit {};
+    class core_createManagedUnit {};
+    class core_protectObject {};
+    class core_clearCargo {};
+    class core_setDiscordState {};
 };

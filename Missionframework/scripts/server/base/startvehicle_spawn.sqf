@@ -37,13 +37,13 @@ private _veh = objNull;
         _veh allowDamage false;
         _veh setDir (getDir _placeholder);
         _veh setPosATL _spawnPos;
-        [_veh] call KPLIB_fnc_clearCargo;
+        [_veh] call KPLIB_fnc_core_clearCargo;
         sleep 0.5;
         _veh enableSimulationGlobal true;
         _veh setDamage 0;
         _veh allowDamage true;
         _veh setVariable ["KPLIB_preplaced", true, true];
-        [_veh] call KPLIB_fnc_addObjectInit;
+        [_veh] call KPLIB_fnc_core_addObjectInit;
     };
 } forEach [
     ["littlebird_", KPLIB_b_addHeli],

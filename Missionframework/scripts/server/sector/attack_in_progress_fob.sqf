@@ -9,7 +9,7 @@ if ( _ownership != KPLIB_side_enemy ) exitWith {};
 if ( KPLIB_param_bluforDefenders ) then {
     _grp = creategroup [KPLIB_side_player, true];
     {
-        [_x, _thispos, _grp] call KPLIB_fnc_createManagedUnit;
+        [_x, _thispos, _grp] call KPLIB_fnc_core_createManagedUnit;
     } foreach KPLIB_b_squadInf;
     sleep 3;
     _grp setBehaviour "COMBAT";

@@ -34,7 +34,7 @@ private _grp = createGroup [KPLIB_side_enemy, true];
 private _unit = objNull;
 private _units = [];
 {
-    _unit = [[KPLIB_o_marksman, KPLIB_o_machinegunner] select (random 100 > 50), _pos, _grp] call KPLIB_fnc_createManagedUnit;
+    _unit = [[KPLIB_o_marksman, KPLIB_o_machinegunner] select (random 100 > 50), _pos, _grp] call KPLIB_fnc_core_createManagedUnit;
     _unit setdir (180 + (getdir _x));
     _unit setpos (([_x] call BIS_fnc_buildingPositions) select 1);
     [_unit] spawn building_defence_ai;

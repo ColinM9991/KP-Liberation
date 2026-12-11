@@ -33,12 +33,12 @@ if !((toLower _resource) in KPLIB_crates) exitWith {
 private _crate = _resource createVehicle _pos;
 _crate setMass 500;
 _crate setVariable ["KPLIB_crate_value", _amount, true];
-[_crate, true] call KPLIB_fnc_clearCargo;
+[_crate, true] call KPLIB_fnc_core_clearCargo;
 
 // Add ACE carry functionality
 if (KPLIB_ace) then {[_crate, true, [0, 1.5, 0], 0] remoteExec ["ace_dragging_fnc_setCarryable"];};
 
 // Process KP object init
-[_crate] call KPLIB_fnc_addObjectInit;
+[_crate] call KPLIB_fnc_core_addObjectInit;
 
 _crate

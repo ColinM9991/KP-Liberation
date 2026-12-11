@@ -14,7 +14,7 @@ if ( _sector in KPLIB_sectors_military ) then {
 if ( KPLIB_param_bluforDefenders ) then {
     _grp = creategroup [KPLIB_side_player, true];
     {
-        [_x, markerPos _sector, _grp] call KPLIB_fnc_createManagedUnit;
+        [_x, markerPos _sector, _grp] call KPLIB_fnc_core_createManagedUnit;
     } foreach _squad_type;
     sleep 3;
     _grp setBehaviour "COMBAT";

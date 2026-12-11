@@ -112,14 +112,14 @@ private _skipped = 0;
             private _units = _className select [0, _unitCap - _unitCount];
 
             {
-                private _unit = [_x, ASLToAGL _position, _group] call KPLIB_fnc_createManagedUnit;
+                private _unit = [_x, ASLToAGL _position, _group] call KPLIB_fnc_core_createManagedUnit;
                 ["KPLIB_build_event_itemBuilt", _unit] call CBA_fnc_localEvent;
             } forEach _units;
 
             _unitCount = _unitCount + count _units;
         };
         case _isUnit: {
-            private _unit = [_className, ASLToAGL _position, group _player] call KPLIB_fnc_createManagedUnit;
+            private _unit = [_className, ASLToAGL _position, group _player] call KPLIB_fnc_core_createManagedUnit;
             ["KPLIB_build_event_itemBuilt", _unit] call CBA_fnc_localEvent;
 
             _unitCount = _unitCount + 1;

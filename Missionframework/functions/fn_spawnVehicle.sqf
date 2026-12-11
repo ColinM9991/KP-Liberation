@@ -71,10 +71,10 @@ if (_classname in KPLIB_o_helicopters) then {
 };
 
 // Clear cargo, if enabled
-[_newvehicle] call KPLIB_fnc_clearCargo;
+[_newvehicle] call KPLIB_fnc_core_clearCargo;
 
 // Process KP object init
-[_newvehicle] call KPLIB_fnc_addObjectInit;
+[_newvehicle] call KPLIB_fnc_core_addObjectInit;
 
 // Spawn crew of vehicle
 if (_classname in KPLIB_o_militiaVehicles) then {

@@ -28,11 +28,11 @@ if !(_unit || _vehicle || _crate) exitWith {false};
 
 // For a vehicle apply clear cargo
 if (_vehicle) then {
-    [_obj] call KPLIB_fnc_clearCargo;
+    [_obj] call KPLIB_fnc_core_clearCargo;
 
     // Add kill manager and object init to possible crew units
     {
-        [_x] call KPLIB_fnc_addObjectInit;
+        [_x] call KPLIB_fnc_core_addObjectInit;
     } forEach (crew _obj);
 };
 
@@ -41,11 +41,11 @@ if (_crate) then {
     // Otherwise apply all needed values/functionalities
     _obj setMass 500;
     _obj setVariable ["KPLIB_crate_value", 100, true];
-    [_obj, true] call KPLIB_fnc_clearCargo;
+    [_obj, true] call KPLIB_fnc_core_clearCargo;
     if (KPLIB_ace) then {[_obj, true, [0, 1.5, 0], 0] remoteExec ["ace_dragging_fnc_setCarryable"];};
 };
 
 // Add object init codes
-[_obj] call KPLIB_fnc_addObjectInit;
+[_obj] call KPLIB_fnc_core_addObjectInit;
 
 true

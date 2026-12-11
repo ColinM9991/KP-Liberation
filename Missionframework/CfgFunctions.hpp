@@ -7,14 +7,12 @@ class KPLIB {
 
         class addActionsFob             {};
         class addActionsPlayer          {};
-        class addObjectInit             {};
         class addRopeAttachEh           {};
         class allowCrewInImmobile       {};
         class checkCrateValue           {};
         class checkGear                 {};
         class checkWeaponCargo          {};
         class cleanOpforVehicle         {};
-        class clearCargo                {};
         class consumeFobResources       {};
         class crAddAceAction            {};
         class crateFromStorage          {};
@@ -23,7 +21,6 @@ class KPLIB {
         class createClearance           {};
         class createClearanceConfirm    {};
         class createCrate               {};
-        class createManagedUnit         {};
         class crGetMulti                {};
         class crGlobalMsg               {};
         class doSave                    {};
@@ -36,7 +33,6 @@ class KPLIB {
         class getFobName                {};
         class getFobResources           {};
         class getGroupType              {};
-        class getLessLoadedHC           {};
         class getLoadout                {};
         class getLocalCap               {};
         class getLocationName           {};
@@ -65,8 +61,6 @@ class KPLIB {
         class isCapitalActive           {};
         class lambs_enableReinforcements{};
         class potatoScan                {};
-        class protectObject             {};
-        class setDiscordState           {};
         class setFobMass                {};
         class setLoadableViV            {};
         class setLoadout                {};

@@ -19,4 +19,6 @@
 
 KPLIB_coreLogic = createHashMap;
 
+SVAR(objectInitsCache, createHashMap);
+
 ["Module initialized", "CORE"] call KPLIB_fnc_core_log;

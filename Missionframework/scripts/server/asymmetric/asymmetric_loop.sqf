@@ -41,7 +41,7 @@ while {KPLIB_endgame == 0} do {
                 KPLIB_asymmetric_sectors pushBack _sector;
 
                 if ((random 100) <= KPLIB_resistance_ambush_chance) then {
-                    private _hc = [] call KPLIB_fnc_getLessLoadedHC;
+                    private _hc = [] call KPLIB_fnc_core_getLessLoadedHC;
                     private _ieds = round (([] call KPLIB_fnc_crGetMulti) * KPLIB_param_difficulty);
 
                     if (isNull _hc) then {

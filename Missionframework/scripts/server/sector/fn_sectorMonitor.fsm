@@ -274,7 +274,7 @@ class FSM
                         name = "Activate_sector";
                         itemno = 14;
                         init = /*%FSM<STATEINIT""">*/"// Get possible HC" \n
-                         "_hc = [] call KPLIB_fnc_getLessLoadedHC;" \n
+                         "_hc = [] call KPLIB_fnc_core_getLessLoadedHC;" \n
                          "" \n
                          "// Start sector manager on HC or server" \n
                          "if (isNull _hc) then {" \n

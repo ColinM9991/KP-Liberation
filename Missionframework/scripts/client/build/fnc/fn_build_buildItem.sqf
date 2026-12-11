@@ -27,8 +27,8 @@ isNil {
     _vehicle setPosWorld _position;
 };
 
-[_vehicle] call KPLIB_fnc_addObjectInit;
-[_vehicle] call KPLIB_fnc_clearCargo;
+[_vehicle] call KPLIB_fnc_core_addObjectInit;
+[_vehicle] call KPLIB_fnc_core_clearCargo;
 
 if(unitIsUAV _vehicle) then {
     [_vehicle] call KPLIB_fnc_forceBluforCrew;

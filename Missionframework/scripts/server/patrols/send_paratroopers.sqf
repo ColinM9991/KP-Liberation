@@ -33,7 +33,7 @@ if (isNull _chopper_type) then {
 private _para_group = createGroup [KPLIB_side_enemy, true];
 
 while {(count (units _para_group)) < 8} do {
-    [KPLIB_o_paratrooper, markerPos _spawnsector, _para_group] call KPLIB_fnc_createManagedUnit;
+    [KPLIB_o_paratrooper, markerPos _spawnsector, _para_group] call KPLIB_fnc_core_createManagedUnit;
 };
 
 {removeBackpack _x; _x addBackPack "B_parachute"; _x moveInCargo _newvehicle;} forEach (units _para_group);
