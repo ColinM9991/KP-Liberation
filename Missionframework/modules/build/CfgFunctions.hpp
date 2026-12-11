@@ -1,5 +1,5 @@
 class Build {
-    file = "scripts\client\build\fnc";
+    file = "modules\build\fnc";
 
     // Functions
     class build_begin               {};
@@ -31,6 +31,8 @@ class Build {
     class build_refreshControls     {};
     class build_isVehicleAllowed    {};
     class build_togglePanel         {};
+    class build_requestFob          {};
+    class build_requestSectorBuild  {};
     class build_preInit {
         preInit = 1;
     };

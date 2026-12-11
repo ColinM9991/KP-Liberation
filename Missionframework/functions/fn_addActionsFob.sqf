@@ -41,7 +41,7 @@ if ((typeOf _obj) isEqualTo KPLIB_b_fobBuilding) exitWith {
 if ((typeOf _obj) in [KPLIB_b_fobBox, KPLIB_b_fobTruck]) exitWith {
     _obj addAction [
         ["<t color='#FFFF00'>", localize "STR_FOB_ACTION", "</t> <img size='2' image='res\ui_deployfob.paa'/>"] joinString "",
-        "scripts\client\build\do_build_fob.sqf",
+        {_this call KPLIB_fnc_build_requestFob;},
         nil,
         -752,
         false,

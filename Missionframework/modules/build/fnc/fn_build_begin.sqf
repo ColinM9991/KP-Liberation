@@ -16,7 +16,7 @@
 */
 
 #include "..\ui\defines.hpp"
-#include "defines.hpp"
+#include "..\defines.hpp"
 
 params [
 	["_pos", player getVariable ["KPLIB_fobPos", position player], [[]]],

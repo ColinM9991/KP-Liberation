@@ -15,7 +15,7 @@
         [supplies, ammo, fuel, units, units joining the player's group, helicopters, planes] [ARRAY]
 */
 
-#include "defines.hpp"
+#include "..\defines.hpp"
 
 private _supplies = 0;
 private _ammo = 0;

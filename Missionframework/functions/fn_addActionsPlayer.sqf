@@ -162,7 +162,7 @@ _player addAction [
 // Build sector storage
 _player addAction [
     ["<t color='#FFFF00'>", localize "STR_SECSTORAGEBUILD_ACTION", "</t>"] joinString "",
-    "scripts\client\build\do_sector_build.sqf",
+    {_this call KPLIB_fnc_build_requestSectorBuild;},
     [KPLIB_b_smallStorage],
     -770,
     false,
@@ -183,7 +183,7 @@ _player addAction [
 // Build supply facility
 _player addAction [
     ["<t color='#FFFF00'>", localize "STR_SECSUPPLYBUILD_ACTION", "</t>"] joinString "",
-    "scripts\client\build\do_sector_build.sqf",
+    {_this call KPLIB_fnc_build_requestSectorBuild;},
     ["supply"],
     -780,
     false,
@@ -205,7 +205,7 @@ _player addAction [
 // Build ammo facility
 _player addAction [
     ["<t color='#FFFF00'>", localize "STR_SECAMMOBUILD_ACTION", "</t>"] joinString "",
-    "scripts\client\build\do_sector_build.sqf",
+    {_this call KPLIB_fnc_build_requestSectorBuild;},
     ["ammo"],
     -790,
     false,
@@ -227,7 +227,7 @@ _player addAction [
 // Build fuel facility
 _player addAction [
     ["<t color='#FFFF00'>", localize "STR_SECFUELBUILD_ACTION", "</t>"] joinString "",
-    "scripts\client\build\do_sector_build.sqf",
+    {_this call KPLIB_fnc_build_requestSectorBuild;},
     ["fuel"],
     -800,
     false,

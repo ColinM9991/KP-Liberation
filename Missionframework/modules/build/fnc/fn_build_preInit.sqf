@@ -16,7 +16,7 @@
 */
 
 #include "..\ui\defines.hpp"
-#include "defines.hpp"
+#include "..\defines.hpp"
 
 if (isServer) then {
 	["KPLIB_build_event_itemBuilt", {

@@ -14,7 +14,7 @@
     Returns:
         Function reached the end [BOOL]
 */
-#include "defines.hpp"
+#include "..\defines.hpp"
 #include "..\ui\defines.hpp"
 
 params [

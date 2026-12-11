@@ -4,6 +4,7 @@ class KPLIB {
     #include "modules\campaign\CfgFunctions.hpp"
     #include "modules\fob\CfgFunctions.hpp"
     #include "modules\resources\CfgFunctions.hpp"
+    #include "modules\build\CfgFunctions.hpp"
     #include "modules\enemy\CfgFunctions.hpp"
 
     class functions {
@@ -90,6 +91,5 @@ class KPLIB {
         class overlayUpdateResources    {};
     };
     #include "scripts\client\CfgFunctions.hpp"
-    #include "scripts\client\build\CfgFunctions.hpp"
     #include "scripts\server\CfgFunctions.hpp"
 };

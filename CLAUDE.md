@@ -1,6 +1,6 @@
 # KP Liberation: agent rules and coding standards
 
-These rules apply to every change in this repository. The coding standards come from the build system (`Missionframework/scripts/client/build`), which is the reference implementation, plus the parts of the [ACE3 coding guidelines](https://ace3.acemod.org/wiki/development/coding-guidelines) that fit a mission. When something here is unclear, match the build system. Where ACE and this file disagree, this file wins. The CBA/ACE macro system (`GVAR`, `FUNC`, `QUOTE`, `EFUNC`, `PREP`, `script_component.hpp`) is not used: function, event and variable names are written out in full so the code reads as plain SQF. The only macros are each module's own `SVAR`/`GVAR` accessors, constants and IDCs.
+These rules apply to every change in this repository. The coding standards come from the build system (`Missionframework/modules/build`), which is the reference implementation, plus the parts of the [ACE3 coding guidelines](https://ace3.acemod.org/wiki/development/coding-guidelines) that fit a mission. When something here is unclear, match the build system. Where ACE and this file disagree, this file wins. The CBA/ACE macro system (`GVAR`, `FUNC`, `QUOTE`, `EFUNC`, `PREP`, `script_component.hpp`) is not used: function, event and variable names are written out in full so the code reads as plain SQF. The only macros are each module's own `SVAR`/`GVAR` accessors, constants and IDCs.
 
 ## Git
 

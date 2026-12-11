@@ -14,7 +14,7 @@
         Boolean
 */
 
-#include "defines.hpp"
+#include "..\defines.hpp"
 
 params[
 	["_className", "", [[], ""]],

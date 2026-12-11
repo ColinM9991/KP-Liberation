@@ -16,7 +16,7 @@
 */
 
 #include "..\ui\defines.hpp"
-#include "defines.hpp"
+#include "..\defines.hpp"
 
 private _display = GVAR(display);
 if (isNull _display) exitWith {};

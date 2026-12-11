@@ -17,7 +17,7 @@
     Returns:
        Object that is currently under the cursor [OBJECT]
 */
-#include "defines.hpp"
+#include "..\defines.hpp"
 
 private _camera = GVAR(camera);
 private _queue = GVAR(buildCart);

@@ -16,7 +16,7 @@
 */
 
 #include "..\ui\defines.hpp"
-#include "defines.hpp"
+#include "..\defines.hpp"
 
 private _display = GVAR(display);
 private _buildDialogItemsList = _display displayCtrl BUILD_LIST_IDC;
