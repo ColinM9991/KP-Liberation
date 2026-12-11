@@ -16,4 +16,4 @@ civinfo_task = compile preprocessFileLineNumbers "scripts\server\civinformant\ta
 
 execVM "scripts\client\misc\synchronise_vars.sqf";
 execVM "scripts\client\misc\synchronise_eco.sqf";
-execVM "scripts\server\offloading\show_fps.sqf";
+[] call KPLIB_fnc_core_initFpsMarker;

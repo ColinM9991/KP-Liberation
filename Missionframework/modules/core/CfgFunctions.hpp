@@ -29,6 +29,8 @@ class Core {
     class core_isRadio {};
     class core_checkClass {};
     class core_getLessLoadedHC {};
+    class core_initFpsMarker {};
+    class core_initGroupCleanup {};
     class core_addObjectInit {};
     class core_createManagedUnit {};
     class core_protectObject {};

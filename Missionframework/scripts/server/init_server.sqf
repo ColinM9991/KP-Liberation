@@ -55,7 +55,7 @@ execVM "scripts\server\game\spawn_radio_towers.sqf";
 execVM "scripts\server\game\synchronise_vars.sqf";
 execVM "scripts\server\game\synchronise_eco.sqf";
 execVM "scripts\server\game\zeus_synchro.sqf";
-execVM "scripts\server\offloading\show_fps.sqf";
+[] call KPLIB_fnc_core_initFpsMarker;
 if (KPLIB_use_liberation_civilians) then {
 	manage_one_civilian_patrol = compileFinal preprocessFileLineNumbers "scripts\server\patrols\manage_one_civilian_patrol.sqf";
 	execVM "scripts\server\patrols\civilian_patrols.sqf";
@@ -120,8 +120,7 @@ execVM "scripts\server\civinformant\init_module.sqf";
 // Asymmetric Threats
 execVM "scripts\server\asymmetric\init_module.sqf";
 
-// Groupcheck for deletion when empty
-execVM "scripts\server\offloading\group_diag.sqf";
+[] call KPLIB_fnc_core_initGroupCleanup;
 
 {
     if ((_x != player) && (_x distance (markerPos KPLIB_respawn_marker) < 200 )) then {
