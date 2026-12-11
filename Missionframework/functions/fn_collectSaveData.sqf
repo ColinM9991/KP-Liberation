@@ -71,7 +71,7 @@ private ["_fobPos", "_fobObjects", "_grpUnits", "_fobMines"];
         typeOf _x,
         _x mineDetectedBy KPLIB_side_player
     ]});
-} forEach KPLIB_sectors_fob;
+} forEach ([] call KPLIB_fnc_fob_getFobs);
 
 // Save all fetched objects
 private ["_savedPos", "_savedVecDir", "_savedVecUp", "_class", "_hasCrew"];
@@ -134,7 +134,7 @@ private ["_supplyValue", "_ammoValue", "_fuelValue"];
             [typeOf _x, _x getVariable ["KPLIB_crate_value", 0], getPosATL _x]
         }
     );
-} forEach (KPLIB_sectors_player select {_x in KPLIB_sectors_factory || _x in KPLIB_sectors_city});
+} forEach (([] call KPLIB_fnc_campaign_getPlayerSectors) select {_x in KPLIB_sectors_factory || _x in KPLIB_sectors_city});
 
 {
     _data set _x;
@@ -145,9 +145,7 @@ private ["_supplyValue", "_ammoValue", "_fuelValue"];
     ["stats", KPLIB_statNames apply {[_x, missionNamespace getVariable [_x, 0]]}],
     ["weights", [infantry_weight, armor_weight, air_weight]],
     ["aiGroups", _aiGroups],
-    ["sectorsPlayer", KPLIB_sectors_player],
     ["enemyReadiness", KPLIB_enemyReadiness],
-    ["fobs", KPLIB_sectors_fob],
     ["permissions", KPLIB_permissions],
     ["vehicleUnlocks", KPLIB_vehicle_to_military_base_links],
     ["civRep", KPLIB_civ_rep],

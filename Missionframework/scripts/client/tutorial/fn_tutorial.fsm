@@ -187,7 +187,7 @@ class FSM
                                         to="Capture_the_sect";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"!(" \n
-                                         "    (_sectors select {_x in KPLIB_sectors_active}) isEqualTo []" \n
+                                         "    (_sectors select {_x in ([] call KPLIB_fnc_campaign_getActiveSectors)}) isEqualTo []" \n
                                          ")"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
@@ -231,7 +231,7 @@ class FSM
                                          "&& {alive player}" \n
                                          "&& {" \n
                                          "    private _locations = [startbase];" \n
-                                         "    _locations append KPLIB_sectors_fob;" \n
+                                         "    _locations append ([] call KPLIB_fnc_fob_getFobs);" \n
                                          "    !((_locations select {(_x distance2d player) < KPLIB_range_fob}) isEqualTo [])" \n
                                          "}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
@@ -317,12 +317,12 @@ class FSM
                         name = "Set_all_completion";
                         itemno = 7;
                         init = /*%FSM<STATEINIT""">*/"private _fobComplete = {" \n
-                         "    !(KPLIB_sectors_fob isEqualTo [])" \n
+                         "    !(([] call KPLIB_fnc_fob_getFobs) isEqualTo [])" \n
                          "    ||" \n
-                         "    {!(KPLIB_sectors_player isEqualTo [])}" \n
+                         "    {!(([] call KPLIB_fnc_campaign_getPlayerSectors) isEqualTo [])}" \n
                          "};" \n
                          "private _sectorComplete = {" \n
-                         "    !((KPLIB_sectors_player arrayIntersect KPLIB_sectors_factory) isEqualTo [])" \n
+                         "    !((([] call KPLIB_fnc_campaign_getPlayerSectors) arrayIntersect KPLIB_sectors_factory) isEqualTo [])" \n
                          "};" \n
                          "" \n
                          "private _allConditions = [" \n
@@ -536,7 +536,7 @@ class FSM
                                         priority = 0.000000;
                                         to="Build_storage_ar";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"!(KPLIB_sectors_fob isEqualTo [])"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(([] call KPLIB_fnc_fob_getFobs) isEqualTo [])"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
@@ -570,7 +570,7 @@ class FSM
                                         priority = 0.000000;
                                         to="Build_storage_ar";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"!(KPLIB_sectors_fob isEqualTo [])"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(([] call KPLIB_fnc_fob_getFobs) isEqualTo [])"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
@@ -641,7 +641,7 @@ class FSM
                                         to="Complete_task";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"!(" \n
-                                         "    (((KPLIB_sectors_fob select 0) nearObjects KPLIB_range_fob) select {" \n
+                                         "    (((([] call KPLIB_fnc_fob_getFobs) select 0) nearObjects KPLIB_range_fob) select {" \n
                                          "        (_x getVariable [""KPLIB_storage_type"", -1]) == 0" \n
                                          "    }) isEqualTo []" \n
                                          ")"/*%FSM</CONDITION""">*/;
@@ -793,7 +793,7 @@ class FSM
                          "[""KPLIB_Tasks_Tutorial_Sector_01"", ""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
                          "" \n
                          "// Create task" \n
-                         "private _factory = (_sectors select {_x in KPLIB_sectors_active}) select 0;" \n
+                         "private _factory = (_sectors select {_x in ([] call KPLIB_fnc_campaign_getActiveSectors)}) select 0;" \n
                          "[" \n
                          "    allPlayers," \n
                          "    [""KPLIB_Tasks_Tutorial_Sector_02"", ""KPLIB_Tasks_Tutorial_Sector""]," \n
@@ -815,7 +815,7 @@ class FSM
                                         priority = 0.000000;
                                         to="Complete_task_and";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"_factory in KPLIB_sectors_player"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_factory in ([] call KPLIB_fnc_campaign_getPlayerSectors)"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/

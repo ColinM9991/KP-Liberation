@@ -45,35 +45,6 @@ KPLIB_cap_enemySide = KPLIB_cap_enemySide * KPLIB_param_unitcap;
 KPLIB_cap_battlegroup = KPLIB_cap_battlegroup * KPLIB_param_unitcap;
 KPLIB_cap_patrol = KPLIB_cap_patrol * KPLIB_param_unitcap;
 
-if (!isServer) exitWith {};
-
-KPLIB_victoryCheck = switch (KPLIB_param_victoryCondition) do {
-    case 1: {
-        {
-            (KPLIB_sectors_capital findIf {!(_x in KPLIB_sectors_player)}) == -1
-            && {(KPLIB_sectors_military findIf {!(_x in KPLIB_sectors_player)}) == -1}
-        }
-    };
-    case 2: {
-        {
-            (KPLIB_sectors_capital findIf {!(_x in KPLIB_sectors_player)}) == -1
-            && {count (KPLIB_sectors_player - KPLIB_sectors_capital) >= (count (KPLIB_sectors_all - KPLIB_sectors_capital)) * 0.6}
-        }
-    };
-    case 3: {
-        {
-            (KPLIB_sectors_capital findIf {!(_x in KPLIB_sectors_player)}) == -1
-            && {count (KPLIB_sectors_player - KPLIB_sectors_capital) >= (count (KPLIB_sectors_all - KPLIB_sectors_capital)) * 0.8}
-        }
-    };
-    case 4: {
-        {count KPLIB_sectors_player == count KPLIB_sectors_all}
-    };
-    default {
-        {(KPLIB_sectors_capital findIf {!(_x in KPLIB_sectors_player)}) == -1}
-    };
-};
-
 {
     [format ["%1: %2", _x, missionNamespace getVariable _x], "SETTINGS"] call KPLIB_fnc_core_log;
 } forEach GVAR(settings);

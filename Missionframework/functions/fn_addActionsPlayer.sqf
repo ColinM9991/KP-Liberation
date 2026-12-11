@@ -298,7 +298,7 @@ _player addAction [
         && {alive _originalTarget}
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
         && {!(
-            KPLIB_sectors_fob isEqualTo []
+            ([] call KPLIB_fnc_fob_getFobs) isEqualTo []
             || ([] call KPLIB_fnc_resources_getProduction) isEqualTo []
         )}
     "

@@ -7,8 +7,6 @@ prisonner_ai = compile preprocessFileLineNumbers "scripts\server\ai\prisonner_ai
 troup_transport = compile preprocessFileLineNumbers "scripts\server\ai\troup_transport.sqf";
 
 ied_manager = compile preprocessFileLineNumbers "scripts\server\sector\ied_manager.sqf";
-manage_one_sector = compile preprocessFileLineNumbers "scripts\server\sector\manage_one_sector.sqf";
-wait_to_spawn_sector = compile preprocessFileLineNumbers "scripts\server\sector\wait_to_spawn_sector.sqf";
 manage_asymIED = compile preprocessFileLineNumbers "scripts\server\asymmetric\ied\manage_asymIED.sqf";
 sector_guerilla = compile preprocessFileLineNumbers "scripts\server\asymmetric\random\sector_guerilla.sqf";
 asym_sector_ambush = compile preprocessFileLineNumbers "scripts\server\asymmetric\random\asym_sector_ambush.sqf";

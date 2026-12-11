@@ -53,10 +53,10 @@ private ["_valid", "_current", "_distances"];
 
     if (_valid) then {
         // Fetch distances to FOBs
-        _distances = (KPLIB_sectors_fob apply {(markerPos _current) distance2d _x}) select {_x < _max};
+        _distances = (([] call KPLIB_fnc_fob_getFobs) apply {(markerPos _current) distance2d _x}) select {_x < _max};
 
         // Fetch distances to blufor sectors
-        _distances append ((KPLIB_sectors_player apply {(markerPos _current) distance2d (markerPos _x)}) select {_x < _max});
+        _distances append ((([] call KPLIB_fnc_campaign_getPlayerSectors) apply {(markerPos _current) distance2d (markerPos _x)}) select {_x < _max});
 
         // Invalid, if all sectors and FOBs are further away than given max distance
         if (_distances isEqualTo []) then {
@@ -72,7 +72,7 @@ private ["_valid", "_current", "_distances"];
 
     // Make sure that there is an opfor sector in sensible range to spawn
     if (_valid) then {
-        if ((KPLIB_sectors_all - KPLIB_sectors_player) findIf {((markerPos _current) distance2D (markerPos _x)) < 2000} < 0) then {
+        if ((KPLIB_sectors_all - ([] call KPLIB_fnc_campaign_getPlayerSectors)) findIf {((markerPos _current) distance2D (markerPos _x)) < 2000} < 0) then {
             _valid = false;
         };
     };

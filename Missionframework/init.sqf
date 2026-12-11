@@ -10,7 +10,7 @@ enableSaving [false, false];
 
 if (isDedicated) then {debug_source = "Server";} else {debug_source = name player;};
 
-[] call KPLIB_fnc_initSectors;
+[] call KPLIB_fnc_campaign_initSectors;
 if (!isServer) then {waitUntil {!isNil "KPLIB_initServerDone"};};
 [] call KPLIB_fnc_core_loadConfig;
 

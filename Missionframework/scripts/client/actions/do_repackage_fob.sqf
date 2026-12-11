@@ -11,10 +11,7 @@ if (dorepackage > 0) then {
     private _fob = [] call KPLIB_fnc_getNearestFob;
 
     if !(_fob isEqualTo []) then {
-        KPLIB_sectors_fob = KPLIB_sectors_fob - [_fob];
-        KPLIB_clearances deleteAt (KPLIB_clearances findIf {(_x select 0) isEqualTo _fob});
-        publicVariable "KPLIB_sectors_fob";
-        publicVariable "KPLIB_clearances";
+        ["KPLIB_fob_event_repackageRequested", [_fob]] call CBA_fnc_serverEvent;
     };
 
     {deleteVehicle _x} forEach (((getPos player) nearobjects [KPLIB_b_fobBuilding, 250]) select {getObjectType _x >= 8});

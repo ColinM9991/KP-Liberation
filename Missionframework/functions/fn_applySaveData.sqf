@@ -49,9 +49,7 @@ infantry_weight = _infantryWeight;
 armor_weight = _armorWeight;
 air_weight = _airWeight;
 
-KPLIB_sectors_player = _data getOrDefault ["sectorsPlayer", []];
 KPLIB_enemyReadiness = _data getOrDefault ["enemyReadiness", 0];
-KPLIB_sectors_fob = _data getOrDefault ["fobs", []];
 KPLIB_permissions = _data getOrDefault ["permissions", []];
 KPLIB_civ_rep = _data getOrDefault ["civRep", 0];
 KPLIB_clearances = _data getOrDefault ["clearances", []];
@@ -59,7 +57,6 @@ KPLIB_guerilla_strength = (_data getOrDefault ["guerillaStrength", 0]) max 0;
 KPLIB_logistics = _data getOrDefault ["logistics", []];
 resources_intel = _data getOrDefault ["intel", 0];
 KPLIB_sectorTowers = _data getOrDefault ["sectorTowers", []];
-KPLIB_sectorsUnderAttack = [];
 
 KPLIB_classnamesToSave = [toLower KPLIB_b_fobBuilding, toLower KPLIB_b_potato01] + KPLIB_b_deco_classes + KPLIB_b_allVeh_classes + KPLIB_o_allVeh_classes + KPLIB_c_vehicles;
 KPLIB_classnamesToSave = KPLIB_classnamesToSave arrayIntersect KPLIB_classnamesToSave;
@@ -115,9 +112,6 @@ if (_newLinks > 0) then {
 } forEach [
     "stats_civilian_vehicles_seized",
     "stats_ieds_detonated",
-    "KPLIB_sectors_player",
-    "KPLIB_sectors_fob",
-    "KPLIB_sectorsUnderAttack",
     "KPLIB_clearances",
     "KPLIB_vehicle_to_military_base_links",
     "KPLIB_permissions",

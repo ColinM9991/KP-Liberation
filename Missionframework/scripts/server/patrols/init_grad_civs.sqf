@@ -22,7 +22,7 @@
     ["grad_civs_cars_vehicles", str KPLIB_c_vehicles, 1, "server", true] call CBA_settings_fnc_set; 
 }] call CBA_fnc_addEventHandler;
 
-waitUntil {!isNil "KPLIB_sectors_fob"};
+waitUntil {!isNil "KPLIB_saveLoaded" && {KPLIB_saveLoaded}};
 waitUntil {!isNil "KPLIB_sectors_military"};
 waitUntil {!isNil "KPLIB_sectors_factory"};
 waitUntil {!isNil "KPLIB_sectors_tower"};

@@ -1,0 +1,53 @@
+/*
+    File: fn_fob_preInit.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Creates the replicated FOB state on the server and registers the module's event handlers.
+        Runs on every machine before mission objects are initialized.
+
+    Parameter(s):
+        None
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+if (isServer) then {
+    KPLIB_fobLogic = [true] call CBA_fnc_createNamespace;
+    publicVariable "KPLIB_fobLogic";
+
+    PSVAR(fobs, []);
+    PSVAR(attacks, []);
+    SVAR(sites, []);
+
+    ["KPLIB_persistence_event_load", KPLIB_fnc_fob_load] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_save", KPLIB_fnc_fob_save] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_loaded", KPLIB_fnc_fob_start] call CBA_fnc_addEventHandler;
+
+    ["KPLIB_fob_event_repackageRequested", KPLIB_fnc_fob_remove] call CBA_fnc_addEventHandler;
+};
+
+if (hasInterface) then {
+    {
+        _x params ["_event", "_notification"];
+
+        [_event, {
+            params ["", ["_name", "", [""]]];
+
+            [_thisArgs, [_name]] call BIS_fnc_showNotification;
+        }, _notification] call CBA_fnc_addEventHandlerArgs;
+    } forEach [
+        ["KPLIB_fob_event_built", "lib_fob_built"],
+        ["KPLIB_fob_event_attacked", "lib_fob_attacked"],
+        ["KPLIB_fob_event_lost", "lib_fob_lost"],
+        ["KPLIB_fob_event_defended", "lib_fob_safe"]
+    ];
+};
+
+["Module initialized", "FOB"] call KPLIB_fnc_core_log;

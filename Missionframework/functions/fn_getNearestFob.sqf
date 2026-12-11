@@ -19,8 +19,8 @@ params [
     ["_pos", getPos player, [[]], [2, 3]]
 ];
 
-if !(KPLIB_sectors_fob isEqualTo []) then {
-    private _fobs = KPLIB_sectors_fob apply {[_pos distance2d _x, _x]};
+if !(([] call KPLIB_fnc_fob_getFobs) isEqualTo []) then {
+    private _fobs = ([] call KPLIB_fnc_fob_getFobs) apply {[_pos distance2d _x, _x]};
     _fobs sort true;
     (_fobs select 0) select 1
 } else {

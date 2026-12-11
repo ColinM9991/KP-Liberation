@@ -3,11 +3,11 @@ scriptName "manage_one_patrol";
 params [ "_minimum_readiness", "_is_infantry" ];
 private [ "_headless_client" ];
 
-waitUntil { !isNil "KPLIB_sectors_player" };
+waitUntil { !isNil "KPLIB_saveLoaded" && {KPLIB_saveLoaded} };
 waitUntil { !isNil "KPLIB_enemyReadiness" };
 
 while { KPLIB_endgame == 0 } do {
-    waitUntil { sleep 0.3; count KPLIB_sectors_player >= 3; };
+    waitUntil { sleep 0.3; count ([] call KPLIB_fnc_campaign_getPlayerSectors) >= 3; };
     waitUntil { sleep 0.3; KPLIB_enemyReadiness >= (_minimum_readiness / KPLIB_param_difficulty); };
 
     sleep (random 30);

@@ -1,0 +1,41 @@
+/*
+    File: CfgFunctions.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Functions of the campaign module.
+*/
+
+class Campaign {
+    file = "modules\campaign\fnc";
+
+    class campaign_preInit {
+        preInit = 1;
+    };
+    class campaign_initSectors {};
+    class campaign_load {};
+    class campaign_save {};
+    class campaign_start {};
+    class campaign_createSectorMachine {};
+    class campaign_enterState {};
+    class campaign_scanEnemySector {};
+    class campaign_scanActiveSector {};
+    class campaign_scanHeldSector {};
+    class campaign_getActivationDelay {};
+    class campaign_setSectorActive {};
+    class campaign_setSectorAttacked {};
+    class campaign_captureSector {};
+    class campaign_loseSector {};
+    class campaign_spawnDefenders {};
+    class campaign_isVictory {};
+    class campaign_checkVictory {};
+    class campaign_end {};
+    class campaign_getPlayerSectors {};
+    class campaign_getActiveSectors {};
+    class campaign_getAttacks {};
+    class campaign_initMarkers {};
+    class campaign_updateSectorMarkers {};
+};

@@ -106,7 +106,7 @@ if (((random 100) <= 25) && !(KPLIB_r_vehicles isEqualTo [])) then {
     _spawnedGroups pushBack _grp;
 };
 
-waitUntil {sleep 60; !(_sector in KPLIB_sectors_active)};
+waitUntil {sleep 60; !(_sector in ([] call KPLIB_fnc_campaign_getActiveSectors))};
 
 sleep 60;
 

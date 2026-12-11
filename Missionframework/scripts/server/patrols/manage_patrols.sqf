@@ -10,8 +10,8 @@ if ( KPLIB_param_unitcap > 1.3 ) then { _combat_triggers_infantry = [10,20,35,55
 
 sleep 5;
 
-waitUntil { sleep 0.3; !isNil "KPLIB_sectors_player" };
-waitUntil { sleep 0.3; count KPLIB_sectors_player > 3 };
+waitUntil { sleep 0.3; !isNil "KPLIB_saveLoaded" && {KPLIB_saveLoaded} };
+waitUntil { sleep 0.3; count ([] call KPLIB_fnc_campaign_getPlayerSectors) > 3 };
 
 if (worldName != "song_bin_tanh") then {
     {

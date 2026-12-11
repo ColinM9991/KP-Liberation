@@ -8,7 +8,6 @@ _civveh = objNull;
 sleep (150 + (random 150));
 _spawnsector = "";
 
-if ( isNil "KPLIB_sectors_active" ) then { KPLIB_sectors_active = [] };
 
 while { KPLIB_endgame == 0 } do {
 
@@ -19,7 +18,7 @@ while { KPLIB_endgame == 0 } do {
             _usable_sectors pushback _x;
         }
 
-    } foreach ((KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory) - (KPLIB_sectors_active));
+    } foreach ((KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory) - (([] call KPLIB_fnc_campaign_getActiveSectors)));
 
     if ( count _usable_sectors > 0 ) then {
         _spawnsector = selectRandom _usable_sectors;

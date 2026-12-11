@@ -1,6 +1,6 @@
 private [ "_minfobdist", "_minsectordist", "_distfob", "_clearedtobuildfob", "_distsector", "_clearedtobuildsector", "_idx" ];
 
-if ( count KPLIB_sectors_fob >= KPLIB_param_maxFobs ) exitWith {
+if ( count ([] call KPLIB_fnc_fob_getFobs) >= KPLIB_param_maxFobs ) exitWith {
     hint format [ localize "STR_HINT_FOBS_EXCEEDED", KPLIB_param_maxFobs ];
 };
 
@@ -15,10 +15,10 @@ FOB_build_in_progress = true;
 publicVariable "FOB_build_in_progress";
 
 _idx = 0;
-while { (_idx < (count KPLIB_sectors_fob)) && _clearedtobuildfob } do {
-    if ( player distance (KPLIB_sectors_fob select _idx) < _minfobdist ) then {
+while { (_idx < (count ([] call KPLIB_fnc_fob_getFobs))) && _clearedtobuildfob } do {
+    if ( player distance (([] call KPLIB_fnc_fob_getFobs) select _idx) < _minfobdist ) then {
         _clearedtobuildfob = false;
-        _distfob = player distance (KPLIB_sectors_fob select _idx);
+        _distfob = player distance (([] call KPLIB_fnc_fob_getFobs) select _idx);
     };
     _idx = _idx + 1;
 };

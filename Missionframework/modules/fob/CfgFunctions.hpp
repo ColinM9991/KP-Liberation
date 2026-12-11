@@ -1,0 +1,35 @@
+/*
+    File: CfgFunctions.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Functions of the fob module.
+*/
+
+class Fob {
+    file = "modules\fob\fnc";
+
+    class fob_preInit {
+        preInit = 1;
+    };
+    class fob_load {};
+    class fob_save {};
+    class fob_start {};
+    class fob_addSite {};
+    class fob_createAttackMachine {};
+    class fob_enterState {};
+    class fob_scanSite {};
+    class fob_setAttacked {};
+    class fob_create {};
+    class fob_remove {};
+    class fob_destroy {};
+    class fob_lose {};
+    class fob_getFobs {};
+    class fob_getAttacks {};
+    class fob_isUnderAttack {};
+    class fob_getName {};
+    class fob_initMarkers {};
+};

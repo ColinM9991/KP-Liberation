@@ -14,9 +14,6 @@ troup_transport = compile preprocessFileLineNumbers "scripts\server\ai\troup_tra
 spawn_air = compile preprocessFileLineNumbers "scripts\server\battlegroup\spawn_air.sqf";
 spawn_battlegroup = compile preprocessFileLineNumbers "scripts\server\battlegroup\spawn_battlegroup.sqf";
 
-// Game
-check_victory_conditions = compile preprocessFileLineNumbers "scripts\server\game\check_victory_conditions.sqf";
-
 // Patrol
 manage_one_patrol = compile preprocessFileLineNumbers "scripts\server\patrols\manage_one_patrol.sqf";
 reinforcements_manager = compile preprocessFileLineNumbers "scripts\server\patrols\reinforcements_manager.sqf";
@@ -28,14 +25,7 @@ convoy_hijack = compile preprocessFileLineNumbers "scripts\server\secondary\conv
 search_and_rescue = compile preprocessFileLineNumbers "scripts\server\secondary\search_and_rescue.sqf";
 
 // Sector
-attack_in_progress_fob = compile preprocessFileLineNumbers "scripts\server\sector\attack_in_progress_fob.sqf";
-attack_in_progress_sector = compile preprocessFileLineNumbers "scripts\server\sector\attack_in_progress_sector.sqf";
 ied_manager = compile preprocessFileLineNumbers "scripts\server\sector\ied_manager.sqf";
-manage_one_sector = compile preprocessFileLineNumbers "scripts\server\sector\manage_one_sector.sqf";
-wait_to_spawn_sector = compile preprocessFileLineNumbers "scripts\server\sector\wait_to_spawn_sector.sqf";
-
-// Globals
-KPLIB_sectors_active = []; publicVariable "KPLIB_sectors_active";
 
 execVM "scripts\server\base\startgame.sqf";
 execVM "scripts\server\base\huron_manager.sqf";
@@ -50,6 +40,34 @@ if (!KPLIB_param_vanillaFog) then {execVM "scripts\server\game\fucking_set_fog.s
 execVM "scripts\server\game\manage_time.sqf";
 execVM "scripts\server\game\manage_weather.sqf";
 execVM "scripts\server\game\playtime.sqf";
+["KPLIB_campaign_event_sectorActivated", {
+    params ["_sector"];
+
+    if (_sector in KPLIB_sectors_factory || _sector in KPLIB_sectors_city) then {
+        [_sector] call KPLIB_fnc_spawnSectorCrates;
+    };
+    if (_sector in KPLIB_sectors_military) then {
+        [_sector] call KPLIB_fnc_spawnSectorIntel;
+    };
+}] call CBA_fnc_addEventHandler;
+["KPLIB_campaign_event_sectorCaptured", {
+    params ["_sector"];
+
+    [_sector] spawn F_cr_liberatedSector;
+    if ((random 100) <= KPLIB_cr_wounded_chance || (count ([] call KPLIB_fnc_campaign_getPlayerSectors)) == 1) then {
+        [_sector] spawn civrep_wounded_civs;
+    };
+    asymm_blocked_sectors pushBack [_sector, time];
+    publicVariable "asymm_blocked_sectors";
+}] call CBA_fnc_addEventHandler;
+["KPLIB_fob_event_built", {
+    params ["_fobPos"];
+
+    if !(KPLIB_use_liberation_civilians) then {
+        [[_fobPos, 150, 150, 0, false]] call grad_civs_common_fnc_addExclusionZone;
+        publicVariable "grad_civs_common_exclusion_zones";
+    };
+}] call CBA_fnc_addEventHandler;
 ["KPLIB_persistence_event_load", {_this call KPLIB_fnc_applySaveData}] call CBA_fnc_addEventHandler;
 ["KPLIB_persistence_event_save", {_this call KPLIB_fnc_collectSaveData}] call CBA_fnc_addEventHandler;
 [] call KPLIB_fnc_persistence_init;
@@ -65,9 +83,7 @@ if (KPLIB_use_liberation_civilians) then {
 execVM "scripts\server\patrols\manage_patrols.sqf";
 execVM "scripts\server\patrols\reinforcements_resetter.sqf";
 if (KPLIB_param_logistic) then {execVM "scripts\server\resources\manage_logistics.sqf";};
-execVM "scripts\server\sector\lose_sectors.sqf";
 
-KPLIB_fsm_sectorMonitor = [] call KPLIB_fnc_sectorMonitor;
 if (KPLIB_param_highCommand) then {KPLIB_fsm_highcommand = [] call KPLIB_fnc_highcommand;};
 
 // Select FOB templates

@@ -10,7 +10,7 @@ if (KPLIB_enemyReadiness > 15) then {
         };
     };
 
-    if (_targetsector in KPLIB_sectors_active) then {
+    if (_targetsector in ([] call KPLIB_fnc_campaign_getActiveSectors)) then {
 
         private _nearestower = [markerpos _targetsector, KPLIB_side_enemy, KPLIB_range_radioTowerScan * 1.4] call KPLIB_fnc_getNearestTower;
 
@@ -21,11 +21,11 @@ if (KPLIB_enemyReadiness > 15) then {
             };
             private _current_timer = time;
 
-            waitUntil {sleep 1; (_current_timer + _reinforcements_time < time) || (_targetsector in KPLIB_sectors_player) || (_nearestower in KPLIB_sectors_player)};
+            waitUntil {sleep 1; (_current_timer + _reinforcements_time < time) || (_targetsector in ([] call KPLIB_fnc_campaign_getPlayerSectors)) || (_nearestower in ([] call KPLIB_fnc_campaign_getPlayerSectors))};
 
             sleep 15;
 
-            if ((_targetsector in KPLIB_sectors_active) && !(_targetsector in KPLIB_sectors_player) && !(_nearestower in KPLIB_sectors_player) && (!([] call KPLIB_fnc_isCapitalActive) || _targetsector in KPLIB_sectors_capital)) then {
+            if ((_targetsector in ([] call KPLIB_fnc_campaign_getActiveSectors)) && !(_targetsector in ([] call KPLIB_fnc_campaign_getPlayerSectors)) && !(_nearestower in ([] call KPLIB_fnc_campaign_getPlayerSectors)) && (!([] call KPLIB_fnc_isCapitalActive) || _targetsector in KPLIB_sectors_capital)) then {
                 reinforcements_sector_under_attack = _targetsector;
                 reinforcements_set = true;
                 ["lib_reinforcements",[markertext _targetsector]] remoteExec ["bis_fnc_shownotification"];

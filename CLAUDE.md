@@ -175,6 +175,16 @@ State that clients need from the server lives on a global namespace that the ser
 #define PGVAR(var, default) (KPLIB_campaignLogic getVariable [#var, default])
 ```
 
+A module that has both kinds keeps its machine-local state on the same namespace, set without the broadcast flag:
+
+```sqf
+#define SVAR(var, val) (KPLIB_campaignLogic setVariable [#var, val])
+#define GVAR(var) (KPLIB_campaignLogic getVariable #var)
+```
+
+- Other modules never touch a module's state. They call its getter functions (`KPLIB_fnc_campaign_getPlayerSectors`) or listen to its events.
+- A macro argument must not contain a comma, because the preprocessor splits arguments on every comma, even inside brackets. Assign the value to a local variable first and pass that.
+
 - Key codes, IDCs and other constants are macros in `defines.hpp` or `ui/defines.hpp`, never literal numbers in code.
 
 ## Strings and logging

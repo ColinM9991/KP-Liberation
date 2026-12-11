@@ -36,4 +36,8 @@ class Core {
     class core_protectObject {};
     class core_clearCargo {};
     class core_setDiscordState {};
+    class core_spawnDefenders {};
+    class core_removeDefenders {};
+    class core_getAttackTimerText {};
+    class core_updateAttackMarkers {};
 };

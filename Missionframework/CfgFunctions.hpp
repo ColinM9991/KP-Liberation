@@ -1,7 +1,10 @@
 class KPLIB {
     #include "modules\core\CfgFunctions.hpp"
     #include "modules\persistence\CfgFunctions.hpp"
+    #include "modules\campaign\CfgFunctions.hpp"
+    #include "modules\fob\CfgFunctions.hpp"
     #include "modules\resources\CfgFunctions.hpp"
+    #include "modules\enemy\CfgFunctions.hpp"
 
     class functions {
         file = "functions";
@@ -32,7 +35,6 @@ class KPLIB {
         class getBluforRatio            {};
         class getCommander              {};
         class getCrateHeight            {};
-        class getFobName                {};
         class getGroupType              {};
         class getLoadout                {};
         class getLocationName           {};
@@ -55,7 +57,6 @@ class KPLIB {
         class getWeaponComponents       {};
         class handlePlacedZeusObject    {};
         class hasPermission             {};
-        class initSectors               {};
         class isCapitalActive           {};
         class lambs_enableReinforcements{};
         class potatoScan                {};

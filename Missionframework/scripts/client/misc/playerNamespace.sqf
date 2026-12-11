@@ -18,10 +18,10 @@ private _fobName = "";
 
 while {true} do {
     // FOB distance, name and position
-    if !(KPLIB_sectors_fob isEqualTo []) then {
+    if !(([] call KPLIB_fnc_fob_getFobs) isEqualTo []) then {
         _fobPos = [] call KPLIB_fnc_getNearestFob;
         _fobDist = player distance2d _fobPos;
-        _fobName = ["", ["FOB", [_fobPos] call KPLIB_fnc_getFobName] joinString " "] select (_fobDist < KPLIB_range_fob);
+        _fobName = ["", ["FOB", [_fobPos] call KPLIB_fnc_fob_getName] joinString " "] select (_fobDist < KPLIB_range_fob);
     } else {
         _fobPos = [0, 0, 0];
         _fobDist = 99999;

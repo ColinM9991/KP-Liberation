@@ -17,7 +17,7 @@ private _source = "";
 [format ["KP Ranks: %1", KPPLM_KPR], "MISSIONSTART"] call KPLIB_fnc_core_log;
 ["------------------------------------", "MISSIONSTART"] call KPLIB_fnc_core_log;
 
-waitUntil {sleep 1; !isNil "KPLIB_sectors_active"};
+waitUntil {sleep 1; !isNil "KPLIB_saveLoaded" && {KPLIB_saveLoaded}};
 
 private _delay = 120;
 
@@ -37,7 +37,7 @@ while {true} do {
                 ((round (diag_fps * 100.0)) / 100.0),
                 {local _x} count allGroups,
                 {local _x} count allUnits,
-                count KPLIB_sectors_active,
+                count ([] call KPLIB_fnc_campaign_getActiveSectors),
                 diag_activeScripts select 0,
                 diag_activeScripts select 1,
                 diag_activeScripts select 2,

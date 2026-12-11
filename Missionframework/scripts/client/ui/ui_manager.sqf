@@ -89,14 +89,15 @@ while {true} do {
         (_overlay displayCtrl (266)) ctrlSetText format [ "%1", KPLIB_ui_notif ];
         (_overlay displayCtrl (267)) ctrlSetText format [ "%1", KPLIB_ui_notif ];
 
-        if ((markerPos "opfor_capture_marker") distance markers_reset > 100 ) then {
+        private _attacks = ([] call KPLIB_fnc_campaign_getAttacks) apply {[markerPos (_x select 0), _x select 1]};
+        _attacks append ([] call KPLIB_fnc_fob_getAttacks);
 
-            private [ "_attacked_string" ];
-            _attacked_string = [markerpos "opfor_capture_marker"] call KPLIB_fnc_getLocationName;
+        if (_attacks isNotEqualTo []) then {
+            (_attacks select 0) params ["_attackPos", "_attackEnd"];
 
             (_overlay displayCtrl (401)) ctrlShow true;
-            (_overlay displayCtrl (402)) ctrlSetText _attacked_string;
-            (_overlay displayCtrl (403)) ctrlSetText (markerText "opfor_capture_marker");
+            (_overlay displayCtrl (402)) ctrlSetText ([_attackPos] call KPLIB_fnc_getLocationName);
+            (_overlay displayCtrl (403)) ctrlSetText ([_attackEnd] call KPLIB_fnc_core_getAttackTimerText);
         } else {
             (_overlay displayCtrl (401)) ctrlShow false;
             (_overlay displayCtrl (402)) ctrlSetText "";
@@ -113,7 +114,7 @@ while {true} do {
 
         if (_uiticks % 25 == 0) then {
 
-            if (!isNil "KPLIB_sectors_active" && ([] call KPLIB_fnc_getOpforCap >= KPLIB_cap_enemySide)) then {
+            if ([] call KPLIB_fnc_getOpforCap >= KPLIB_cap_enemySide) then {
 
                 (_overlay displayCtrl (517)) ctrlShow true;
 
@@ -125,7 +126,7 @@ while {true} do {
                 _KPLIB_sectors_active_string = "<t align='right' color='#e0e000'>" + (localize "STR_KPLIB_sectors_active") + "<br/>";
                 {
                     _KPLIB_sectors_active_string = [_KPLIB_sectors_active_string, markerText _x, "<br/>"] joinString "";
-                } forEach KPLIB_sectors_active;
+                } forEach ([] call KPLIB_fnc_campaign_getActiveSectors);
                 _KPLIB_sectors_active_string = [_KPLIB_sectors_active_string, "</t>"] joinString "";
                 (_overlay displayCtrl (516)) ctrlSetStructuredText parseText _KPLIB_sectors_active_string;
 
@@ -156,7 +157,7 @@ while {true} do {
 
                 (_overlay displayCtrl (205)) ctrlSetText (markerText _nearest_active_sector);
                 {(_overlay displayCtrl (_x)) ctrlShow true;} forEach _sectorcontrols;
-                if (_nearest_active_sector in KPLIB_sectors_player) then {
+                if (_nearest_active_sector in ([] call KPLIB_fnc_campaign_getPlayerSectors)) then {
                     (_overlay displayCtrl (205)) ctrlSetTextColor [0,0.3,1.0,1];
                 } else {
                     (_overlay displayCtrl (205)) ctrlSetTextColor [0.85,0,0,1];

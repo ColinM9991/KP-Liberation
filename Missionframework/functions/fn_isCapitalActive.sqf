@@ -15,4 +15,4 @@
         Capital currently activated [BOOL]
 */
 
-(KPLIB_sectors_active findIf {_x in KPLIB_sectors_capital}) != -1
+(([] call KPLIB_fnc_campaign_getActiveSectors) findIf {_x in KPLIB_sectors_capital}) != -1

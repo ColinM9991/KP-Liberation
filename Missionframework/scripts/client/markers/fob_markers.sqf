@@ -1,7 +1,6 @@
 scriptName "fob_markers";
 
 waitUntil {!isNil "KPLIB_saveLoaded"};
-waitUntil {!isNil "KPLIB_sectors_fob"};
 waitUntil {KPLIB_saveLoaded};
 
 uiSleep 3;
@@ -10,15 +9,15 @@ private _markers = [];
 private _markers_mobilespawns = [];
 
 while {true} do {
-    if (count _markers != count KPLIB_sectors_fob) then {
+    if (count _markers != count ([] call KPLIB_fnc_fob_getFobs)) then {
         {deleteMarkerLocal _x;} forEach _markers;
         _markers = [];
 
-        for "_idx" from 0 to ((count KPLIB_sectors_fob) - 1) do {
+        for "_idx" from 0 to ((count ([] call KPLIB_fnc_fob_getFobs)) - 1) do {
             private _marker = createMarkerLocal [format ["fobmarker%1", _idx], markers_reset];
             _marker setMarkerTypeLocal "b_hq";
             _marker setMarkerSizeLocal [1.5, 1.5];
-            _marker setMarkerPosLocal (KPLIB_sectors_fob select _idx);
+            _marker setMarkerPosLocal (([] call KPLIB_fnc_fob_getFobs) select _idx);
             _marker setMarkerTextLocal format ["FOB %1",KPLIB_militaryAlphabet select _idx];
             _marker setMarkerColorLocal "ColorYellow";
             _markers pushback _marker;

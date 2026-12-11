@@ -23,7 +23,7 @@ params [
     ["_radius", 1000, [0]]
 ];
 
-private _towers = [KPLIB_sectors_tower select {_x in KPLIB_sectors_player}, KPLIB_sectors_tower - KPLIB_sectors_player] select (_side == KPLIB_side_enemy);
+private _towers = [KPLIB_sectors_tower select {_x in ([] call KPLIB_fnc_campaign_getPlayerSectors)}, KPLIB_sectors_tower - ([] call KPLIB_fnc_campaign_getPlayerSectors)] select (_side == KPLIB_side_enemy);
 _towers = (_towers apply {[(markerPos _x) distance2d _pos, _x]}) select {(_x select 0) <= _radius};
 _towers sort true;
 

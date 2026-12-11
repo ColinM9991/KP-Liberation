@@ -19,7 +19,7 @@ params [
     ["_pos", [0, 0, 0], [[]], [2, 3]]
 ];
 
-private _name = [_pos] call KPLIB_fnc_getFobName;
+private _name = [_pos] call KPLIB_fnc_fob_getName;
 
 if (_name isEqualTo "") then {
     markerText ([50, _pos] call KPLIB_fnc_getNearestSector)

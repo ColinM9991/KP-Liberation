@@ -33,6 +33,9 @@ if (isServer) then {
         [] call KPLIB_fnc_resources_update;
     }] call CBA_fnc_addEventHandler;
 
+    ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_resources_addProductionSite] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_sectorLost", KPLIB_fnc_resources_removeProductionSite] call CBA_fnc_addEventHandler;
+
     ["KPLIB_resources_event_productionChangeRequested", KPLIB_fnc_resources_changeProduction] call CBA_fnc_addEventHandler;
     ["KPLIB_resources_event_facilityRequested", KPLIB_fnc_resources_buildFacility] call CBA_fnc_addEventHandler;
 };

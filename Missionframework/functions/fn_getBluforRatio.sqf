@@ -28,5 +28,5 @@ private _blue = [(markerPos _sector), _range, KPLIB_side_player] call KPLIB_fnc_
 if (_blue > 0 || _red > 0) then {
     _blue / (_blue + _red)
 } else {
-    [0, 1] select (_sector in KPLIB_sectors_player)
+    [0, 1] select (_sector in ([] call KPLIB_fnc_campaign_getPlayerSectors))
 };

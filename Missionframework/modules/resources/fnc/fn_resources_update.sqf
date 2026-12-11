@@ -24,7 +24,7 @@ private _totals = [0, 0, 0];
 private _heliSlots = 0;
 private _planeSlots = 0;
 
-private _fobResources = KPLIB_sectors_fob apply {
+private _fobResources = ([] call KPLIB_fnc_fob_getFobs) apply {
     private _buildings = nearestObjects [_x, _buildingTypes, KPLIB_range_fob];
     private _values = [0, 0, 0];
 
@@ -43,7 +43,7 @@ private _fobResources = KPLIB_sectors_fob apply {
 };
 
 private _aircraftSlots = [_heliSlots, _planeSlots];
-private _cities = {_x in KPLIB_sectors_city} count KPLIB_sectors_player;
+private _cities = {_x in KPLIB_sectors_city} count ([] call KPLIB_fnc_campaign_getPlayerSectors);
 private _infantryCap = (INFANTRY_CAP_BASE + INFANTRY_CAP_PER_CITY * _cities) * KPLIB_param_resourcesMulti;
 
 PUBLISH(fobResources, _fobResources);

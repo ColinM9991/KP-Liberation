@@ -13,8 +13,6 @@ private _frame_pos = [];
 
 KPLIB_force_redeploy = false;
 
-waitUntil {!isNil "KPLIB_sectors_fob"};
-waitUntil {!isNil "KPLIB_sectors_player"};
 waitUntil {!isNil "KPLIB_saveLoaded"};
 waitUntil {KPLIB_saveLoaded};
 
@@ -98,7 +96,7 @@ while {true} do {
                 format ["FOB %1 - %2", (KPLIB_militaryAlphabet select _forEachIndex), mapGridPosition _x],
                 _x
             ];
-        } forEach KPLIB_sectors_fob;
+        } forEach ([] call KPLIB_fnc_fob_getFobs);
 
         if (KPLIB_param_mobileRespawn) then {
             if (KPLIB_respawn_time <= time) then {
@@ -140,7 +138,7 @@ while {true} do {
                     _alti = 30;
                 };
                 // Disable if sector is under attack
-                if (!KPLIB_param_attackedFobRespawn && {_objectpos in KPLIB_sectorsUnderAttack}) then {
+                if (!KPLIB_param_attackedFobRespawn && {[_objectpos] call KPLIB_fnc_fob_isUnderAttack}) then {
                     (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlSetText localize "STR_DEPLOY_UNDERATTACK";
                     (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlEnable false;
                 } else {

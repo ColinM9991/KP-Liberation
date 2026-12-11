@@ -28,4 +28,4 @@ if(!(_className in BUILD_cache_vehicleBaseLinks)) exitWith{["", false]};
 private _sector = BUILD_cache_vehicleBaseLinks get _className;
 
 // Sector marker, and is the sector unlocked by BLUFOR
-[_sector, !(_sector in KPLIB_sectors_player)]
+[_sector, !(_sector in ([] call KPLIB_fnc_campaign_getPlayerSectors))]

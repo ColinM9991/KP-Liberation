@@ -19,9 +19,9 @@ params [
     ["_pos", [0, 0, 0], [[]], [2, 3]]
 ];
 
-if (KPLIB_sectors_fob isEqualTo [] && KPLIB_sectors_player isEqualTo []) exitWith {[]};
+if (([] call KPLIB_fnc_fob_getFobs) isEqualTo [] && ([] call KPLIB_fnc_campaign_getPlayerSectors) isEqualTo []) exitWith {[]};
 
-private _objectives = KPLIB_sectors_fob + (KPLIB_sectors_player apply {markerPos _x});
+private _objectives = ([] call KPLIB_fnc_fob_getFobs) + (([] call KPLIB_fnc_campaign_getPlayerSectors) apply {markerPos _x});
 _objectives = _objectives apply {[_x distance2d _pos, _x]};
 _objectives sort true;
 

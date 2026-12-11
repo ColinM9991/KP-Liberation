@@ -32,7 +32,7 @@ private _text = format [
     localize "STR_CONFIRM_CLEARANCE_TEXT",
     count (nearestTerrainObjects [_centerPos, ["TREE", "SMALL TREE", "BUSH", "ROCK", "ROCKS"], _radius, false, true]),
     floor _radius,
-    ["FOB", [_centerPos] call KPLIB_fnc_getFobName] joinString " "
+    ["FOB", [_centerPos] call KPLIB_fnc_fob_getName] joinString " "
 ];
 
 private _confirmed = [
