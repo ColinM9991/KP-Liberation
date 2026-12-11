@@ -1092,7 +1092,7 @@ class KPGUI_PRE_DialogButton_LeftPanel: KPGUI_PRE_Button {
 */
 
 class KPGUI_PRE_LogoRightCorner: KPGUI_PRE_PictureRatio {
-    text = "KPGUI\res\kp512_CA.paa";
+    text = "modules\core\ui\res\kp512_CA.paa";
     x = "safezoneX + safezoneW - 5.3 * (((safezoneW / safezoneH) min 1.2) / 40)";
     y = "safezoneY + safezoneH - 4.5 * ((((safezoneW / safezoneH) min 1.2) / 1.2) / 25)";
     w = "3.5 * (((safezoneW / safezoneH) min 1.2) / 40)";

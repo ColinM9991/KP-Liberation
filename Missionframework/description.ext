@@ -245,6 +245,6 @@ class CfgTaskDescriptions {
 #include "ui\mission_params.hpp"
 
 #include "GREUH\UI\GREUH_interface.hpp"
-#include "KP\KPGUI\KPGUI_defines.hpp"
+#include "modules\core\ui\KPGUI_defines.hpp"
 #include "KP\KPPLM\ui\KPPLM_dialog.hpp"
 #include "scripts\client\build\ui\menu.hpp"
