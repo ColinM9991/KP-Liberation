@@ -11,3 +11,5 @@
 
 #define SVAR(var, val) (KPLIB_coreLogic set [#var, val])
 #define GVAR(var) (KPLIB_coreLogic get #var)
+
+#define UNIT_COUNT_MAX_ALTITUDE 500

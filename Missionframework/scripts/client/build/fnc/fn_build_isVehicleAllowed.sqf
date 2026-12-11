@@ -30,7 +30,7 @@ private _lowerCaseClassName = toLower _className;
 if (!(_lowerCaseClassName in KPLIB_airSlots) && !(_lowerCaseClassName in KPLIB_b_air_classes)) exitWith { true };
 
 // It's a UAV, return true
-if ([_className] call KPLIB_fnc_isClassUAV) exitWith { true };
+if ([_className] call KPLIB_fnc_core_isClassUAV) exitWith { true };
 
 // If it's a plane or helicopter and doesn't have the relevant resource requirements, return false
 if (((_className isKindOf "Plane") && ((KPLIB_plane_count + _pendingPlanes) >= KPLIB_plane_slots))

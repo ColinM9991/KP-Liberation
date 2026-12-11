@@ -11,7 +11,7 @@ private _markers = [];
 
 for "_i" from 1 to _count do {
     private _pos = (markerPos _sector) getPos [(50 + (random 150)), (random 360)];
-    while {(surfaceIsWater _pos) || ((count ([_pos, 30] call KPLIB_fnc_getNearbyPlayers)) > 0)} do {
+    while {(surfaceIsWater _pos) || ((count ([_pos, 30] call KPLIB_fnc_core_getNearbyPlayers)) > 0)} do {
         _pos = (markerPos _sector) getPos [(50 + (random 200)), (random 360)];
     };
     private _civ = [selectRandom KPLIB_c_units, _pos, _grp] call KPLIB_fnc_createManagedUnit;
@@ -32,11 +32,11 @@ for "_i" from 1 to _count do {
 
 if (KPLIB_civrep_debug > 0) then {[format ["civrep_wounded_civs.sqf -> Spawned %1 wounded civilians at %2", _count, markerText _sector], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
-private _units_near = [markerPos _sector, 300, KPLIB_side_player] call KPLIB_fnc_getUnitsCount;
+private _units_near = [markerPos _sector, 300, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
 private _healed_civs = [];
 
 while {_units_near > 0} do {
-    _units_near = [markerPos _sector, 300, KPLIB_side_player] call KPLIB_fnc_getUnitsCount;
+    _units_near = [markerPos _sector, 300, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
     {
         if (((damage _x) < 0.5) && !(_x in _healed_civs)) then {
             (_markers select _forEachIndex) setMarkerAlpha 0;

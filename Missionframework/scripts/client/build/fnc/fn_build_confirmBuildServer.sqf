@@ -84,7 +84,7 @@ private _skipped = 0;
 
     private _isSquad = _className isEqualType [];
     private _isUnit = _isSquad || {_className isKindOf "Man"};
-    private _isAir = !_isSquad && {(toLower _className) in KPLIB_b_air_classes} && {!([_className] call KPLIB_fnc_isClassUAV)};
+    private _isAir = !_isSquad && {(toLower _className) in KPLIB_b_air_classes} && {!([_className] call KPLIB_fnc_core_isClassUAV)};
     private _isPlane = _isAir && {_className isKindOf "Plane"};
     private _isHeli = _isAir && {_className isKindOf "Helicopter"};
 

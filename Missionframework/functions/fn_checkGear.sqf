@@ -56,7 +56,7 @@ _items = _items apply {toLower _x};
     _removedItems pushBack _x;
     player unassignItem _x;
     player removeItems _x;
-} forEach (((_items arrayIntersect _items) - KPLIB_arsenalAllowed) select {!([_x] call KPLIB_fnc_isRadio)});
+} forEach (((_items arrayIntersect _items) - KPLIB_arsenalAllowed) select {!([_x] call KPLIB_fnc_core_isRadio)});
 
 // Check magazines
 _items = ((getMagazineCargo (uniformContainer player)) select 0);

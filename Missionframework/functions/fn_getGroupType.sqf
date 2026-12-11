@@ -44,7 +44,7 @@ if (_vehType isEqualTo "") exitWith {_grpType};
     if ((toLower _vehType) in KPLIB_b_air_classes) exitWith {_grpType = "air";};
     if ((toLower _vehType) in KPLIB_b_static_classes) exitWith {_grpType = "static";};
     if ((toLower _vehType) in KPLIB_b_support_classes) exitWith {_grpType = "support";};
-    if ([_vehType] call KPLIB_fnc_isClassUAV) exitWith {_grpType = "uav";};
+    if ([_vehType] call KPLIB_fnc_core_isClassUAV) exitWith {_grpType = "uav";};
 };
 
 _grpType

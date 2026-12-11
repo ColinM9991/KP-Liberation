@@ -22,8 +22,8 @@ params [
 if (_sector isEqualTo "") exitWith {["Empty string given"] call BIS_fnc_error; -1};
 
 private _range = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * 1.4] select (_sector in KPLIB_sectors_capital);
-private _red = [(markerPos _sector), _range, KPLIB_side_enemy] call KPLIB_fnc_getUnitsCount;
-private _blue = [(markerPos _sector), _range, KPLIB_side_player] call KPLIB_fnc_getUnitsCount;
+private _red = [(markerPos _sector), _range, KPLIB_side_enemy] call KPLIB_fnc_core_getUnitsCount;
+private _blue = [(markerPos _sector), _range, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
 
 if (_blue > 0 || _red > 0) then {
     _blue / (_blue + _red)

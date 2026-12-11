@@ -2,10 +2,10 @@ params ["_targetsector"];
 
 if (KPLIB_enemyReadiness > 15) then {
 
-    private _init_units_count = (([markerPos _targetsector, KPLIB_range_sectorCapture, KPLIB_side_enemy] call KPLIB_fnc_getUnitsCount));
+    private _init_units_count = (([markerPos _targetsector, KPLIB_range_sectorCapture, KPLIB_side_enemy] call KPLIB_fnc_core_getUnitsCount));
 
     if !(_targetsector in KPLIB_sectors_capital) then {
-        while {(_init_units_count * 0.75) <= ([markerPos _targetsector, KPLIB_range_sectorCapture, KPLIB_side_enemy] call KPLIB_fnc_getUnitsCount)} do {
+        while {(_init_units_count * 0.75) <= ([markerPos _targetsector, KPLIB_range_sectorCapture, KPLIB_side_enemy] call KPLIB_fnc_core_getUnitsCount)} do {
             sleep 5;
         };
     };

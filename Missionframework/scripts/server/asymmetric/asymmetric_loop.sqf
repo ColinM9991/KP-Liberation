@@ -23,7 +23,7 @@ while {KPLIB_endgame == 0} do {
         {
             private _sector = _x;
             private _blocked = false;
-            private _units_at_sector = [markerPos _sector, KPLIB_range_sectorActivation, KPLIB_side_player] call KPLIB_fnc_getUnitsCount;
+            private _units_at_sector = [markerPos _sector, KPLIB_range_sectorActivation, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
 
             {
                 if ((_x select 0) == _sector) exitWith {

@@ -41,7 +41,7 @@ private _planes = 0;
             _units = _units + 1;
             _groupUnits = _groupUnits + 1;
         };
-        case ((toLower _className) in KPLIB_b_air_classes && {!([_className] call KPLIB_fnc_isClassUAV)}): {
+        case ((toLower _className) in KPLIB_b_air_classes && {!([_className] call KPLIB_fnc_core_isClassUAV)}): {
             if (_className isKindOf "Plane") then {_planes = _planes + 1};
             if (_className isKindOf "Helicopter") then {_helis = _helis + 1};
         };

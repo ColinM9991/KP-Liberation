@@ -10,7 +10,6 @@ class KPLIB {
         class addObjectInit             {};
         class addRopeAttachEh           {};
         class allowCrewInImmobile       {};
-        class checkClass                {};
         class checkCrateValue           {};
         class checkGear                 {};
         class checkWeaponCargo          {};
@@ -43,7 +42,6 @@ class KPLIB {
         class getLocationName           {};
         class getMilitaryId             {};
         class getMobileRespawns         {};
-        class getNearbyPlayers          {};
         class getNearestBluforObjective {};
         class getNearestFob             {};
         class getNearestSector          {};
@@ -52,7 +50,6 @@ class KPLIB {
         class getOpforCap               {};
         class getOpforFactor            {};
         class getOpforSpawnPoint        {};
-        class getPlayerCount            {};
         class getResistanceTier         {};
         class getSaveableParam          {};
         class getSaveData               {};
@@ -61,18 +58,14 @@ class KPLIB {
         class getSquadComp              {};
         class getStoragePositions       {};
         class getUnitPositionId         {};
-        class getUnitsCount             {};
         class getWeaponComponents       {};
         class handlePlacedZeusObject    {};
         class hasPermission             {};
         class initSectors               {};
         class isCapitalActive           {};
-        class isClassUAV                {};
-        class isRadio                   {};
         class lambs_enableReinforcements{};
         class potatoScan                {};
         class protectObject             {};
-        class secondsToTimer            {};
         class setDiscordState           {};
         class setFobMass                {};
         class setLoadableViV            {};

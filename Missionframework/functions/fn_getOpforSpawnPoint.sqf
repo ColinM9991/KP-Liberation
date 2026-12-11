@@ -79,7 +79,7 @@ private ["_valid", "_current", "_distances"];
 
     // Make sure that there is no blufor unit inside min dist to spawn
     if (_valid) then {
-        if (([markerpos _current, _min, KPLIB_side_player] call KPLIB_fnc_getUnitsCount) > 0) then {
+        if (([markerpos _current, _min, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount) > 0) then {
             _valid = false;
         };
     };

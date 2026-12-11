@@ -17,6 +17,6 @@
 
 if !(KPLIB_param_adaptive) exitWith {1};
 
-private _bluforcount = (0.2 * (KPLIB_side_player countSide allUnits)) + ([] call KPLIB_fnc_getPlayerCount);
+private _bluforcount = (0.2 * (KPLIB_side_player countSide allUnits)) + ([] call KPLIB_fnc_core_getPlayerCount);
 
 (0.5 + (_bluforcount / 25.0)) min 1

@@ -16,4 +16,11 @@ class Core {
         preInit = 1;
     };
     class core_log {};
+    class core_getUnitsCount {};
+    class core_getNearbyPlayers {};
+    class core_getPlayerCount {};
+    class core_secondsToTimer {};
+    class core_isClassUAV {};
+    class core_isRadio {};
+    class core_checkClass {};
 };
