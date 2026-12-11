@@ -18,12 +18,12 @@
 if (!isServer) exitWith {false};
 
 if (!KPLIB_init) exitWith {
-    ["Framework is not initalized, skipping save!", "SAVE"] call KPLIB_fnc_log;
+    ["Framework is not initalized, skipping save!", "SAVE"] call KPLIB_fnc_core_log;
     false
 };
 
 if (missionNamespace getVariable ["KPLIB_saving", false]) exitWith {
-    ["Saving already in progress, skipping save!", "SAVE"] call KPLIB_fnc_log;
+    ["Saving already in progress, skipping save!", "SAVE"] call KPLIB_fnc_core_log;
     false
 };
 

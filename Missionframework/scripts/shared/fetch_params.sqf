@@ -1,7 +1,7 @@
 #include "defines.hpp"
 
 // Check if ACE is running
-if (isClass (configfile >> "CfgPatches" >> "ace_common")) then {KPLIB_ace = true; ["ACE detected. Deactivating resupply script from Liberation.", "MOD"] call KPLIB_fnc_log;} else {KPLIB_ace = false};
+if (isClass (configfile >> "CfgPatches" >> "ace_common")) then {KPLIB_ace = true; ["ACE detected. Deactivating resupply script from Liberation.", "MOD"] call KPLIB_fnc_core_log;} else {KPLIB_ace = false};
 
 /* Not saveable params */
 KPLIB_param_wipe_savegame_1 = ["WipeSave1", 0] call bis_fnc_getParamValue;
@@ -21,24 +21,24 @@ KP_load_params = ["LoadSaveParams", 1] call BIS_fnc_getParamValue;
 if(isServer) then {
     private _start = diag_tickTime;
     /* Saveable params */
-    ["----- Server starts parameter initialization", "PARAM"] call KPLIB_fnc_log;
+    ["----- Server starts parameter initialization", "PARAM"] call KPLIB_fnc_core_log;
     switch (KP_load_params) do {
         case 0: {
-            ["Save/Load is set to SAVE", "PARAM"] call KPLIB_fnc_log;
+            ["Save/Load is set to SAVE", "PARAM"] call KPLIB_fnc_core_log;
         };
         case 1: {
-            ["Save/Load is set to LOAD", "PARAM"] call KPLIB_fnc_log;
+            ["Save/Load is set to LOAD", "PARAM"] call KPLIB_fnc_core_log;
         };
         case 2: {
-            ["Save/Load is set to USE SELECTED", "PARAM"] call KPLIB_fnc_log;
+            ["Save/Load is set to USE SELECTED", "PARAM"] call KPLIB_fnc_core_log;
         };
         default {
-            ["Save/Load has no valid value", "PARAM"] call KPLIB_fnc_log;
+            ["Save/Load has no valid value", "PARAM"] call KPLIB_fnc_core_log;
         };
     };
 
     // Mission Options
-    ["--- Mission Options ---", "PARAM"] call KPLIB_fnc_log;
+    ["--- Mission Options ---", "PARAM"] call KPLIB_fnc_core_log;
     GET_PARAM(KPLIB_param_unitcap, "Unitcap", 2);
     GET_PARAM(KPLIB_param_difficulty, "Difficulty", 2);
     GET_PARAM(KPLIB_param_aggressivity, "Aggressivity", 2);
@@ -63,10 +63,10 @@ if(isServer) then {
     // Deactivate BI Revive when ACE Medical is running
     if (isClass (configfile >> "CfgPatches" >> "ace_medical")) then {
         bis_reviveParam_mode = 0; publicVariable "bis_reviveParam_mode";
-        ["ACE Medical detected. Deactivating BI Revive System.", "PARAM"] call KPLIB_fnc_log;
+        ["ACE Medical detected. Deactivating BI Revive System.", "PARAM"] call KPLIB_fnc_core_log;
     } else {
         // Revive Options
-        ["--- Revive Options ---", "PARAM"] call KPLIB_fnc_log;
+        ["--- Revive Options ---", "PARAM"] call KPLIB_fnc_core_log;
         GET_PARAM(bis_reviveParam_mode, "ReviveMode", 1);
         GET_PARAM(bis_reviveParam_duration, "ReviveDuration", 6);
         GET_PARAM(bis_reviveParam_requiredTrait, "ReviveRequiredTrait", 1);
@@ -78,7 +78,7 @@ if(isServer) then {
     };
 
     // Gameplay Options
-    ["--- Gameplay Options ---", "PARAM"] call KPLIB_fnc_log;
+    ["--- Gameplay Options ---", "PARAM"] call KPLIB_fnc_core_log;
     GET_PARAM_BOOL(KPLIB_param_fatigue, "Fatigue", 1);
     GET_PARAM_BOOL(KPLIB_param_weaponSway, "WeaponSway", 1);
     GET_PARAM_BOOL(KPLIB_param_useArsenalPreset, "ArsenalUsePreset", 1);
@@ -101,7 +101,7 @@ if(isServer) then {
     GET_PARAM_BOOL(KPLIB_param_tutorial, "Tutorial", 1);
 
     // Technical Options
-    ["--- Technical Options ---", "PARAM"] call KPLIB_fnc_log;
+    ["--- Technical Options ---", "PARAM"] call KPLIB_fnc_core_log;
     GET_PARAM_BOOL(KPLIB_param_permissions, "Permissions", 1);
     GET_PARAM(KPLIB_param_vehicleCleanup, "CleanupVehicles", 2);
     GET_PARAM_BOOL(KPLIB_param_introCinematic, "Introduction", 1);
@@ -115,7 +115,7 @@ if(isServer) then {
     KPLIB_param_serverInitDone = true;
     publicVariable "KPLIB_param_serverInitDone";
 
-    [format ["----- Server finished parameter initialization - Time needed: %1 seconds", diag_ticktime - _start], "PARAM"] call KPLIB_fnc_log;
+    [format ["----- Server finished parameter initialization - Time needed: %1 seconds", diag_ticktime - _start], "PARAM"] call KPLIB_fnc_core_log;
 };
 
 // Fix for not working float values in mission params

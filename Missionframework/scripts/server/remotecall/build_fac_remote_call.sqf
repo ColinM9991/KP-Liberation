@@ -72,7 +72,7 @@ switch (_fac) do {
                             };
                         };
                     };
-                    default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_log;};
+                    default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_core_log;};
                 };
             } forEach _storedCrates;
 

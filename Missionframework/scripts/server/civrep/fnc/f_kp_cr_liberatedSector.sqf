@@ -21,5 +21,5 @@ if (_sector in KPLIB_sectors_capital || _sector in KPLIB_sectors_city) then {
         [(KPLIB_cr_sector_gain - _penalty), false] spawn F_cr_changeCR;
     };
 
-    [format ["Civilian sector %1 (%2) captured. Penalty: %3", markerText _sector, _sector, _penalty], "CIVREP"] call KPLIB_fnc_log;
+    [format ["Civilian sector %1 (%2) captured. Penalty: %3", markerText _sector, _sector, _penalty], "CIVREP"] call KPLIB_fnc_core_log;
 };

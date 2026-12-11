@@ -42,7 +42,7 @@ if (_singleBuildEvent isNotEqualTo []) exitWith {
     };
 
     if ((BUILD_cache_singleBuilds getOrDefault [_eventName, ""]) isNotEqualTo (toLower _className)) exitWith {
-        [format ["Rejected single build of %1 for %2 from %3", _className, _eventName, name _player], "BUILD"] call KPLIB_fnc_log;
+        [format ["Rejected single build of %1 for %2 from %3", _className, _eventName, name _player], "BUILD"] call KPLIB_fnc_core_log;
     };
 
     private _vehicle = [_className, _position, _vectorDirAndUp] call KPLIB_fnc_build_buildItem;

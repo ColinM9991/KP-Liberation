@@ -7,7 +7,7 @@ waitUntil {KPLIB_saveLoaded};
 sectors_recalculating = false;
 sectors_timer = false;
 
-["Production management started", "PRODUCTION"] call KPLIB_fnc_log;
+["Production management started", "PRODUCTION"] call KPLIB_fnc_core_log;
 private _start = 0;
 while {KPLIB_endgame == 0} do {
 
@@ -21,7 +21,7 @@ while {KPLIB_endgame == 0} do {
         if (sectors_timer) then {_time_update = true; sectors_timer = false;};
 
         _start = diag_tickTime;
-        if (KPLIB_production_debug > 0) then {[format ["Production interval started: %1 - _time_update: %2", diag_tickTime, _time_update], "PRODUCTION"] call KPLIB_fnc_log;};
+        if (KPLIB_production_debug > 0) then {[format ["Production interval started: %1 - _time_update: %2", diag_tickTime, _time_update], "PRODUCTION"] call KPLIB_fnc_core_log;};
 
         private _tempProduction = [];
         {
@@ -63,7 +63,7 @@ while {KPLIB_endgame == 0} do {
                         case KPLIB_b_crateSupply: {_supplyValue = _supplyValue + (_x getVariable ["KPLIB_crate_value",0]);};
                         case KPLIB_b_crateAmmo: {_ammoValue = _ammoValue + (_x getVariable ["KPLIB_crate_value",0]);};
                         case KPLIB_b_crateFuel: {_fuelValue = _fuelValue + (_x getVariable ["KPLIB_crate_value",0]);};
-                        default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_log;};
+                        default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_core_log;};
                     };
                 } forEach (attachedObjects _storage);
             };
@@ -82,7 +82,7 @@ while {KPLIB_endgame == 0} do {
                 _ammoValue,
                 _fuelValue
             ];
-            if (KPLIB_production_debug > 0) then {[format ["Production Update: %1", _tempProduction select _forEachIndex], "PRODUCTION"] call KPLIB_fnc_log;};
+            if (KPLIB_production_debug > 0) then {[format ["Production Update: %1", _tempProduction select _forEachIndex], "PRODUCTION"] call KPLIB_fnc_core_log;};
         } forEach KPLIB_production;
 
         _tempProduction sort true;
@@ -90,6 +90,6 @@ while {KPLIB_endgame == 0} do {
         KPLIB_production = +_tempProduction;
         sectors_recalculating = false;
     };
-    if (KPLIB_production_debug > 0) then {[format ["Production interval finished - Time needed: %1 seconds", diag_tickTime - _start], "PRODUCTION"] call KPLIB_fnc_log;};
+    if (KPLIB_production_debug > 0) then {[format ["Production interval finished - Time needed: %1 seconds", diag_tickTime - _start], "PRODUCTION"] call KPLIB_fnc_core_log;};
     waitUntil {sleep 1; recalculate_sectors};
 };

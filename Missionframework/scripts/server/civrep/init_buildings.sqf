@@ -1,5 +1,5 @@
 private _start = diag_tickTime;
-if (isServer) then {["init_buildings.sqf initialising...", "CIVREP"] call KPLIB_fnc_log;};
+if (isServer) then {["init_buildings.sqf initialising...", "CIVREP"] call KPLIB_fnc_core_log;};
 
 switch (worldName) do {
     case "chernarus_summer": {call compile preprocessFileLineNumbers "scripts\server\civrep\ignored\chernarus.sqf"};
@@ -32,9 +32,9 @@ KPLIB_cr_sectorbuildings = [];
     KPLIB_cr_sectorbuildings pushBack [_x, [_x] call F_cr_getBuildings];
 } forEach KPLIB_sectors_capital;
 
-if (isServer) then {[format ["init_buildings.sqf finished. Time needed: %1 seconds", diag_ticktime - _start], "CIVREP"] call KPLIB_fnc_log;};
+if (isServer) then {[format ["init_buildings.sqf finished. Time needed: %1 seconds", diag_ticktime - _start], "CIVREP"] call KPLIB_fnc_core_log;};
 if (KPLIB_civrep_debug > 0) then {
     {
-        [format ["%1: %2", markerText (_x select 0), (_x select 1)], "CIVREP"] call KPLIB_fnc_log;
+        [format ["%1: %2", markerText (_x select 0), (_x select 1)], "CIVREP"] call KPLIB_fnc_core_log;
     } forEach KPLIB_cr_sectorbuildings;
 };

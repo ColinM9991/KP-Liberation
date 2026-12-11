@@ -24,6 +24,6 @@ if (_classname isEqualTo "") exitWith {["Empty string given"] call BIS_fnc_error
 if (isClass (configFile >> "CfgVehicles" >> _classname)) then {
     true
 } else {
-    if (isServer) then {[format ["%1 not found in CfgVehicles", _classname], "PRESETS"] call KPLIB_fnc_log;};
+    if (isServer) then {[format ["%1 not found in CfgVehicles", _classname], "PRESETS"] call KPLIB_fnc_core_log;};
     false
 };

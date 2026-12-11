@@ -17,9 +17,9 @@
 
 private _start = diag_ticktime;
 if (isServer) then {
-    ["----- Server starts preset initialization -----", "PRESETS"] call KPLIB_fnc_log;
-    ["Not found vehicles listed below are not an issue in general. It just sorts out vehicles from not loaded mods.", "PRESETS"] call KPLIB_fnc_log;
-    ["Only if you e.g. use a CUP preset and you get messages about missing CUP classes, then check your loaded mods.", "PRESETS"] call KPLIB_fnc_log;
+    ["----- Server starts preset initialization -----", "PRESETS"] call KPLIB_fnc_core_log;
+    ["Not found vehicles listed below are not an issue in general. It just sorts out vehicles from not loaded mods.", "PRESETS"] call KPLIB_fnc_core_log;
+    ["Only if you e.g. use a CUP preset and you get messages about missing CUP classes, then check your loaded mods.", "PRESETS"] call KPLIB_fnc_core_log;
 };
 
 switch (KPLIB_presetPlayer) do {
@@ -282,4 +282,4 @@ zeropos = [0,0,0];
 KPLIB_sarWreck = "Land_Wreck_Heli_Attack_01_F";
 KPLIB_sarFire = "test_EmptyObjectForFireBig";
 
-if (isServer) then {[format ["----- Preset initialization finished. Time needed: %1 seconds -----", diag_ticktime - _start], "PRESETS"] call KPLIB_fnc_log;};
+if (isServer) then {[format ["----- Preset initialization finished. Time needed: %1 seconds -----", diag_ticktime - _start], "PRESETS"] call KPLIB_fnc_core_log;};

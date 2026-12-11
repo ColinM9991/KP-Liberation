@@ -1,15 +1,15 @@
 scriptName "KPLIB_saveLoop";
 
 private _start = diag_tickTime;
-["----- Loading save data", "SAVE"] call KPLIB_fnc_log;
+["----- Loading save data", "SAVE"] call KPLIB_fnc_core_log;
 
 // Handle possible enabled "wipe save" mission parameters
 if (KPLIB_param_wipe_savegame_1 == 1 && KPLIB_param_wipe_savegame_2 == 1) then {
     profileNamespace setVariable [KPLIB_save_key,nil];
     saveProfileNamespace;
-    ["Save wiped via mission parameters", "SAVE"] call KPLIB_fnc_log;
+    ["Save wiped via mission parameters", "SAVE"] call KPLIB_fnc_core_log;
 } else {
-    ["No save wipe", "SAVE"] call KPLIB_fnc_log;
+    ["No save wipe", "SAVE"] call KPLIB_fnc_core_log;
 };
 
 // Auto save when last player exits
@@ -18,7 +18,7 @@ if (hasInterface) then {
         waitUntil {!isNull findDisplay 46};
         (findDisplay 46) displayAddEventHandler ["Unload", {
             if (!isServer) exitWith {};
-            ["Player server exit. Saving mission data.", "SAVE"] call KPLIB_fnc_log;
+            ["Player server exit. Saving mission data.", "SAVE"] call KPLIB_fnc_core_log;
             [] call KPLIB_fnc_doSave;
         }];
     };
@@ -27,7 +27,7 @@ if (hasInterface) then {
         if !(allPlayers isEqualTo []) exitWith {false};
         params ["_unit"];
         deleteVehicle _unit;
-        ["Last player disconnected. Saving mission data.", "SAVE"] call KPLIB_fnc_log;
+        ["Last player disconnected. Saving mission data.", "SAVE"] call KPLIB_fnc_core_log;
         [] call KPLIB_fnc_doSave;
     }];
 };
@@ -173,7 +173,7 @@ if (!isNil "_saveData") then {
     };
 
     if (((_saveData select 0) select 0) isEqualType 0) then {
-        [format ["Save data from version: %1", (_saveData select 0) joinstring "."], "SAVE"] call KPLIB_fnc_log;
+        [format ["Save data from version: %1", (_saveData select 0) joinstring "."], "SAVE"] call KPLIB_fnc_core_log;
 
         _dateTime                                   = _saveData select  1;
         _objectsToSave                              = _saveData select  2;
@@ -238,7 +238,7 @@ if (!isNil "_saveData") then {
         stats_vehicles_recycled                     = _stats select 38;
     } else {
         // --- Compatibility for older save data ---
-        ["Save data from version: pre 0.96.5", "SAVE"] call KPLIB_fnc_log;
+        ["Save data from version: pre 0.96.5", "SAVE"] call KPLIB_fnc_core_log;
 
         KPLIB_sectors_player                        = _saveData select  0;
         KPLIB_sectors_fob                           = _saveData select  1;
@@ -300,7 +300,7 @@ if (!isNil "_saveData") then {
     KPLIB_side_resistance setFriend [KPLIB_side_player, _resistanceFriendly];
     KPLIB_side_player setFriend [KPLIB_side_resistance, _resistanceFriendly];
 
-    if (KPLIB_civrep_debug > 0) then {[format ["%1 getFriend %2: %3 - %1 getFriend %4: %5", KPLIB_side_resistance, KPLIB_side_enemy, (KPLIB_side_resistance getFriend KPLIB_side_enemy), KPLIB_side_player, (KPLIB_side_resistance getFriend KPLIB_side_player)], "CIVREP"] call KPLIB_fnc_log;};
+    if (KPLIB_civrep_debug > 0) then {[format ["%1 getFriend %2: %3 - %1 getFriend %4: %5", KPLIB_side_resistance, KPLIB_side_enemy, (KPLIB_side_resistance getFriend KPLIB_side_enemy), KPLIB_side_player, (KPLIB_side_resistance getFriend KPLIB_side_player)], "CIVREP"] call KPLIB_fnc_core_log;};
 
     // Apply current date and time
     if (_dateTime isEqualType []) then {
@@ -380,7 +380,7 @@ if (!isNil "_saveData") then {
         _x setdamage 0;
         _x allowdamage true;
     } forEach _spawnedObjects;
-    ["Saved buildings and vehicles placed", "SAVE"] call KPLIB_fnc_log;
+    ["Saved buildings and vehicles placed", "SAVE"] call KPLIB_fnc_core_log;
 
     // Spawn all saved mines
     private _mine = objNull;
@@ -397,7 +397,7 @@ if (!isNil "_saveData") then {
         };
 
     } forEach _allMines;
-    ["Saved mines placed", "SAVE"] call KPLIB_fnc_log;
+    ["Saved mines placed", "SAVE"] call KPLIB_fnc_core_log;
 
     // Spawn saved resource storages and their content
     {
@@ -427,7 +427,7 @@ if (!isNil "_saveData") then {
             [floor _supply, floor _ammo, floor _fuel, _object] call KPLIB_fnc_fillStorage;
         };
     } forEach _resourceStorages;
-    ["Saved FOB storages placed and filled", "SAVE"] call KPLIB_fnc_log;
+    ["Saved FOB storages placed and filled", "SAVE"] call KPLIB_fnc_core_log;
 
     // Spawn saved sector storages and their content
     private _storage = [];
@@ -460,7 +460,7 @@ if (!isNil "_saveData") then {
             [floor (_x select 9), floor (_x select 10), floor (_x select 11), _object] call KPLIB_fnc_fillStorage;
         };
     } forEach KPLIB_production;
-    ["Saved sector storages placed and filled", "SAVE"] call KPLIB_fnc_log;
+    ["Saved sector storages placed and filled", "SAVE"] call KPLIB_fnc_core_log;
 
     // Spawn BLUFOR AI groups
     // This will be removed if we reach a 0.96.7 due to more released Arma 3 DLCs until we finish 0.97.0
@@ -489,15 +489,15 @@ if (!isNil "_saveData") then {
             } forEach _x;
         } forEach _aiGroups;
     };
-    ["Saved AI units placed", "SAVE"] call KPLIB_fnc_log;
+    ["Saved AI units placed", "SAVE"] call KPLIB_fnc_core_log;
 
     // Spawn all saved sector crates
     {
         _x call KPLIB_fnc_createCrate;
     } forEach _allCrates;
-    ["Saved crates placed", "SAVE"] call KPLIB_fnc_log;
+    ["Saved crates placed", "SAVE"] call KPLIB_fnc_core_log;
 } else {
-    ["Save nil", "SAVE"] call KPLIB_fnc_log;
+    ["Save nil", "SAVE"] call KPLIB_fnc_core_log;
 };
 
 publicVariable "stats_civilian_vehicles_seized";
@@ -534,14 +534,14 @@ if ((_lockedVehCount < (count KPLIB_sectors_military)) && (_lockedVehCount < (co
         _assignedBases pushBack _nextBase;
         KPLIB_vehicle_to_military_base_links pushBack [_nextVehicle, _nextBase];
     };
-    ["Additional military sectors or unlockable vehicles detected and assigned", "SAVE"] call KPLIB_fnc_log;
+    ["Additional military sectors or unlockable vehicles detected and assigned", "SAVE"] call KPLIB_fnc_core_log;
 };
 
 publicVariable "KPLIB_vehicle_to_military_base_links";
 publicVariable "KPLIB_permissions";
 KPLIB_saveLoaded = true; publicVariable "KPLIB_saveLoaded";
 
-[format ["----- Saved data loaded - Time needed: %1 seconds", diag_tickTime - _start], "SAVE"] call KPLIB_fnc_log;
+[format ["----- Saved data loaded - Time needed: %1 seconds", diag_tickTime - _start], "SAVE"] call KPLIB_fnc_core_log;
 
 // Start the save loop
 private _saveTime = time + KPLIB_save_interval;
@@ -560,11 +560,11 @@ while {true} do {
 
     [] call KPLIB_fnc_doSave;
 
-    if (KPLIB_savegame_debug > 0) then {[format ["Campaign saved - Time needed: %1 seconds", diag_tickTime - _start], "SAVE"] call KPLIB_fnc_log;};
+    if (KPLIB_savegame_debug > 0) then {[format ["Campaign saved - Time needed: %1 seconds", diag_tickTime - _start], "SAVE"] call KPLIB_fnc_core_log;};
 
     _saveTime = time + KPLIB_save_interval;
 };
 
-["Left saving loop", "SAVE"] call KPLIB_fnc_log;
+["Left saving loop", "SAVE"] call KPLIB_fnc_core_log;
 
 true

@@ -1,5 +1,5 @@
 params ["_unit", "_killer"];
-if (KPLIB_kill_debug > 0) then {[format ["Kill Manager executed - _unit: %1 (%2) - _killer: %3 (%4)", typeOf _unit, _unit, typeOf _killer, _killer], "KILL"] call KPLIB_fnc_log;};
+if (KPLIB_kill_debug > 0) then {[format ["Kill Manager executed - _unit: %1 (%2) - _killer: %3 (%4)", typeOf _unit, _unit, typeOf _killer, _killer], "KILL"] call KPLIB_fnc_core_log;};
 
 
 // Failsafe if something gets killed before the save manager is finished
@@ -89,7 +89,7 @@ if (_unit isKindOf "Man") then {
 
             // Killed by BLUFOR player
             if (_wasKilledByPlayer) then {
-                if (KPLIB_asymmetric_debug > 0) then {[format ["Guerilla unit killed by: %1", name _killer], "ASYMMETRIC"] call KPLIB_fnc_log;};
+                if (KPLIB_asymmetric_debug > 0) then {[format ["Guerilla unit killed by: %1", name _killer], "ASYMMETRIC"] call KPLIB_fnc_core_log;};
                 [3, [(name _unit)]] remoteExec ["KPLIB_fnc_crGlobalMsg"];
                 stats_resistance_teamkills = stats_resistance_teamkills + 1;
                 [KPLIB_cr_resistance_penalty, true] spawn F_cr_changeCR;
@@ -103,7 +103,7 @@ if (_unit isKindOf "Man") then {
 
         // Killed by BLUFOR player
         if (_wasKilledByPlayer) then {
-            if (KPLIB_civrep_debug > 0) then {[format ["Civilian killed by: %1", name _killer], "CIVREP"] call KPLIB_fnc_log;};
+            if (KPLIB_civrep_debug > 0) then {[format ["Civilian killed by: %1", name _killer], "CIVREP"] call KPLIB_fnc_core_log;};
             [2, [(name _unit)]] remoteExec ["KPLIB_fnc_crGlobalMsg"];
             stats_civilians_killed = stats_civilians_killed + 1;
             [KPLIB_cr_kill_penalty, true] spawn F_cr_changeCR;

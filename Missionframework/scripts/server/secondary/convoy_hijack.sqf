@@ -5,7 +5,7 @@ while { count _convoy_destinations_markers < 3 } do { _convoy_destinations_marke
 
 private _couldnt_spawn = false;
 { if ( _x == "" ) exitWith { _couldnt_spawn = true; }; } foreach _convoy_destinations_markers;
-if ( _couldnt_spawn ) exitWith {["Could not find enough map positions for convoy hijack mission", "ERROR"] call KPLIB_fnc_log;};
+if ( _couldnt_spawn ) exitWith {["Could not find enough map positions for convoy hijack mission", "ERROR"] call KPLIB_fnc_core_log;};
 
 private _convoy_destinations = [];
 { _convoy_destinations pushback (markerPos _x); } foreach _convoy_destinations_markers;
@@ -22,7 +22,7 @@ private _boxes_amount = 0;
     if ( _x select 0 == KPLIB_o_transportTruckAmmo ) exitWith { _boxes_amount = (count _x) - 2 };
 } foreach KPLIB_transportConfigs;
 
-if ( _boxes_amount == 0 ) exitWith {["Opfor ammobox truck classname doesn't allow for ammobox transport, correct your preset and/or transport config", "ERROR"] call KPLIB_fnc_log;};
+if ( _boxes_amount == 0 ) exitWith {["Opfor ammobox truck classname doesn't allow for ammobox transport, correct your preset and/or transport config", "ERROR"] call KPLIB_fnc_core_log;};
 
 KPLIB_secondary_in_progress = 1; publicVariable "KPLIB_secondary_in_progress";
 

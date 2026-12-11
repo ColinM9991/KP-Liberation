@@ -36,7 +36,7 @@ if (isServer) then {
 
 		if (([KPLIB_range_fob, getPos _vehicle] call KPLIB_fnc_getNearestSector) isEqualTo "") exitWith {
 			deleteVehicle _vehicle;
-			[format ["Rejected sector storage from %1 at %2", name _player, getPos _vehicle], "BUILD"] call KPLIB_fnc_log;
+			[format ["Rejected sector storage from %1 at %2", name _player, getPos _vehicle], "BUILD"] call KPLIB_fnc_core_log;
 		};
 
 		_vehicle setVariable ["KPLIB_storage_type", 1, true];

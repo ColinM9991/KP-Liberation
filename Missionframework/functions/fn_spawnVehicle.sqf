@@ -47,7 +47,7 @@ if (_precise) then {
 
 if (_spawnPos isEqualTo zeroPos) exitWith {
     ["No suitable spawn position found."] call BIS_fnc_error;
-    [format ["Couldn't find spawn position for %1 around position %2", _classname, _pos], "WARNING"] call KPLIB_fnc_log;
+    [format ["Couldn't find spawn position for %1 around position %2", _classname, _pos], "WARNING"] call KPLIB_fnc_core_log;
     objNull
 };
 

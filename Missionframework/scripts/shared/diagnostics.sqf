@@ -2,20 +2,20 @@ scriptName "KPLIB_diagnostics";
 
 private _source = "";
 
-["------------------------------------", "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Name: %1", (localize "STR_MISSION_TITLE")], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["World: %1", worldName], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Version: %1", (localize "STR_MISSION_VERSION")], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Author: %1", [missionConfigFile] call BIS_fnc_overviewAuthor], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Preset player: %1", KPLIB_presetPlayer], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Preset enemy: %1", KPLIB_presetEnemy], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Preset resistance: %1", KPLIB_presetResistance], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Preset civilians: %1", KPLIB_presetCivilians], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["Preset arsenal: %1", KPLIB_presetArsenal], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["CBA: %1", KPPLM_CBA], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["ACE: %1", KPLIB_ace], "MISSIONSTART"] call KPLIB_fnc_log;
-[format ["KP Ranks: %1", KPPLM_KPR], "MISSIONSTART"] call KPLIB_fnc_log;
-["------------------------------------", "MISSIONSTART"] call KPLIB_fnc_log;
+["------------------------------------", "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Name: %1", (localize "STR_MISSION_TITLE")], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["World: %1", worldName], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Version: %1", (localize "STR_MISSION_VERSION")], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Author: %1", [missionConfigFile] call BIS_fnc_overviewAuthor], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Preset player: %1", KPLIB_presetPlayer], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Preset enemy: %1", KPLIB_presetEnemy], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Preset resistance: %1", KPLIB_presetResistance], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Preset civilians: %1", KPLIB_presetCivilians], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["Preset arsenal: %1", KPLIB_presetArsenal], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["CBA: %1", KPPLM_CBA], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["ACE: %1", KPLIB_ace], "MISSIONSTART"] call KPLIB_fnc_core_log;
+[format ["KP Ranks: %1", KPPLM_KPR], "MISSIONSTART"] call KPLIB_fnc_core_log;
+["------------------------------------", "MISSIONSTART"] call KPLIB_fnc_core_log;
 
 waitUntil {sleep 1; !isNil "KPLIB_sectors_active"};
 
@@ -44,7 +44,7 @@ while {true} do {
                 diag_activeScripts select 3
             ],
             "STATS"
-        ] call KPLIB_fnc_log;
+        ] call KPLIB_fnc_core_log;
     } else {
         [
             format [
@@ -59,7 +59,7 @@ while {true} do {
                 diag_activeScripts select 3
             ],
             "STATS"
-        ] remoteExecCall ["KPLIB_fnc_log", 2];
+        ] remoteExecCall ["KPLIB_fnc_core_log", 2];
     };
     sleep _delay;
 };

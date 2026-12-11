@@ -91,7 +91,7 @@ private ["_valid", "_current", "_distances"];
 } forEach _spawnsToCheck;
 
 // Return empty string, if no possible spawn point was found
-if (_possibleSpawns isEqualTo []) exitWith {["No opfor spawn point found", "WARNING"] call KPLIB_fnc_log; ""};
+if (_possibleSpawns isEqualTo []) exitWith {["No opfor spawn point found", "WARNING"] call KPLIB_fnc_core_log; ""};
 
 // Return nearest spawn point to a blufor sector/FOB, if selected via parameter
 if (_nearest) exitWith {

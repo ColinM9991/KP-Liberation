@@ -20,7 +20,7 @@ params [
 ];
 
 if (isNull _grp) exitwith {
-    ["Attempted to set LAMBS Reinforcements on null group.", "ERROR"] remoteExecCall ["KPLIB_fnc_log", 2];
+    ["Attempted to set LAMBS Reinforcements on null group.", "ERROR"] remoteExecCall ["KPLIB_fnc_core_log", 2];
 };
 
 (leader _grp) setVariable ["lambs_danger_dangerRadio", true, true];

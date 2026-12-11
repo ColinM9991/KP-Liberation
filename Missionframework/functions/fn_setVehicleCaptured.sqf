@@ -32,7 +32,7 @@ if !(_veh getVariable ["KPLIB_captured", false]) then {
     [
         format ["%1 captured an enemy %2 (%3)", name player, getText (configFile >> "CfgVehicles" >> _type >> "displayName"), _type],
         "CAPTURED"
-    ] remoteExecCall ["KPLIB_fnc_log", 2];
+    ] remoteExecCall ["KPLIB_fnc_core_log", 2];
 };
 
 true

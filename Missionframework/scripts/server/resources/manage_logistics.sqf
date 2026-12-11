@@ -4,7 +4,7 @@ waitUntil {!isNil "KPLIB_saveLoaded"};
 waitUntil {!isNil "KPLIB_logistics"};
 waitUntil {KPLIB_saveLoaded};
 
-["Logistic management started", "LOGISTIC"] call KPLIB_fnc_log;
+["Logistic management started", "LOGISTIC"] call KPLIB_fnc_core_log;
 
 KPLIB_convoy_ambush_inProgress = false;
 KPLIB_convoy_ambush_check = 0;
@@ -13,7 +13,7 @@ while {KPLIB_endgame == 0} do {
 
     if (((count (allPlayers - entities "HeadlessClient_F")) > 0) && ((count KPLIB_logistics) > 0)) then {
         _start = diag_tickTime;
-        if (KPLIB_logistic_debug > 0) then {[format ["Logistic interval started: %1", diag_tickTime], "LOGISTIC"] call KPLIB_fnc_log;};
+        if (KPLIB_logistic_debug > 0) then {[format ["Logistic interval started: %1", diag_tickTime], "LOGISTIC"] call KPLIB_fnc_core_log;};
 
         private _tempLogistics = +KPLIB_logistics;
 
@@ -113,7 +113,7 @@ while {KPLIB_endgame == 0} do {
                                 } forEach _storage_areas;
                             };
                             please_recalculate = true;
-                            if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_log;};
+                            if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                         } else {
                             _x set [9,1];
                         };
@@ -132,7 +132,7 @@ while {KPLIB_endgame == 0} do {
                                         case KPLIB_b_crateSupply: {_supplyValue = _supplyValue + (_x getVariable ["KPLIB_crate_value",0]);};
                                         case KPLIB_b_crateAmmo: {_ammoValue = _ammoValue + (_x getVariable ["KPLIB_crate_value",0]);};
                                         case KPLIB_b_crateFuel: {_fuelValue = _fuelValue + (_x getVariable ["KPLIB_crate_value",0]);};
-                                        default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_log;};
+                                        default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_core_log;};
                                     };
                                 } forEach (attachedObjects _x);
                             } forEach _storage_areas;
@@ -250,7 +250,7 @@ while {KPLIB_endgame == 0} do {
                                                 };
                                             };
                                         };
-                                        default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_log;};
+                                        default {[format ["Invalid object (%1) at storage area", (typeOf _x)], "ERROR"] call KPLIB_fnc_core_log;};
                                     };
                                 } forEach _storedCrates;
 
@@ -269,7 +269,7 @@ while {KPLIB_endgame == 0} do {
 
                             } forEach _storage_areas;
 
-                            if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_log;};
+                            if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                         };
                     } else {
                         private _nextState = 0;
@@ -286,7 +286,7 @@ while {KPLIB_endgame == 0} do {
                         _x set [8,_time];
                         _x set [9,0];
 
-                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_log;};
+                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                     };
                 };
                 case 2;
@@ -299,7 +299,7 @@ while {KPLIB_endgame == 0} do {
                             if (_chance > 0) then {
                                 _chance = _chance + ([] call KPLIB_fnc_crGetMulti);
                             };
-                            if (KPLIB_asymmetric_debug > 0) then {[format ["Logistic convoy %1: ambush possible - current ETA: %2 - Dice: %3 - Chance: %4", (_x select 0), (_x select 8), _dice, _chance], "ASYMMETRIC"] call KPLIB_fnc_log;};
+                            if (KPLIB_asymmetric_debug > 0) then {[format ["Logistic convoy %1: ambush possible - current ETA: %2 - Dice: %3 - Chance: %4", (_x select 0), (_x select 8), _dice, _chance], "ASYMMETRIC"] call KPLIB_fnc_core_log;};
                             if (_dice <= _chance) then {
                                 private _convoy = +_x;
                                 sleep 0.1;
@@ -325,7 +325,7 @@ while {KPLIB_endgame == 0} do {
                             _x set [8,((_x select 8) - 1)];
                         };
 
-                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_log;};
+                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
 
                     } else {
                         private _nextState = -1;
@@ -348,7 +348,7 @@ while {KPLIB_endgame == 0} do {
                         _x set [7,_nextState];
                         _x set [8,_time];
 
-                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_log;};
+                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                     };
                 };
                 case 5;
@@ -441,7 +441,7 @@ while {KPLIB_endgame == 0} do {
                         };
                         please_recalculate = true;
 
-                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_log;};
+                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                     } else {
                         _x set [2,[0,0,0]];
                         _x set [3,[0,0,0]];
@@ -451,7 +451,7 @@ while {KPLIB_endgame == 0} do {
                         _x set [7,0];
                         _x set [8,-1];
 
-                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_log;};
+                        if (KPLIB_logistic_debug > 0) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                     };
                 };
                 default {};
@@ -460,7 +460,7 @@ while {KPLIB_endgame == 0} do {
 
         KPLIB_logistics = +_tempLogistics;
 
-        if (KPLIB_logistic_debug > 0) then {[format ["Logistic interval finished - Time needed: %1 seconds", diag_tickTime - _start], "LOGISTIC"] call KPLIB_fnc_log;};
+        if (KPLIB_logistic_debug > 0) then {[format ["Logistic interval finished - Time needed: %1 seconds", diag_tickTime - _start], "LOGISTIC"] call KPLIB_fnc_core_log;};
     };
     uiSleep 60;
 };

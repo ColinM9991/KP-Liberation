@@ -42,7 +42,7 @@ if !(_sector in KPLIB_sectorCratesSpawned) then {
             _spawnPos = [];
         } else {
             ["No suitable spawn position found."] call BIS_fnc_error;
-            [format ["Couldn't find spawn position for resource crate for sector %1", _sector], "WARNING"] call KPLIB_fnc_log;
+            [format ["Couldn't find spawn position for resource crate for sector %1", _sector], "WARNING"] call KPLIB_fnc_core_log;
         };
     };
 };

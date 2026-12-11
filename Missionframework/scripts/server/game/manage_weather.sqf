@@ -10,11 +10,11 @@ private _newWeather = selectRandom _weathers;
 0 setOvercast _newWeather;
 forceWeatherChange;
 
-[format ["Set initial weather to: %1 - Param Value: %2 - Time: %3", _newWeather, KPLIB_param_weather, diag_tickTime], "WEATHER"] call KPLIB_fnc_log;
+[format ["Set initial weather to: %1 - Param Value: %2 - Time: %3", _newWeather, KPLIB_param_weather, diag_tickTime], "WEATHER"] call KPLIB_fnc_core_log;
 
 while {KPLIB_endgame == 0} do {
     _newWeather = selectRandom _weathers;
     (3600 * timeMultiplier) setOvercast _newWeather;
-    [format ["Set next weather transition to: %1 - Time: %2", _newWeather, diag_tickTime], "WEATHER"] call KPLIB_fnc_log;
+    [format ["Set next weather transition to: %1 - Time: %2", _newWeather, diag_tickTime], "WEATHER"] call KPLIB_fnc_core_log;
     sleep 3000; // Slighty less than weather transition time, as sleep duration is depending on FPS
 };

@@ -57,5 +57,5 @@ switch (_notiftype) do {
         deleteMarkerLocal "secondarymarkerzone";
         secondary_objective_position_marker = [];
     };
-    default {[format ["remote_call_intel.sqf -> no valid value for _notiftype: %1", _notiftype], "ERROR"] remoteExecCall ["KPLIB_fnc_log", 2];};
+    default {[format ["remote_call_intel.sqf -> no valid value for _notiftype: %1", _notiftype], "ERROR"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 };

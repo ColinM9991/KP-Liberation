@@ -1,4 +1,7 @@
 class KPLIB {
+    #include "modules\core\CfgFunctions.hpp"
+    #include "modules\persistence\CfgFunctions.hpp"
+
     class functions {
         file = "functions";
 
@@ -67,7 +70,6 @@ class KPLIB {
         class isClassUAV                {};
         class isRadio                   {};
         class lambs_enableReinforcements{};
-        class log                       {};
         class potatoScan                {};
         class protectObject             {};
         class secondsToTimer            {};

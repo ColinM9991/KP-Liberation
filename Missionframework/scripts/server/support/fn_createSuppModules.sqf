@@ -17,7 +17,7 @@
 
 if (!isServer || KPLIB_param_supportModule isEqualTo 0) exitWith {false};
 
-["Creating modules", "SUPPORTMODULES"] call KPLIB_fnc_log;
+["Creating modules", "SUPPORTMODULES"] call KPLIB_fnc_core_log;
 
 // Create modules
 private _grp = createGroup sideLogic;
@@ -36,7 +36,7 @@ publicVariable "KPLIB_param_supportModule_arty";
 // Delay provider init until save is loaded, to catch synchronized units from loaded save
 [] spawn {
     waitUntil {!isNil "KPLIB_saveLoaded" && {KPLIB_saveLoaded}};
-    ["Init provider on server", "SUPPORTMODULES"] call KPLIB_fnc_log;
+    ["Init provider on server", "SUPPORTMODULES"] call KPLIB_fnc_core_log;
     [KPLIB_param_supportModule_req] call BIS_fnc_moduleSupportsInitRequester;
     [KPLIB_param_supportModule_arty] call BIS_fnc_moduleSupportsInitProvider;
 

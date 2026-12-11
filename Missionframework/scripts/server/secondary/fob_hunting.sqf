@@ -2,7 +2,7 @@
 _defenders_amount = (15 * (sqrt (KPLIB_param_unitcap))) min 15;
 
 _spawn_marker = [2000,999999,false] call KPLIB_fnc_getOpforSpawnPoint;
-if (_spawn_marker == "") exitWith {["Could not find position for fob hunting mission", "ERROR"] call KPLIB_fnc_log;};
+if (_spawn_marker == "") exitWith {["Could not find position for fob hunting mission", "ERROR"] call KPLIB_fnc_core_log;};
 
 used_positions pushBack _spawn_marker;
 _base_position = markerpos _spawn_marker;

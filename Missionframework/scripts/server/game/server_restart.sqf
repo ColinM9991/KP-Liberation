@@ -4,7 +4,7 @@ if (!isDedicated) exitWith {};
 
 _serverDuration = (KPLIB_param_restart * 60 * 60);
 
-[format ["Restart Timer Set To %1", _serverDuration], "RESTART"] call KPLIB_fnc_log;
+[format ["Restart Timer Set To %1", _serverDuration], "RESTART"] call KPLIB_fnc_core_log;
 
 private _30minspassed = false;
 private _15minspassed = false;
@@ -24,7 +24,7 @@ while{true} do
         case ((_timeUntilRestart < (1 * 60)) && !_60secondspassed) :
         {
             ["lib_restart_60_s"] remoteExecCall ["BIS_fnc_showNotification"];
-            ["60 seconds until server restart.", "RESTART"] call KPLIB_fnc_log;
+            ["60 seconds until server restart.", "RESTART"] call KPLIB_fnc_core_log;
             _60secondspassed = true;
             _5minspassed = true;
             _15minspassed = true;
@@ -33,7 +33,7 @@ while{true} do
         case ((_timeUntilRestart < (5 * 60)) && !_5minspassed) :
         {
             ["lib_restart_5_min"] remoteExecCall ["BIS_fnc_showNotification"];
-            ["5 minutes until server restart.", "RESTART"] call KPLIB_fnc_log;
+            ["5 minutes until server restart.", "RESTART"] call KPLIB_fnc_core_log;
             _5minspassed = true;
             _15minspassed = true;
             _30minspassed = true;
@@ -41,21 +41,21 @@ while{true} do
         case ((_timeUntilRestart < (15 * 60)) && !_15minspassed) :
         {
             ["lib_restart_15_min"] remoteExecCall ["BIS_fnc_showNotification"];
-            ["15 minutes until server restart.", "RESTART"] call KPLIB_fnc_log;
+            ["15 minutes until server restart.", "RESTART"] call KPLIB_fnc_core_log;
             _15minspassed = true;
             _30minspassed = true;
         };
         case ((_timeUntilRestart < (30 * 60)) && !_30minspassed) :
         {
             ["lib_restart_30_min"] remoteExecCall ["BIS_fnc_showNotification"];
-            ["30 minutes until server restart.", "RESTART"] call KPLIB_fnc_log;
+            ["30 minutes until server restart.", "RESTART"] call KPLIB_fnc_core_log;
             _30minspassed = true;
         };
     };
 
     if(_timeSinceStart > _serverDuration) then
     {
-        ["Restart timeout elapsed, attempting server shutdown.", "RESTART"] call KPLIB_fnc_log;
+        ["Restart timeout elapsed, attempting server shutdown.", "RESTART"] call KPLIB_fnc_core_log;
         sleep 5;
 
         private _myPass = call compile preprocessFileLineNumbers "\userconfig\restart\myPass.hpp";
@@ -63,11 +63,11 @@ while{true} do
 
         if(_shutdownSuccess) then
         {
-            ["Shutting down server!", "RESTART"] call KPLIB_fnc_log;
+            ["Shutting down server!", "RESTART"] call KPLIB_fnc_core_log;
         }
         else
         {
-            ["Shutdown failed!", "RESTART"] call KPLIB_fnc_log;
+            ["Shutdown failed!", "RESTART"] call KPLIB_fnc_core_log;
         };
     };
     sleep 15;

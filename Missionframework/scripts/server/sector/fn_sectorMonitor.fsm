@@ -100,7 +100,7 @@ class FSM
                 {
                         name = "Init";
                         itemno = 2;
-                        init = /*%FSM<STATEINIT""">*/"[""Sector Monitor started"", ""SECTORMONITOR""] call KPLIB_fnc_log;" \n
+                        init = /*%FSM<STATEINIT""">*/"[""Sector Monitor started"", ""SECTORMONITOR""] call KPLIB_fnc_core_log;" \n
                          "" \n
                          "private _allSectors = [];" \n
                          "private _sector = """";" \n
@@ -134,7 +134,7 @@ class FSM
                         init = /*%FSM<STATEINIT""">*/"[" \n
                          "    format [""Sector Monitor was started on %1"", debug_source]," \n
                          "    ""FSM ABORT""" \n
-                         "] remoteExecCall [""KPLIB_fnc_log"", 2];"/*%FSM</STATEINIT""">*/;
+                         "] remoteExecCall [""KPLIB_fnc_core_log"", 2];"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -325,7 +325,7 @@ class FSM
                          "            }" \n
                          "        ]," \n
                          "        ""SECTORMONITOR""" \n
-                         "    ] call KPLIB_fnc_log;" \n
+                         "    ] call KPLIB_fnc_core_log;" \n
                          "    _logTime = diag_tickTime + _logDelay;" \n
                          "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
@@ -353,7 +353,7 @@ class FSM
                         init = /*%FSM<STATEINIT""">*/"[" \n
                          "    ""Sector Monitor exited due to finished campaign""," \n
                          "    ""SECTORMONITOR""" \n
-                         "] call KPLIB_fnc_log;"/*%FSM</STATEINIT""">*/;
+                         "] call KPLIB_fnc_core_log;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {

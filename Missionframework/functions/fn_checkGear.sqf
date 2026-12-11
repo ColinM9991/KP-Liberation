@@ -114,7 +114,7 @@ _removedItems = (_removedItems arrayIntersect _removedItems) - [""];
 if !(_removedItems isEqualTo []) exitWith {
     [_removedItems] spawn {
         params ["_removedItems"];
-        [format ["Found %1 at player %2", _removedItems, name player], "BLACKLIST"] remoteExecCall ["KPLIB_fnc_log", 2];
+        [format ["Found %1 at player %2", _removedItems, name player], "BLACKLIST"] remoteExecCall ["KPLIB_fnc_core_log", 2];
         hint format [localize "STR_BLACKLISTED_ITEM_FOUND", _removedItems joinString "\n"];
         sleep 6;
         hintSilent "";
