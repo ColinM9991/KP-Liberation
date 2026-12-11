@@ -2,7 +2,7 @@ params ["_sector"];
 
 if (!(_sector in KPLIB_sectors_capital) && !(_sector in KPLIB_sectors_city) && !(_sector in KPLIB_sectors_factory)) exitWith {};
 
-if (KPLIB_civrep_debug > 0) then {[format ["civrep_wounded_civs.sqf -> Spawned for %1 on: %2", markerText _sector, debug_source], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+if (KPLIB_civrep_debug) then {[format ["civrep_wounded_civs.sqf -> Spawned for %1 on: %2", markerText _sector, debug_source], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
 private _count = 2 + (ceil (random 2));
 private _grp = creategroup [KPLIB_side_civilian, true];
@@ -30,7 +30,7 @@ for "_i" from 1 to _count do {
     _markers pushBack _marker;
 };
 
-if (KPLIB_civrep_debug > 0) then {[format ["civrep_wounded_civs.sqf -> Spawned %1 wounded civilians at %2", _count, markerText _sector], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+if (KPLIB_civrep_debug) then {[format ["civrep_wounded_civs.sqf -> Spawned %1 wounded civilians at %2", _count, markerText _sector], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
 private _units_near = [markerPos _sector, 300, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
 private _healed_civs = [];
@@ -63,4 +63,4 @@ sleep 60;
     deleteMarker _x;
 } forEach _markers;
 
-if (KPLIB_civrep_debug > 0) then {[format ["civrep_wounded_civs.sqf -> dropped at %1", markerText _sector], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2]};
+if (KPLIB_civrep_debug) then {[format ["civrep_wounded_civs.sqf -> dropped at %1", markerText _sector], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2]};

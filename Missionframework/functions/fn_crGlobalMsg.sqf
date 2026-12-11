@@ -21,7 +21,7 @@ params [
     ["_data", [], []]
 ];
 
-if (KPLIB_civrep_debug > 0) then {[format ["globalMsg called on: %1 - Parameters: [%2, %3]", debug_source, _msgType, _data], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+if (KPLIB_civrep_debug) then {[format ["globalMsg called on: %1 - Parameters: [%2, %3]", debug_source, _msgType, _data], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
 switch (_msgType) do {
     case 0: {systemChat localize "STR_CR_VEHICLEMSG";};

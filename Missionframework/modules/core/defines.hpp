@@ -13,3 +13,5 @@
 #define GVAR(var) (KPLIB_coreLogic get #var)
 
 #define UNIT_COUNT_MAX_ALTITUDE 500
+
+#define SETTINGS_CATEGORY "KP Liberation"

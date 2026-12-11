@@ -1283,47 +1283,6 @@
             <Korean>%1 로 적군의 지원병력이 이동중입니다!</Korean>
             <Czech>Nepřátelsky posily v %1.</Czech>
         </Key>
-        <Key ID="STR_PARAMS_MISSIONOPTIONS">
-            <Original>== MISSION OPTIONS ==</Original>
-            <French>== OPTIONS DE MISSION ==</French>
-            <German>== MISSIONSEINSTELLUNGEN ==</German>
-            <Spanish>== OPCIONES DE MISIÓN ==</Spanish>
-            <Russian>== ОПЦИИ МИССИИ ==</Russian>
-            <Italian>== OPZIONI MISSIONE ==</Italian>
-            <Chinesesimp>== 任务选项 ==</Chinesesimp>
-            <Chinese>== 任務選項 ==</Chinese>
-            <Turkish>== GÖREV AYARLARI ==</Turkish>
-            <Portuguese>== OPÇÕES DA MISSÃO ==</Portuguese>
-            <Korean>== 미션 옵션 ==</Korean>
-            <Czech>== MOŽNOSTI MISE ==</Czech>
-        </Key>
-        <Key ID="STR_PARAMS_GAMEPLAYOPTIONS">
-            <Original>== GAMEPLAY OPTIONS ==</Original>
-            <German>== SPIELEINSTELLUNGEN ==</German>
-            <Spanish>== OPCIONES DE JUEGO</Spanish>
-            <Russian>== ИГРОВЫЕ ОПЦИИ ==</Russian>
-            <Italian>==OPZIONI DI GIOCO ==</Italian>
-            <Chinesesimp>== 游戏选项 ==</Chinesesimp>
-            <Chinese>== 遊戲選項 ==</Chinese>
-            <Turkish>== OYNANIŞ AYARLARI ==</Turkish>
-            <Portuguese>== OPÇÕES DE JOGO ==</Portuguese>
-            <Korean>== 게임플레이 옵션 ==</Korean>
-            <Czech>== HERNÍ MOŽNOSTI ==</Czech>
-        </Key>
-        <Key ID="STR_PARAMS_TECHNICALOPTIONS">
-            <Original>== TECHNICAL OPTIONS ==</Original>
-            <French>== OPTIONS TECHNIQUES ==</French>
-            <German>== TECHNISCHE EINSTELLUNGEN ==</German>
-            <Spanish>== OPCIONES TÉCNICAS ==</Spanish>
-            <Russian>== ТЕХНИЧЕСКИЕ ОПЦИИ ==</Russian>
-            <Italian>==OPZIONI TECNICHE ==</Italian>
-            <Chinesesimp>== 技术选项 ==</Chinesesimp>
-            <Chinese>== 技術選項 ==</Chinese>
-            <Turkish>== TEKNİK AYARLAR ==</Turkish>
-            <Portuguese>== OPÇÕES TÉCNICAS ==</Portuguese>
-            <Korean>== 기술 옵션 ==</Korean>
-            <Czech>== TECHNICKÉ MOŽNOSTI ==</Czech>
-        </Key>
         <Key ID="STR_PARAMS_DAYDURATION">
             <Original>Day duration (hours)</Original>
             <French>Durée du jour (heures)</French>
@@ -5821,19 +5780,6 @@
             <Korean>자동 서버 재시작(시간)</Korean>
             <Czech>Automatický restart serveru za (hodiny)</Czech>
         </Key>
-        <Key ID="STR_PARAMS_DEBUGOPTIONS">
-            <Original>== DEBUG MESSAGES ==</Original>
-            <German>== DEBUG NACHRICHTEN ==</German>
-            <Spanish>== MNESJAES DE DEBUG ==</Spanish>
-            <Russian>== ОТЛАДОЧНЫЕ СООБЩЕНИЯ ==</Russian>
-            <Italian>== MESSAGGI DI DEBUG ==</Italian>
-            <Turkish>== DEBUG MESAJLARI ==</Turkish>
-            <Chinesesimp>== 除错信息 ==</Chinesesimp>
-            <Chinese>== 除錯訊息 ==</Chinese>
-            <Portuguese>== MENSAGENS DE DEBUG ==</Portuguese>
-            <Korean>== 정보 수집 메세지 ==</Korean>
-            <Czech>== DEBUGOVACÍ ZPRÁVY ==</Czech>
-        </Key>
         <Key ID="STR_PARAMS_DEBUG_CIVINFO">
             <Original>Civil Informant</Original>
             <German>Ziviler Informant</German>
@@ -6128,42 +6074,6 @@
             <Czech>Produkce</Czech>
         </Key>
         <!-- Added/Changed in 0.963a -->
-        <Key ID="STR_PARAMS_LOADSAVEPARAMS">
-            <Original>Load/Save Parameters</Original>
-            <German>Laden/Speichern der Parameter</German>
-            <Spanish>Cargar/Guardar parámetros</Spanish>
-            <Russian>Сохранить/Загрузить параметры</Russian>
-            <Italian>Carica/Salva Parametri</Italian>
-            <Korean>매개변수설정 저장/불러오기</Korean>
-            <Czech>Uložit/načíst parametry</Czech>
-        </Key>
-        <Key ID="STR_PARAMS_LOADSAVEPARAMS_SAVE">
-            <Original>SAVE selected parameters</Original>
-            <German>SPEICHERN der momentanen Parameter</German>
-            <Spanish>GUARDAR parámetros seleccionados</Spanish>
-            <Russian>Сохранить выбранные параметры</Russian>
-            <Italian>SALVA i parametri</Italian>
-            <Korean>매개변수설정 저장</Korean>
-            <Czech>Uložit vybrané parametry</Czech>
-        </Key>
-        <Key ID="STR_PARAMS_LOADSAVEPARAMS_LOAD">
-            <Original>LOAD parameters or use selected if no saved value found</Original>
-            <German>LADEN der gespeicherten Parameter oder momentane nutzen, wenn keine gespeicherten vorhanden sind</German>
-            <Spanish>CARGAR parámetros o usar seleccionados si no hay parámetros guardados</Spanish>
-            <Russian>Загрузить параметры или использовать выбранные, если не найдено сохраненного значения</Russian>
-            <Italian>CARICA parametri o utilizza selezionati se non è stato trovato alcun valore salvato</Italian>
-            <Korean>매개변수설정 불러오기/ 저장된 설정이 없는 경우 현재 선택된 설정 사용</Korean>
-            <Czech>Načíst parametry nebo použít vybrané pokud nebyly nalezeny žádné uložené.</Czech>
-        </Key>
-        <Key ID="STR_PARAMS_LOADSAVEPARAMS_SELECTED">
-            <Original>Use selected parameters without saving</Original>
-            <German>Momentane Parametereinstellung ohne Speicherung</German>
-            <Spanish>Usar parámetros seleccionados sin guardar</Spanish>
-            <Russian>Использовать выбранные параметры без сохранения</Russian>
-            <Italian>Usa i parametri selezionati senza salvare</Italian>
-            <Korean>현재 설정을 저장하지 않고 선택한 설정을 사용</Korean>
-            <Czech>Použít vybrané parametry bez ukládání</Czech>
-        </Key>
         <Key ID="STR_RAISE">
             <Original>-- Raise</Original>
             <German>-- Höher</German>
@@ -7167,6 +7077,18 @@
             <Original>UNDER ATTACK</Original>
             <German>WIRD ANGEGRIFFEN</German>
             <Italian>SOTTO ATTACCO</Italian>
+        </Key>
+        <Key ID="STR_SETTINGS_MISSION">
+            <Original>Mission</Original>
+        </Key>
+        <Key ID="STR_SETTINGS_GAMEPLAY">
+            <Original>Gameplay</Original>
+        </Key>
+        <Key ID="STR_SETTINGS_TECHNICAL">
+            <Original>Technical</Original>
+        </Key>
+        <Key ID="STR_SETTINGS_DEBUG">
+            <Original>Debug messages</Original>
         </Key>
     </Package>
 

@@ -4,11 +4,11 @@ params ["_informant"];
 
 if (isDedicated) exitWith {};
 
-if (KPLIB_civinfo_debug > 0) then {[format ["civinfo_escort called on: %1 - Parameters: [%2]", debug_source, _informant], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+if (KPLIB_civinfo_debug) then {[format ["civinfo_escort called on: %1 - Parameters: [%2]", debug_source, _informant], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
 waitUntil {sleep 0.5; local _informant || !alive _informant};
 
-if !(alive _informant) exitWith {if (KPLIB_civinfo_debug > 0) then {[format ["civinfo_escort exited by: %1 - Informant isn't alive", debug_source], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};};
+if !(alive _informant) exitWith {if (KPLIB_civinfo_debug) then {[format ["civinfo_escort exited by: %1 - Informant isn't alive", debug_source], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};};
 
 private _is_near_fob = false;
 
@@ -41,9 +41,9 @@ if (alive _informant) then {
         sleep 5;
         [_informant, "AidlPsitMstpSnonWnonDnon_ground00"] remoteExecCall ["switchMove"];
         [_informant] remoteExec ["civinfo_delivered",2];
-        if (KPLIB_civinfo_debug > 0) then {["civinfo_escort -> Informant at FOB", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+        if (KPLIB_civinfo_debug) then {["civinfo_escort -> Informant at FOB", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
         sleep 600;
         deleteVehicle _informant;
-        if (KPLIB_civinfo_debug > 0) then {[format ["civinfo_escort finished by: %1", debug_source], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+        if (KPLIB_civinfo_debug) then {[format ["civinfo_escort finished by: %1", debug_source], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
     };
 };

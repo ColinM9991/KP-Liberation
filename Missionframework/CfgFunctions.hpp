@@ -47,7 +47,6 @@ class KPLIB {
         class getOpforFactor            {};
         class getOpforSpawnPoint        {};
         class getResistanceTier         {};
-        class getSaveableParam          {};
         class getSaveData               {};
         class getSectorOwnership        {};
         class getSectorRange            {};

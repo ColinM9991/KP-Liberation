@@ -21,7 +21,7 @@ params [
 
 if (isNull _civ) exitWith {["Null object given"] call BIS_fnc_error; false};
 
-if (KPLIB_civrep_debug > 0) then {[format ["ace_action called on: %1", debug_source], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+if (KPLIB_civrep_debug) then {[format ["ace_action called on: %1", debug_source], "CIVREP"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
 _civ addAction [
     "<t color='#FF0000'>" + localize "STR_CR_ACE_ACTION" + "</t>",

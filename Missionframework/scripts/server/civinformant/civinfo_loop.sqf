@@ -2,12 +2,12 @@ scriptName "civinfo_loop";
 
 waitUntil {sleep 10; ({_x in KPLIB_sectors_city || _x in KPLIB_sectors_capital} count KPLIB_sectors_player) > 0};
 
-if (KPLIB_civinfo_debug > 0) then {[format ["Loop spawned on: %1", debug_source], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+if (KPLIB_civinfo_debug) then {[format ["Loop spawned on: %1", debug_source], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
 while {true} do {
     uiSleep (KPLIB_civinfo_min + round (random (KPLIB_civinfo_max - KPLIB_civinfo_min)));
 
-    if (KPLIB_civinfo_debug > 0) then {["Informant sleep passed", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+    if (KPLIB_civinfo_debug) then {["Informant sleep passed", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
     waitUntil {
         sleep 10;
@@ -15,7 +15,7 @@ while {true} do {
         KPLIB_civ_rep >= 25
     };
 
-    if (KPLIB_civinfo_debug > 0) then {["Informant waitUntil passed", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+    if (KPLIB_civinfo_debug) then {["Informant waitUntil passed", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
     if ((KPLIB_civinfo_chance >= (random 100)) && KPLIB_endgame == 0) then {
         private _sector = selectRandom (KPLIB_sectors_player select {_x in KPLIB_sectors_city || _x in KPLIB_sectors_capital});
@@ -38,7 +38,7 @@ while {true} do {
             _informant setCaptive true;
         };
 
-        if (KPLIB_civinfo_debug > 0) then {[format ["Informant %1 spawned on: %2 - Position: %3", name _informant, debug_source, getPos _informant], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+        if (KPLIB_civinfo_debug) then {[format ["Informant %1 spawned on: %2 - Position: %3", name _informant, debug_source, getPos _informant], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
         [0, [((((getPos _informant) select 0) + 200) - random 400),((((getPos _informant) select 1) + 200) - random 400),0]] remoteExec ["civinfo_notifications"];
 
@@ -53,7 +53,7 @@ while {true} do {
                 _waiting_time = _waiting_time - 1;
             };
 
-            if ((KPLIB_civinfo_debug > 0) && ((_waiting_time % 60) == 0)) then {[format ["Informant will despawn in %1 minutes", round (_waiting_time / 60)], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+            if ((KPLIB_civinfo_debug) && ((_waiting_time % 60) == 0)) then {[format ["Informant will despawn in %1 minutes", round (_waiting_time / 60)], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
         };
 
         if (_waiting_time > 0) then {
@@ -67,15 +67,15 @@ while {true} do {
                 sleep 1;
                 [_informant] remoteExec ["civinfo_escort"];
             } else {
-                if (KPLIB_civinfo_debug > 0) then {["Informant is dead", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+                if (KPLIB_civinfo_debug) then {["Informant is dead", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
                 [3] remoteExec ["civinfo_notifications"];
             };
         } else {
             deleteVehicle _informant;
-            if (KPLIB_civinfo_debug > 0) then {["Informant despawned", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+            if (KPLIB_civinfo_debug) then {["Informant despawned", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
             [2] remoteExec ["civinfo_notifications"];
         };
     } else {
-        if (KPLIB_civinfo_debug > 0) then {["Informant spawn chance missed", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
+        if (KPLIB_civinfo_debug) then {["Informant spawn chance missed", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
     };
 };

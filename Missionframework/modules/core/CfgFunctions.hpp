@@ -16,6 +16,8 @@ class Core {
         preInit = 1;
     };
     class core_log {};
+    class core_initSettings {};
+    class core_applySettings {};
     class core_getUnitsCount {};
     class core_getNearbyPlayers {};
     class core_getPlayerCount {};

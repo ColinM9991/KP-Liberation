@@ -4,7 +4,7 @@ private _start = diag_tickTime;
 ["----- Loading save data", "SAVE"] call KPLIB_fnc_core_log;
 
 // Handle possible enabled "wipe save" mission parameters
-if (KPLIB_param_wipe_savegame_1 == 1 && KPLIB_param_wipe_savegame_2 == 1) then {
+if (KPLIB_param_wipeSave) then {
     profileNamespace setVariable [KPLIB_save_key,nil];
     saveProfileNamespace;
     ["Save wiped via mission parameters", "SAVE"] call KPLIB_fnc_core_log;
@@ -300,7 +300,7 @@ if (!isNil "_saveData") then {
     KPLIB_side_resistance setFriend [KPLIB_side_player, _resistanceFriendly];
     KPLIB_side_player setFriend [KPLIB_side_resistance, _resistanceFriendly];
 
-    if (KPLIB_civrep_debug > 0) then {[format ["%1 getFriend %2: %3 - %1 getFriend %4: %5", KPLIB_side_resistance, KPLIB_side_enemy, (KPLIB_side_resistance getFriend KPLIB_side_enemy), KPLIB_side_player, (KPLIB_side_resistance getFriend KPLIB_side_player)], "CIVREP"] call KPLIB_fnc_core_log;};
+    if (KPLIB_civrep_debug) then {[format ["%1 getFriend %2: %3 - %1 getFriend %4: %5", KPLIB_side_resistance, KPLIB_side_enemy, (KPLIB_side_resistance getFriend KPLIB_side_enemy), KPLIB_side_player, (KPLIB_side_resistance getFriend KPLIB_side_player)], "CIVREP"] call KPLIB_fnc_core_log;};
 
     // Apply current date and time
     if (_dateTime isEqualType []) then {
@@ -560,7 +560,7 @@ while {true} do {
 
     [] call KPLIB_fnc_doSave;
 
-    if (KPLIB_savegame_debug > 0) then {[format ["Campaign saved - Time needed: %1 seconds", diag_tickTime - _start], "SAVE"] call KPLIB_fnc_core_log;};
+    if (KPLIB_savegame_debug) then {[format ["Campaign saved - Time needed: %1 seconds", diag_tickTime - _start], "SAVE"] call KPLIB_fnc_core_log;};
 
     _saveTime = time + KPLIB_save_interval;
 };

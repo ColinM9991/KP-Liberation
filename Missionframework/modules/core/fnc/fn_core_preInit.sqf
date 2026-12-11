@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Declares core module state. Runs on every machine before mission objects are initialized.
+        Declares core module state, detects ACE and registers the mission settings. Runs on every machine before mission objects are initialized.
 
     Parameter(s):
         None
@@ -20,5 +20,10 @@
 KPLIB_coreLogic = createHashMap;
 
 SVAR(objectInitsCache, createHashMap);
+
+KPLIB_ace = isClass (configFile >> "CfgPatches" >> "ace_common");
+if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberation.", "CORE"] call KPLIB_fnc_core_log;};
+
+[] call KPLIB_fnc_core_initSettings;
 
 ["Module initialized", "CORE"] call KPLIB_fnc_core_log;
