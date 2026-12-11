@@ -150,7 +150,6 @@ private ["_supplyValue", "_ammoValue", "_fuelValue"];
     ["civRep", KPLIB_civ_rep],
     ["clearances", KPLIB_clearances],
     ["guerillaStrength", KPLIB_guerilla_strength],
-    ["logistics", KPLIB_logistics],
     ["intel", resources_intel],
     ["mines", _allMines],
     ["crates", _allCrates],

@@ -20,3 +20,4 @@
 #define GROUP_CLEANUP_INTERVAL 600
 #define DEFENDER_COMBAT_DELAY 3
 #define ATTACK_MARKER_TYPE "mil_objective"
+#define HINT_DURATION 3

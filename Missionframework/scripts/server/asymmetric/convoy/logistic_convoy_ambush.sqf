@@ -1,25 +1,7 @@
-params ["_convoy"];
+params ["_convoy", "_roadObj"];
 
 if (KPLIB_asymmetric_debug) then {[format ["Logistic convoy %1: spawning ambush", (_convoy select 0)], "ASYMMETRIC"] call KPLIB_fnc_core_log;};
 
-private _pos = [0,0,0];
-
-switch ((_convoy select 7)) do {
-    case 2: {_pos = (_convoy select 3) getPos [(_convoy select 8) * 400, (_convoy select 3) getDir (_convoy select 2)]};
-    case 4: {_pos = (_convoy select 2) getPos [(_convoy select 8) * 400, (_convoy select 2) getDir (_convoy select 3)]};
-    default {[format ["Logistic convoy %1 ambush: convoy is not travelling", (_convoy select 0)], "ERROR"] call KPLIB_fnc_core_log;};
-};
-
-if (_pos isEqualTo [0,0,0]) exitWith {[format ["Logistic convoy %1 ambush: no position", (_convoy select 0)], "ERROR"] call KPLIB_fnc_core_log;};
-
-private _roadObj = [_pos, 400, []] call BIS_fnc_nearestRoad;
-if (isNull _roadObj) exitWith {
-    if (KPLIB_asymmetric_debug) then {[format ["Logistic convoy %1 ambush: no road near current convoy position", (_convoy select 0)], "ASYMMETRIC"] call KPLIB_fnc_core_log;};
-    KPLIB_convoy_ambush_check = 1;
-};
-
-KPLIB_convoy_ambush_check = 2;
-KPLIB_convoy_ambush_inProgress = true;
 [0, getPos _roadObj] remoteExec ["asymm_notifications"];
 
 private _vehicleArray = [];
@@ -113,7 +95,7 @@ while {(({alive _x} count (units _grp)) > 0) && (_waitingTime > 0)} do {
 };
 if (KPLIB_asymmetric_debug) then {[format ["Logistic convoy %1 ambush: ambush finished", (_convoy select 0)], "ASYMMETRIC"] call KPLIB_fnc_core_log;};
 
-KPLIB_convoy_ambush_inProgress = false;
+["KPLIB_civilian_event_convoyAmbushEnded", []] call CBA_fnc_localEvent;
 
 if ((_waitingTime <= 0) && (({alive _x} count (units _grp)) > 0)) then {
     [2] remoteExec ["asymm_notifications"];

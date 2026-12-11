@@ -41,4 +41,7 @@ class Resources {
     class resources_getHeliSlots {};
     class resources_getPlaneSlots {};
     class resources_getUnitCap {};
+    class resources_getStorageSpace {};
+    class resources_storeResources {};
+    class resources_takeResources {};
 };

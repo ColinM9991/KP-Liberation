@@ -4,20 +4,14 @@
 spawn_camera = compile preprocessFileLineNumbers "scripts\client\spawn\spawn_camera.sqf";
 cinematic_camera = compile preprocessFileLineNumbers "scripts\client\ui\cinematic_camera.sqf";
 write_credit_line = compile preprocessFileLineNumbers "scripts\client\ui\write_credit_line.sqf";
-do_load_box = compile preprocessFileLineNumbers "scripts\client\ammoboxes\do_load_box.sqf";
-kp_fuel_consumption = compile preprocessFileLineNumbers "scripts\client\misc\kp_fuel_consumption.sqf";
 
 execVM "scripts\client\actions\intel_manager.sqf";
-execVM "scripts\client\actions\recycle_manager.sqf";
-execVM "scripts\client\actions\unflip_manager.sqf";
-execVM "scripts\client\ammoboxes\ammobox_action_manager.sqf";
 if (KPLIB_param_mapMarkers) then {execVM "scripts\client\markers\empty_vehicles_marker.sqf";};
 execVM "scripts\client\markers\fob_markers.sqf";
 if (!KPLIB_param_highCommand && KPLIB_param_mapMarkers) then {execVM "scripts\client\markers\group_icons.sqf";};
 execVM "scripts\client\markers\hostile_groups.sqf";
 if (KPLIB_param_mapMarkers) then {execVM "scripts\client\markers\huron_marker.sqf";} else {deleteMarkerLocal "huronmarker"};
 execVM "scripts\client\misc\broadcast_squad_colors.sqf";
-if (!KPLIB_ace) then {execVM "scripts\client\misc\resupply_manager.sqf";};
 execVM "scripts\client\misc\secondary_jip.sqf";
 execVM "scripts\client\misc\playerNamespace.sqf";
 execVM "scripts\client\spawn\redeploy_manager.sqf";
@@ -30,15 +24,6 @@ execVM "scripts\client\ui\tutorial_manager.sqf";
     _stats spawn remote_call_endgame;
 }] call CBA_fnc_addEventHandler;
 
-player addEventHandler ["GetInMan", {[_this select 2] spawn kp_fuel_consumption;}];
-player addEventHandler ["GetInMan", {[_this select 2] call KPLIB_fnc_setVehiclesSeized;}];
-player addEventHandler ["GetInMan", {[_this select 2] call KPLIB_fnc_setVehicleCaptured;}];
-player addEventHandler ["GetInMan", {
-    params ["_player"];
-    // prevent players from getting into vehicles while carrying
-    if (isNull (_player getVariable ["KPLIB_carriedObject", objNull])) exitWith {};
-    moveOut _player;
-}];
 player addEventHandler ["HandleRating", {if ((_this select 1) < 0) then {0};}];
 
 // Disable stamina, if selected in parameter

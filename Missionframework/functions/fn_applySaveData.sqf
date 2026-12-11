@@ -53,7 +53,6 @@ KPLIB_enemyReadiness = _data getOrDefault ["enemyReadiness", 0];
 KPLIB_civ_rep = _data getOrDefault ["civRep", 0];
 KPLIB_clearances = _data getOrDefault ["clearances", []];
 KPLIB_guerilla_strength = (_data getOrDefault ["guerillaStrength", 0]) max 0;
-KPLIB_logistics = _data getOrDefault ["logistics", []];
 resources_intel = _data getOrDefault ["intel", 0];
 KPLIB_sectorTowers = _data getOrDefault ["sectorTowers", []];
 
@@ -116,7 +115,6 @@ if (_newLinks > 0) then {
     "KPLIB_enemyReadiness",
     "KPLIB_civ_rep",
     "KPLIB_guerilla_strength",
-    "KPLIB_logistics",
     "resources_intel",
     "infantry_weight",
     "armor_weight",

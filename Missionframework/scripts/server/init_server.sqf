@@ -67,6 +67,14 @@ execVM "scripts\server\game\playtime.sqf";
         publicVariable "grad_civs_common_exclusion_zones";
     };
 }] call CBA_fnc_addEventHandler;
+["KPLIB_logistics_event_vehicleSeized", {
+    [0] remoteExec ["KPLIB_fnc_crGlobalMsg"];
+    [KPLIB_cr_vehicle_penalty, true] call F_cr_changeCR;
+    stats_civilian_vehicles_seized = stats_civilian_vehicles_seized + 1;
+}] call CBA_fnc_addEventHandler;
+["KPLIB_logistics_event_convoyAmbushed", {
+    _this spawn logistic_convoy_ambush;
+}] call CBA_fnc_addEventHandler;
 ["KPLIB_persistence_event_load", {_this call KPLIB_fnc_applySaveData}] call CBA_fnc_addEventHandler;
 ["KPLIB_persistence_event_save", {_this call KPLIB_fnc_collectSaveData}] call CBA_fnc_addEventHandler;
 [] call KPLIB_fnc_persistence_init;
@@ -80,7 +88,6 @@ if (KPLIB_use_liberation_civilians) then {
 };
 execVM "scripts\server\patrols\manage_patrols.sqf";
 execVM "scripts\server\patrols\reinforcements_resetter.sqf";
-if (KPLIB_param_logistic) then {execVM "scripts\server\resources\manage_logistics.sqf";};
 
 
 // Select FOB templates

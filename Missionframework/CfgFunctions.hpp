@@ -6,6 +6,7 @@ class KPLIB {
     #include "modules\resources\CfgFunctions.hpp"
     #include "modules\command\CfgFunctions.hpp"
     #include "modules\build\CfgFunctions.hpp"
+    #include "modules\logistics\CfgFunctions.hpp"
     #include "modules\enemy\CfgFunctions.hpp"
 
     class functions {
@@ -13,7 +14,6 @@ class KPLIB {
 
         class addActionsFob             {};
         class addActionsPlayer          {};
-        class addRopeAttachEh           {};
         class applySaveData             {};
         class allowCrewInImmobile       {};
         class checkCrateValue           {};
@@ -45,7 +45,6 @@ class KPLIB {
         class getNearestFob             {};
         class getNearestSector          {};
         class getNearestTower           {};
-        class getNearestViVTransport    {};
         class getOpforCap               {};
         class getOpforFactor            {};
         class getOpforSpawnPoint        {};
@@ -60,10 +59,7 @@ class KPLIB {
         class lambs_enableReinforcements{};
         class potatoScan                {};
         class setFobMass                {};
-        class setLoadableViV            {};
         class setLoadout                {};
-        class setVehicleCaptured        {};
-        class setVehicleSeized          {};
         class sortStorage               {};
         class spawnBuildingSquad        {};
         class spawnCivilians            {};

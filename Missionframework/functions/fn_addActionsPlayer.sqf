@@ -285,7 +285,7 @@ _player addAction [
 // Logistic
 _player addAction [
     ["<t color='#FF8000'>", localize "STR_LOGISTIC_ACTION", "</t>"] joinString "",
-    "scripts\client\commander\open_logistic.sqf",
+    {[] call KPLIB_fnc_logistics_openConvoys;},
     nil,
     -830,
     false,
@@ -352,34 +352,6 @@ _player addAction [
         && {alive _originalTarget}
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
     "
-];
-
-// Drop crate
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_ACTION_CRATE_DROP", "</t>"] joinString "",
-    {
-        params ["_player"];
-        private _crate = _player getVariable ["KPLIB_carriedObject", objNull];
-
-        // prevent players from putting crates inside vehicles
-        private _crateSize = sizeOf typeOf _crate * 1.5;
-        private _nearObjects = (_crate nearEntities [["Man", "Air", "Car", "Tank"], _crateSize]) - [_crate, _player];
-        if (_nearObjects isNotEqualTo []) exitWith {
-            hint format [localize "STR_PLACEMENT_IMPOSSIBLE", count _nearObjects, _crateSize toFixed 0];
-        };
-
-        _player setVariable ["KPLIB_carriedObject", nil];
-        detach _crate;
-        _crate awake true;
-    },
-    nil,
-    -504,
-    true,
-    false,
-    "",
-    toString {
-        alive _originalTarget && _this in _this && {!isNull (_this getVariable ["KPLIB_carriedObject", objNull])}
-    }
 ];
 
 true

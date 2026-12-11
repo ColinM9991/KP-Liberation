@@ -46,7 +46,7 @@ KPLIB_objectInits = [
                 waitUntil {sleep 0.1; time > 0};
                 if ((typeOf _fobBox) isEqualTo KPLIB_b_fobBox) then {
                     [_fobBox] call KPLIB_fnc_setFobMass;
-                    [_fobBox] remoteExecCall ["KPLIB_fnc_setLoadableViV", 0, _fobBox];
+                    [_fobBox] remoteExecCall ["KPLIB_fnc_logistics_addViVActions", 0, _fobBox];
                 };
                 [_fobBox] remoteExecCall ["KPLIB_fnc_addActionsFob", 0, _fobBox];
             };
@@ -73,7 +73,7 @@ KPLIB_objectInits = [
             [_this] spawn {
                 params ["_arsenal"];
                 waitUntil {sleep 0.1; time > 0};
-                [_arsenal] remoteExecCall ["KPLIB_fnc_setLoadableViV", 0, _arsenal];
+                [_arsenal] remoteExecCall ["KPLIB_fnc_logistics_addViVActions", 0, _arsenal];
             };
         }
     ],
@@ -119,13 +119,6 @@ KPLIB_objectInits = [
     [
         ["gm_ge_army_kat1_454_cargo", "gm_ge_army_kat1_454_cargo_win"],
         {_this animateSource ["cover_unhide", 0, true];}
-    ],
-
-    // Make sure a slingloaded object is local to the helicopter pilot (avoid desync and rope break)
-    [
-        ["Helicopter"],
-        {if (isServer) then {[_this] call KPLIB_fnc_addRopeAttachEh;} else {[_this] remoteExecCall ["KPLIB_fnc_addRopeAttachEh", 2];};},
-        true
     ],
 
     // Add valid vehicles to support module, if system is enabled

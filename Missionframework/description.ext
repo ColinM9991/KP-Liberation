@@ -243,6 +243,8 @@ class CfgTaskDescriptions {
 #include "ui\liberation_interface.hpp"
 #include "ui\liberation_notifications.hpp"
 #include "modules\command\ui\permissions.hpp"
+#include "modules\logistics\ui\recycle.hpp"
+#include "modules\logistics\ui\convoys.hpp"
 #include "ui\mission_params.hpp"
 
 #include "GREUH\UI\GREUH_interface.hpp"

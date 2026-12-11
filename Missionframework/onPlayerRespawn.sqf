@@ -20,6 +20,7 @@ if (isNil "KPLIB_respawn_loadout") then {
 };
 
 [] call KPLIB_fnc_addActionsPlayer;
+["KPLIB_core_event_playerSpawned", [_newUnit, _oldUnit]] call CBA_fnc_localEvent;
 
 // Support Module handling
 if ([

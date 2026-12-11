@@ -43,4 +43,5 @@ class Core {
     class core_isAttackSlotFree {};
     class core_claimAttackSlot {};
     class core_releaseAttackSlot {};
+    class core_showHint {};
 };

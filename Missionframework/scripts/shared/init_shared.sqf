@@ -1,18 +1,9 @@
 kill_manager = compile preprocessFileLineNumbers "scripts\shared\kill_manager.sqf";
 
 prisonner_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\prisonner_remote_call.sqf";
-recycle_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\recycle_remote_call.sqf";
 reinforcements_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\reinforcements_remote_call.sqf";
 intel_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\intel_remote_call.sqf";
 start_secondary_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\start_secondary_remote_call.sqf";
-if (KPLIB_param_logistic) then {
-    add_logiGroup_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\add_logiGroup_remote_call.sqf";
-    del_logiGroup_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\del_logiGroup_remote_call.sqf";
-    add_logiTruck_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\add_logiTruck_remote_call.sqf";
-    del_logiTruck_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\del_logiTruck_remote_call.sqf";
-    save_logi_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\save_logi_remote_call.sqf";
-    abort_logi_remote_call = compile preprocessFileLineNumbers "scripts\server\remotecall\abort_logi_remote_call.sqf";
-};
 
 remote_call_battlegroup = compile preprocessFileLineNumbers "scripts\client\remotecall\remote_call_battlegroup.sqf";
 remote_call_endgame = compile preprocessFileLineNumbers "scripts\client\remotecall\remote_call_endgame.sqf";
