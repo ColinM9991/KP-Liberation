@@ -68,4 +68,10 @@ class Player {
     class player_deployOnSquadMember {};
     class player_closeSquad {};
     class player_initArsenal {};
+    class player_startTutorial {};
+    class player_createTutorialMachine {};
+    class player_getTutorialPaths {};
+    class player_createTutorialTask {};
+    class player_enterTutorialState {};
+    class player_updateTutorialTasks {};
 };

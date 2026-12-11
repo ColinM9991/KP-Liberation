@@ -44,4 +44,6 @@ class Resources {
     class resources_getStorageSpace {};
     class resources_storeResources {};
     class resources_takeResources {};
+    class resources_getFobStorages {};
+    class resources_isProducing {};
 };

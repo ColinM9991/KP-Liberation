@@ -55,6 +55,9 @@ SVAR(squadMembers, []);
 SVAR(squadSelected, objNull);
 SVAR(squadView, []);
 SVAR(squadAction, "");
+SVAR(tutorial, locationNull);
+SVAR(tutorialMachine, locationNull);
+SVAR(tutorialNextTick, 0);
 
 ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_player_init;}] call CBA_fnc_addEventHandler;
 ["KPLIB_core_event_playerSpawned", KPLIB_fnc_player_handleSpawn] call CBA_fnc_addEventHandler;

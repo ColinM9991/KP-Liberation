@@ -21,8 +21,4 @@ params [
     ["_range", KPLIB_range_fob, [0]]
 ];
 
-private _fob = [_position] call KPLIB_fnc_getNearestFob;
-
-if (_fob isEqualTo []) exitWith {[]};
-
-(_fob nearObjects _range) select {(_x getVariable ["KPLIB_storage_type", -1]) == 0}
+[[_position] call KPLIB_fnc_getNearestFob, _range] call KPLIB_fnc_resources_getFobStorages

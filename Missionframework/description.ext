@@ -237,7 +237,7 @@ class CfgRespawnTemplates {
 };
 
 class CfgTaskDescriptions {
-    #include "scripts\client\tutorial\CfgTaskDescriptions.hpp"
+    #include "modules\player\CfgTaskDescriptions.hpp"
 };
 
 #include "ui\liberation_interface.hpp"
