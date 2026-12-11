@@ -40,4 +40,7 @@ class Core {
     class core_removeDefenders {};
     class core_getAttackTimerText {};
     class core_updateAttackMarkers {};
+    class core_isAttackSlotFree {};
+    class core_claimAttackSlot {};
+    class core_releaseAttackSlot {};
 };

@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Removes a FOB from the registry together with its terrain clearance. The objects of the FOB stay.
+        Removes a FOB from the registry together with its terrain clearance and any attack on it. The objects of the FOB stay.
 
     Parameter(s):
         _position - Position of the FOB [ARRAY, defaults to [0, 0, 0]]
@@ -22,8 +22,10 @@ params [
 ];
 
 private _fobs = PGVAR(fobs, []) select {_x isNotEqualTo _position};
+private _attacks = PGVAR(attacks, []) select {(_x select 0) isNotEqualTo _position};
 
 PSVAR(fobs, _fobs);
+PSVAR(attacks, _attacks);
 
 private _sites = GVAR(sites);
 private _siteIndex = _sites findIf {SITE_POSITION(_x) isEqualTo _position};

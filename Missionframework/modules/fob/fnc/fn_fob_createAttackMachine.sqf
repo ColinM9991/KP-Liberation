@@ -8,6 +8,7 @@
     Description:
         Creates the state machine every FOB runs through on the server.
         A FOB is held until the enemy controls it, then contested, defending and vulnerable, and finally lost or defended.
+Only one sector or FOB is attacked at a time.
 
     Parameter(s):
         None
@@ -22,7 +23,10 @@ private _stateMachine = [{GVAR(sites)}, true] call CBA_statemachine_fnc_create;
 
 [_stateMachine, KPLIB_fnc_fob_scanSite, KPLIB_fnc_fob_enterState, {}, "held"] call CBA_statemachine_fnc_addState;
 
-[_stateMachine, KPLIB_fnc_fob_scanSite, KPLIB_fnc_fob_enterState, {}, "contested"] call CBA_statemachine_fnc_addState;
+[_stateMachine, KPLIB_fnc_fob_scanSite, {
+    [_this] call KPLIB_fnc_fob_enterState;
+    [_this] call KPLIB_fnc_core_claimAttackSlot;
+}, {}, "contested"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, KPLIB_fnc_fob_scanSite, {
     [_this] call KPLIB_fnc_fob_enterState;
@@ -34,6 +38,7 @@ private _stateMachine = [{GVAR(sites)}, true] call CBA_statemachine_fnc_create;
     [_this, true] call KPLIB_fnc_fob_setAttacked;
 }, {
     [_this, false] call KPLIB_fnc_fob_setAttacked;
+    [_this, DEFENDER_CLEANUP_DELAY] call KPLIB_fnc_core_releaseAttackSlot;
     [KPLIB_fnc_core_removeDefenders, [SITE_DEFENDERS(_this)], DEFENDER_CLEANUP_DELAY] call CBA_fnc_waitAndExecute;
 }, "vulnerable"] call CBA_statemachine_fnc_addState;
 
@@ -46,12 +51,16 @@ private _stateMachine = [{GVAR(sites)}, true] call CBA_statemachine_fnc_create;
 }, {}, "defended"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, "held", "contested", {
-    KPLIB_endgame isEqualTo 0 && {SITE_OWNER(_this) isEqualTo KPLIB_side_enemy}
+    KPLIB_endgame isEqualTo 0
+    && {SITE_OWNER(_this) isEqualTo KPLIB_side_enemy}
+    && {[] call KPLIB_fnc_core_isAttackSlotFree}
 }, {}, "enemyPresent"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "contested", "held", {
     SITE_ELAPSED(_this) >= ATTACK_CONFIRM_DELAY && {SITE_OWNER(_this) isNotEqualTo KPLIB_side_enemy}
-}, {}, "enemyLeft"] call CBA_statemachine_fnc_addTransition;
+}, {
+    [_this] call KPLIB_fnc_core_releaseAttackSlot;
+}, "enemyLeft"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "contested", "defending", {
     SITE_ELAPSED(_this) >= ATTACK_CONFIRM_DELAY
@@ -60,6 +69,7 @@ private _stateMachine = [{GVAR(sites)}, true] call CBA_statemachine_fnc_create;
 [_stateMachine, "defending", "held", {
     SITE_ELAPSED(_this) >= ATTACK_DEFEND_DELAY && {SITE_OWNER(_this) isEqualTo KPLIB_side_player}
 }, {
+    [_this] call KPLIB_fnc_core_releaseAttackSlot;
     [SITE_DEFENDERS(_this)] call KPLIB_fnc_core_removeDefenders;
 }, "attackRepelled"] call CBA_statemachine_fnc_addTransition;
 

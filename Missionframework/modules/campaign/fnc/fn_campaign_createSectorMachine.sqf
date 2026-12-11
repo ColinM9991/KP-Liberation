@@ -8,7 +8,7 @@
     Description:
         Creates the state machine every sector runs through on the server.
         Enemy sectors: enemy, activating, spawning, active, then captured or back to enemy. A failed activation waits in cooldown.
-        Player sectors: held, contested, defending, vulnerable, then lost or defended.
+        Player sectors: held, contested, defending, vulnerable, then lost or defended. Only one sector or FOB is attacked at a time.
 
     Parameter(s):
         None
@@ -56,7 +56,10 @@ private _stateMachine = [GVAR(sectors), true] call CBA_statemachine_fnc_create;
 
 [_stateMachine, KPLIB_fnc_campaign_scanHeldSector, KPLIB_fnc_campaign_enterState, {}, "held"] call CBA_statemachine_fnc_addState;
 
-[_stateMachine, KPLIB_fnc_campaign_scanHeldSector, KPLIB_fnc_campaign_enterState, {}, "contested"] call CBA_statemachine_fnc_addState;
+[_stateMachine, KPLIB_fnc_campaign_scanHeldSector, {
+    [_this] call KPLIB_fnc_campaign_enterState;
+    [_this] call KPLIB_fnc_core_claimAttackSlot;
+}, {}, "contested"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, KPLIB_fnc_campaign_scanHeldSector, {
     [_this] call KPLIB_fnc_campaign_enterState;
@@ -68,6 +71,7 @@ private _stateMachine = [GVAR(sectors), true] call CBA_statemachine_fnc_create;
     [_this, true] call KPLIB_fnc_campaign_setSectorAttacked;
 }, {
     [_this, false] call KPLIB_fnc_campaign_setSectorAttacked;
+    [_this, DEFENDER_CLEANUP_DELAY] call KPLIB_fnc_core_releaseAttackSlot;
     [KPLIB_fnc_core_removeDefenders, [SECTOR_DEFENDERS(_this)], DEFENDER_CLEANUP_DELAY] call CBA_fnc_waitAndExecute;
 }, "vulnerable"] call CBA_statemachine_fnc_addState;
 
@@ -131,12 +135,16 @@ private _stateMachine = [GVAR(sectors), true] call CBA_statemachine_fnc_create;
 }, {}, "handedBack"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "held", "contested", {
-    KPLIB_endgame isEqualTo 0 && {SECTOR_OWNER(_this) isEqualTo KPLIB_side_enemy}
+    KPLIB_endgame isEqualTo 0
+    && {SECTOR_OWNER(_this) isEqualTo KPLIB_side_enemy}
+    && {[] call KPLIB_fnc_core_isAttackSlotFree}
 }, {}, "enemyPresent"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "contested", "held", {
     SECTOR_ELAPSED(_this) >= ATTACK_CONFIRM_DELAY && {SECTOR_OWNER(_this) isNotEqualTo KPLIB_side_enemy}
-}, {}, "enemyLeft"] call CBA_statemachine_fnc_addTransition;
+}, {
+    [_this] call KPLIB_fnc_core_releaseAttackSlot;
+}, "enemyLeft"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "contested", "defending", {
     SECTOR_ELAPSED(_this) >= ATTACK_CONFIRM_DELAY
@@ -145,6 +153,7 @@ private _stateMachine = [GVAR(sectors), true] call CBA_statemachine_fnc_create;
 [_stateMachine, "defending", "held", {
     SECTOR_ELAPSED(_this) >= ATTACK_DEFEND_DELAY && {SECTOR_OWNER(_this) isEqualTo KPLIB_side_player}
 }, {
+    [_this] call KPLIB_fnc_core_releaseAttackSlot;
     [SECTOR_DEFENDERS(_this)] call KPLIB_fnc_core_removeDefenders;
 }, "attackRepelled"] call CBA_statemachine_fnc_addTransition;
 
