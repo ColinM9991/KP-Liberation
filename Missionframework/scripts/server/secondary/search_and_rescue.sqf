@@ -89,7 +89,7 @@ KPLIB_secondary_in_progress = 2; publicVariable "KPLIB_secondary_in_progress";
 
 waitUntil {
     sleep 5;
-    { ( alive _x ) && ( _x distance ( [ getpos _x ] call KPLIB_fnc_getNearestFob ) > 50 ) } count _pilotUnits == 0
+    { ( alive _x ) && ( _x distance ( [ getpos _x ] call KPLIB_fnc_fob_getNearest ) > 50 ) } count _pilotUnits == 0
 };
 
 sleep 5;

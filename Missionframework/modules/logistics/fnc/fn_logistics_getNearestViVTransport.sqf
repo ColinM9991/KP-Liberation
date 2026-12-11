@@ -25,4 +25,4 @@ params [
 
 private _transports = nearestObjects [_object, ["AllVehicles"], _radius];
 
-_transports param [_transports findIf {(_x canVehicleCargo _object) select 0}, objNull]
+[_transports, _transports findIf {(_x canVehicleCargo _object) select 0}, objNull] call KPLIB_fnc_core_selectOrDefault

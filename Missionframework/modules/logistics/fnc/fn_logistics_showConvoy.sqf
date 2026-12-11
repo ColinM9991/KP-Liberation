@@ -26,7 +26,7 @@ private _display = findDisplay CONVOYS_IDD;
 
 if (isNull _display) exitWith {};
 
-private _convoy = _convoys param [lbCurSel (_display displayCtrl CONVOYS_IDC_LIST), []];
+private _convoy = [_convoys, lbCurSel (_display displayCtrl CONVOYS_IDC_LIST), []] call KPLIB_fnc_core_selectOrDefault;
 private _hasConvoy = _convoy isNotEqualTo [];
 
 _convoy params [
@@ -116,7 +116,7 @@ SVAR(convoyDestinations, _destinations);
     _label ctrlShow _hasPosition;
 
     if (_hasPosition) then {
-        private _destination = _destinations param [_destinations findIf {((_x select 1) distance2D _position) < CONVOY_SAME_PLACE_RADIUS}, []];
+        private _destination = [_destinations, _destinations findIf {((_x select 1) distance2D _position) < CONVOY_SAME_PLACE_RADIUS}, []] call KPLIB_fnc_core_selectOrDefault;
 
         _label ctrlSetText (_destination param [0, ""]);
     };

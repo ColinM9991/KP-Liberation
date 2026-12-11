@@ -31,7 +31,7 @@ PSVAR(production, _production);
 private _markers = PGVAR(productionMarkers, []) apply {
     _x params ["_sector", "", "", "", "_name"];
 
-    private _site = _production param [_production findIf {(_x select PRODUCTION_SECTOR) == _sector}, []];
+    private _site = [_production, _production findIf {(_x select PRODUCTION_SECTOR) == _sector}, []] call KPLIB_fnc_core_selectOrDefault;
 
     if (_site isEqualTo []) then {
         _x

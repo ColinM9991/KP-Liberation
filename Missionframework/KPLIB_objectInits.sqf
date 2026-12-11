@@ -48,7 +48,7 @@ KPLIB_objectInits = [
                     [_fobBox] call KPLIB_fnc_setFobMass;
                     [_fobBox] remoteExecCall ["KPLIB_fnc_logistics_addViVActions", 0, _fobBox];
                 };
-                [_fobBox] remoteExecCall ["KPLIB_fnc_addActionsFob", 0, _fobBox];
+                [_fobBox] remoteExecCall ["KPLIB_fnc_build_addFobDeployAction", 0, _fobBox];
             };
         }
     ],
@@ -61,7 +61,7 @@ KPLIB_objectInits = [
             [_this] spawn {
                 params ["_fob"];
                 waitUntil {sleep 0.1; time > 0};
-                [_fob] remoteExecCall ["KPLIB_fnc_addActionsFob", 0, _fob];
+                [_fob] remoteExecCall ["KPLIB_fnc_fob_addRepackageAction", 0, _fob];
             };
         }
     ],

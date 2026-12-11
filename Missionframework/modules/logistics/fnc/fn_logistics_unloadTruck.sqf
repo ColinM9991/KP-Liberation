@@ -24,8 +24,8 @@ params [
 
 if ((_truck getVariable ["KPLIB_ammo_truck_load", 0]) <= 0) exitWith {};
 
-private _config = KPLIB_transportConfigs param [KPLIB_transportConfigs findIf {(_x select 0) == typeOf _truck}, []];
-private _offset = _config param [TRUCK_CONFIG_UNLOAD_OFFSET, 0];
+private _config = [KPLIB_transportConfigs, KPLIB_transportConfigs findIf {(_x select 0) == typeOf _truck}, []] call KPLIB_fnc_core_selectOrDefault;
+private _offset = [_config, TRUCK_CONFIG_UNLOAD_OFFSET, 0] call KPLIB_fnc_core_selectOrDefault;
 private _crates = attachedObjects _truck;
 
 _truck setVariable ["KPLIB_ammo_truck_load", 0, true];

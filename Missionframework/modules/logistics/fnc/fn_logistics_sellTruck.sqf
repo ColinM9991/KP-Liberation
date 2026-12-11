@@ -25,7 +25,7 @@ params [
 ];
 
 private _convoys = +PGVAR(convoys, []);
-private _convoy = _convoys param [_index, []];
+private _convoy = [_convoys, _index, []] call KPLIB_fnc_core_selectOrDefault;
 
 if (
     _convoy isEqualTo []

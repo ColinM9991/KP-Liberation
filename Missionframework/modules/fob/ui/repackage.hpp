@@ -65,7 +65,7 @@ class liberation_repackage_fob {
         h = (0.045 * safezoneH);
         sizeEx = 0.023 * safezoneH;
         text = $STR_FOBBOX;
-        action = "dorepackage = 1;";
+        action = "[false] call KPLIB_fnc_fob_requestRepackage";
     };
     class TruckButton: StdButton {
         idc = 120;
@@ -75,7 +75,7 @@ class liberation_repackage_fob {
         h = (0.045 * safezoneH);
         sizeEx = 0.023 * safezoneH;
         text = $STR_FOBTRUCK;
-        action = "dorepackage = 2;";
+        action = "[true] call KPLIB_fnc_fob_requestRepackage";
     };
     class CancelButton: StdButton {
         idc = 121;

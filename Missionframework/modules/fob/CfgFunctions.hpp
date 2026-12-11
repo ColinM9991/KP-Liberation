@@ -32,4 +32,8 @@ class Fob {
     class fob_isUnderAttack {};
     class fob_getName {};
     class fob_initMarkers {};
+    class fob_getNearest {};
+    class fob_addRepackageAction {};
+    class fob_requestRepackage {};
+    class fob_repackage {};
 };

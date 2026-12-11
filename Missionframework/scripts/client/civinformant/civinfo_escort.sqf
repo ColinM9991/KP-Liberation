@@ -21,7 +21,7 @@ sleep 2;
 [_informant, ""] remoteExecCall ["switchMove"];
 
 waitUntil {sleep 5;
-    _nearestfob = [getpos _informant] call KPLIB_fnc_getNearestFob;
+    _nearestfob = [getpos _informant] call KPLIB_fnc_fob_getNearest;
     if (count _nearestfob == 3) then {
         if ((_informant distance _nearestfob) < 30) then {
             _is_near_fob = true;

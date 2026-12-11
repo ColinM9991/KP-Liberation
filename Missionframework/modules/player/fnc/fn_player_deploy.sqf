@@ -20,7 +20,7 @@
 #include "..\defines.hpp"
 
 private _display = findDisplay DEPLOY_IDD;
-private _entry = GVAR(deployPositions) param [lbCurSel (_display displayCtrl DEPLOY_IDC_LIST), []];
+private _entry = [GVAR(deployPositions), lbCurSel (_display displayCtrl DEPLOY_IDC_LIST), []] call KPLIB_fnc_core_selectOrDefault;
 
 if (_entry isEqualTo [] || {!alive player}) exitWith {};
 

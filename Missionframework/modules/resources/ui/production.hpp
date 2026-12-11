@@ -275,7 +275,7 @@ class liberation_production {
         columns = 3;
         strings[] = {$STR_MANPOWER,$STR_AMMO,$STR_FUEL};
         values[] = {0,1,2};
-        onToolBoxSelChanged = "new_production = (_this select 1)";
+        onToolBoxSelChanged = "(ctrlParent (_this select 0)) setVariable ['KPLIB_resources_choice', _this select 1]";
     };
     class ButtonSaveSector: StdButton {
          idc = 758015;
@@ -285,7 +285,7 @@ class liberation_production {
         w = (0.153 * safezoneW) + BORDERSIZE;
         h = (0.045 * safezoneH);
         text = $STR_CONFIRM;
-        action = "saveSectorSetting = 1";
+        action = "[] call KPLIB_fnc_resources_requestProductionChange";
     };
     class SectorMap: kndr_MapControl {
         idc = 758016;

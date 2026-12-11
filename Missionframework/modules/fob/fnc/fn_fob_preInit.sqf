@@ -30,11 +30,12 @@ if (isServer) then {
     ["KPLIB_persistence_event_save", KPLIB_fnc_fob_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_fob_start] call CBA_fnc_addEventHandler;
 
-    ["KPLIB_fob_event_repackageRequested", KPLIB_fnc_fob_remove] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_repackageRequested", KPLIB_fnc_fob_repackage] call CBA_fnc_addEventHandler;
 };
 
 if (hasInterface) then {
     ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_fob_initMarkers;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_repackaged", {hint localize "STR_FOB_REPACKAGE_HINT";}] call CBA_fnc_addEventHandler;
 
     {
         _x params ["_event", "_notification"];

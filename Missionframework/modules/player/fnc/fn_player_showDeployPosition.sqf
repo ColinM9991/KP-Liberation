@@ -19,7 +19,7 @@
 
 private _display = findDisplay DEPLOY_IDD;
 private _index = lbCurSel (_display displayCtrl DEPLOY_IDC_LIST);
-private _entry = GVAR(deployPositions) param [_index, []];
+private _entry = [GVAR(deployPositions), _index, []] call KPLIB_fnc_core_selectOrDefault;
 
 if (_entry isEqualTo []) exitWith {};
 

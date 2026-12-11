@@ -24,7 +24,7 @@ params [
 ];
 
 private _entry = (_display getVariable "KPLIB_command_permissions") getOrDefault [_uid, []];
-private _flags = _entry param [PERMISSION_FLAGS, PERMISSION_NONE];
+private _flags = [_entry, PERMISSION_FLAGS, PERMISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
 
 {
     private _color = [PERMISSIONS_COLOR_DENIED, PERMISSIONS_COLOR_GRANTED] select (_flags select _forEachIndex);

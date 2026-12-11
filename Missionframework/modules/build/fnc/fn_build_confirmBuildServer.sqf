@@ -49,7 +49,7 @@ if (_singleBuildEvent isNotEqualTo []) exitWith {
     [_eventName, [_vehicle, _eventArgs, _player]] call CBA_fnc_localEvent;
 };
 
-private _fob = [getPosATL _player] call KPLIB_fnc_getNearestFob;
+private _fob = [getPosATL _player] call KPLIB_fnc_fob_getNearest;
 if (_fob isEqualTo [] || {(_player distance2D _fob) > KPLIB_range_fob}) exitWith {};
 
 if (isNil "BUILD_cache_prices") then {

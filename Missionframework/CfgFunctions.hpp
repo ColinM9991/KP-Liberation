@@ -13,7 +13,6 @@ class KPLIB {
     class functions {
         file = "functions";
 
-        class addActionsFob             {};
         class applySaveData             {};
         class allowCrewInImmobile       {};
         class checkCrateValue           {};
@@ -39,7 +38,6 @@ class KPLIB {
         class getMilitaryId             {};
         class getMobileRespawns         {};
         class getNearestBluforObjective {};
-        class getNearestFob             {};
         class getNearestSector          {};
         class getNearestTower           {};
         class getOpforCap               {};

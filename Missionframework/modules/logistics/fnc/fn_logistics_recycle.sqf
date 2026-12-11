@@ -26,7 +26,7 @@ params [
 
 if (!alive _object || {isNull _player}) exitWith {};
 
-private _fob = [getPosATL _player] call KPLIB_fnc_getNearestFob;
+private _fob = [getPosATL _player] call KPLIB_fnc_fob_getNearest;
 
 if (_fob isEqualTo []) exitWith {};
 

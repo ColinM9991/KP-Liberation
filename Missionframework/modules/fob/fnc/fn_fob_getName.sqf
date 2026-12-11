@@ -21,4 +21,4 @@ params [
     ["_position", [0, 0, 0], [[]], [2, 3]]
 ];
 
-KPLIB_militaryAlphabet param [PGVAR(fobs, []) findIf {(_x distance2D _position) < NAME_RADIUS}, ""]
+[KPLIB_militaryAlphabet, PGVAR(fobs, []) findIf {(_x distance2D _position) < NAME_RADIUS}, ""] call KPLIB_fnc_core_selectOrDefault

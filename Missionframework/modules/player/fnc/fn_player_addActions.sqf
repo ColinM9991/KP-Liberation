@@ -264,7 +264,7 @@ _player addAction [
 // Production
 _player addAction [
     ["<t color='#FF8000'>", localize "STR_PRODUCTION_ACTION", "</t>"] joinString "",
-    "scripts\client\commander\open_production.sqf",
+    {[] call KPLIB_fnc_resources_openProduction;},
     nil,
     -820,
     false,

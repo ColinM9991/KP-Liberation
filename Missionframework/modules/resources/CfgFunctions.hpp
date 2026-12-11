@@ -46,4 +46,8 @@ class Resources {
     class resources_takeResources {};
     class resources_getFobStorages {};
     class resources_isProducing {};
+    class resources_openProduction {};
+    class resources_updateProductionDialog {};
+    class resources_showProductionSite {};
+    class resources_requestProductionChange {};
 };

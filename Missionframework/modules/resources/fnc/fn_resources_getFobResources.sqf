@@ -23,4 +23,4 @@ params [
 
 private _fobResources = PGVAR(fobResources, []);
 
-_fobResources param [_fobResources findIf {(_x select 0) isEqualTo _fob}, [[0, 0, 0], 0, 0, 0, false, false]]
+[_fobResources, _fobResources findIf {(_x select 0) isEqualTo _fob}, [[0, 0, 0], 0, 0, 0, false, false]] call KPLIB_fnc_core_selectOrDefault

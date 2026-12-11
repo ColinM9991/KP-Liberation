@@ -21,4 +21,4 @@ params [
     ["_range", KPLIB_range_fob, [0]]
 ];
 
-[[_position] call KPLIB_fnc_getNearestFob, _range] call KPLIB_fnc_resources_getFobStorages
+[[_position] call KPLIB_fnc_fob_getNearest, _range] call KPLIB_fnc_resources_getFobStorages

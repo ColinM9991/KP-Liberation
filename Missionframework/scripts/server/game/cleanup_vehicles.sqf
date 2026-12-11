@@ -14,7 +14,7 @@ while { KPLIB_param_vehicleCleanup > 0 } do {
     {
         _reset_ticker = true;
         _nextvehicle = _x;
-        _nearestfob = [ getpos _nextvehicle ] call KPLIB_fnc_getNearestFob;
+        _nearestfob = [ getpos _nextvehicle ] call KPLIB_fnc_fob_getNearest;
         if ( count _nearestfob == 3 ) then {
             if ( ( _nextvehicle distance _nearestfob > ( 1.2 * KPLIB_range_fob ) ) && ( _nextvehicle distance startbase > ( 1.2 * KPLIB_range_fob ) ) ) then {
                 if ((toLower (typeof _nextvehicle)) in _cleanup_classnames) then {

@@ -23,7 +23,7 @@ if ( typeof _unit == KPLIB_b_heliPilotUnit ) exitWith {};
 
 waitUntil { sleep 5;
 
-    _nearestfob = [ getpos _unit ] call KPLIB_fnc_getNearestFob;
+    _nearestfob = [ getpos _unit ] call KPLIB_fnc_fob_getNearest;
     if ( count _nearestfob == 3) then {
         if ( ( _unit distance _nearestfob ) < 30 ) then {
             _is_near_fob = true;

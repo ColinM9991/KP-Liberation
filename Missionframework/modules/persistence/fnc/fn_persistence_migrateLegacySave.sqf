@@ -39,7 +39,7 @@ if (((_saveData select 0) param [0, ""]) isEqualType 0) exitWith {
     [format ["Migrating save data from version %1", (_saveData select 0) joinString "."], "SAVE"] call KPLIB_fnc_core_log;
 
     {
-        _data set [_x, _saveData param [_forEachIndex + 1, []]];
+        _data set [_x, [_saveData, _forEachIndex + 1, []] call KPLIB_fnc_core_selectOrDefault];
     } forEach [
         "dateTime", "objects", "storages", "stats", "weights", "aiGroups", "sectorsPlayer", "enemyReadiness", "fobs", "permissions",
         "vehicleUnlocks", "civRep", "clearances", "guerillaStrength", "logistics", "production", "productionMarkers", "intel", "mines",
@@ -47,7 +47,7 @@ if (((_saveData select 0) param [0, ""]) isEqualType 0) exitWith {
     ];
 
     private _stats = _data get "stats";
-    _data set ["stats", _statNames apply {[_x, _stats param [_statNames find _x, 0]]}];
+    _data set ["stats", _statNames apply {[_x, [_stats, _statNames find _x, 0] call KPLIB_fnc_core_selectOrDefault]}];
 
     _data
 };
@@ -74,7 +74,7 @@ _data set ["stats", [
     ["stats_hostile_battlegroups", 15], ["stats_ieds_detonated", 16], ["stats_reinforcements_called", 19], ["stats_prisoners_captured", 20],
     ["stats_blufor_teamkills", 21], ["stats_vehicles_recycled", 22], ["stats_ammo_spent", 23], ["stats_sectors_lost", 24], ["stats_fobs_built", 25],
     ["stats_fobs_lost", 26], ["stats_readiness_earned", 27]
-] apply {[_x select 0, _stats param [_x select 1, 0]]}];
+] apply {[_x select 0, [_stats, _x select 1, 0] call KPLIB_fnc_core_selectOrDefault]}];
 
 private _renamedClasses = createHashMapFromArray [
     ["Land_CarService_F", KPLIB_b_logiStation],

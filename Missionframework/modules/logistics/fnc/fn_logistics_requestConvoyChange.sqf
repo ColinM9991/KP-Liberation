@@ -46,8 +46,8 @@ switch (_change) do {
     };
     case "save": {
         private _destinations = GVAR(convoyDestinations);
-        private _destinationA = _destinations param [lbCurSel (_display displayCtrl CONVOYS_IDC_COMBO_A), []];
-        private _destinationB = _destinations param [lbCurSel (_display displayCtrl CONVOYS_IDC_COMBO_B), []];
+        private _destinationA = [_destinations, lbCurSel (_display displayCtrl CONVOYS_IDC_COMBO_A), []] call KPLIB_fnc_core_selectOrDefault;
+        private _destinationB = [_destinations, lbCurSel (_display displayCtrl CONVOYS_IDC_COMBO_B), []] call KPLIB_fnc_core_selectOrDefault;
 
         if (_destinationA isEqualTo [] || {_destinationB isEqualTo []}) exitWith {
             hint localize "STR_LOGISTIC_SAVE_ERROR";

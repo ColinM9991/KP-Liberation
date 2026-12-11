@@ -69,6 +69,7 @@ Every `.sqf` and `.hpp` file starts with a filled-in header. No placeholder text
 - Check error values returned by functions you call before using the result.
 - Code used more than once goes in its own function. The exception is a snippet under 5 lines inside a per-frame handler.
 - `params` always gives a default and the accepted types: `["_pos", [], [[]]]`, `["_radius", -1, [0]]`, `["_player", objNull, [objNull]]`.
+- An index that can be -1, such as the result of `find`, `findIf` or `lbCurSel`, never goes into `param` or `select`. Use `[_array, _index, _default] call KPLIB_fnc_core_selectOrDefault`: `param` has been reported to return the first element for index -1.
 - Destructure returned arrays with `params`: `([_fob] call KPLIB_fnc_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];`.
 - Compare with `isEqualTo` and `isNotEqualTo`, not `==` and `!=`.
 - Lazy evaluation for every condition after the first: `_a && {_b} && {_c}`, `_a || {_b}`.

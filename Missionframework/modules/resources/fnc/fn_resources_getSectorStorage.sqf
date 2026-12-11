@@ -23,4 +23,4 @@ params [
 
 private _storages = nearestObjects [markerPos _sector, [KPLIB_b_smallStorage], PRODUCTION_STORAGE_SEARCH_RADIUS];
 
-_storages param [_storages findIf {(_x getVariable ["KPLIB_storage_type", -1]) == STORAGE_TYPE_SECTOR}, objNull]
+[_storages, _storages findIf {(_x getVariable ["KPLIB_storage_type", -1]) == STORAGE_TYPE_SECTOR}, objNull] call KPLIB_fnc_core_selectOrDefault

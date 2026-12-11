@@ -24,7 +24,7 @@ private _fobDistance = STATE_NO_FOB_DISTANCE;
 private _fobName = "";
 
 if (([] call KPLIB_fnc_fob_getFobs) isNotEqualTo []) then {
-    _fobPosition = [] call KPLIB_fnc_getNearestFob;
+    _fobPosition = [] call KPLIB_fnc_fob_getNearest;
     _fobDistance = player distance2D _fobPosition;
 
     if (_fobDistance < KPLIB_range_fob) then {
@@ -59,7 +59,7 @@ if (KPLIB_param_mobileRespawn) then {
     ];
 };
 
-player setVariable ["KPLIB_nearProd", _production param [_production findIf {(_x select 1) isEqualTo _productionSector}, []]];
+player setVariable ["KPLIB_nearProd", [_production, _production findIf {(_x select 1) isEqualTo _productionSector}, []] call KPLIB_fnc_core_selectOrDefault];
 player setVariable ["KPLIB_nearSector", [KPLIB_range_sectorActivation] call KPLIB_fnc_getNearestSector];
 player setVariable ["KPLIB_ownedZeusModule", getAssignedCuratorLogic player];
 

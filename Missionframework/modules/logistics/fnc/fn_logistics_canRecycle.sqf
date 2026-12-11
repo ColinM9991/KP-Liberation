@@ -53,5 +53,5 @@ alive _object
     || {(typeOf _object) == RECYCLE_ATTACHMENT_EXEMPT_CLASS}
 }
 && {(_object distance2D startbase) > STARTBASE_SAFE_RADIUS}
-&& {(_object distance2D ([] call KPLIB_fnc_getNearestFob)) < KPLIB_range_fob}
+&& {(_object distance2D ([] call KPLIB_fnc_fob_getNearest)) < KPLIB_range_fob}
 && {(getObjectType _object) >= 8}
