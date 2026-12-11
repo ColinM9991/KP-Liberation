@@ -16,7 +16,7 @@ if ( _create_fob_building ) then {
     sleep 1;
 };
 
-[] spawn KPLIB_fnc_doSave;
+[] call KPLIB_fnc_persistence_save;
 
 sleep 3;
 [_new_fob, 0] remoteExec ["remote_call_fob"];

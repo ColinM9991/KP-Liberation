@@ -1,19 +1,24 @@
 /*
-    File: fn_getSaveData.sqf
-    Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
-    Date: 2020-03-29
-    Last Update: 2020-08-25
+    File: fn_collectSaveData.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Gather current session data for saving.
+        KPLIB_persistence_event_save handler for the game state that is not owned by a module yet.
+        Gathers the objects, storages, AI groups and mines around each FOB, the crates at crate spawning sectors and the campaign globals.
 
     Parameter(s):
-        NONE
+        _data - Save data to fill [HASHMAP, defaults to empty hashmap]
 
     Returns:
-        Save data [ARRAY]
+        Nothing
 */
+
+params [
+    ["_data", createHashMap, [createHashMap]]
+];
 
 private _objectsToSave = [];
 private _resourceStorages = [];
@@ -131,78 +136,28 @@ private ["_supplyValue", "_ammoValue", "_fuelValue"];
     );
 } forEach (KPLIB_sectors_player select {_x in KPLIB_sectors_factory || _x in KPLIB_sectors_city});
 
-// Pack all stats in one array
-private _stats = [
-    stats_ammo_produced,
-    stats_ammo_spent,
-    stats_blufor_soldiers_killed,
-    stats_blufor_soldiers_recruited,
-    stats_blufor_teamkills,
-    stats_blufor_vehicles_built,
-    stats_blufor_vehicles_killed,
-    stats_civilian_buildings_destroyed,
-    stats_civilian_vehicles_killed,
-    stats_civilian_vehicles_killed_by_players,
-    stats_civilian_vehicles_seized,
-    stats_civilians_healed,
-    stats_civilians_killed,
-    stats_civilians_killed_by_players,
-    stats_fobs_built,
-    stats_fobs_lost,
-    stats_fuel_produced,
-    stats_fuel_spent,
-    stats_hostile_battlegroups,
-    stats_ieds_detonated,
-    stats_opfor_killed_by_players,
-    stats_opfor_soldiers_killed,
-    stats_opfor_vehicles_killed,
-    stats_opfor_vehicles_killed_by_players,
-    stats_player_deaths,
-    stats_playtime,
-    stats_prisoners_captured,
-    stats_readiness_earned,
-    stats_reinforcements_called,
-    stats_resistance_killed,
-    stats_resistance_teamkills,
-    stats_resistance_teamkills_by_players,
-    stats_secondary_objectives,
-    stats_sectors_liberated,
-    stats_sectors_lost,
-    stats_potato_respawns,
-    stats_supplies_produced,
-    stats_supplies_spent,
-    stats_vehicles_recycled
+{
+    _data set _x;
+} forEach [
+    ["dateTime", date],
+    ["objects", _objectsToSave],
+    ["storages", _resourceStorages],
+    ["stats", KPLIB_statNames apply {[_x, missionNamespace getVariable [_x, 0]]}],
+    ["weights", [infantry_weight, armor_weight, air_weight]],
+    ["aiGroups", _aiGroups],
+    ["sectorsPlayer", KPLIB_sectors_player],
+    ["enemyReadiness", KPLIB_enemyReadiness],
+    ["fobs", KPLIB_sectors_fob],
+    ["permissions", KPLIB_permissions],
+    ["vehicleUnlocks", KPLIB_vehicle_to_military_base_links],
+    ["civRep", KPLIB_civ_rep],
+    ["clearances", KPLIB_clearances],
+    ["guerillaStrength", KPLIB_guerilla_strength],
+    ["logistics", KPLIB_logistics],
+    ["production", KPLIB_production],
+    ["productionMarkers", KPLIB_production_markers],
+    ["intel", resources_intel],
+    ["mines", _allMines],
+    ["crates", _allCrates],
+    ["sectorTowers", KPLIB_sectorTowers]
 ];
-
-// Pack the weights in one array
-private _weights = [
-    infantry_weight,
-    armor_weight,
-    air_weight
-];
-
-// Pack the save data in the save array
-[
-    KPLIB_version,
-    date,
-    _objectsToSave,
-    _resourceStorages,
-    _stats,
-    _weights,
-    _aiGroups,
-    KPLIB_sectors_player,
-    KPLIB_enemyReadiness,
-    KPLIB_sectors_fob,
-    KPLIB_permissions,
-    KPLIB_vehicle_to_military_base_links,
-    KPLIB_civ_rep,
-    KPLIB_clearances,
-    KPLIB_guerilla_strength,
-    KPLIB_logistics,
-    KPLIB_production,
-    KPLIB_production_markers,
-    resources_intel,
-    _allMines,
-    _allCrates,
-    KPLIB_sectorTowers
-] // return

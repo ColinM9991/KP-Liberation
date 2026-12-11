@@ -111,4 +111,4 @@ stats_secondary_objectives = stats_secondary_objectives + 1;
 
 KPLIB_secondary_in_progress = -1; publicVariable "KPLIB_secondary_in_progress";
 sleep 1;
-doSaveTrigger = true;
+[] call KPLIB_fnc_persistence_save;

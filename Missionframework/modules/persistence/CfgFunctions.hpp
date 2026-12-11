@@ -15,4 +15,9 @@ class Persistence {
     class persistence_preInit {
         preInit = 1;
     };
+    class persistence_init {};
+    class persistence_load {};
+    class persistence_save {};
+    class persistence_wipe {};
+    class persistence_migrateLegacySave {};
 };

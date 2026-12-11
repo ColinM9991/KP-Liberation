@@ -8,6 +8,7 @@ class KPLIB {
         class addActionsFob             {};
         class addActionsPlayer          {};
         class addRopeAttachEh           {};
+        class applySaveData             {};
         class allowCrewInImmobile       {};
         class checkCrateValue           {};
         class checkGear                 {};
@@ -17,13 +18,13 @@ class KPLIB {
         class crAddAceAction            {};
         class crateFromStorage          {};
         class crateToStorage            {};
+        class collectSaveData           {};
         class crawlAllItems             {};
         class createClearance           {};
         class createClearanceConfirm    {};
         class createCrate               {};
         class crGetMulti                {};
         class crGlobalMsg               {};
-        class doSave                    {};
         class fillStorage               {};
         class forceBluforCrew           {};
         class getAdaptiveVehicle        {};
@@ -47,7 +48,6 @@ class KPLIB {
         class getOpforFactor            {};
         class getOpforSpawnPoint        {};
         class getResistanceTier         {};
-        class getSaveData               {};
         class getSectorOwnership        {};
         class getSectorRange            {};
         class getSquadComp              {};
@@ -72,6 +72,7 @@ class KPLIB {
         class spawnMilitaryPostSquad    {};
         class spawnMilitiaCrew          {};
         class spawnRegularSquad         {};
+        class spawnSavedObjects         {};
         class spawnVehicle              {};
         class swapInventory             {};
     };

@@ -11,3 +11,5 @@
 
 #define SVAR(var, val) (KPLIB_persistenceLogic set [#var, val])
 #define GVAR(var) (KPLIB_persistenceLogic get #var)
+
+#define SAVE_FORMAT_VERSION 2

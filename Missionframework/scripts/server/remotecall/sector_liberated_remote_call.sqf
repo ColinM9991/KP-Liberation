@@ -54,7 +54,7 @@ publicVariable "asymm_blocked_sectors";
 
 sleep 1;
 
-[] spawn KPLIB_fnc_doSave;
+[] call KPLIB_fnc_persistence_save;
 
 sleep 45;
 
