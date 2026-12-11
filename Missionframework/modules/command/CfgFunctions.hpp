@@ -40,4 +40,5 @@ class Command {
     class command_syncZeusObjects {};
     class command_startHighCommand {};
     class command_updateHighCommand {};
+    class command_linkSupportModule {};
 };

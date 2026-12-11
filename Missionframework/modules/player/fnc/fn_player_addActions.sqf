@@ -1,5 +1,5 @@
 /*
-    File: fn_addActionsPlayer.sqf
+    File: fn_player_addActions.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2020-04-13
     Last Update: 2026-01-26
@@ -26,7 +26,7 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
 // Tutorial
 _player addAction [
     ["<t color='#80FF80'>", localize "STR_TUTO_ACTION", "</t>"] joinString "",
-    {howtoplay = 1;},
+    {[] call KPLIB_fnc_player_openHowToPlay;},
     nil,
     -700,
     false,
@@ -41,7 +41,7 @@ _player addAction [
 // HALO
 _player addAction [
     ["<t color='#80FF80'>", localize "STR_HALO_ACTION", "</t><img size='2' image='res\ui_redeploy.paa'/>"] joinString "",
-    "scripts\client\spawn\do_halo.sqf",
+    {[] call KPLIB_fnc_player_openHalo;},
     nil,
     -710,
     false,
@@ -61,7 +61,7 @@ _player addAction [
 // Redeploy
 _player addAction [
     ["<t color='#80FF80'>", localize "STR_DEPLOY_ACTION", "</t><img size='2' image='res\ui_redeploy.paa'/>"] joinString "",
-    {KPLIB_force_redeploy = true;},
+    {[] call KPLIB_fnc_player_requestRedeploy;},
     nil,
     -720,
     false,

@@ -29,7 +29,7 @@ class liberation_menu {
         sizeEx = 0.025 * safezoneH;
         size = 0.025 * safezoneH;
         text = "";
-        action = "dostartgame=1;";
+        action = "[false] call KPLIB_fnc_player_closeMenu";
         textureNoShortcut = "res\btn_join_spl_idl3.paa";
         animTextureNormal = "res\btn_join_spl_idl3.paa";
         animTextureDisabled = "res\btn_join_spl_idl3.paa";
@@ -81,6 +81,6 @@ class liberation_menu {
         tooltipColorShade[] = COLOR_BROWN;
         tooltipColorText[] = COLOR_WHITE;
         tooltipColorBox[] = COLOR_GREEN;
-        action = "howtoplay=1;";
+        action = "[true] call KPLIB_fnc_player_closeMenu";
     };
 };

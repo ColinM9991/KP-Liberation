@@ -78,7 +78,7 @@ class liberation_tutorial {
         h = (0.05 * safezoneH);
         sizeEx = 0.05 * safezoneH;
         text = $STR_TUTO_GOTIT;
-        action = "howtoplay = 0";
+        action = "closeDialog 0";
     };
     class TutoControlGroup {
         type = 15;

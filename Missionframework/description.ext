@@ -245,6 +245,10 @@ class CfgTaskDescriptions {
 #include "modules\command\ui\permissions.hpp"
 #include "modules\logistics\ui\recycle.hpp"
 #include "modules\logistics\ui\convoys.hpp"
+#include "modules\player\ui\menu.hpp"
+#include "modules\player\ui\howToPlay.hpp"
+#include "modules\player\ui\deploy.hpp"
+#include "modules\player\ui\halo.hpp"
 #include "ui\mission_params.hpp"
 
 #include "GREUH\UI\GREUH_interface.hpp"

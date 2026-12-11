@@ -7,13 +7,13 @@ class KPLIB {
     #include "modules\command\CfgFunctions.hpp"
     #include "modules\build\CfgFunctions.hpp"
     #include "modules\logistics\CfgFunctions.hpp"
+    #include "modules\player\CfgFunctions.hpp"
     #include "modules\enemy\CfgFunctions.hpp"
 
     class functions {
         file = "functions";
 
         class addActionsFob             {};
-        class addActionsPlayer          {};
         class applySaveData             {};
         class allowCrewInImmobile       {};
         class checkCrateValue           {};

@@ -44,7 +44,6 @@ params [
 ];
 
 // Some preparations
-if (isNil "cinematic_camera_started") then {cinematic_camera_started = false};
 private _line_delay = 0.75;
 private _page_delay = 5;
 private _addReportLine = {
@@ -77,7 +76,7 @@ private _playtime_hours = floor ((_stats_playtime % 86400) / 3600);
 private _playtime_minutes = floor ((_stats_playtime % 3600) / 60);
 private _playtime_seconds = _stats_playtime % 60;
 
-[] spawn cinematic_camera;
+[] call KPLIB_fnc_player_startCinematic;
 
 private _dialog = createDialog "liberation_endscreen";
 waitUntil {dialog};
@@ -153,4 +152,4 @@ if (dialog) then {sleep 3};
 [696, localize "STR_STATS_END3"] call _addReportLine;
 
 waitUntil {!dialog};
-cinematic_camera_started = false;
+[] call KPLIB_fnc_player_stopCinematic;

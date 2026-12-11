@@ -41,6 +41,7 @@ if (isServer) then {
 
 if (hasInterface) then {
     ["KPLIB_core_event_playerReady", KPLIB_fnc_command_initPlayer] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerSpawned", KPLIB_fnc_command_linkSupportModule] call CBA_fnc_addEventHandler;
     ["KPLIB_command_event_permissionsChanged", KPLIB_fnc_command_updateOwnPermissions] call CBA_fnc_addEventHandler;
     ["KPLIB_command_event_zeusAssigned", KPLIB_fnc_command_initAssignedZeus] call CBA_fnc_addEventHandler;
 };

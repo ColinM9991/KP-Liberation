@@ -90,7 +90,7 @@ class liberation_deploy {
         h = (0.05 * safezoneH);
         sizeEx = 0.05 * safezoneH;
         text = $STR_DEPLOY_BUTTON;
-        action = "deploy = 1";
+        action = "[] call KPLIB_fnc_player_deploy";
     };
     class MapButton: StdButton {
         idc = 202;
@@ -100,6 +100,6 @@ class liberation_deploy {
         h = (0.025 * safezoneH);
         sizeEx = 0.018 * safezoneH;
         text = "<>";
-        action = "fullmap = fullmap + 1;";
+        action = "[] call KPLIB_fnc_player_toggleDeployMap";
     };
 };

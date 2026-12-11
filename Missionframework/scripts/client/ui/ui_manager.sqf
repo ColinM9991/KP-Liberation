@@ -18,8 +18,6 @@ KPLIB_b_airControl_near = false;
 KPLIB_b_logiStation_near = false;
 
 
-if (isNil "cinematic_camera_started") then {cinematic_camera_started = false;};
-if (isNil "halojumping") then {halojumping = false;};
 
 private _uiticks = 0;
 private _KPLIB_sectors_active_hint = false;
@@ -38,7 +36,7 @@ private _currentFob = "";
 
 while {true} do {
     _currentFob = player getVariable ["KPLIB_fobName", ""];
-    _showHud = alive player && {!dialog && {isNull curatorCamera && {!cinematic_camera_started && !halojumping && !KPLIB_isBuilding}}};
+    _showHud = alive player && {!dialog && {isNull curatorCamera && {!([] call KPLIB_fnc_player_isCinematicActive) && !([] call KPLIB_fnc_player_isHaloJumping) && !KPLIB_isBuilding}}};
     _visibleMap = visibleMap;
 
     if (_showHud && {!_overlayVisible}) then {

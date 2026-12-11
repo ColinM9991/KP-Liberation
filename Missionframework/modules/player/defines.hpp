@@ -1,0 +1,89 @@
+/*
+    File: defines.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        State accessors and constants for the player module.
+*/
+
+#define SVAR(var, val) (KPLIB_playerLogic set [#var, val])
+#define GVAR(var) (KPLIB_playerLogic get #var)
+
+#define STATE_INTERVAL 1
+#define STATE_NO_FOB_DISTANCE 99999
+#define STATE_STARTBASE_SAFE_RADIUS 1000
+#define STATE_STARTBASE_NEAR_RADIUS 200
+#define STATE_ARSENAL_RADIUS 5
+#define STATE_MOBILE_RESPAWN_RADIUS 10
+#define STATE_PRODUCTION_RADIUS 100
+
+#define RESPAWN_LOADOUT_DELAY 4
+#define RESPAWN_BASIC_ITEMS ["ItemMap", "ItemCompass", "ItemWatch", "ItemRadio"]
+#define AIM_COEF_WITHOUT_SWAY 0.1
+
+#define DEPLOY_IDD 5201
+#define DEPLOY_IDC_FRAME 198
+#define DEPLOY_IDC_LIST 201
+#define DEPLOY_IDC_BUTTON 202
+#define DEPLOY_IDC_LOADOUTS 203
+#define DEPLOY_IDC_MAP 251
+#define DEPLOY_TRIGGER_RADIUS 50
+#define DEPLOY_REFRESH_INTERVAL 1
+#define DEPLOY_ENTRY_NAME 0
+#define DEPLOY_ENTRY_POSITION 1
+#define DEPLOY_ENTRY_VEHICLE 2
+#define DEPLOY_SCATTER 5
+#define DEPLOY_VEHICLE_DISTANCE 5
+#define DEPLOY_VEHICLE_SCATTER 3
+#define DEPLOY_MAP_ZOOM 0.3
+#define DEPLOY_MAP_FULL_WIDTH (0.6 * safeZoneW)
+#define DEPLOY_MAP_FULL_OFFSET [-4000, 3000, 0]
+#define DEPLOY_MAP_RESIZE_TIME 0.2
+#define DEPLOY_PREVIEW_OFFSET_X -70
+#define DEPLOY_PREVIEW_FOB [120, 120, 35]
+#define DEPLOY_PREVIEW_BASE [200, 300, 30]
+#define DEPLOY_PREVIEW_TIME 90
+#define DEPLOY_COOLDOWN_HINT_DURATION 12
+
+#define DEPLOY_CAMERA_START [0, 500, 3000]
+#define DEPLOY_CAMERA_PATH [[[0, 500, 250], 0.5], [[0, 450, 225], 1.75], [[0, 100, 40], 0.25], [[0, 80, 30], 1.75], [[0, 8, 2.8], 0.25], [[0, 6, 2.25], 1.75], [[0, 0.4, 1.75], 1]]
+#define DEPLOY_INFO_DELAY 0.5
+#define DEPLOY_INFO_SECTOR_RADIUS 2000
+
+#define HALO_IDD 5203
+#define HALO_SCATTER 250
+#define HALO_HEIGHT_SCATTER 200
+#define HALO_JUMP_DELAY 2
+#define HALO_HUD_DELAY 4
+#define HALO_BACKPACK_DELAY 2
+#define HALO_PARACHUTE "B_Parachute"
+
+#define MENU_IDD 5651
+#define INTRO_FIRST_TITLE_DELAY 1
+#define INTRO_SECOND_TITLE_DELAY 6.5
+#define INTRO_MENU_DELAY 16.5
+
+#define HOWTO_IDD 5353
+#define HOWTO_IDC_LIST 513
+#define HOWTO_IDC_TITLE 514
+#define HOWTO_IDC_TEXT 515
+#define HOWTO_PAGES 10
+
+#define CINEMATIC_FIRST_SHOT [[-60, 350, 5], [-60, -230, 5], 0.5, 0.5]
+#define CINEMATIC_FIRST_SHOT_TIME 18
+#define CINEMATIC_SHOT_TIME 10
+#define CINEMATIC_SHOT_TIME_HOWTO 20
+#define CINEMATIC_POINTER_HEIGHT 7
+#define CINEMATIC_TARGET_RADIUS 100
+#define CINEMATIC_WATER_LIFT 25
+#define CINEMATIC_TERRAIN_LIFT 30
+#define CINEMATIC_FOB_SHOTS 2
+#define CINEMATIC_SECTOR_SHOTS 5
+#define CINEMATIC_PLAYER_SHOTS 3
+#define CINEMATIC_RESPAWN_RADIUS 100
+#define CINEMATIC_PLACE_RADIUS 300
+#define CINEMATIC_INFO_DURATION 6
+#define DEPLOY_BASE_NAME "Operation Base"

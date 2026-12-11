@@ -1,0 +1,36 @@
+/*
+    File: fn_player_init.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Sets up the local player once the server is ready: state tracking, rating protection, an own
+        group, and the intro. The commander also gets the tutorial if it is enabled.
+
+    Parameter(s):
+        None
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+[] call KPLIB_fnc_player_updateState;
+[KPLIB_fnc_player_updateState, STATE_INTERVAL] call CBA_fnc_addPerFrameHandler;
+
+player addEventHandler ["HandleRating", {
+    params ["", "_rating"];
+
+    if (_rating < 0) then {0};
+}];
+
+[player] joinSilent (createGroup [KPLIB_side_player, true]);
+
+[{time > 0}, {[] call KPLIB_fnc_player_startIntro;}] call CBA_fnc_waitUntilAndExecute;
+
+if (KPLIB_param_tutorial && {player isEqualTo ([] call KPLIB_fnc_command_getCommander)}) then {
+    [] call KPLIB_fnc_tutorial;
+};

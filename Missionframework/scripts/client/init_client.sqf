@@ -1,8 +1,6 @@
 [] call compile preprocessFileLineNumbers "scripts\client\misc\init_markers.sqf";
 [] call KPLIB_fnc_initArsenal;
 
-spawn_camera = compile preprocessFileLineNumbers "scripts\client\spawn\spawn_camera.sqf";
-cinematic_camera = compile preprocessFileLineNumbers "scripts\client\ui\cinematic_camera.sqf";
 write_credit_line = compile preprocessFileLineNumbers "scripts\client\ui\write_credit_line.sqf";
 
 execVM "scripts\client\actions\intel_manager.sqf";
@@ -13,39 +11,15 @@ execVM "scripts\client\markers\hostile_groups.sqf";
 if (KPLIB_param_mapMarkers) then {execVM "scripts\client\markers\huron_marker.sqf";} else {deleteMarkerLocal "huronmarker"};
 execVM "scripts\client\misc\broadcast_squad_colors.sqf";
 execVM "scripts\client\misc\secondary_jip.sqf";
-execVM "scripts\client\misc\playerNamespace.sqf";
-execVM "scripts\client\spawn\redeploy_manager.sqf";
 execVM "scripts\client\ui\ui_manager.sqf";
-execVM "scripts\client\ui\tutorial_manager.sqf";
 ["KPLIB_core_event_playerReady", [player]] call CBA_fnc_localEvent;
+["KPLIB_core_event_playerSpawned", [player, objNull]] call CBA_fnc_localEvent;
+player addEventHandler ["Respawn", {
+    ["KPLIB_core_event_playerSpawned", _this] call CBA_fnc_localEvent;
+}];
 ["KPLIB_campaign_event_ended", {
     params ["_stats"];
 
     _stats spawn remote_call_endgame;
 }] call CBA_fnc_addEventHandler;
 
-player addEventHandler ["HandleRating", {if ((_this select 1) < 0) then {0};}];
-
-// Disable stamina, if selected in parameter
-if (!KPLIB_param_fatigue) then {
-    player enableStamina false;
-    player addEventHandler ["Respawn", {player enableStamina false;}];
-};
-
-// Reduce aim precision coefficient, if selected in parameter
-if (!KPLIB_param_weaponSway) then {
-    player setCustomAimCoef 0.1;
-    player addEventHandler ["Respawn", {player setCustomAimCoef 0.1;}];
-};
-
-execVM "scripts\client\ui\intro.sqf";
-
-[player] joinSilent (createGroup [KPLIB_side_player, true]);
-
-// Commander init
-if (player isEqualTo ([] call KPLIB_fnc_command_getCommander)) then {
-    // Start tutorial
-    if (KPLIB_param_tutorial) then {
-        [] call KPLIB_fnc_tutorial;
-    };
-};

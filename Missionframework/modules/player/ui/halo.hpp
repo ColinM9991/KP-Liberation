@@ -55,7 +55,7 @@ class liberation_halo {
         h = (0.05 * safezoneH);
         sizeEx = 0.025 * safezoneH;
         text = $STR_HALO_PARAM;
-        action = "dojump = 1;";
+        action = "[] call KPLIB_fnc_player_haloJump";
     };
     class CancelButton: StdButton {
         idc = 202;

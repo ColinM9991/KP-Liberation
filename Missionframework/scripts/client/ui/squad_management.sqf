@@ -234,7 +234,7 @@ while { dialog && alive player } do {
 
             sleep 0.01;
 
-            [ localize 'STR_SQUAD_DEPLOY' ] spawn spawn_camera;
+            [localize 'STR_SQUAD_DEPLOY'] call KPLIB_fnc_player_playDeployCamera;
 
         };
 
