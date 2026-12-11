@@ -2,7 +2,7 @@
     File: fn_consumeFobResources.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-27
-    Last Update: 2026-02-02
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -42,7 +42,7 @@ private _costsAndCrates = [[_supplyCost, _supplyCrates], [_ammoCost, _ammoCrates
 {
 	_x params ["_cost", "_crates"];
 	
-	while {_cost > 0} do {
+	while {_cost > 0 && {_crates isNotEqualTo []}} do {
 		private _crate = _crates deleteAt 0;
 		private _crateValue = _crate getVariable ["KPLIB_crate_value", 0];
 		if (_crateValue > _cost) then {

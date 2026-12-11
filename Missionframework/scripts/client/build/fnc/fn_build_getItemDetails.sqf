@@ -2,7 +2,7 @@
     File: fn_build_getItemDetails.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-01-20
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -23,8 +23,8 @@ params[
 private _getItemDisplayName = {
     switch (_className) do {
         case KPLIB_b_fobBox: {localize "STR_FOBBOX";};
-        case KPLIB_b_arsenal: {if (KPLIB_param_mobileArsenal) then {localize "STR_ARSENAL_BOX";};};
-        case KPLIB_b_mobileRespawn: {if (KPLIB_param_mobileRespawn) then {localize "STR_RESPAWN_TRUCK";};};
+        case KPLIB_b_arsenal: {if (KPLIB_param_mobileArsenal) then [{localize "STR_ARSENAL_BOX"}, {getText (configFile >> "cfgVehicles" >> _className >> "displayName")}];};
+        case KPLIB_b_mobileRespawn: {if (KPLIB_param_mobileRespawn) then [{localize "STR_RESPAWN_TRUCK"}, {getText (configFile >> "cfgVehicles" >> _className >> "displayName")}];};
         case KPLIB_b_fobTruck: {localize "STR_FOBTRUCK";};
         case "Flag_White_F": {localize "STR_INDIV_FLAG";};
         case KPLIB_b_smallStorage: {localize "STR_SMALL_STORAGE";};
@@ -41,6 +41,9 @@ private _displayName = "";
 private _icon = "";
 
 if(_className isEqualType []) then { 
+    if (_itemIndex isEqualTo -1) then {
+        _itemIndex = KPLIB_b_allSquads findIf {(_x select 0) isEqualTo _className};
+    };
     _displayName = KPLIB_b_squadNames select _itemIndex;
 } else {
     _displayName = [_className] call _getItemDisplayName;

@@ -2,7 +2,7 @@
     File: fn_build_handleKeys.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-23
-    Last Update: 2026-02-03
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -16,7 +16,6 @@
 */
 
 #include "defines.hpp"
-#include "\a3\ui_f\hpp\definedikcodes.inc"
 
 params [
 	["_isKeyDownEvent", false, [false]],
@@ -28,15 +27,15 @@ _args params ["_displayOrControl", "_key", "_shift", "_ctrl", "_alt"];
 if (!_isKeyDownEvent) exitWith {};
 
 switch (_key) do {
-    case DIK_RETURN;
-    case DIK_NUMPADENTER: {
+    case BUILD_KEY_CONFIRM;
+    case BUILD_KEY_CONFIRM_ALT: {
         if (!GVAR(isSingleBuild)) exitWith {false};
 
         [] call KPLIB_fnc_build_confirmBuild;
 
         true
     };
-    case DIK_N: { // NVGs
+    case BUILD_KEY_NVG: { // NVGs
         private _value = !GVAR(cameraUseNvg);
         camUseNVG _value;
 
@@ -44,7 +43,7 @@ switch (_key) do {
 
         true
     };
-    case DIK_C: { // Cancel build for currently selected build item, or delete existing item
+    case BUILD_KEY_REMOVE: { // Cancel build for currently selected build item, or delete existing item
         if (GVAR(isSingleBuild)) exitWith {false};
         if (_ctrl && GVAR(isBuilding)) exitWith {false};
 
@@ -54,8 +53,10 @@ switch (_key) do {
         if (!(GVAR(isBuilding))) then {
             // Clone an existing object
             if (_ctrl) exitWith {
-                private _price = _cursorObject getVariable "KPLIB_buildPrice";
-                private _object = ([typeOf _cursorObject] + _price) call KPLIB_fnc_build_createObject;
+                private _itemData = [_cursorObject getVariable "KPLIB_build_className"] + (_cursorObject getVariable "KPLIB_buildPrice");
+                if (!(_itemData call KPLIB_fnc_build_canBuildItem)) exitWith {};
+
+                private _object = _itemData call KPLIB_fnc_build_createObject;
                 _object setVectorDirAndUp [vectorDir _cursorObject, vectorUp _cursorObject];
                 
                 SVAR(isBuilding, true);
@@ -76,18 +77,16 @@ switch (_key) do {
 
         true
     };
-    case DIK_V: {
-        private _isVectorEnabled = GVAR(isVectorMode);
-        private _content = if(_isVectorEnabled) then [{"enabled"}, {"disabled"}];
+    case BUILD_KEY_VECTOR: {
+        private _isVectorEnabled = !GVAR(isVectorMode);
+        private _content = localize (if(_isVectorEnabled) then [{"STR_BUILD_VECTOR_MODE_ENABLED"}, {"STR_BUILD_VECTOR_MODE_DISABLED"}]);
 
-        SVAR(isVectorMode, !_isVectorEnabled);
+        SVAR(isVectorMode, _isVectorEnabled);
 
-        format["Vector mode %1", _content] call CBA_fnc_notify;
+        _content call CBA_fnc_notify;
         true
     };
-    case DIK_ESCAPE: {
-        if (GVAR(isSingleBuild)) exitWith {true};
-        
+    case BUILD_KEY_CANCEL: {
         [] call KPLIB_fnc_build_end;
 
         true

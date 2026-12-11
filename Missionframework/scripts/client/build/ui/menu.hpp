@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-01-30
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -40,6 +40,11 @@
 #define CART_LIST_H (GROUP_H - BUTTON_HEIGHT - SPACING)
 #define BUTTON_Y (CART_LIST_H + SPACING)
 #define SECTOR_INFO_Y (BUILD_LIST_Y + BUILD_LIST_H + ((ITEM_INFORMATION_HEIGHT - TEXT_HEIGHT) / 2))
+
+#define CONTROLS_W (60 * GRID_W)
+#define CONTROLS_H (50 * GRID_H)
+#define CONTROLS_X (MIDDLE_X + SPACING)
+#define CONTROLS_Y (safeZoneY + safeZoneH - (VERTICAL_OFFSET * GRID_H) - CONTROLS_H)
 
 #define CALC_BUTTON(REL, IDX) (REL - (BUTTON_WIDTH * IDX) - (SPACING * IDX))
 
@@ -80,6 +85,15 @@ class RscBuildDialog
 				align = "center";
 			}
 		};
+
+		class ControlsInformation : RscStructuredText {
+			idc = BUILD_CONTROLS_INFORMATION;
+			x = CONTROLS_X;
+			y = CONTROLS_Y;
+			w = CONTROLS_W;
+			h = CONTROLS_H;
+			colorBackground[] = {0, 0, 0, 0.5};
+		};
 	};
 
 	class controls
@@ -87,7 +101,7 @@ class RscBuildDialog
 		class LeftPanelHeader : RscButton
 		{
 			idc = BUILD_PANEL_LEFT_HEADER;
-			text = "Build";
+			text = "$STR_BUILD_PANEL_BUILD";
 			x = BUILD_GROUP_X;
 			y = HEADER_Y;
 			w = PANEL_W;
@@ -98,7 +112,7 @@ class RscBuildDialog
 		class RightPanelHeader : RscButton
 		{
 			idc = BUILD_PANEL_RIGHT_HEADER;
-			text = "Cart";
+			text = "$STR_BUILD_PANEL_CART";
 			x = CART_GROUP_X;
 			y = HEADER_Y;
 			w = PANEL_W;
@@ -208,7 +222,7 @@ class RscBuildDialog
 					y = BUTTON_Y;
 					w = BUTTON_WIDTH;
 					h = BUTTON_HEIGHT;
-					text = "Confirm";
+					text = "$STR_BUILD_CONFIRM";
 					onButtonClick = "[] call KPLIB_fnc_build_confirmBuild;";
 				};
 			}

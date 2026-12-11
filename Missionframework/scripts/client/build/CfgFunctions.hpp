@@ -24,8 +24,11 @@ class Build {
     class build_getCursorObject     {};
     class build_canAffordBuildItem  {};
     class build_canBuildItem        {};
+    class build_getCartTotals       {};
     class build_isSectorLocked      {};
     class build_refreshBuildList    {};
+    class build_refreshHeader       {};
+    class build_refreshControls     {};
     class build_isVehicleAllowed    {};
     class build_togglePanel         {};
     class build_preInit {

@@ -44,7 +44,6 @@ if (!_clearedtobuildfob) then {
         FOB_build_in_progress = false;
         publicVariable "FOB_build_in_progress";
     } else {
-        deleteVehicle (_this select 0);
-        ["KPLIB_build_event_fobBuildRequested"] call CBA_fnc_localEvent;
+        ["KPLIB_build_event_fobBuildRequested", _this select 0] call CBA_fnc_localEvent;
     };
 };

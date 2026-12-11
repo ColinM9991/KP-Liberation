@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-01-30
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -19,6 +19,7 @@
 #define BUILD_BUTTON_CONFIRM 2001
 
 #define BUILD_HEADER_RESOURCES 1004
+#define BUILD_CONTROLS_INFORMATION 1005
 
 #define BUILD_PANEL_LEFT 3000
 #define BUILD_PANEL_LEFT_HEADER 3001

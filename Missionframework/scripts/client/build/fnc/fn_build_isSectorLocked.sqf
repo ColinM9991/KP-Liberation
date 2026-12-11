@@ -2,7 +2,7 @@
     File: fn_isSectorLocked.sqf
     Author: ColinM https://github.com/ColinM9991/KP-Liberation
     Date: 2022-07-28
-    Last Update: 2026-01-24
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -15,8 +15,10 @@
         ARRAY	- [Sector Marker, Is Locked]
 */
 params[
-	["_className", "", [""]]
+	["_className", "", ["", []]]
 ];
+
+if (_className isEqualType []) exitWith {["", false]};
 
 if(isNil "BUILD_cache_vehicleBaseLinks") then {BUILD_cache_vehicleBaseLinks = createHashMapFromArray KPLIB_vehicle_to_military_base_links};
 

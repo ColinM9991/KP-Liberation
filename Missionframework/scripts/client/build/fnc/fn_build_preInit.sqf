@@ -2,7 +2,7 @@
     File: fn_build_preInit.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-24
-    Last Update: 2026-02-08
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -32,12 +32,46 @@ if (isServer) then {
 	}] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_sectorStorageCreated", {
-		_this setVariable ["KPLIB_storage_type", 1, true];
+		params ["_vehicle", "", "_player"];
+
+		if (([KPLIB_range_fob, getPos _vehicle] call KPLIB_fnc_getNearestSector) isEqualTo "") exitWith {
+			deleteVehicle _vehicle;
+			[format ["Rejected sector storage from %1 at %2", name _player, getPos _vehicle], "BUILD"] call KPLIB_fnc_log;
+		};
+
+		_vehicle setVariable ["KPLIB_storage_type", 1, true];
 		recalculate_sectors = true;
 	}] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_fobCreated", {
-		[position _this, false] spawn build_fob_remote_call;
+		params ["_vehicle", "_fobBox", "_player"];
+
+		private _fobPos = getPos _vehicle;
+		private _minFobDist = 1000;
+		private _minSectorDist = KPLIB_range_sectorCapture + KPLIB_range_fob;
+		private _nearestFobDist = if (KPLIB_sectors_fob isEqualTo []) then [{99999}, {selectMin (KPLIB_sectors_fob apply {_fobPos distance2D _x})}];
+		private _nearestSectorDist = if (KPLIB_sectors_all isEqualTo []) then [{99999}, {selectMin (KPLIB_sectors_all apply {_fobPos distance2D (markerPos _x)})}];
+
+		private _error = switch (true) do {
+			case (isNull _fobBox): {""};
+			case (count KPLIB_sectors_fob >= KPLIB_param_maxFobs): {format [localize "STR_HINT_FOBS_EXCEEDED", KPLIB_param_maxFobs]};
+			case (_nearestFobDist < _minFobDist): {format [localize "STR_FOB_BUILDING_IMPOSSIBLE", floor _minFobDist, floor _nearestFobDist]};
+			case (_nearestSectorDist < _minSectorDist): {format [localize "STR_FOB_BUILDING_IMPOSSIBLE_SECTOR", floor _minSectorDist, floor _nearestSectorDist]};
+			default {nil};
+		};
+
+		if (!isNil "_error") exitWith {
+			deleteVehicle _vehicle;
+			FOB_build_in_progress = false;
+			publicVariable "FOB_build_in_progress";
+
+			if (_error isNotEqualTo "") then {
+				_error remoteExecCall ["hint", _player];
+			};
+		};
+
+		deleteVehicle _fobBox;
+		[_fobPos, false] spawn build_fob_remote_call;
 	}] call CBA_fnc_addEventHandler;
 };
 
@@ -49,10 +83,10 @@ if (hasInterface) then {
 		private _buildCartList = _display displayCtrl BUILD_CART_IDC;
 
 		// Repopulate the list
-		private _className = typeOf _this;
+		private _className = _this getVariable ["KPLIB_build_className", typeOf _this];
 
 		([_className] call KPLIB_fnc_build_getItemDetails) params ["_displayName", "_iconPath"];
-		(_object getVariable ["KPLIB_buildPrice", []]) params ["_supplyCost", "_ammoCost", "_fuelCost"];
+		(_this getVariable ["KPLIB_buildPrice", [0, 0, 0]]) params ["_supplyCost", "_ammoCost", "_fuelCost"];
 
 		private _rowIndex = _buildCartList lnbAddRow [_displayName, str _supplyCost, str _ammoCost, str _fuelCost];
 		
@@ -61,6 +95,7 @@ if (hasInterface) then {
 		};
 
 		[] call KPLIB_fnc_build_refreshBuildList;
+		[] call KPLIB_fnc_build_refreshHeader;
 	}] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_objectRemoved", {
@@ -76,16 +111,26 @@ if (hasInterface) then {
 		_buildCart deleteAt _rowIndex;
 
 		[] call KPLIB_fnc_build_refreshBuildList;
+		[] call KPLIB_fnc_build_refreshHeader;
 	}] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_fobBuildRequested", {
+		["KPLIB_build_event_ended", {
+			[_thisType, _thisId] call CBA_fnc_removeEventHandler;
+
+			if (!_this) then {
+				FOB_build_in_progress = false;
+				publicVariable "FOB_build_in_progress";
+			};
+		}] call CBA_fnc_addEventHandlerArgs;
+
 		[
 			KPLIB_b_fobBuilding,
 			getPos player,
 			KPLIB_range_fob,
-			{
-				["KPLIB_build_event_fobCreated", _this] call CBA_fnc_serverEvent;
-			}] call KPLIB_fnc_build_beginSingle;
+			"KPLIB_build_event_fobCreated",
+			_this
+		] call KPLIB_fnc_build_beginSingle;
 	}] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_sectorStorageRequested", {
@@ -93,9 +138,8 @@ if (hasInterface) then {
 			KPLIB_b_smallStorage,
 			_this,
 			KPLIB_range_fob,
-			{
-				["KPLIB_build_event_sectorStorageCreated", _this] call CBA_fnc_serverEvent;
-			}] call KPLIB_fnc_build_beginSingle;
+			"KPLIB_build_event_sectorStorageCreated"
+		] call KPLIB_fnc_build_beginSingle;
 	}] call CBA_fnc_addEventHandler;
 
 	player addEventHandler ["Killed", {

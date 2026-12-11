@@ -2,7 +2,7 @@
     File: fn_buildBegin.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-01-31
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -60,6 +60,7 @@ SVAR(cursorObject, objNull);
 SVAR(mousePos, []);
 SVAR(display, displayNull);
 SVAR(borderSpheres, _spheres);
+SVAR(singleBuildEvent, []);
 
 // States
 SVAR(cameraUseNvg, false);
@@ -70,6 +71,7 @@ SVAR(isVectorMode, true);
 // Keys
 SVAR(ctrlDown, false);
 SVAR(shiftDown, false);
+SVAR(altDown, false);
 SVAR(mouseDown, false);
 SVAR(repeatBuild, false);
 

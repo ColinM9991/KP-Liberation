@@ -2,7 +2,7 @@
     File: fn_build_Begin.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-31
-    Last Update: 2026-02-02
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -28,7 +28,6 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 
 	private _buildCategoriesCombo = _display displayCtrl BUILD_CATEGORY_IDC;
 	private _buildItemsList = _display displayCtrl BUILD_LIST_IDC;
-	private _buildInformation = _display displayCtrl BUILD_HEADER_RESOURCES;
 
 	_buildItemsList ctrlAddEventHandler ["LBSelChanged", {
 		params [
@@ -44,6 +43,8 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 
 		if (GVAR(isBuilding)) then {
 			deleteVehicle GVAR(cursorObject);
+			SVAR(cursorObject, objNull);
+			SVAR(isBuilding, false);
 		};
 
 		private _controlsGroup = ctrlParentControlsGRoup _control;
@@ -90,27 +91,8 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 		_buildCategoriesCombo lbSetCurSel 0;
 	} forEach KPLIB_buildList;
     
-	([_thisArgs] call KPLIB_fnc_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];
-
-	_buildInformation ctrlSetStructuredText formatText [
-		"%1%2 - %3%4 - %5%6 | %7/%8 %9 %10/%11 %12 %13/%14 %15",
-		image "res\ui_manpo.paa",
-		_supplies,
-		image "res\ui_ammo.paa",
-		_ammo,
-		image "res\ui_fuel.paa",
-		_fuel,
-		unitcap,
-		([] call KPLIB_fnc_getLocalCap),
-		image "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa",
-		KPLIB_heli_count,
-		KPLIB_heli_slots,
-		image "\A3\air_f_beta\Heli_Transport_01\Data\UI\Map_Heli_Transport_01_base_CA.paa",
-		KPLIB_plane_count,
-		KPLIB_plane_slots,
-		image "\A3\Air_F_EPC\Plane_CAS_01\Data\UI\Map_Plane_CAS_01_CA.paa"
-	];
-}, _pos] call CBA_fnc_addEventHandlerArgs;
+	[] call KPLIB_fnc_build_refreshHeader;
+}] call CBA_fnc_addEventHandler;
 
 ["KPLIB_build_event_ended", {
 	[_thisType, _thisId] call CBA_fnc_removeEventHandler;

@@ -32,18 +32,21 @@ switch _eventType do {
         // Check placement bounds
         private _mousePos = GVAR(mousePos);
 
-        // Allow for repeat building if holding CTRL when clicking
-        if (!_ctrl) then {
-            SVAR(cursorObject, objNull); 
-            SVAR(isBuilding, false);
-        } else {
-            private _price = _cursorObject getVariable "KPLIB_buildPrice";
-            private _object = ([typeOf _cursorObject] + _price) call KPLIB_fnc_build_createObject;
-            
-            SVAR(cursorObject, vehicle _object);
-        };
-        
+        SVAR(cursorObject, objNull);
+        SVAR(isBuilding, false);
+
         ["KPLIB_build_event_objectPlaced", _cursorObject] call CBA_fnc_localEvent;
+
+        // Allow for repeat building if holding CTRL when clicking
+        if (!_ctrl || {GVAR(isSingleBuild)}) exitWith {};
+
+        private _itemData = [_cursorObject getVariable "KPLIB_build_className"] + (_cursorObject getVariable "KPLIB_buildPrice");
+        if (!(_itemData call KPLIB_fnc_build_canBuildItem)) exitWith {};
+
+        private _object = _itemData call KPLIB_fnc_build_createObject;
+
+        SVAR(cursorObject, vehicle _object);
+        SVAR(isBuilding, true);
     };
     case "onMouseButtonUp": {
         _args params ["_displayOrControl", "_button", "", "", "_shift", "_ctrl", "_alt"];

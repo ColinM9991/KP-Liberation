@@ -2,7 +2,7 @@
     File: fn_build_refreshBuildList.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-24
-    Last Update: 2026-02-02
+    Last Update: 2026-12-11
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -27,6 +27,8 @@ if (_buildType isEqualTo -1) exitWith{};
 
 _buildDialogItemsList lnbSetCurSelRow -1;
 lnbClear _buildDialogItemsList;
+
+private _cartTotals = [] call KPLIB_fnc_build_getCartTotals;
 {
 	_x params["_className", "_supplyCost", "_ammoCost", "_fuelCost"];
 	([_className, _forEachIndex] call KPLIB_fnc_build_getItemDetails) params ["_displayName", "_iconPath"];
@@ -38,7 +40,7 @@ lnbClear _buildDialogItemsList;
 		_buildDialogItemsList lnbSetPicture[[_rowIndex, 0], _iconPath];
 	};
     
-    private _canBuild = _x call KPLIB_fnc_build_canBuildItem;
+    private _canBuild = (_x + [_cartTotals]) call KPLIB_fnc_build_canBuildItem;
     if (!_canBuild) then {
         _buildDialogItemsList lnbSetColor  [[_rowIndex, 0], [0.4,0.4,0.4,1]];
         _buildDialogItemsList lnbSetColor  [[_rowIndex, 1], [0.4,0.4,0.4,1]];
