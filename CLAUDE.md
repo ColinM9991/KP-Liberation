@@ -1,0 +1,183 @@
+# KP Liberation: agent rules and coding standards
+
+These rules apply to every change in this repository. The coding standards come from the build system (`Missionframework/scripts/client/build`), which is the reference implementation, plus the parts of the [ACE3 coding guidelines](https://ace3.acemod.org/wiki/development/coding-guidelines) that fit a mission. When something here is unclear, match the build system. Where ACE and this file disagree, this file wins. The CBA/ACE macro system (`GVAR`, `FUNC`, `QUOTE`, `EFUNC`, `PREP`, `script_component.hpp`) is not used: function, event and variable names are written out in full so the code reads as plain SQF. The only macros are each module's own `SVAR`/`GVAR` accessors, constants and IDCs.
+
+## Git
+
+- Commit only on the branch you were asked to work on. Never push.
+- Every commit is authored and committed as Colin: `Colin M <57466042+ColinM9991@users.noreply.github.com>`. If the local git identity is not set, pass it with `git -c user.name="Colin M" -c user.email="57466042+ColinM9991@users.noreply.github.com" commit ...`.
+- No `Co-Authored-By`, `Claude-Session` or any other trailer. Commit messages never mention Claude or an AI tool.
+- Commit messages are one imperative sentence in sentence case, with no prefix: `Move sector monitor to a CBA state machine`. Add a body only when the change needs explaining.
+- Never rewrite history that already exists on a remote branch.
+
+## Comments
+
+- The file header is the only comment in a file.
+- No inline comments, no block comments, no commented-out code, no section dividers.
+- If code needs a comment to be understood, rename variables or split it into a function instead.
+
+## File header
+
+Every `.sqf` and `.hpp` file starts with a filled-in header. No placeholder text such as "No description added yet".
+
+```sqf
+/*
+    File: fn_resources_getFobResources.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Returns the supplies, ammo and fuel stored at a FOB.
+
+    Parameter(s):
+        _fobPos - Position of the FOB [ARRAY, defaults to []]
+
+    Returns:
+        [supplies, ammo, fuel] [ARRAY]
+*/
+```
+
+- `File` matches the file name exactly.
+- `Author` is always `ColinM - https://github.com/ColinM9991/KP-Liberation`, including files rewritten from older Liberation code.
+- Types are upper case: `ARRAY`, `BOOL`, `CODE`, `CONFIG`, `CONTROL`, `DISPLAY`, `GROUP`, `HASHMAP`, `LOCATION`, `NAMESPACE`, `NUMBER`, `OBJECT`, `SIDE`, `STRING`. Join several types with `or`, and write typed arrays as `ARRAY of STRINGs`.
+- When code is written in a less readable way for performance, the reason goes in the `Description`, not in a comment next to the code.
+- `Date` is when the file was created and `Last Update` is the date of the latest change, both `YYYY-MM-DD`.
+- `Parameter(s)` lists each parameter as `_name - Description [TYPE, defaults to VALUE]`, or `None`.
+- `Returns` describes the value and its type, or `Nothing`. Do not end a function with `true` just to have a return value.
+- `.hpp` headers have `File`, `Author`, `Date`, `Last Update`, `License` and `Description` only.
+- A function is at most 250 lines, not counting the header and includes.
+
+## Formatting
+
+- 4 spaces for indentation, no tabs. LF line endings, UTF-8, final newline, no trailing whitespace (see `.editorconfig`).
+- Opening brace on the same line as its keyword. The closing brace goes on its own line, lined up with the keyword. `else` goes on the closing brace's line: `} else {`.
+- One space after keywords and commas: `if (`, `params [`, `[1, 1, 1, 1]`, `format ["%1", _x]`.
+- Conditions always go in brackets. Leave out any other brackets that don't change meaning or help reading.
+- Multi-line `params` with one parameter per line.
+- A blank line between logical blocks. No more than one blank line in a row.
+
+## Language
+
+- Every local variable is declared with `private` or `params`. Locals are `_camelCase` with descriptive names, never single letters.
+- Declare a variable in the smallest scope that needs it, at the point where it first gets a meaningful value.
+- `getVariable` always gives a default: `_x getVariable ["KPLIB_build_className", ""]`. Don't use a default after an `isNil` check.
+- Functions take data through arguments and return it. Never pass data between functions through globals.
+- Constants are `#define` macros, not globals that are never reassigned.
+- Return a meaningful value, or nothing. Never leave unreachable code.
+- Check error values returned by functions you call before using the result.
+- Code used more than once goes in its own function. The exception is a snippet under 5 lines inside a per-frame handler.
+- `params` always gives a default and the accepted types: `["_pos", [], [[]]]`, `["_radius", -1, [0]]`, `["_player", objNull, [objNull]]`.
+- Destructure returned arrays with `params`: `([_fob] call KPLIB_fnc_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];`.
+- Compare with `isEqualTo` and `isNotEqualTo`, not `==` and `!=`.
+- Lazy evaluation for every condition after the first: `_a && {_b} && {_c}`, `_a || {_b}`.
+- Guard clauses with `exitWith` instead of nested `if` blocks.
+- Inline choice uses `if (_cond) then [{_a}, {_b}]`.
+- Multi-way branching on conditions uses `switch (true) do { case (...): {...}; }`.
+- Functions with no arguments are called as `[] call KPLIB_fnc_x`.
+- Prefer `forEach`, `apply`, `select`, `findIf` and `count` over index loops. When an index loop is needed, use `for "_i" from 0 to _n do`, not the three-block `for [{}, {}, {}]` form.
+- `while` is only for loops with an unknown but finite number of steps.
+- Add to arrays with `pushBack` or `append`, never `_array = _array + [_x]` or `set [count _array, _x]`.
+- Check for an empty array with `isEqualTo []`.
+- Use the array form of `createVehicle`. Create local objects with `createVehicleLocal` at `[0, 0, 0]`, then move them, to skip the slow empty-position search.
+- Anything visible or time-critical runs unscheduled.
+- Hashmaps for lookups by key. Build a lookup once and keep it on the module namespace, not in a loose global.
+- No `spawn`, `execVM`, `sleep`, `waitUntil` or `while {true}` in new code. The only scheduled code is what the engine already runs scheduled, such as `postInit`.
+- No `compile preprocessFileLineNumbers` into globals. Every function is registered in `CfgFunctions`.
+
+## Engine commands, CBA and BIS functions
+
+CBA is a hard requirement. Never write a fallback for when CBA is missing.
+
+Order of preference:
+
+1. Engine scripting commands. Newer commands replace many older CBA and BIS functions (for example native hashmaps instead of `CBA_fnc_hash*`, `findIf`, `insert`, `getOrDefault`, `isNotEqualTo`). Check the command list before writing a helper.
+2. CBA or BIS functions, only where they give extensibility, modularity, event handling or a clear performance or design benefit over doing it with commands. BIS functions are not preferred over CBA just because they ship with the game: many are slow or scheduled, and deprecated ones are never used.
+
+| Need | Use |
+| --- | --- |
+| Something happened (sector captured, FOB built, unit killed) | CBA event handler or engine event handler |
+| State per entity across many entities (sectors, groups, patrols, civilians), or anything that used to be an FSM | `CBA_statemachine_fnc_create`, `addState`, `addTransition`, `addEventTransition` |
+| Work at a fixed interval | `CBA_fnc_addPerFrameHandler` with a delay |
+| One delayed or conditional action | `CBA_fnc_waitAndExecute`, `CBA_fnc_waitUntilAndExecute`, `CBA_fnc_execNextFrame` |
+| Client asks the server to act | `CBA_fnc_serverEvent` |
+| Server tells clients | `CBA_fnc_globalEvent`, `CBA_fnc_targetEvent` |
+| Same machine | `CBA_fnc_localEvent` |
+| Setup for every object of a class | `CBA_fnc_addClassEventHandler` |
+| React to player unit, vehicle or loadout changes | `CBA_fnc_addPlayerEventHandler` |
+| Mission option | `CBA_fnc_addSetting` |
+| Key binding | `CBA_fnc_addKeybind` |
+| Message to a player | `CBA_fnc_notify` with a localized string |
+
+- No new `remoteExec` or `remoteExecCall` where a CBA event fits, and no `*_remote_call` scripts.
+- No polling loops that rebroadcast variables. The owner publishes state when it changes.
+- Handlers that should run once remove themselves with `[_thisType, _thisId] call CBA_fnc_removeEventHandler`. Pass context with `CBA_fnc_addEventHandlerArgs` and `_thisArgs`.
+
+## Modules
+
+Each module lives in `Missionframework/modules/<module>/`:
+
+```
+<module>/
+    CfgFunctions.hpp
+    defines.hpp
+    fnc/
+        fn_<module>_preInit.sqf
+        fn_<module>_postInit.sqf
+        fn_<module>_<name>.sqf
+    ui/
+        defines.hpp
+        <dialog>.hpp
+```
+
+- `CfgFunctions.hpp` declares `class <Module> { file = "modules\<module>\fnc"; ... };` with `preInit = 1` and `postInit = 1` on the entry points. Functions are named `KPLIB_fnc_<module>_<name>`.
+- The root `CfgFunctions.hpp` includes modules in dependency order. Folders have no number prefix.
+- `preInit` only declares state, registers settings and registers event handlers. It never waits and never touches world objects.
+- `postInit` starts the module's work, after the save is loaded on the server and after the player is ready on clients.
+- Only add the files a module needs. No README, no empty `postInit`, no empty save handlers.
+- A module calls functions only from modules below it. Everything else goes through CBA events.
+- A module owns its state. Other modules read it through the owner's getter functions and never write it.
+- The server validates every request a client sends, even when the client already checked it.
+
+## Naming
+
+| Thing | Pattern | Example |
+| --- | --- | --- |
+| Function | `KPLIB_fnc_<module>_<name>` | `KPLIB_fnc_build_getCartTotals` |
+| Event | `KPLIB_<module>_event_<name>` | `KPLIB_build_event_itemBuilt` |
+| Module namespace | `KPLIB_<module>Logic` | `KPLIB_buildLogic` |
+| Object variable | `KPLIB_<module>_<name>` | `KPLIB_build_className` |
+| Global (only when a namespace variable will not do) | `KPLIB_<module>_<name>` | `KPLIB_campaign_sectorsActive` |
+| CBA setting | `KPLIB_param_<name>` | `KPLIB_param_maxSquadSize` |
+| Stringtable key | `STR_<MODULE>_<NAME>` | `STR_BUILD_CONTROL_CONFIRM` |
+| Macro and IDC | `UPPER_SNAKE_CASE`, prefixed with the module | `BUILD_CART_IDC`, `BUILD_KEY_CONFIRM` |
+
+## Module state
+
+Module state is reached only through macros in the module's `defines.hpp`, so the storage can change without touching call sites.
+
+State used on one machine is a native hashmap:
+
+```sqf
+#define SVAR(var, val) (KPLIB_buildLogic set [#var, val])
+#define GVAR(var) (KPLIB_buildLogic get #var)
+```
+
+```sqf
+KPLIB_buildLogic = createHashMap;
+```
+
+State that clients need from the server lives on a global namespace that the server creates with `[true] call CBA_fnc_createNamespace` and broadcasts once with `publicVariable`:
+
+```sqf
+#define PSVAR(var, val) (KPLIB_campaignLogic setVariable [#var, val, true])
+#define PGVAR(var, default) (KPLIB_campaignLogic getVariable [#var, default])
+```
+
+- Key codes, IDCs and other constants are macros in `defines.hpp` or `ui/defines.hpp`, never literal numbers in code.
+
+## Strings and logging
+
+- Every player-facing string comes from `stringtable.xml` through `localize`. Every key has an English entry, and no language entry is left empty.
+- Log with `[format [...], "<MODULE>"] call KPLIB_fnc_log`, tagged with the module name in upper case.
