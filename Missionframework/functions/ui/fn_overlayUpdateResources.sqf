@@ -47,15 +47,15 @@ if (_updateValues) then {
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_UNITCAP) ctrlSetText ([([] call KPLIB_fnc_resources_getUnitCount), "/", [] call KPLIB_fnc_resources_getUnitCap] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_HELIPAD) ctrlSetText ([([] call KPLIB_fnc_resources_getHeliCount), "/", ([] call KPLIB_fnc_resources_getHeliSlots)] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_PLANE) ctrlSetText ([([] call KPLIB_fnc_resources_getPlaneCount), "/", ([] call KPLIB_fnc_resources_getPlaneSlots)] joinString "");
-    (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_ALERT) ctrlSetText ([round KPLIB_enemyReadiness, "%"] joinString "");
+    (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_ALERT) ctrlSetText ([round ([] call KPLIB_fnc_enemy_getReadiness), "%"] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_CIVREP) ctrlSetText ([KPLIB_civ_rep,"%"] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_INTEL) ctrlSetText str round resources_intel;
 
     private _color_readiness = [0.8,0.8,0.8,1];
-    if ( KPLIB_enemyReadiness >= 25 ) then { _color_readiness = [0.8,0.8,0,1] };
-    if ( KPLIB_enemyReadiness >= 50 ) then { _color_readiness = [0.8,0.6,0,1] };
-    if ( KPLIB_enemyReadiness >= 75 ) then { _color_readiness = [0.8,0.3,0,1] };
-    if ( KPLIB_enemyReadiness >= 100 ) then { _color_readiness = [0.8,0,0,1] };
+    if ( ([] call KPLIB_fnc_enemy_getReadiness) >= 25 ) then { _color_readiness = [0.8,0.8,0,1] };
+    if ( ([] call KPLIB_fnc_enemy_getReadiness) >= 50 ) then { _color_readiness = [0.8,0.6,0,1] };
+    if ( ([] call KPLIB_fnc_enemy_getReadiness) >= 75 ) then { _color_readiness = [0.8,0.3,0,1] };
+    if ( ([] call KPLIB_fnc_enemy_getReadiness) >= 100 ) then { _color_readiness = [0.8,0,0,1] };
 
     (_overlay displayCtrl IDC_OVERLAY_RSC_PIC_ALERT) ctrlSetTextColor _color_readiness;
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_ALERT) ctrlSetTextColor _color_readiness;

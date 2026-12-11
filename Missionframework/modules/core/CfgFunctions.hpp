@@ -45,4 +45,7 @@ class Core {
     class core_releaseAttackSlot {};
     class core_showHint {};
     class core_selectOrDefault {};
+    class core_getEnemyCount {};
+    class core_handleKill {};
+    class core_isTickDue {};
 };

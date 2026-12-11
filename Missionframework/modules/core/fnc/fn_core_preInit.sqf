@@ -29,4 +29,8 @@ if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberatio
 
 [] call KPLIB_fnc_core_initSettings;
 
+if (isServer) then {
+    addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_core_handleKill;}];
+};
+
 ["Module initialized", "CORE"] call KPLIB_fnc_core_log;

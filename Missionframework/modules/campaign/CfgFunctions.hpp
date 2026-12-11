@@ -38,4 +38,8 @@ class Campaign {
     class campaign_getAttacks {};
     class campaign_initMarkers {};
     class campaign_updateSectorMarkers {};
+    class campaign_recordKill {};
+    class campaign_isCapitalActive {};
+    class campaign_getNearestTower {};
+    class campaign_getPlayerRatio {};
 };

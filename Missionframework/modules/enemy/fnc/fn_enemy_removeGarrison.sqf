@@ -25,6 +25,11 @@ params [
 ];
 
 private _units = GVAR(garrisons) deleteAt _marker;
+private _queue = GVAR(garrisonQueues) deleteAt _marker;
+
+if (!isNil "_queue") then {
+    _queue resize 0;
+};
 
 if (isNil "_units") exitWith {};
 

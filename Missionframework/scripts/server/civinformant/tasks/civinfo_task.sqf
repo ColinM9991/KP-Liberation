@@ -1,6 +1,6 @@
 if (KPLIB_civinfo_debug) then {[format ["civinfo_task.sqf spawned on: %1", debug_source], "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 
-private _spawn_marker = [2000,999999,false] call KPLIB_fnc_getOpforSpawnPoint;
+private _spawn_marker = [2000,999999,false] call KPLIB_fnc_enemy_getSpawnPoint;
 private _roadObj = [markerPos _spawn_marker, 400, []] call BIS_fnc_nearestRoad;
 
 if (isNull _roadObj) exitWith {if (KPLIB_civinfo_debug) then {["civinfo_task.sqf -> no road found", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};};
@@ -67,11 +67,7 @@ if (alive _hvt) then {
     [6] remoteExec ["civinfo_notifications"];
     if (KPLIB_civinfo_debug) then {["civinfo_task.sqf -> Task despawned", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 } else {
-    KPLIB_enemyReadiness = round (KPLIB_enemyReadiness * 0.6);
-    publicVariable "KPLIB_enemyReadiness";
-    if (!isServer) then {
-        publicVariableServer "KPLIB_enemyReadiness";
-    };
+    ["KPLIB_enemy_event_readinessScaleRequested", [0.6]] call CBA_fnc_serverEvent;
     [5] remoteExec ["civinfo_notifications"];
     if (KPLIB_civinfo_debug) then {["civinfo_task.sqf -> Task ended with success", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 };

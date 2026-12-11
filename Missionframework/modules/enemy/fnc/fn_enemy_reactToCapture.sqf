@@ -32,14 +32,9 @@ private _increase = switch (true) do {
     default {0};
 };
 
-KPLIB_enemyReadiness = KPLIB_enemyReadiness + _increase;
-if (KPLIB_enemyReadiness > READINESS_SOFT_CAP && {_difficulty <= READINESS_SOFT_CAP_MAX_DIFFICULTY}) then {
-    KPLIB_enemyReadiness = READINESS_SOFT_CAP;
-};
-publicVariable "KPLIB_enemyReadiness";
-stats_readiness_earned = stats_readiness_earned + _increase;
+[_increase] call KPLIB_fnc_enemy_addReadiness;
 
-["KPLIB_ResetBattleGroups"] call CBA_fnc_localEvent;
+[] call KPLIB_fnc_enemy_redirectBattlegroups;
 
 private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select (_marker in KPLIB_sectors_capital);
 [markerPos _marker, _captureRadius * CAPTURE_SURRENDER_RADIUS_FACTOR, false] call KPLIB_fnc_enemy_surrenderUnits;

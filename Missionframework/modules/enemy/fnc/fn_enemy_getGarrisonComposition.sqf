@@ -20,7 +20,7 @@ params [
     ["_marker", "", [""]]
 ];
 
-private _readiness = KPLIB_enemyReadiness;
+private _readiness = [] call KPLIB_fnc_enemy_getReadiness;
 private _difficulty = KPLIB_param_difficulty;
 private _unitCap = KPLIB_param_unitcap;
 private _populationFactor = _unitCap min 1;
@@ -40,7 +40,7 @@ private _addMilitiaVehicle = {
     _vehicles pushBack (selectRandom KPLIB_o_militiaVehicles);
 };
 private _addAdaptiveVehicle = {
-    _vehicles pushBack ([] call KPLIB_fnc_getAdaptiveVehicle);
+    _vehicles pushBack ([] call KPLIB_fnc_enemy_getAdaptiveVehicle);
 };
 private _rollAbove = {
     (random 100) > _this
@@ -136,7 +136,7 @@ switch (true) do {
 };
 
 if (_buildingUnits > 0 && {KPLIB_param_adaptive}) then {
-    _buildingUnits = round (_buildingUnits * ([] call KPLIB_fnc_getOpforFactor));
+    _buildingUnits = round (_buildingUnits * ([] call KPLIB_fnc_enemy_getStrengthFactor));
 };
 
 private _guerilla = _guerillaPossible

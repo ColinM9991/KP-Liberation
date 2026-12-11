@@ -1,5 +1,5 @@
 
-private _spawn_marker = [ 2000, 999999, false ] call KPLIB_fnc_getOpforSpawnPoint;
+private _spawn_marker = [ 2000, 999999, false ] call KPLIB_fnc_enemy_getSpawnPoint;
 if ( _spawn_marker == "" ) exitWith {["Could not find position for search and rescue mission", "ERROR"] call KPLIB_fnc_core_log;};
 used_positions pushbackUnique _spawn_marker;
 
@@ -41,7 +41,7 @@ private _patrolcorners = [
 
 {
     [_x, _patrolcorners select 0, _grppatrol, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-} foreach ([] call KPLIB_fnc_getSquadComp);
+} foreach ([] call KPLIB_fnc_enemy_getSquadComposition);
 
 while {(count (waypoints _grppatrol)) != 0} do {deleteWaypoint ((waypoints _grppatrol) select 0);};
 {
@@ -69,7 +69,7 @@ for [ {_idx=0},{_idx < _nbsentry},{_idx=_idx+1} ] do {
 (KPLIB_o_transportTruck createVehicle ((getpos _helowreck) getPos [25, random 360])) setDir random 360;
 
 private _vehicle_pool = KPLIB_o_armyVehicles;
-if ( KPLIB_enemyReadiness < 50 ) then {
+if ( ([] call KPLIB_fnc_enemy_getReadiness) < 50 ) then {
     _vehicle_pool = KPLIB_o_armyVehiclesLight;
 };
 
@@ -77,7 +77,7 @@ private _vehtospawn = [];
 private _spawnchances = [75,50,15];
 {if (random 100 < _x) then {_vehtospawn pushBack (selectRandom _vehicle_pool);};} foreach _spawnchances;
 {
-    private _vehicle = [(getpos _helowreck) getPos [30 + (random 30), random 360], _x, true] call KPLIB_fnc_spawnVehicle;
+    private _vehicle = [(getpos _helowreck) getPos [30 + (random 30), random 360], _x, true] call KPLIB_fnc_enemy_spawnVehicle;
 } foreach _vehtospawn;
 
 secondary_objective_position = getpos _helowreck;

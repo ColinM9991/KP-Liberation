@@ -44,12 +44,6 @@ KPLIB_statNames = [
     };
 } forEach (_data getOrDefault ["stats", []]);
 
-(_data getOrDefault ["weights", [33, 33, 33]]) params ["_infantryWeight", "_armorWeight", "_airWeight"];
-infantry_weight = _infantryWeight;
-armor_weight = _armorWeight;
-air_weight = _airWeight;
-
-KPLIB_enemyReadiness = _data getOrDefault ["enemyReadiness", 0];
 KPLIB_civ_rep = _data getOrDefault ["civRep", 0];
 KPLIB_clearances = _data getOrDefault ["clearances", []];
 KPLIB_guerilla_strength = (_data getOrDefault ["guerillaStrength", 0]) max 0;
@@ -112,11 +106,7 @@ if (_newLinks > 0) then {
     "stats_ieds_detonated",
     "KPLIB_clearances",
     "KPLIB_vehicle_to_military_base_links",
-    "KPLIB_enemyReadiness",
     "KPLIB_civ_rep",
     "KPLIB_guerilla_strength",
-    "resources_intel",
-    "infantry_weight",
-    "armor_weight",
-    "air_weight"
+    "resources_intel"
 ];

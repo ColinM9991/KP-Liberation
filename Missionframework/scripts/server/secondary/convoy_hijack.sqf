@@ -1,6 +1,6 @@
 private _convoy_destinations_markers = [];
 
-while { count _convoy_destinations_markers < 3 } do { _convoy_destinations_markers pushback ([2000,999999,false] call KPLIB_fnc_getOpforSpawnPoint); };
+while { count _convoy_destinations_markers < 3 } do { _convoy_destinations_markers pushback ([2000,999999,false] call KPLIB_fnc_enemy_getSpawnPoint); };
 
 private _couldnt_spawn = false;
 { if ( _x == "" ) exitWith { _couldnt_spawn = true; }; } foreach _convoy_destinations_markers;
@@ -12,9 +12,9 @@ private _convoy_destinations = [];
 private _spawnpos = _convoy_destinations select 0;
 [4, _spawnpos] remoteExec ["remote_call_intel"];
 
-private _scout_vehicle = [_spawnpos getPos [30, 0], KPLIB_o_mrap, true, false] call KPLIB_fnc_spawnVehicle;
-private _escort_vehicle = [_spawnpos getPos [10, 0], selectRandom KPLIB_o_armyVehiclesLight, true, false] call KPLIB_fnc_spawnVehicle;
-private _transport_vehicle = [_spawnpos getPos [10, 180], KPLIB_o_transportTruckAmmo, true, false] call KPLIB_fnc_spawnVehicle;
+private _scout_vehicle = [_spawnpos getPos [30, 0], KPLIB_o_mrap, true, false] call KPLIB_fnc_enemy_spawnVehicle;
+private _escort_vehicle = [_spawnpos getPos [10, 0], selectRandom KPLIB_o_armyVehiclesLight, true, false] call KPLIB_fnc_enemy_spawnVehicle;
+private _transport_vehicle = [_spawnpos getPos [10, 180], KPLIB_o_transportTruckAmmo, true, false] call KPLIB_fnc_enemy_spawnVehicle;
 
 private _boxes_amount = 0;
 {
@@ -37,7 +37,7 @@ while { _boxes_loaded < _boxes_amount } do {
 
 sleep 0.5;
 
-private _troop_vehicle = [_spawnpos getPos [30, 180], KPLIB_o_transportTruck, true, true, false ] call KPLIB_fnc_spawnVehicle;
+private _troop_vehicle = [_spawnpos getPos [30, 180], KPLIB_o_transportTruck, true, true, false ] call KPLIB_fnc_enemy_spawnVehicle;
 
 sleep 0.5;
 
@@ -77,7 +77,7 @@ _waypoint setWaypointCompletionRadius 50;
 private _troops_group = createGroup [KPLIB_side_enemy, true];
 {
     [_x, _spawnpos, _troops_group, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-} foreach ([] call KPLIB_fnc_getSquadComp);
+} foreach ([] call KPLIB_fnc_enemy_getSquadComposition);
 {_x moveInCargo _troop_vehicle} foreach (units _troops_group);
 
 private _convoy_marker = createMarkerLocal [ format [ "convoymarker%1", round time], getpos _transport_vehicle ];
@@ -155,8 +155,7 @@ sleep 20;
 deleteMarker _convoy_marker;
 { deleteMarker _x } foreach [_convoy_marker_wp1, _convoy_marker_wp2, _convoy_marker_wp3 ];
 
-KPLIB_enemyReadiness = round (KPLIB_enemyReadiness * 0.85);
-publicVariable "KPLIB_enemyReadiness";
+[0.85] call KPLIB_fnc_enemy_scaleReadiness;
 stats_secondary_objectives = stats_secondary_objectives + 1;
 [5] remoteExec ["remote_call_intel"];
 KPLIB_secondary_in_progress = -1; publicVariable "KPLIB_secondary_in_progress";

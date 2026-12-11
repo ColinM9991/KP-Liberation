@@ -112,7 +112,7 @@ while {true} do {
 
         if (_uiticks % 25 == 0) then {
 
-            if ([] call KPLIB_fnc_getOpforCap >= KPLIB_cap_enemySide) then {
+            if ([] call KPLIB_fnc_core_getEnemyCount >= KPLIB_cap_enemySide) then {
 
                 (_overlay displayCtrl (517)) ctrlShow true;
 
@@ -147,7 +147,7 @@ while {true} do {
                 if ( [ markerpos _nearest_active_sector, _zone_size ] call KPLIB_fnc_getSectorOwnership == KPLIB_side_resistance ) then { _colorzone = "ColorCivilian" };
                 "zone_capture" setmarkercolorlocal _colorzone;
 
-                _ratio = [_nearest_active_sector] call KPLIB_fnc_getBluforRatio;
+                _ratio = [_nearest_active_sector] call KPLIB_fnc_campaign_getPlayerRatio;
                 _barwidth = 0.084 * safezoneW * _ratio;
                 _bar = _overlay displayCtrl (244);
                 _bar ctrlSetPosition [(ctrlPosition _bar) select 0,(ctrlPosition _bar) select 1,_barwidth,(ctrlPosition _bar) select 3];

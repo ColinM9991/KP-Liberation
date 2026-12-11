@@ -27,6 +27,6 @@ params [
             deleteVehicle _x;
         };
     } else {
-        [_x] call KPLIB_fnc_cleanOpforVehicle;
+        [_x] call KPLIB_fnc_enemy_cleanVehicle;
     };
 } forEach (_units select {!isNull _x});

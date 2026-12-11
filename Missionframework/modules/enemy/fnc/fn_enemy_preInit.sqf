@@ -21,16 +21,33 @@
 KPLIB_enemyLogic = createHashMap;
 
 SVAR(garrisons, createHashMap);
+SVAR(lastBattlegroupTime, NEVER);
+SVAR(lastIncomingTime, NEVER);
+SVAR(garrisonQueues, createHashMap);
+SVAR(defenders, []);
+SVAR(defenderRanges, createHashMap);
+SVAR(patrols, []);
+SVAR(reinforcementRequests, []);
+SVAR(reinforcementTarget, "");
+SVAR(reinforcementCall, 0);
 
 if (isServer) then {
+    ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_enemy_start;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_readinessScaleRequested", KPLIB_fnc_enemy_scaleReadiness] call CBA_fnc_addEventHandler;
+
+    addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_enemy_handleKill;}];
+
     ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_enemy_requestGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorDeactivated", {
         ["KPLIB_enemy_event_garrisonReleased", _this] call CBA_fnc_globalEvent;
     }] call CBA_fnc_addEventHandler;
 
+    ["KPLIB_campaign_event_garrisonSpawned", KPLIB_fnc_enemy_watchGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_enemy_reactToCapture] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorLost", {
-        ["KPLIB_ResetBattleGroups"] call CBA_fnc_localEvent;
+        [] call KPLIB_fnc_enemy_redirectBattlegroups;
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorDefended", {
         params [["_marker", "", [""]]];
@@ -39,7 +56,7 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
 
     ["KPLIB_fob_event_lost", {
-        ["KPLIB_ResetBattleGroups"] call CBA_fnc_localEvent;
+        [] call KPLIB_fnc_enemy_redirectBattlegroups;
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_fob_event_defended", {
         params [["_position", [0, 0, 0], [[]]]];
@@ -49,10 +66,18 @@ if (isServer) then {
 };
 
 if (isServer || !hasInterface) then {
-    ["KPLIB_enemy_event_garrisonRequested", {
-        _this spawn KPLIB_fnc_enemy_spawnGarrison;
-    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_garrisonRequested", KPLIB_fnc_enemy_spawnGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_garrisonReleased", KPLIB_fnc_enemy_removeGarrison] call CBA_fnc_addEventHandler;
+};
+
+if (hasInterface) then {
+    ["KPLIB_enemy_event_battlegroupSpawned", KPLIB_fnc_enemy_showBattlegroup] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_attackIncoming", KPLIB_fnc_enemy_showIncoming] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_reinforcementsCalled", {
+        params [["_marker", "", [""]]];
+
+        ["lib_reinforcements", [markerText _marker]] call BIS_fnc_showNotification;
+    }] call CBA_fnc_addEventHandler;
 };
 
 ["Module initialized", "ENEMY"] call KPLIB_fnc_core_log;

@@ -1,7 +1,7 @@
 
 _defenders_amount = (15 * (sqrt (KPLIB_param_unitcap))) min 15;
 
-_spawn_marker = [2000,999999,false] call KPLIB_fnc_getOpforSpawnPoint;
+_spawn_marker = [2000,999999,false] call KPLIB_fnc_enemy_getSpawnPoint;
 if (_spawn_marker == "") exitWith {["Could not find position for fob hunting mission", "ERROR"] call KPLIB_fnc_core_log;};
 
 used_positions pushBack _spawn_marker;
@@ -88,7 +88,7 @@ while {(count _idxselected) < _defenders_amount && (count _idxselected) < (count
     private _nextDefender = [_nextclass, _nextpos, _grpdefenders, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
     _nextDefender setdir _nextdir;
     _nextDefender setpos _nextpos;
-    [_nextDefender] spawn building_defence_ai;
+    [_nextDefender] call KPLIB_fnc_enemy_addDefender;
 } forEach _idxselected;
 
 private _sentryMax = ceil ((3 + (floor (random 4))) * (sqrt (KPLIB_param_unitcap)));
@@ -127,8 +127,7 @@ waitUntil {
     (_base_objectives select {alive _x}) isEqualTo []
 };
 
-KPLIB_enemyReadiness = round (KPLIB_enemyReadiness * (1 - KPLIB_secondary_objective_impact));
-publicVariable "KPLIB_enemyReadiness";
+[1 - KPLIB_secondary_objective_impact] call KPLIB_fnc_enemy_scaleReadiness;
 stats_secondary_objectives = stats_secondary_objectives + 1;
 sleep 1;
 [] call KPLIB_fnc_persistence_save;

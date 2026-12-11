@@ -30,6 +30,8 @@ if (isServer) then {
     ["KPLIB_persistence_event_save", KPLIB_fnc_campaign_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_campaign_start] call CBA_fnc_addEventHandler;
 
+    addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_campaign_recordKill;}];
+
     ["KPLIB_campaign_event_garrisonSpawned", {
         params [["_marker", "", [""]]];
 

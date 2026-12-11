@@ -27,7 +27,7 @@ private _stateMachine = [GVAR(sectors), true] call CBA_statemachine_fnc_create;
 
 [_stateMachine, KPLIB_fnc_campaign_scanEnemySector, {
     [_this] call KPLIB_fnc_campaign_enterState;
-    _this setVariable ["KPLIB_campaign_opforCount", [] call KPLIB_fnc_getOpforCap];
+    _this setVariable ["KPLIB_campaign_opforCount", [] call KPLIB_fnc_core_getEnemyCount];
     [_this, true] call KPLIB_fnc_campaign_setSectorActive;
 }, {}, "activating"] call CBA_statemachine_fnc_addState;
 
@@ -94,7 +94,7 @@ private _stateMachine = [GVAR(sectors), true] call CBA_statemachine_fnc_create;
 [_stateMachine, "enemy", "activating", {
     KPLIB_endgame isEqualTo 0
     && {SECTOR_BLUFOR_NEAR(_this) > 0}
-    && {([] call KPLIB_fnc_getOpforCap) < KPLIB_cap_enemySide}
+    && {([] call KPLIB_fnc_core_getEnemyCount) < KPLIB_cap_enemySide}
 }, {}, "playersApproached"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "activating", "spawning", {

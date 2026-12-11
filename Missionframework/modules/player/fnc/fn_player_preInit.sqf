@@ -21,6 +21,18 @@
 KPLIB_playerLogic = createHashMap;
 
 if (isServer) then {
+    addMissionEventHandler ["EntityKilled", {
+        params ["_unit"];
+
+        if (isPlayer _unit) then {
+            _unit connectTerminalToUAV objNull;
+
+            if (!isNull objectParent _unit) then {
+                moveOut _unit;
+            };
+        };
+    }];
+
     ["KPLIB_player_event_gearRemoved", {
         params ["_unit", "_items"];
 

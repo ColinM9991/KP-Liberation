@@ -6,9 +6,8 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns the garrison of an activated sector on this machine: vehicles, units inside buildings, the military post squad,
-        the regular squads, civilians, IEDs and guerillas. Tells the server once the garrison stands.
-        Has to run in the scheduled environment.
+        Starts spawning the garrison of an activated sector on this machine. The garrison is split
+        into steps that run one after the other, so a large sector does not freeze a frame.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]
@@ -25,8 +24,10 @@ params [
 
 private _position = markerPos _marker;
 private _units = [];
+private _queue = [];
 
 GVAR(garrisons) set [_marker, _units];
+GVAR(garrisonQueues) set [_marker, _queue];
 
 ([_marker] call KPLIB_fnc_enemy_getGarrisonComposition) params [
     "_squadType", "_squadCount", "_vehicles", "_buildingUnits", "_buildingRange", "_iedCount", "_guerilla"
@@ -43,13 +44,7 @@ if (KPLIB_sectorspawn_debug) then {
 };
 
 {
-    private _vehicle = [_position, _x] call KPLIB_fnc_spawnVehicle;
-    [group ((crew _vehicle) select 0), _position] spawn add_defense_waypoints;
-
-    _units pushBack _vehicle;
-    _units append (crew _vehicle);
-
-    sleep GARRISON_VEHICLE_SPAWN_DELAY;
+    _queue pushBack ["vehicle", [_x]];
 } forEach _vehicles;
 
 if (_buildingUnits > 0) then {
@@ -60,33 +55,21 @@ if (_buildingUnits > 0) then {
     } forEach ((nearestObjects [_position, ["House"], _buildingRange]) select {alive _x});
 
     if (count _buildingPositions > GARRISON_MIN_BUILDING_POSITIONS) then {
-        _units append ([_squadType, _buildingUnits, _buildingPositions, _marker] call KPLIB_fnc_spawnBuildingSquad);
+        private _amount = _buildingUnits min (floor ((count _buildingPositions) * KPLIB_defended_buildingpos_part));
+
+        for "_spawned" from 0 to (_amount - 1) step GARRISON_GROUP_SIZE do {
+            _queue pushBack ["buildings", [_squadType, (_amount - _spawned) min GARRISON_GROUP_SIZE, _buildingPositions]];
+        };
     };
 };
 
-_units append ([_position] call KPLIB_fnc_spawnMilitaryPostSquad);
+_queue pushBack ["posts", []];
 
-for "_i" from 1 to _squadCount do {
-    private _group = [_marker, [_squadType] call KPLIB_fnc_getSquadComp] call KPLIB_fnc_spawnRegularSquad;
-    [_group, _position] spawn add_defense_waypoints;
-
-    _units append (units _group);
+for "_squad" from 1 to _squadCount do {
+    _queue pushBack ["squad", [_squadType]];
 };
 
-if (KPLIB_use_liberation_civilians && {KPLIB_param_civActivity > 0}) then {
-    _units append ([_marker] call KPLIB_fnc_spawnCivilians);
-};
+_queue pushBack ["civilians", [_buildingRange, _iedCount, _guerilla]];
+_queue pushBack ["done", []];
 
-[_marker, _buildingRange, _iedCount] spawn ied_manager;
-
-if (_guerilla) then {
-    [_marker] spawn sector_guerilla;
-};
-
-sleep GARRISON_SETTLE_DELAY;
-
-if !(_marker in KPLIB_sectors_tower) then {
-    [_marker] remoteExec ["reinforcements_remote_call", 2];
-};
-
-["KPLIB_campaign_event_garrisonSpawned", [_marker]] call CBA_fnc_serverEvent;
+[_marker, _units, _queue] call KPLIB_fnc_enemy_processGarrisonQueue;

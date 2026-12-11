@@ -23,10 +23,10 @@ params [
 ];
 
 if (KPLIB_endgame isNotEqualTo 0 || {_marker in KPLIB_sectors_tower}) exitWith {};
-if (([] call KPLIB_fnc_getOpforCap) >= KPLIB_cap_battlegroup) exitWith {};
+if (([] call KPLIB_fnc_core_getEnemyCount) >= KPLIB_cap_battlegroup) exitWith {};
 
 private _roll = random (150 / (KPLIB_param_difficulty * KPLIB_param_aggressivity));
 
-if (_roll >= (KPLIB_enemyReadiness - 15) && {!(_marker in KPLIB_sectors_capital)}) exitWith {};
+if (_roll >= (PGVAR(readiness, 0) - 15) && {!(_marker in KPLIB_sectors_capital)}) exitWith {};
 
-[_marker, (random 100) < COUNTER_ATTACK_INFANTRY_CHANCE] spawn spawn_battlegroup;
+[_marker, (random 100) < COUNTER_ATTACK_INFANTRY_CHANCE] call KPLIB_fnc_enemy_spawnBattlegroup;

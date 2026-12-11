@@ -3,21 +3,7 @@ publicVariable "KPLIB_use_liberation_civilians";
 
 // AI
 add_civ_waypoints = compile preprocessFileLineNumbers "scripts\server\ai\add_civ_waypoints.sqf";
-add_defense_waypoints = compile preprocessFileLineNumbers "scripts\server\ai\add_defense_waypoints.sqf";
-battlegroup_ai = compile preprocessFileLineNumbers "scripts\server\ai\battlegroup_ai.sqf";
-building_defence_ai = compile preprocessFileLineNumbers "scripts\server\ai\building_defence_ai.sqf";
-patrol_ai = compile preprocessFileLineNumbers "scripts\server\ai\patrol_ai.sqf";
 prisonner_ai = compile preprocessFileLineNumbers "scripts\server\ai\prisonner_ai.sqf";
-troup_transport = compile preprocessFileLineNumbers "scripts\server\ai\troup_transport.sqf";
-
-// Battlegroup
-spawn_air = compile preprocessFileLineNumbers "scripts\server\battlegroup\spawn_air.sqf";
-spawn_battlegroup = compile preprocessFileLineNumbers "scripts\server\battlegroup\spawn_battlegroup.sqf";
-
-// Patrol
-manage_one_patrol = compile preprocessFileLineNumbers "scripts\server\patrols\manage_one_patrol.sqf";
-reinforcements_manager = compile preprocessFileLineNumbers "scripts\server\patrols\reinforcements_manager.sqf";
-send_paratroopers = compile preprocessFileLineNumbers "scripts\server\patrols\send_paratroopers.sqf";
 
 // Secondary objectives
 fob_hunting = compile preprocessFileLineNumbers "scripts\server\secondary\fob_hunting.sqf";
@@ -31,9 +17,6 @@ execVM "scripts\server\base\startgame.sqf";
 execVM "scripts\server\base\huron_manager.sqf";
 execVM "scripts\server\base\startvehicle_spawn.sqf";
 [] call KPLIB_fnc_createSuppModules;
-execVM "scripts\server\battlegroup\counter_battlegroup.sqf";
-execVM "scripts\server\battlegroup\random_battlegroups.sqf";
-execVM "scripts\server\battlegroup\readiness_increase.sqf";
 execVM "scripts\server\game\cleanup_vehicles.sqf";
 if (!KPLIB_param_vanillaFog) then {execVM "scripts\server\game\fucking_set_fog.sqf";};
 execVM "scripts\server\game\manage_time.sqf";
@@ -86,8 +69,6 @@ if (KPLIB_use_liberation_civilians) then {
 } else {
     execVM "scripts\server\patrols\init_grad_civs.sqf";
 };
-execVM "scripts\server\patrols\manage_patrols.sqf";
-execVM "scripts\server\patrols\reinforcements_resetter.sqf";
 
 
 // Select FOB templates
@@ -148,15 +129,6 @@ if (KPLIB_param_restart > 0) then {
     execVM "scripts\server\game\server_restart.sqf";
 };
 
-// Server event(s)
-["KPLIB_ResetBattleGroups", {
-    {
-        if (_x getVariable ["KPLIB_isBattleGroup", false]) then {
-            [_x] call battlegroup_ai;
-        }
-    } foreach allGroups;
-}] call CBA_fnc_addEventHandler;
-
 ["KPLIB_event_fobResourcesSpent", {
     params ["_fobPosition", "_cost"];
     _cost params ["_supplyCost", "_ammoCost", "_fuelCost"];
@@ -170,5 +142,23 @@ if (KPLIB_param_restart > 0) then {
 
 addMissionEventHandler ["EntityKilled", {
     params ["_unit", "_killer"];
-    [_unit, _killer] call kill_manager;
-}]
+
+    if !(_unit isKindOf "Man") exitWith {};
+
+    private _byPlayer = isPlayer _killer && {side _killer == KPLIB_side_player};
+
+    if (side (group _unit) == KPLIB_side_resistance) then {
+        KPLIB_guerilla_strength = (KPLIB_guerilla_strength - 1) max 0;
+        publicVariable "KPLIB_guerilla_strength";
+
+        if (_byPlayer && {(KPLIB_side_player getFriend KPLIB_side_resistance) >= 0.6}) then {
+            [3, [name _unit]] remoteExec ["KPLIB_fnc_crGlobalMsg"];
+            [KPLIB_cr_resistance_penalty, true] spawn F_cr_changeCR;
+        };
+    };
+
+    if (side (group _unit) == KPLIB_side_civilian && {_byPlayer}) then {
+        [2, [name _unit]] remoteExec ["KPLIB_fnc_crGlobalMsg"];
+        [KPLIB_cr_kill_penalty, true] spawn F_cr_changeCR;
+    };
+}];
