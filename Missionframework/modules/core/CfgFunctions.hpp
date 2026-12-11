@@ -18,6 +18,9 @@ class Core {
     class core_log {};
     class core_initSettings {};
     class core_applySettings {};
+    class core_loadConfig {};
+    class core_loadPresets {};
+    class core_buildClassCollections {};
     class core_getUnitsCount {};
     class core_getNearbyPlayers {};
     class core_getPlayerCount {};
