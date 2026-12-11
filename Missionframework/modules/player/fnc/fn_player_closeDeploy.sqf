@@ -32,7 +32,7 @@ camUseNVG false;
 SVAR(deployCamera, objNull);
 
 if (KPLIB_param_useArsenalPreset) then {
-    [GVAR(deployBackpack)] call KPLIB_fnc_checkGear;
+    [GVAR(deployBackpack)] call KPLIB_fnc_player_checkGear;
 };
 
 private _cooldown = GVAR(mobileRespawnTime) - time;

@@ -1,5 +1,5 @@
 /*
-    File: fn_initArsenal.sqf
+    File: fn_player_initArsenal.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2020-05-11
     Last Update: 2020-09-26
@@ -121,7 +121,7 @@ if (KPLIB_param_useArsenalPreset) then {
         } forEach ACE_arsenal_defaults;
     };
 
-    // Lowering to avoid issues with incorrect capitalized classnames in KPLIB_fnc_checkGear
+    // Lowering to avoid issues with incorrect capitalized classnames in KPLIB_fnc_player_checkGear
     KPLIB_arsenalAllowed = KPLIB_arsenalAllowed apply {toLower _x};
 } else {
     [missionNamespace, true] call BIS_fnc_addVirtualWeaponCargo;

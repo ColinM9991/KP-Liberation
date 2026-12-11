@@ -20,6 +20,14 @@
 
 KPLIB_playerLogic = createHashMap;
 
+if (isServer) then {
+    ["KPLIB_player_event_gearRemoved", {
+        params ["_unit", "_items"];
+
+        [format ["Found %1 at player %2", _items, name _unit], "BLACKLIST"] call KPLIB_fnc_core_log;
+    }] call CBA_fnc_addEventHandler;
+};
+
 if (!hasInterface) exitWith {};
 
 SVAR(introDone, false);
@@ -36,6 +44,17 @@ SVAR(cinematicFirstShot, true);
 SVAR(cinematicCamera, objNull);
 SVAR(cinematicLastShot, -1);
 SVAR(cinematicLastPosition, []);
+SVAR(respawnLoadout, []);
+SVAR(arsenalBackpack, "");
+SVAR(arsenalLoadouts, []);
+SVAR(arsenalPlayers, []);
+SVAR(squadCamera, objNull);
+SVAR(squadTarget, objNull);
+SVAR(squadHandler, -1);
+SVAR(squadMembers, []);
+SVAR(squadSelected, objNull);
+SVAR(squadView, []);
+SVAR(squadAction, "");
 
 ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_player_init;}] call CBA_fnc_addEventHandler;
 ["KPLIB_core_event_playerSpawned", KPLIB_fnc_player_handleSpawn] call CBA_fnc_addEventHandler;

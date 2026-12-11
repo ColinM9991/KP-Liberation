@@ -1,5 +1,4 @@
 [] call compile preprocessFileLineNumbers "scripts\client\misc\init_markers.sqf";
-[] call KPLIB_fnc_initArsenal;
 
 write_credit_line = compile preprocessFileLineNumbers "scripts\client\ui\write_credit_line.sqf";
 

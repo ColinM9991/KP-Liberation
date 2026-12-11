@@ -58,7 +58,7 @@ class liberation_arsenal {
         h = (0.04 * safezoneH);
         sizeEx = 0.03 * safezoneH;
         text = $STR_LOAD_LOADOUT;
-        action = "load_loadout = 1;";
+        action = "[false] call KPLIB_fnc_player_loadArsenalLoadout";
     };
     class EditButton: StdButton {
         idc = -1;
@@ -68,7 +68,7 @@ class liberation_arsenal {
         h = (0.04 * safezoneH);
         sizeEx = 0.03 * safezoneH;
         text = $STR_EDIT_LOADOUT;
-        action = "edit_loadout = 1;";
+        action = "[] call KPLIB_fnc_player_editLoadout";
     };
     class RespawnButton: StdButton {
         idc = -1;
@@ -78,7 +78,7 @@ class liberation_arsenal {
         h = (0.04 * safezoneH);
         sizeEx = 0.024 * safezoneH;
         text = $STR_MAKE_RESPAWN_LOADOUT;
-        action = "respawn_loadout = 1;";
+        action = "[] call KPLIB_fnc_player_saveRespawnLoadout";
     };
     class PlayersCombo: StdCombo {
         idc = 203;
@@ -96,7 +96,7 @@ class liberation_arsenal {
         h = (0.04 * safezoneH);
         sizeEx = 0.024 * safezoneH;
         text = $STR_LOAD_PLAYER_LOADOUT;
-        action = "load_from_player = lbCurSel 203;";
+        action = "[] call KPLIB_fnc_player_copyPlayerLoadout";
     };
     class ButtonClose: StdButton {
         idc = 101;

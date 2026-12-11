@@ -75,7 +75,7 @@ class liberation_squad {
         sizeEx = 0.025 * safezoneH;
         text = $STR_RESUPPLY;
         tooltip = $STR_RESUPPLY_TOOLTIP;
-        action = "KPLIB_squadaction = 1";
+        action = "['resupply'] call KPLIB_fnc_player_requestSquadAction";
     };
     class RemoveButton: StdButton {
         idc = 211;
@@ -86,7 +86,7 @@ class liberation_squad {
         sizeEx = 0.025 * safezoneH;
         text = $STR_REMOVE_MEMBER;
         tooltip = $STR_REMOVE_MEMBER_TOOLTIP;
-        action = "KPLIB_squadaction = 2";
+        action = "['remove'] call KPLIB_fnc_player_requestSquadAction";
     };
     class ReplaceButton: StdButton {
         idc = 212;
@@ -97,7 +97,7 @@ class liberation_squad {
         sizeEx = 0.025 * safezoneH;
         text = $STR_DEPLOY_ON_MEMBER;
         tooltip = $STR_DEPLOY_ON_MEMBER_TOOLTIP;
-        action = "KPLIB_squadaction = 3";
+        action = "['deploy'] call KPLIB_fnc_player_requestSquadAction";
     };
     class ConfirmButton: StdButton {
         idc = 213;
@@ -107,7 +107,7 @@ class liberation_squad {
         h = (0.04 * safezoneH);
         sizeEx = 0.025 * safezoneH;
         text = $STR_CONFIRM;
-        action = "KPLIB_squadconfirm = 1";
+        action = "[] call KPLIB_fnc_player_confirmSquadAction";
     };
     class CancelButton: StdButton {
         idc = 214;
@@ -117,7 +117,7 @@ class liberation_squad {
         h = (0.04 * safezoneH);
         sizeEx = 0.025 * safezoneH;
         text = $STR_RECYCLING_CANCEL;
-        action = "KPLIB_squadconfirm = 0";
+        action = "[] call KPLIB_fnc_player_requestSquadAction";
     };
     class ButtonClose: StdButton {
         x = 0.785 * safezoneW + safezoneX;

@@ -24,7 +24,7 @@ params [
     ["_corpse", objNull, [objNull]]
 ];
 
-private _loadout = missionNamespace getVariable ["KPLIB_respawn_loadout", []];
+private _loadout = GVAR(respawnLoadout);
 
 if (_loadout isEqualTo []) then {
     removeAllWeapons _unit;
@@ -40,7 +40,9 @@ if (_loadout isEqualTo []) then {
     } forEach RESPAWN_BASIC_ITEMS;
 } else {
     [{
-        _this call KPLIB_fnc_setLoadout;
+        params ["_unit", "_loadout"];
+
+        _unit setUnitLoadout [_loadout, true];
     }, [_unit, _loadout], RESPAWN_LOADOUT_DELAY] call CBA_fnc_waitAndExecute;
 };
 

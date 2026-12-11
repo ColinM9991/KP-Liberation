@@ -17,8 +17,6 @@ class KPLIB {
         class applySaveData             {};
         class allowCrewInImmobile       {};
         class checkCrateValue           {};
-        class checkGear                 {};
-        class checkWeaponCargo          {};
         class cleanOpforVehicle         {};
         class consumeFobResources       {};
         class crAddAceAction            {};
@@ -37,7 +35,6 @@ class KPLIB {
         class getBluforRatio            {};
         class getCrateHeight            {};
         class getGroupType              {};
-        class getLoadout                {};
         class getLocationName           {};
         class getMilitaryId             {};
         class getMobileRespawns         {};
@@ -59,7 +56,6 @@ class KPLIB {
         class lambs_enableReinforcements{};
         class potatoScan                {};
         class setFobMass                {};
-        class setLoadout                {};
         class sortStorage               {};
         class spawnBuildingSquad        {};
         class spawnCivilians            {};
@@ -69,7 +65,6 @@ class KPLIB {
         class spawnRegularSquad         {};
         class spawnSavedObjects         {};
         class spawnVehicle              {};
-        class swapInventory             {};
     };
     class functions_ui {
         file = "functions\ui";

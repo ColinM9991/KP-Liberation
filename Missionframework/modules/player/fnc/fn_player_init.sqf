@@ -18,6 +18,17 @@
 
 #include "..\defines.hpp"
 
+[] call KPLIB_fnc_player_initArsenal;
+
+if (KPLIB_param_useArsenalPreset) then {
+    private _checkGear = {
+        [GVAR(arsenalBackpack)] call KPLIB_fnc_player_checkGear;
+    };
+
+    [missionNamespace, "arsenalClosed", _checkGear] call BIS_fnc_addScriptedEventHandler;
+    ["ace_arsenal_displayClosed", _checkGear] call CBA_fnc_addEventHandler;
+};
+
 [] call KPLIB_fnc_player_updateState;
 [KPLIB_fnc_player_updateState, STATE_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
