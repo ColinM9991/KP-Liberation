@@ -154,8 +154,6 @@ private ["_supplyValue", "_ammoValue", "_fuelValue"];
     ["clearances", KPLIB_clearances],
     ["guerillaStrength", KPLIB_guerilla_strength],
     ["logistics", KPLIB_logistics],
-    ["production", KPLIB_production],
-    ["productionMarkers", KPLIB_production_markers],
     ["intel", resources_intel],
     ["mines", _allMines],
     ["crates", _allCrates],

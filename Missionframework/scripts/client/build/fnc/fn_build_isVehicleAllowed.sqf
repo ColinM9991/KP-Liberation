@@ -33,8 +33,8 @@ if (!(_lowerCaseClassName in KPLIB_airSlots) && !(_lowerCaseClassName in KPLIB_b
 if ([_className] call KPLIB_fnc_core_isClassUAV) exitWith { true };
 
 // If it's a plane or helicopter and doesn't have the relevant resource requirements, return false
-if (((_className isKindOf "Plane") && ((KPLIB_plane_count + _pendingPlanes) >= KPLIB_plane_slots))
-    || ((_className isKindOf "Helicopter") && ((KPLIB_heli_count + _pendingHelis) >= KPLIB_heli_slots))) exitWith { false };
+if (((_className isKindOf "Plane") && ((([] call KPLIB_fnc_resources_getPlaneCount) + _pendingPlanes) >= ([] call KPLIB_fnc_resources_getPlaneSlots)))
+    || ((_className isKindOf "Helicopter") && ((([] call KPLIB_fnc_resources_getHeliCount) + _pendingHelis) >= ([] call KPLIB_fnc_resources_getHeliSlots)))) exitWith { false };
 
 // Is there an air vehicle building nearby
 if (!KPLIB_b_airControl_near) exitWith { false };

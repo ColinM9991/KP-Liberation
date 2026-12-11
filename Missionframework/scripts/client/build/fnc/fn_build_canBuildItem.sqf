@@ -36,7 +36,7 @@ private _isUnit = _isSquad || {_className isKindOf "Man"};
 // Is the item affordable, including everything already in the cart
 private _isAffordable = [GVAR(buildPosition), _supplyCost + _cartSupplies, _ammoCost + _cartAmmo, _fuelCost + _cartFuel] call KPLIB_fnc_build_canAffordBuildItem;
 // Is the unit cap exceeded
-private _exceedsUnitCap = _isUnit && {(unitcap + _cartUnits) >= ([] call KPLIB_fnc_getLocalCap)};
+private _exceedsUnitCap = _isUnit && {(([] call KPLIB_fnc_resources_getUnitCount) + _cartUnits) >= ([] call KPLIB_fnc_resources_getUnitCap)};
 // Is the player's group full
 private _exceedsSquadSize = _isUnit && {!_isSquad} && {((count units group player) + _cartGroupUnits) >= KPLIB_param_maxSquadSize};
 // Is the vehicle allowed to be built

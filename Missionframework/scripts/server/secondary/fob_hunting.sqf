@@ -128,6 +128,7 @@ waitUntil {
 };
 
 KPLIB_enemyReadiness = round (KPLIB_enemyReadiness * (1 - KPLIB_secondary_objective_impact));
+publicVariable "KPLIB_enemyReadiness";
 stats_secondary_objectives = stats_secondary_objectives + 1;
 sleep 1;
 [] call KPLIB_fnc_persistence_save;

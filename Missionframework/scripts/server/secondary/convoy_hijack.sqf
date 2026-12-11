@@ -157,6 +157,7 @@ deleteMarker _convoy_marker;
 { deleteMarker _x } foreach [_convoy_marker_wp1, _convoy_marker_wp2, _convoy_marker_wp3 ];
 
 KPLIB_enemyReadiness = round (KPLIB_enemyReadiness * 0.85);
+publicVariable "KPLIB_enemyReadiness";
 stats_secondary_objectives = stats_secondary_objectives + 1;
 [5] remoteExec ["remote_call_intel"];
 KPLIB_secondary_in_progress = -1; publicVariable "KPLIB_secondary_in_progress";

@@ -22,7 +22,7 @@ _mapdisplay = ((findDisplay 75801) displayCtrl 758016);
 lbClear 75802;
 {
     lbAdd [75802, (markerText (_x select 1))];
-} forEach KPLIB_production;
+} forEach ([] call KPLIB_fnc_resources_getProduction);
 
 ctrlMapAnimClear _mapdisplay;
 
@@ -33,8 +33,8 @@ while {dialog && (alive player)} do {
 
     if (saveSectorSetting == 1) then {
         saveSectorSetting = 0;
-        [(_selectedSector select 1), new_production] remoteExec ["change_prod_remote_call",2];
-        waitUntil {sleep 0.5; (!(_selectedSector isEqualTo (KPLIB_production select _listselect)))};
+        ["KPLIB_resources_event_productionChangeRequested", [_selectedSector select 1, new_production, player]] call CBA_fnc_serverEvent;
+        waitUntil {sleep 0.5; (!(_selectedSector isEqualTo (([] call KPLIB_fnc_resources_getProduction) select _listselect)))};
     };
 
     _listselect = -1;
@@ -54,11 +54,11 @@ while {dialog && (alive player)} do {
         };
 
         lbSetColor [75802, _listselect, _listcolor];
-    } forEach KPLIB_production;
+    } forEach ([] call KPLIB_fnc_resources_getProduction);
 
     _listselect = (lbCurSel 75802);
     waitUntil {_listselect == (lbCurSel 75802)};
-    _selectedSector = +(KPLIB_production select _listselect);
+    _selectedSector = +(([] call KPLIB_fnc_resources_getProduction) select _listselect);
 
     ctrlSetText [75803,(_selectedSector select 0)];
 

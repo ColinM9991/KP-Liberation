@@ -16,11 +16,11 @@ _logi_destinations = [];
 
 {
     _logi_destinations pushBack [(format ["FOB %1", KPLIB_militaryAlphabet select _forEachIndex]), (_x select 0), (_x select 1), (_x select 2), (_x select 3)];
-} forEach KPLIB_fob_resources;
+} forEach ([] call KPLIB_fnc_resources_getAllFobResources);
 
 {
     _logi_destinations pushBack [(_x select 0), (markerPos (_x select 1)), (_x select 9), (_x select 10), (_x select 11)];
-} forEach KPLIB_production;
+} forEach ([] call KPLIB_fnc_resources_getProduction);
 
 _logi_destinations sort true;
 

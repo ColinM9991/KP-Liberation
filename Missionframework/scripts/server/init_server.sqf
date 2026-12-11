@@ -54,8 +54,6 @@ execVM "scripts\server\game\playtime.sqf";
 ["KPLIB_persistence_event_save", {_this call KPLIB_fnc_collectSaveData}] call CBA_fnc_addEventHandler;
 [] call KPLIB_fnc_persistence_init;
 execVM "scripts\server\game\spawn_radio_towers.sqf";
-execVM "scripts\server\game\synchronise_vars.sqf";
-execVM "scripts\server\game\synchronise_eco.sqf";
 execVM "scripts\server\game\zeus_synchro.sqf";
 [] call KPLIB_fnc_core_initFpsMarker;
 if (KPLIB_use_liberation_civilians) then {
@@ -67,11 +65,6 @@ if (KPLIB_use_liberation_civilians) then {
 execVM "scripts\server\patrols\manage_patrols.sqf";
 execVM "scripts\server\patrols\reinforcements_resetter.sqf";
 if (KPLIB_param_logistic) then {execVM "scripts\server\resources\manage_logistics.sqf";};
-execVM "scripts\server\resources\manage_resources.sqf";
-execVM "scripts\server\resources\recalculate_resources.sqf";
-execVM "scripts\server\resources\recalculate_timer.sqf";
-execVM "scripts\server\resources\recalculate_timer_sector.sqf";
-execVM "scripts\server\resources\unit_cap.sqf";
 execVM "scripts\server\sector\lose_sectors.sqf";
 
 KPLIB_fsm_sectorMonitor = [] call KPLIB_fnc_sectorMonitor;
@@ -152,7 +145,7 @@ if (KPLIB_param_restart > 0) then {
     stats_ammo_spent = stats_ammo_spent + _ammoCost;
     stats_fuel_spent = stats_fuel_spent + _fuelCost;
 
-    please_recalculate = true;
+    [] call KPLIB_fnc_resources_update;
 }] call CBA_fnc_addEventHandler;
 
 addMissionEventHandler ["EntityKilled", {

@@ -9,6 +9,7 @@ if (isServer) then {
         _yield = _milita_prisonner_intel_yield;
     };
     resources_intel = resources_intel + ( _yield + (round (random _yield)));
+    publicVariable "resources_intel";
     stats_prisoners_captured = stats_prisoners_captured + 1;
 
     [0] remoteExec ["remote_call_intel"];

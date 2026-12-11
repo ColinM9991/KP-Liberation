@@ -98,24 +98,6 @@ private _spawnedObjects = [];
 ["Saved FOB storages placed and filled", "SAVE"] call KPLIB_fnc_core_log;
 
 {
-    private _storageData = _x select 3;
-
-    if (count _storageData == 3) then {
-        _storageData params ["_pos", "_dir", "_vecUp"];
-
-        private _storage = [KPLIB_b_smallStorage, _pos] call _createFrozen;
-        _storage setDir _dir;
-        _storage setVectorUp _vecUp;
-        _storage setPosATL _pos;
-        _storage call _unfreeze;
-
-        _storage setVariable ["KPLIB_storage_type", 1, true];
-        [floor (_x select 9), floor (_x select 10), floor (_x select 11), _storage] call KPLIB_fnc_fillStorage;
-    };
-} forEach KPLIB_production;
-["Saved sector storages placed and filled", "SAVE"] call KPLIB_fnc_core_log;
-
-{
     _x params ["_spawnPos", "_units"];
 
     private _group = createGroup [KPLIB_side_player, true];

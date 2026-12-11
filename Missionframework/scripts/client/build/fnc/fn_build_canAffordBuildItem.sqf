@@ -21,7 +21,7 @@ params[
 	["_fuelCost", 0, [0]]
 ];
 
-([_fob] call KPLIB_fnc_getFobResources) params ["", "_actualSupplies", "_actualAmmo", "_actualFuel"];
+([_fob] call KPLIB_fnc_resources_getFobResources) params ["", "_actualSupplies", "_actualAmmo", "_actualFuel"];
 
 private _isAffordable = !((_suppliesCost > 0 && _suppliesCost > _actualSupplies)
 	|| (_ammoCost > 0 && _ammoCost > _actualAmmo)

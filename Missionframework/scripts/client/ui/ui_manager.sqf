@@ -17,8 +17,6 @@ KPLIB_fuel = 0;
 KPLIB_b_airControl_near = false;
 KPLIB_b_logiStation_near = false;
 
-waitUntil { !isNil "synchro_done" };
-waitUntil { synchro_done };
 
 if (isNil "cinematic_camera_started") then {cinematic_camera_started = false;};
 if (isNil "halojumping") then {halojumping = false;};
@@ -59,15 +57,16 @@ while {true} do {
         _showResources = true;
 
         private _nearestFob = player getVariable "KPLIB_fobPos";
-        ([_nearestFob] call KPLIB_fnc_getFobResources) params ["", "_supplies", "_ammo", "_fuel", "_hasAir", "_hasRecycling"];
+        ([_nearestFob] call KPLIB_fnc_resources_getFobResources) params ["", "_supplies", "_ammo", "_fuel", "_hasAir", "_hasRecycling"];
 
         if (KPLIB_resources_global || {_visibleMap}) then {
             // Overwrite FOB name in global mode
             _currentFob = localize "STR_RESOURCE_GLOBAL";
 
-            KPLIB_supplies = KPLIB_supplies_global;
-            KPLIB_ammo = KPLIB_ammo_global;
-            KPLIB_fuel = KPLIB_fuel_global;
+            ([] call KPLIB_fnc_resources_getTotals) params ["_totalSupplies", "_totalAmmo", "_totalFuel"];
+            KPLIB_supplies = _totalSupplies;
+            KPLIB_ammo = _totalAmmo;
+            KPLIB_fuel = _totalFuel;
         } else {
             KPLIB_supplies = _supplies;
             KPLIB_ammo = _ammo;

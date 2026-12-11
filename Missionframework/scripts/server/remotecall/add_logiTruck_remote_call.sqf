@@ -83,6 +83,8 @@ if ((_price_s > _supplies) || (_price_a > _ammo) || (_price_f > _fuel)) exitWith
 
 } forEach _storage_areas;
 
-please_recalculate = true;
+[] call KPLIB_fnc_resources_update;
 
 (KPLIB_logistics select _index) set [1, ((KPLIB_logistics select _index) select 1) + 1];
+
+publicVariable "KPLIB_logistics";

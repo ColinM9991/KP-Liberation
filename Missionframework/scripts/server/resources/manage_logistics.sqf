@@ -112,7 +112,7 @@ while {KPLIB_endgame == 0} do {
                                     if (_processed >= _toProcess) exitWith {};
                                 } forEach _storage_areas;
                             };
-                            please_recalculate = true;
+                            [] call KPLIB_fnc_resources_update;
                             if (KPLIB_logistic_debug) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                         } else {
                             _x set [9,1];
@@ -439,7 +439,7 @@ while {KPLIB_endgame == 0} do {
                                 if (_processed >= _toProcess) exitWith {};
                             } forEach _storage_areas;
                         };
-                        please_recalculate = true;
+                        [] call KPLIB_fnc_resources_update;
 
                         if (KPLIB_logistic_debug) then {[format ["Logistic Group Update: %1", _x], "LOGISTIC"] call KPLIB_fnc_core_log;};
                     } else {
@@ -459,6 +459,7 @@ while {KPLIB_endgame == 0} do {
         } forEach _tempLogistics;
 
         KPLIB_logistics = +_tempLogistics;
+        publicVariable "KPLIB_logistics";
 
         if (KPLIB_logistic_debug) then {[format ["Logistic interval finished - Time needed: %1 seconds", diag_tickTime - _start], "LOGISTIC"] call KPLIB_fnc_core_log;};
     };

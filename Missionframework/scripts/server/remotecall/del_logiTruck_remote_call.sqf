@@ -74,6 +74,8 @@ if (_spaceSum < _crateSum) exitWith {(localize "STR_LOGISTIC_NOSPACE") remoteExe
     if ((_price_s == 0) && (_price_a == 0) && (_price_f == 0)) exitWith {};
 } forEach _storage_areas;
 
-please_recalculate = true;
+[] call KPLIB_fnc_resources_update;
 
 (KPLIB_logistics select _index) set [1, ((KPLIB_logistics select _index) select 1) - 1];
+
+publicVariable "KPLIB_logistics";

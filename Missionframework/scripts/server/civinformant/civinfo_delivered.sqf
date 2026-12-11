@@ -2,6 +2,7 @@ params ["_informant"];
 
 if (isServer && alive _informant) then {
     resources_intel = resources_intel + KPLIB_civinfo_intel;
+    publicVariable "resources_intel";
     [2] spawn F_cr_changeCR;
     [1] remoteExec ["civinfo_notifications"];
 

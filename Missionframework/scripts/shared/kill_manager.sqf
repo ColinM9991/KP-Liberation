@@ -16,6 +16,7 @@ if ((side _killer) == KPLIB_side_player) then {
         KPLIB_enemyReadiness = KPLIB_enemyReadiness + (0.5 * KPLIB_param_difficulty);
         stats_readiness_earned = stats_readiness_earned + (0.5 * KPLIB_param_difficulty);
         if (KPLIB_enemyReadiness > 100.0 && KPLIB_param_difficulty < 2) then {KPLIB_enemyReadiness = 100.0};
+        publicVariable "KPLIB_enemyReadiness";
     };
 
     // Weights adjustments depending on what vehicle the BLUFOR killer used
@@ -40,6 +41,9 @@ if ((side _killer) == KPLIB_side_player) then {
     infantry_weight = 0 max (infantry_weight min 100);
     armor_weight = 0 max (armor_weight min 100);
     air_weight = 0 max (air_weight min 100);
+    publicVariable "infantry_weight";
+    publicVariable "armor_weight";
+    publicVariable "air_weight";
 };
 
 // Player was killed
@@ -81,7 +85,8 @@ if (_unit isKindOf "Man") then {
 
     // Resistance casualty
     if (side (group _unit) == KPLIB_side_resistance) then {
-        KPLIB_guerilla_strength = KPLIB_guerilla_strength - 1;
+        KPLIB_guerilla_strength = (KPLIB_guerilla_strength - 1) max 0;
+        publicVariable "KPLIB_guerilla_strength";
         stats_resistance_killed = stats_resistance_killed + 1;
 
         // Resistance is friendly to BLUFOR

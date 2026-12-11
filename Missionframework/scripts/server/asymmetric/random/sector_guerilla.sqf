@@ -118,6 +118,7 @@ private _strengthChanged = false;
             if (alive _x) then {
                 deleteVehicle _x;
                 KPLIB_guerilla_strength = KPLIB_guerilla_strength + 2;
+                publicVariable "KPLIB_guerilla_strength";
                 _strengthChanged = true;
             };
         } forEach (units _x);

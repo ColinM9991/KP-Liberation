@@ -38,3 +38,5 @@ KPLIB_logistics set [_index,[
     _time,
     0
 ]];
+
+publicVariable "KPLIB_logistics";

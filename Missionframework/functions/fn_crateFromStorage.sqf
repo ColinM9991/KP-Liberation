@@ -66,8 +66,7 @@ _i = 0;
 // Update sector resources
 if (_update) then {
     if ((_storage getVariable ["KPLIB_storage_type", -1]) == 1) then {
-        recalculate_sectors = true;
-        publicVariable "recalculate_sectors";
+        ["KPLIB_resources_event_storageChanged", []] call CBA_fnc_serverEvent;
     };
 };
 

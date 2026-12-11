@@ -40,7 +40,7 @@ if (isServer) then {
 		};
 
 		_vehicle setVariable ["KPLIB_storage_type", 1, true];
-		recalculate_sectors = true;
+		["KPLIB_resources_event_storageChanged", []] call CBA_fnc_serverEvent;
 	}] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_fobCreated", {

@@ -21,7 +21,7 @@
 private _display = GVAR(display);
 if (isNull _display) exitWith {};
 
-([GVAR(buildPosition)] call KPLIB_fnc_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];
+([GVAR(buildPosition)] call KPLIB_fnc_resources_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];
 ([] call KPLIB_fnc_build_getCartTotals) params ["_cartSupplies", "_cartAmmo", "_cartFuel", "_cartUnits", "", "_cartHelis", "_cartPlanes"];
 
 (_display displayCtrl BUILD_HEADER_RESOURCES) ctrlSetStructuredText formatText [
@@ -32,13 +32,13 @@ if (isNull _display) exitWith {};
 	_ammo - _cartAmmo,
 	image "res\ui_fuel.paa",
 	_fuel - _cartFuel,
-	unitcap + _cartUnits,
-	([] call KPLIB_fnc_getLocalCap),
+	([] call KPLIB_fnc_resources_getUnitCount) + _cartUnits,
+	([] call KPLIB_fnc_resources_getUnitCap),
 	image "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa",
-	KPLIB_heli_count + _cartHelis,
-	KPLIB_heli_slots,
+	([] call KPLIB_fnc_resources_getHeliCount) + _cartHelis,
+	([] call KPLIB_fnc_resources_getHeliSlots),
 	image "\A3\air_f_beta\Heli_Transport_01\Data\UI\Map_Heli_Transport_01_base_CA.paa",
-	KPLIB_plane_count + _cartPlanes,
-	KPLIB_plane_slots,
+	([] call KPLIB_fnc_resources_getPlaneCount) + _cartPlanes,
+	([] call KPLIB_fnc_resources_getPlaneSlots),
 	image "\A3\Air_F_EPC\Plane_CAS_01\Data\UI\Map_Plane_CAS_01_CA.paa"
 ];

@@ -107,6 +107,7 @@ if ( _alive_crew_count == 0 ) then {
 };
 
 resources_intel = resources_intel + (10 * _alive_crew_count);
+publicVariable "resources_intel";
 stats_secondary_objectives = stats_secondary_objectives + 1;
 
 KPLIB_secondary_in_progress = -1; publicVariable "KPLIB_secondary_in_progress";

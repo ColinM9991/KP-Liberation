@@ -61,12 +61,12 @@ if (isNil "BUILD_cache_prices") then {
     } forEach KPLIB_buildList;
 };
 
-([_fob] call KPLIB_fnc_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];
+([_fob] call KPLIB_fnc_resources_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];
 
-private _unitCap = [] call KPLIB_fnc_getLocalCap;
-private _unitCount = unitcap;
-private _heliCount = KPLIB_heli_count;
-private _planeCount = KPLIB_plane_count;
+private _unitCap = [] call KPLIB_fnc_resources_getUnitCap;
+private _unitCount = ([] call KPLIB_fnc_resources_getUnitCount);
+private _heliCount = ([] call KPLIB_fnc_resources_getHeliCount);
+private _planeCount = ([] call KPLIB_fnc_resources_getPlaneCount);
 private _totalSupplies = 0;
 private _totalAmmo = 0;
 private _totalFuel = 0;
@@ -97,8 +97,8 @@ private _skipped = 0;
             || {_fuelCost > 0 && {(_totalFuel + _fuelCost) > _fuel}}}
         || {_isUnit && {_unitCount >= _unitCap}}
         || {_isUnit && {!_isSquad} && {(count units group _player) >= KPLIB_param_maxSquadSize}}
-        || {_isPlane && {_planeCount >= KPLIB_plane_slots}}
-        || {_isHeli && {_heliCount >= KPLIB_heli_slots}}
+        || {_isPlane && {_planeCount >= ([] call KPLIB_fnc_resources_getPlaneSlots)}}
+        || {_isHeli && {_heliCount >= ([] call KPLIB_fnc_resources_getHeliSlots)}}
     );
 
     if (!_canBuild) then {

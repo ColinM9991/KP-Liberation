@@ -13,6 +13,7 @@ if (isNil "used_positions") then {used_positions = [];};
 KPLIB_secondary_starting = true; publicVariable "KPLIB_secondary_starting";
 
 resources_intel = resources_intel - ( KPLIB_secondary_missions_costs select _mission_index );
+publicVariable "resources_intel";
 
 if (_mission_index == 0) then {[] spawn fob_hunting;};
 if (_mission_index == 1) then {[] spawn convoy_hijack;};

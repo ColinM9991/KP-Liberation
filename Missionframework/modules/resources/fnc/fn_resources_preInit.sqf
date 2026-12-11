@@ -1,0 +1,44 @@
+/*
+    File: fn_resources_preInit.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Creates the replicated resources state on the server and registers the module's event handlers.
+        Runs on every machine before mission objects are initialized.
+
+    Parameter(s):
+        None
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+if (isServer) then {
+    KPLIB_resourcesLogic = [true] call CBA_fnc_createNamespace;
+    publicVariable "KPLIB_resourcesLogic";
+
+    ["KPLIB_persistence_event_load", KPLIB_fnc_resources_load] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_save", KPLIB_fnc_resources_save] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_loaded", KPLIB_fnc_resources_start] call CBA_fnc_addEventHandler;
+
+    ["KPLIB_resources_event_storageChanged", {
+        if !(missionNamespace getVariable ["KPLIB_saveLoaded", false]) exitWith {};
+
+        [] call KPLIB_fnc_resources_updateProduction;
+        [] call KPLIB_fnc_resources_update;
+    }] call CBA_fnc_addEventHandler;
+
+    ["KPLIB_resources_event_productionChangeRequested", KPLIB_fnc_resources_changeProduction] call CBA_fnc_addEventHandler;
+    ["KPLIB_resources_event_facilityRequested", KPLIB_fnc_resources_buildFacility] call CBA_fnc_addEventHandler;
+};
+
+if (hasInterface) then {
+    ["KPLIB_resources_event_productionChanged", KPLIB_fnc_resources_updateSiteMarkers] call CBA_fnc_addEventHandler;
+};
+
+["Module initialized", "RESOURCES"] call KPLIB_fnc_core_log;

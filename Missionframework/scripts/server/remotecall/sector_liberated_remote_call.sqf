@@ -11,6 +11,7 @@ switch (true) do {
 
 KPLIB_enemyReadiness = KPLIB_enemyReadiness + _KPLIB_enemyReadiness_increase;
 if (KPLIB_enemyReadiness > 100.0 && KPLIB_param_difficulty <= 2.0) then {KPLIB_enemyReadiness = 100.0};
+publicVariable "KPLIB_enemyReadiness";
 stats_readiness_earned = stats_readiness_earned + _KPLIB_enemyReadiness_increase;
 
 [_liberated_sector, 0] remoteExecCall ["remote_call_sector"];
@@ -19,27 +20,7 @@ stats_sectors_liberated = stats_sectors_liberated + 1;
 
 ["KPLIB_ResetBattleGroups"] call CBA_fnc_serverEvent;
 
-if (_liberated_sector in KPLIB_sectors_factory) then {
-    {
-        if (_liberated_sector in _x) exitWith {KPLIB_production = KPLIB_production - [_x];};
-    } forEach KPLIB_production;
-
-    private _sectorFacilities = (KPLIB_production_markers select {_liberated_sector == (_x select 0)}) select 0;
-    KPLIB_production pushBack [
-        markerText _liberated_sector,
-        _liberated_sector,
-        1,
-        [],
-        _sectorFacilities select 1,
-        _sectorFacilities select 2,
-        _sectorFacilities select 3,
-        3,
-        KPLIB_production_interval,
-        0,
-        0,
-        0
-    ];
-};
+[_liberated_sector] call KPLIB_fnc_resources_addProductionSite;
 
 [_liberated_sector] spawn F_cr_liberatedSector;
 

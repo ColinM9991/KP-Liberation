@@ -274,7 +274,7 @@ _player addAction [
         _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
         && {isNull (objectParent _originalTarget)}
         && {alive _originalTarget}
-        && {!(KPLIB_production isEqualTo [])}
+        && {!(([] call KPLIB_fnc_resources_getProduction) isEqualTo [])}
         && {
             _originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)
             || {!(_originalTarget getVariable ['KPLIB_nearProd', []] isEqualTo [])}
@@ -299,7 +299,7 @@ _player addAction [
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
         && {!(
             KPLIB_sectors_fob isEqualTo []
-            || KPLIB_production isEqualTo []
+            || ([] call KPLIB_fnc_resources_getProduction) isEqualTo []
         )}
     "
 ];

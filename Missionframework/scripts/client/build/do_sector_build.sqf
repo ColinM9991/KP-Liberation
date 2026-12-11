@@ -1,5 +1,5 @@
 if (((_this select 3) select 0) != KPLIB_b_smallStorage) exitWith {
-    [player getVariable ["KPLIB_nearProd", []], ((_this select 3) select 0), clientOwner] remoteExec ["build_fac_remote_call",2];
+    ["KPLIB_resources_event_facilityRequested", [(player getVariable ["KPLIB_nearProd", []]) param [1, ""], (_this select 3) select 0, player]] call CBA_fnc_serverEvent;
 };
 
 private _sectorPos = markerPos ([100] call KPLIB_fnc_getNearestSector);

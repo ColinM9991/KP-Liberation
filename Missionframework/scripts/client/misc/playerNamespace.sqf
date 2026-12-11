@@ -11,10 +11,6 @@
 
 scriptName "KPLIB_playerNamespace";
 
-waitUntil {!isNil "one_synchro_done"};
-waitUntil {!isNil "one_eco_done"};
-waitUntil {one_synchro_done};
-waitUntil {one_eco_done};
 
 private _fobPos = [0, 0, 0];
 private _fobDist = 99999;
@@ -56,7 +52,7 @@ while {true} do {
     player setVariable ["KPLIB_isNearStart", (player distance2d startbase) < 200];
 
     // Nearest activated sector and possible production data
-    player setVariable ["KPLIB_nearProd", KPLIB_production param [KPLIB_production findIf {(_x select 1) isEqualTo ([100] call KPLIB_fnc_getNearestSector)}, []]];
+    player setVariable ["KPLIB_nearProd", ([] call KPLIB_fnc_resources_getProduction) param [([] call KPLIB_fnc_resources_getProduction) findIf {(_x select 1) isEqualTo ([100] call KPLIB_fnc_getNearestSector)}, []]];
     player setVariable ["KPLIB_nearSector", [KPLIB_range_sectorActivation] call KPLIB_fnc_getNearestSector];
 
     // Zeus module synced to player

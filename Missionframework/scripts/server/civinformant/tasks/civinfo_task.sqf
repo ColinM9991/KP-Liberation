@@ -68,6 +68,7 @@ if (alive _hvt) then {
     if (KPLIB_civinfo_debug) then {["civinfo_task.sqf -> Task despawned", "CIVINFO"] remoteExecCall ["KPLIB_fnc_core_log", 2];};
 } else {
     KPLIB_enemyReadiness = round (KPLIB_enemyReadiness * 0.6);
+    publicVariable "KPLIB_enemyReadiness";
     if (!isServer) then {
         publicVariableServer "KPLIB_enemyReadiness";
     };

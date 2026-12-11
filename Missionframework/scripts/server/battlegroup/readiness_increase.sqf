@@ -17,5 +17,6 @@ while {true} do {
         };
     };
     if (KPLIB_enemyReadiness > 100.0 && KPLIB_param_difficulty < 2) then {KPLIB_enemyReadiness = 100.0};
+    publicVariable "KPLIB_enemyReadiness";
     sleep (180 + random (180));
 };

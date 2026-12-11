@@ -1,6 +1,7 @@
 class KPLIB {
     #include "modules\core\CfgFunctions.hpp"
     #include "modules\persistence\CfgFunctions.hpp"
+    #include "modules\resources\CfgFunctions.hpp"
 
     class functions {
         file = "functions";
@@ -32,10 +33,8 @@ class KPLIB {
         class getCommander              {};
         class getCrateHeight            {};
         class getFobName                {};
-        class getFobResources           {};
         class getGroupType              {};
         class getLoadout                {};
-        class getLocalCap               {};
         class getLocationName           {};
         class getMilitaryId             {};
         class getMobileRespawns         {};

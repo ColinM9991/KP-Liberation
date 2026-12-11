@@ -11,6 +11,7 @@ if (_negative) then {
 };
 
 KPLIB_civ_rep = -100 max (KPLIB_civ_rep min 100);
+publicVariable "KPLIB_civ_rep";
 
 // Set correct resistance standing
 private _resistanceEnemy = [0, 1] select (KPLIB_civ_rep < 25);

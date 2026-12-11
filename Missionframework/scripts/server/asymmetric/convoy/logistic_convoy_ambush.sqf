@@ -133,6 +133,7 @@ if ((_waitingTime <= 0) && (({alive _x} count (units _grp)) > 0)) then {
         deleteVehicle (_x select 0);
     } forEach _crateArray;
     KPLIB_guerilla_strength = KPLIB_guerilla_strength + _gain;
+    publicVariable "KPLIB_guerilla_strength";
     if (KPLIB_asymmetric_debug) then {[format ["Logistic convoy %1 ambush: guerillas escaped", (_convoy select 0)], "ASYMMETRIC"] call KPLIB_fnc_core_log;};
 } else {
     [1] remoteExec ["asymm_notifications"];

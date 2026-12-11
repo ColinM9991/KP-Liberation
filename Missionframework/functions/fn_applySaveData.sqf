@@ -55,10 +55,8 @@ KPLIB_sectors_fob = _data getOrDefault ["fobs", []];
 KPLIB_permissions = _data getOrDefault ["permissions", []];
 KPLIB_civ_rep = _data getOrDefault ["civRep", 0];
 KPLIB_clearances = _data getOrDefault ["clearances", []];
-KPLIB_guerilla_strength = _data getOrDefault ["guerillaStrength", 0];
+KPLIB_guerilla_strength = (_data getOrDefault ["guerillaStrength", 0]) max 0;
 KPLIB_logistics = _data getOrDefault ["logistics", []];
-KPLIB_production = _data getOrDefault ["production", []];
-KPLIB_production_markers = _data getOrDefault ["productionMarkers", []];
 resources_intel = _data getOrDefault ["intel", 0];
 KPLIB_sectorTowers = _data getOrDefault ["sectorTowers", []];
 KPLIB_sectorsUnderAttack = [];
@@ -122,5 +120,13 @@ if (_newLinks > 0) then {
     "KPLIB_sectorsUnderAttack",
     "KPLIB_clearances",
     "KPLIB_vehicle_to_military_base_links",
-    "KPLIB_permissions"
+    "KPLIB_permissions",
+    "KPLIB_enemyReadiness",
+    "KPLIB_civ_rep",
+    "KPLIB_guerilla_strength",
+    "KPLIB_logistics",
+    "resources_intel",
+    "infantry_weight",
+    "armor_weight",
+    "air_weight"
 ];
