@@ -37,16 +37,15 @@ private _candidates = [];
 
 {
     private _spawn = markerPos _x;
-    private _nearestDistance = selectMin (_playerPositions apply {_spawn distance2D _x});
 
     if (
         (_objective isEqualTo [] || {_spawn distance2D _objective >= SPAWN_POINT_OBJECTIVE_CLEARANCE})
-        && {_nearestDistance < _max}
-        && {_nearestDistance >= _min}
+        && {(_playerPositions inAreaArray [_spawn, _min, _min]) isEqualTo []}
+        && {(_playerPositions inAreaArray [_spawn, _max, _max]) isNotEqualTo []}
         && {(_enemyPositions inAreaArray [_spawn, SPAWN_POINT_ENEMY_SECTOR_RANGE, SPAWN_POINT_ENEMY_SECTOR_RANGE]) isNotEqualTo []}
         && {(_playerUnits inAreaArray [_spawn, _min, _min]) isEqualTo []}
     ) then {
-        _candidates pushBack [_nearestDistance, _x];
+        _candidates pushBack _x;
     };
 } forEach _spawnPoints;
 
@@ -56,14 +55,19 @@ if (_candidates isEqualTo []) exitWith {
 };
 
 if (_nearest) exitWith {
-    _candidates sort true;
-    (_candidates select 0) select 1
-};
+    private _byDistance = _candidates apply {
+        private _spawn = markerPos _x;
 
-if (_position isNotEqualTo [0, 0, 0]) exitWith {
-    private _byDistance = _candidates apply {[_position distance (markerPos (_x select 1)), _x select 1]};
+        [selectMin (_playerPositions apply {_spawn distance2D _x}), _x]
+    };
     _byDistance sort true;
     (_byDistance select 0) select 1
 };
 
-(selectRandom _candidates) select 1
+if (_position isNotEqualTo [0, 0, 0]) exitWith {
+    private _byDistance = _candidates apply {[_position distance (markerPos _x), _x]};
+    _byDistance sort true;
+    (_byDistance select 0) select 1
+};
+
+selectRandom _candidates
