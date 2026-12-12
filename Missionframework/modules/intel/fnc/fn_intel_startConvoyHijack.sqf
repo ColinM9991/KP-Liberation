@@ -28,7 +28,9 @@ private _profile = [_origin, _destination] call KPLIB_fnc_enemy_createConvoy;
 
 if (isNull _profile) exitWith {false};
 
-SVAR(convoy, [_profile, false]);
+private _convoy = [_profile, false];
+
+SVAR(convoy, _convoy);
 
 [MISSION_CONVOY, _origin, _destination, "STR_SECONDARY_CSAT_CONVOY_WP"] call KPLIB_fnc_intel_markRoute;
 

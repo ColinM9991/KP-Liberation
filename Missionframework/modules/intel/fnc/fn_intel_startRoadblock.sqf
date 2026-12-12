@@ -35,14 +35,16 @@ _candidates sort true;
 
 (_candidates select 0) params ["", "_sector", "_position"];
 
-SVAR(roadblock, createHashMapFromArray [
+private _roadblock = createHashMapFromArray [
     ["position", _position],
     ["sector", _sector],
     ["endsAt", CBA_missionTime + ROADBLOCK_DURATION],
     ["nextCarAt", CBA_missionTime + ROADBLOCK_CAR_INTERVAL],
     ["attackAt", [-1, CBA_missionTime + ROADBLOCK_DURATION * (0.3 + random 0.5)] select ((random 100) < ROADBLOCK_ATTACK_CHANCE)],
     ["cars", []]
-]);
+];
+
+SVAR(roadblock, _roadblock);
 
 private _marker = createMarker [format ["%1_%2", MISSION_MARKER, MISSION_ROADBLOCK], _position];
 

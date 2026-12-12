@@ -41,7 +41,9 @@ createHashMapFromArray [
         private _data = createHashMapFromArray [["vehicle", KPLIB_o_mrap], ["vehicleDamage", 0]];
         private _profile = [PATROL_PROFILE_TYPE, KPLIB_side_enemy, _origin, _route, PATROL_SPEED_VEHICLE, _data] call KPLIB_fnc_profile_create;
 
-        SVAR(recon, [_profile, CBA_missionTime]);
+        private _recon = [_profile, CBA_missionTime];
+
+        SVAR(recon, _recon);
 
         !isNull _profile
     }]

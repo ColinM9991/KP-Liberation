@@ -94,7 +94,9 @@ if (isServer) then {
         params [["_profile", locationNull, [locationNull]]];
 
         if ((GVAR(convoy) param [0, locationNull]) isEqualTo _profile) then {
-            SVAR(convoy, [_profile, true]);
+            private _convoy = [_profile, true];
+
+            SVAR(convoy, _convoy);
         };
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_courierKilled", KPLIB_fnc_intel_dropCourierDocuments] call CBA_fnc_addEventHandler;

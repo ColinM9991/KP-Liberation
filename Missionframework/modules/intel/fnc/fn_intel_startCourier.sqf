@@ -23,7 +23,9 @@ private _profile = [_origin, _destination] call KPLIB_fnc_enemy_createCourier;
 
 if (isNull _profile) exitWith {false};
 
-SVAR(courier, [_profile, objNull, 0]);
+private _courier = [_profile, objNull, 0];
+
+SVAR(courier, _courier);
 
 [MISSION_COURIER, _origin, _destination, "STR_SECONDARY_COURIER_MARKER"] call KPLIB_fnc_intel_markRoute;
 

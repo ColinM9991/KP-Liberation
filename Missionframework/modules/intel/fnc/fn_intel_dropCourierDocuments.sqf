@@ -30,6 +30,8 @@ private _document = createVehicle [selectRandom KPLIB_intelObjectClasses, _posit
 _document allowDamage false;
 _document setVariable ["KPLIB_intel_courierDocument", true];
 
-SVAR(courier, [_profile, _document, CBA_missionTime]);
+private _courier = [_profile, _document, CBA_missionTime];
+
+SVAR(courier, _courier);
 
 ["KPLIB_intel_event_warningIssued", ["STR_SECONDARY_COURIER_DOWN", []]] call CBA_fnc_globalEvent;
