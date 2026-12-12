@@ -2,11 +2,12 @@
     File: fn_persistence_load.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reads the save from the server profile and raises KPLIB_persistence_event_load with a key to data hashmap, which is empty when there is no save.
+        Reads the save from the mission profile of the server and raises KPLIB_persistence_event_load with a key to data hashmap, which is empty when there is no save.
+        When the mission profile holds no save, the save is read from the player profile, where 0.96.8 and earlier kept it, and written to the mission profile.
         Saves from 0.96.8 and earlier are converted with KPLIB_fnc_persistence_migrateLegacySave.
         Sets KPLIB_saveLoaded and raises KPLIB_persistence_event_loaded once every module has restored its state.
 
@@ -20,8 +21,13 @@
 #include "..\defines.hpp"
 
 private _start = diag_tickTime;
-private _saveData = profileNamespace getVariable [KPLIB_save_key, []];
+private _saveData = missionProfileNamespace getVariable [KPLIB_save_key, []];
+private _isImported = _saveData isEqualTo [];
 private _data = createHashMap;
+
+if (_isImported) then {
+    _saveData = profileNamespace getVariable [KPLIB_save_key, []];
+};
 
 KPLIB_saveLoaded = false;
 
@@ -41,6 +47,11 @@ switch (true) do {
     default {
         _data = [_saveData] call KPLIB_fnc_persistence_migrateLegacySave;
     };
+};
+
+if (_isImported && {_saveData isNotEqualTo []}) then {
+    [_data] call KPLIB_fnc_persistence_write;
+    ["Save data imported from the player profile into the mission profile", "SAVE"] call KPLIB_fnc_core_log;
 };
 
 {

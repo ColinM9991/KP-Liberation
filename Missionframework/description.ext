@@ -27,6 +27,9 @@ class Header {
 // Name of Mission author(s) and contributors. Obviously you can only add and not (!) remove someone.
 author = "[GREUH] Zbug & McKeewa, KP Liberation Dev Team";
 
+// Name of the mission profile file the campaign save is written to, shared by every map and file name of the mission.
+missionGroup = "KP_Liberation";
+
 
 /*
     ----- Mission Selection Screen -----
