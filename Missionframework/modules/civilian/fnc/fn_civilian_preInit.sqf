@@ -2,7 +2,7 @@
     File: fn_civilian_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -30,10 +30,9 @@ SVAR(ieds, []);
 SVAR(ambushes, []);
 SVAR(patrols, []);
 
-if (isServer) then {
-    KPLIB_use_liberation_civilians = !isClass (configFile >> "CfgPatches" >> "grad_civs_main");
-    publicVariable "KPLIB_use_liberation_civilians";
+KPLIB_use_liberation_civilians = !isClass (configFile >> "CfgPatches" >> "grad_civs_main");
 
+if (isServer) then {
     ["KPLIB_persistence_event_load", KPLIB_fnc_civilian_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_civilian_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_civilian_start;}] call CBA_fnc_addEventHandler;
