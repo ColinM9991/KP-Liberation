@@ -2,7 +2,7 @@
     File: fn_intel_createPrisonerMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -69,7 +69,7 @@ private _isDead = {
 [_stateMachine, "captured", "released", {
     private _prisoner = _this;
 
-    (allUnits findIf {
+    ((allUnits inAreaArray [_prisoner, PRISONER_GUARD_RANGE, PRISONER_GUARD_RANGE]) findIf {
         _x distance _prisoner < PRISONER_GUARD_RANGE
         && {_x isNotEqualTo _prisoner}
         && {!((toLower (typeOf _x)) in KPLIB_o_inf_classes)}

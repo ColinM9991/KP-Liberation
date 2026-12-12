@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -51,6 +51,7 @@ class Player {
     class player_checkGear {};
     class player_checkWeaponCargo {};
     class player_getUnitName {};
+    class player_getNameTag {};
     class player_openArsenal {};
     class player_openArsenalEditor {};
     class player_loadArsenalLoadout {};

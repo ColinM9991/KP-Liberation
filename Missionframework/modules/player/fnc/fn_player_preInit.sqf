@@ -2,7 +2,7 @@
     File: fn_player_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -104,7 +104,6 @@ SVAR(overlayHandler, -1);
 SVAR(overlayDrawHandler, -1);
 SVAR(overlayGroups, []);
 SVAR(overlayUnits, []);
-SVAR(overlayCommander, objNull);
 SVAR(nameTagColors, _teamColors);
 
 ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_player_init;}] call CBA_fnc_addEventHandler;

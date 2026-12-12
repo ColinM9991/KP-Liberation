@@ -19,9 +19,9 @@
 
 
 {
-    [_x] call KPLIB_fnc_player_drawGroupIcon;
+    _x call KPLIB_fnc_player_drawGroupIcon;
 } forEach GVAR(overlayGroups);
 
 {
-    [_x] call KPLIB_fnc_player_drawNameTag;
+    _x call KPLIB_fnc_player_drawNameTag;
 } forEach GVAR(overlayUnits);

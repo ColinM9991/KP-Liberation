@@ -11,6 +11,7 @@
 
     Parameter(s):
         _group - Group to draw the icon for [GROUP, defaults to grpNull]
+        _label - Name of the group and its leader [STRING, defaults to ""]
 
     Returns:
         Nothing
@@ -20,7 +21,8 @@
 
 
 params [
-    ["_group", grpNull, [grpNull]]
+    ["_group", grpNull, [grpNull]],
+    ["_label", "", [""]]
 ];
 
 private _leader = leader _group;
@@ -45,13 +47,18 @@ private _isFocused = _screenPosition isNotEqualTo []
     && {abs ((_screenPosition select 1) - 0.5) < GROUP_OVERLAY_FOCUS_Y};
 private _size = [0.8, 1] select _isFocused;
 private _color = ([GROUP_OVERLAY_COLOR, GROUP_OVERLAY_COLOR_OWN] select (_group == group player)) + [[0.5, 1] select _isFocused];
-private _distance = player distance _position;
-private _range = switch (true) do {
-    case (_distance >= 1000): {format [" (%1km)", floor (_distance / 1000)]};
-    case (_distance > GROUP_OVERLAY_RANGE_MIN): {format [" (%1m)", 100 * floor (_distance / 100)]};
-    default {""};
+private _text = "";
+
+if (_isFocused) then {
+    private _distance = player distance _position;
+
+    _text = _label + (switch (true) do {
+        case (_distance >= 1000): {format [" (%1km)", floor (_distance / 1000)]};
+        case (_distance > GROUP_OVERLAY_RANGE_MIN): {format [" (%1m)", 100 * floor (_distance / 100)]};
+        default {""};
+    });
 };
-private _text = format ["%1 - %2%3", groupId _group, name _leader, _range];
+
 private _textSize = [0, GROUP_OVERLAY_TEXT_SIZE] select _isFocused;
 
 drawIcon3D [GROUP_OVERLAY_ICON_RANK, _color, _position, _size / 2, _size / 2, 0, _text, 2, _textSize, OVERLAY_FONT];
