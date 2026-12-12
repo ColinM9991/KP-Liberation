@@ -54,7 +54,7 @@ _editable append (vehicles select {
 });
 
 _editable append switchableUnits;
-_editable append playableUnits;
+_editable append (allPlayers - (entities "HeadlessClient_F"));
 
 {
     private _current = curatorEditableObjects _x;

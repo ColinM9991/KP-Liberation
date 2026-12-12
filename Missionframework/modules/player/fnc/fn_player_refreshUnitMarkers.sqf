@@ -19,7 +19,7 @@
 
 
 private _side = side group player;
-private _players = playableUnits select {side group _x == _side};
+private _players = allPlayers select {side group _x == _side};
 
 if (_players isEqualTo []) then {
     _players = [player];
