@@ -19,6 +19,7 @@ class Persistence {
     class persistence_load {};
     class persistence_save {};
     class persistence_write {};
+    class persistence_requestSave {};
     class persistence_wipe {};
     class persistence_migrateLegacySave {};
 };

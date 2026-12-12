@@ -19,8 +19,14 @@
 
 KPLIB_persistenceLogic = createHashMap;
 
+SVAR(isSavePending, false);
+
 if (isServer) then {
     ["KPLIB_core_event_started", {[] call KPLIB_fnc_persistence_init;}] call CBA_fnc_addEventHandler;
+
+    {
+        [_x, {[] call KPLIB_fnc_persistence_requestSave;}] call CBA_fnc_addEventHandler;
+    } forEach SAVE_EVENTS;
 };
 
 ["Module initialized", "PERSISTENCE"] call KPLIB_fnc_core_log;

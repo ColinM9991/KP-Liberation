@@ -166,7 +166,7 @@ KPLIB_color_enemyActive = "ColorRED";
 KPLIB_save_key = "KP_LIBERATION_" + (toUpper worldName) + "_SAVEGAME";
 
 // Interval in seconds for automatic save.
-KPLIB_save_interval = 60;
+KPLIB_save_interval = 300;
 
 
 /*
