@@ -77,4 +77,5 @@ class Core {
     class core_restoreDiary {};
     class core_addPlayerAction {};
     class core_runPlayerAction {};
+    class core_addListRow {};
 };

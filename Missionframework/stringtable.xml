@@ -7249,6 +7249,180 @@
         <Key ID="STR_FOB_UPGRADE_OBSERVATION">
             <Original>Observation post (marks enemy movement around the FOB)</Original>
         </Key>
+        <Key ID="STR_DEPLOY_RESUME_SUB">
+            <Original>where you left off</Original>
+        </Key>
+        <Key ID="STR_DEPLOY_STATUS">
+            <Original>%1 · %2 players nearby</Original>
+        </Key>
+        <Key ID="STR_UI_FILTER">
+            <Original>Filter</Original>
+        </Key>
+        <Key ID="STR_UI_SEARCH">
+            <Original>Search players</Original>
+        </Key>
+        <Key ID="STR_UI_APPLY">
+            <Original>Apply</Original>
+        </Key>
+        <Key ID="STR_PRODUCTION_NEEDS">
+            <Original>Build a %1 facility in this sector to produce it.</Original>
+        </Key>
+        <Key ID="STR_PRODUCTION_STOCK">
+            <Original>%1 / %2</Original>
+        </Key>
+        <Key ID="STR_PRODUCTION_SUB">
+            <Original>%1 · %2</Original>
+        </Key>
+        <Key ID="STR_PRODUCTION_HASSTORAGE">
+            <Original>storage area</Original>
+        </Key>
+        <Key ID="STR_LOGISTIC_SUB">
+            <Original>%1 · %2 trucks</Original>
+        </Key>
+        <Key ID="STR_LOGISTIC_SUB_TO">
+            <Original>%1 to %2 · %3 trucks</Original>
+        </Key>
+        <Key ID="STR_HUD_ATTACK">
+            <Original>Counter-attack on %1</Original>
+        </Key>
+        <Key ID="STR_HUD_CAPITAL">
+            <Original>Capital</Original>
+        </Key>
+        <Key ID="STR_HUD_CITY">
+            <Original>Town</Original>
+        </Key>
+        <Key ID="STR_HUD_FACTORY">
+            <Original>Factory</Original>
+        </Key>
+        <Key ID="STR_HUD_MILITARY">
+            <Original>Military base</Original>
+        </Key>
+        <Key ID="STR_HUD_TOWER">
+            <Original>Radio tower</Original>
+        </Key>
+        <Key ID="STR_HUD_HELD">
+            <Original>held</Original>
+        </Key>
+        <Key ID="STR_HUD_CAPTURING">
+            <Original>capturing</Original>
+        </Key>
+        <Key ID="STR_HUD_ENEMY">
+            <Original>enemy held</Original>
+        </Key>
+        <Key ID="STR_HUD_SHARE">
+            <Original>%1%2 %3</Original>
+        </Key>
+        <Key ID="STR_HUD_GROUPS">
+            <Original>%1 enemy groups</Original>
+        </Key>
+        <Key ID="STR_SQUAD_SEAT">
+            <Original>Seat</Original>
+        </Key>
+        <Key ID="STR_SQUAD_CAMERA">
+            <Original>Camera on %1</Original>
+        </Key>
+        <Key ID="STR_ARSENAL_COPY">
+            <Original>Copy from a player</Original>
+        </Key>
+        <Key ID="STR_ARSENAL_COPY_BUTTON">
+            <Original>Copy</Original>
+        </Key>
+        <Key ID="STR_ARSENAL_RESPAWN_TAG">
+            <Original>respawn</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COST">
+            <Original>Cost</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COST_VALUE">
+            <Original>%1 intel</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COST_HAVE">
+            <Original>%1 intel · you have %2</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_ONLINE">
+            <Original>Online only</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_PLAYER">
+            <Original>Player</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_DEFAULT">
+            <Original>Default for new players</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_HEADER_LIGHT">
+            <Original>Light</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_HEADER_ARMORED">
+            <Original>Armoured</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_HEADER_AIR">
+            <Original>Air</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_HEADER_CONSTRUCTION">
+            <Original>Build</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_HEADER_RECYCLING">
+            <Original>Recycle</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_HEADER_MISC">
+            <Original>Other</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_TAB_GENERAL">
+            <Original>General</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_TAB_GROUP">
+            <Original>Group</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_TAB_VIEW">
+            <Original>View</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_TAB_AUDIO">
+            <Original>Audio</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_TAB_AWARENESS">
+            <Original>Awareness</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_YOUR_GROUP">
+            <Original>Your group</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_CREATE_GROUP">
+            <Original>Create new</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_GROUP_NAME">
+            <Original>Group name</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_LEADER">
+            <Original>Squad leader</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_PERFORMANCE">
+            <Original>Performance</Original>
+        </Key>
+        <Key ID="STR_OPTIONS_KEEP_FPS">
+            <Original>Keep FPS above</Original>
+        </Key>
+        <Key ID="STR_TUTO_PREVIOUS">
+            <Original>Previous</Original>
+        </Key>
+        <Key ID="STR_TUTO_NEXT">
+            <Original>Next</Original>
+        </Key>
+        <Key ID="STR_TUTO_CHAPTER">
+            <Original>Chapter %1 of %2</Original>
+        </Key>
+        <Key ID="STR_HALO_HINT">
+            <Original>Click the map to set the drop point</Original>
+        </Key>
+        <Key ID="STR_HALO_HINT_TOWN">
+            <Original>Click the map to set the drop point · %1 km from %2</Original>
+        </Key>
+        <Key ID="STR_RECYCLING_GETBACK">
+            <Original>You get back</Original>
+        </Key>
+        <Key ID="STR_FOB_REPACKAGE_BOX">
+            <Original>As container</Original>
+        </Key>
+        <Key ID="STR_FOB_REPACKAGE_TRUCK">
+            <Original>As truck</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">
