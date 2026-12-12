@@ -2,7 +2,7 @@
     File: fn_fob_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,7 +26,7 @@ if (isServer) then {
     PSVAR(attacks, []);
     SVAR(sites, []);
     SVAR(clearances, []);
-    SVAR(savedClasses, []);
+    SVAR(savedClasses, createHashMap);
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_fob_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_fob_save] call CBA_fnc_addEventHandler;

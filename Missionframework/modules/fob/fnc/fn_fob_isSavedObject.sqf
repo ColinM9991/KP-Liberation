@@ -6,12 +6,12 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Checks if an object near a FOB goes into the save: a living, resting object from the presets
-        that was built, seized or captured during the campaign.
+        Checks if an object of a saved class near a FOB goes into the save: a living, resting object
+        that was built, seized or captured during the campaign. The caller has already matched the
+        class against the saved classes and dropped terrain objects.
 
     Parameter(s):
-        _object    - Object to check [OBJECT, defaults to objNull]
-        _classes   - Lower case classnames that can be saved [ARRAY, defaults to []]
+        _object - Object to check [OBJECT, defaults to objNull]
 
     Returns:
         Object is saved [BOOL]
@@ -20,16 +20,13 @@
 #include "..\defines.hpp"
 
 params [
-    ["_object", objNull, [objNull]],
-    ["_classes", [], [[]]]
+    ["_object", objNull, [objNull]]
 ];
 
 private _class = typeOf _object;
 private _lowerClass = toLower _class;
 
-_lowerClass in _classes
-&& {alive _object}
-&& {getObjectType _object >= SAVE_MIN_OBJECT_TYPE}
+alive _object
 && {speed _object < SAVE_MAX_SPEED}
 && {isNull attachedTo _object}
 && {(getPos _object) select 2 < SAVE_MAX_HEIGHT}

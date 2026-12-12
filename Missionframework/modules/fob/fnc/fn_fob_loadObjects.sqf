@@ -23,8 +23,9 @@ params [
     ["_data", createHashMap, [createHashMap]]
 ];
 
-private _classes = [toLower KPLIB_b_fobBuilding, toLower KPLIB_b_potato01] + KPLIB_b_deco_classes + KPLIB_b_allVeh_classes + KPLIB_o_allVeh_classes + KPLIB_c_vehicles;
-_classes = _classes arrayIntersect _classes;
+private _classes = createHashMapFromArray ((
+    [toLower KPLIB_b_fobBuilding, toLower KPLIB_b_potato01] + KPLIB_b_deco_classes + KPLIB_b_allVeh_classes + KPLIB_o_allVeh_classes + KPLIB_c_vehicles
+) apply {[_x, true]});
 SVAR(savedClasses, _classes);
 
 private _objects = [];

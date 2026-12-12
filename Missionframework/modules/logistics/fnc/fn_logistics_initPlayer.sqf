@@ -2,7 +2,7 @@
     File: fn_logistics_initPlayer.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,7 +26,8 @@ SVAR(respawnMarkers, []);
 
 private _markedClasses = (KPLIB_b_light_classes + KPLIB_b_heavy_classes + KPLIB_b_air_classes + KPLIB_b_support_classes) - (EMPTY_VEHICLE_MARKER_SKIP apply {toLower _x});
 
-SVAR(markedVehicleClasses, _markedClasses);
+private _markedClassSet = createHashMapFromArray (_markedClasses apply {[_x, true]});
+SVAR(markedVehicleClasses, _markedClassSet);
 
 if (KPLIB_param_mapMarkers) then {
     POTATO_MARKER setMarkerTextLocal "Potato 01";

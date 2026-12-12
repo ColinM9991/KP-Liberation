@@ -2,7 +2,7 @@
     File: fn_command_syncZeusObjects.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,13 +23,14 @@ if (allCurators isEqualTo []) exitWith {};
 private _classes = GVAR(zeusClasses);
 
 if (isNil "_classes") then {
-    _classes = [toLower KPLIB_b_potato01] + KPLIB_crates + KPLIB_b_light_classes + KPLIB_b_heavy_classes
+    private _editableClasses = [toLower KPLIB_b_potato01] + KPLIB_crates + KPLIB_b_light_classes + KPLIB_b_heavy_classes
         + KPLIB_b_air_classes + KPLIB_b_static_classes + KPLIB_b_support_classes;
 
     if (KPLIB_param_zeusAddEnemies) then {
-        _classes append KPLIB_o_allVeh_classes;
+        _editableClasses append KPLIB_o_allVeh_classes;
     };
 
+    _classes = createHashMapFromArray (_editableClasses apply {[_x, true]});
     SVAR(zeusClasses, _classes);
 };
 
