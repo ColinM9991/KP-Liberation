@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -121,6 +121,7 @@
 #define SURRENDER_MAX_DELAY 5
 #define SURRENDER_SETTLE_DELAY 1
 #define SPAWN_POINT_OBJECTIVE_CLEARANCE 500
+#define SPAWN_POINT_ENEMY_SECTOR_RANGE 2000
 #define BATTLEGROUP_MARKER "opfor_bg_marker"
 #define SIGHTING_GRID 500
 #define SIGHTING_ALPHA_START 0.25

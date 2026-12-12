@@ -70,4 +70,5 @@ class Core {
     class core_createPlayerCrew {};
     class core_getMilitaryId {};
     class core_runSteps {};
+    class core_getSideUnits {};
 };

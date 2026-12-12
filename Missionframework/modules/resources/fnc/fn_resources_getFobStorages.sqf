@@ -2,7 +2,7 @@
     File: fn_resources_getFobStorages.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -25,4 +25,4 @@ params [
 
 if (_fob isEqualTo []) exitWith {[]};
 
-(_fob nearObjects _range) select {(_x getVariable ["KPLIB_storage_type", -1]) == STORAGE_TYPE_FOB}
+(nearestObjects [_fob, KPLIB_storageBuildings, _range]) select {(_x getVariable ["KPLIB_storage_type", -1]) == STORAGE_TYPE_FOB}
