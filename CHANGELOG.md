@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.0.0 (TBD)
+* Added: Zeus inspired build system with a free camera, a cart to place several items at once and cost checks on the server.
+* Added: Enemy commander that spends a budget on raids, counter attacks, air strikes, recon, fortifying sectors and mining roads, based on what its groups have seen.
+* Added: Enemy installations near the front: anti-air sites, mortar positions, roadblocks and radio jammers.
+* Added: Enemy patrols, battlegroups and civilian traffic are kept as data until players come close. Patrols persist over a restart and virtual groups can fight each other.
+* Added: Sector objectives with their own tasks, which have to be secured next to beating the garrison: data terminal, weapons cache, radio set, enemy officer, vehicle depot, hostages and artillery piece.
+* Added: Courier intercept and roadblock duty secondary missions.
+* Added: Several secondary missions can run at the same time from the task board.
+* Added: Warnings of intercepted enemy operations.
+* Added: FOB upgrade buildings: barracks, signals mast, civil affairs office and observation post.
+* Added: Reputation for each town, and civilians can be questioned for leads.
+* Added: Guerilla cells in towns held by the players.
+* Added: Support for GRAD Civilians.
+* Added: Loadout, position and wounds of each player are saved and can be resumed when deploying.
+* Added: Campaign journal, which briefs joining players on what happened since their last session.
+* Added: Comms card in the diary with the squads and their radio nets.
+* Added: Key bindings for the player actions.
+* Added: Release workflow on GitHub that builds the missions and publishes the PBOs, including betas.
+* Added: Coding standards, SQF check script and code graph for development.
+* Removed: GREUH extended options and KP player menu, replaced by one player options dialog. Saved settings are carried over.
+* Removed: ZIP files for each map and the Steam Workshop upload from the build.
+* Tweaked: Rewrote the mission into modules which start from CBA events. CBA_A3 is now required.
+* Tweaked: Mission parameters are now CBA settings, except for revive and the save wipe.
+* Tweaked: Campaign save moved to the mission profile. Saves from 0.96.8 or earlier are migrated.
+* Tweaked: The campaign is saved every five minutes, shortly after sector and FOB changes and when the last player leaves.
+* Tweaked: Rebuilt all dialogs, the build menu and the resource overlay with a uniform design.
+* Tweaked: Replaced mission textures with engine icons to reduce the mission size.
+* Tweaked: Convoy hijack is now a supply convoy that drives between enemy sectors.
+* Tweaked: IEDs are now sites with pressure plates, triggermen, decoys and suicide bombers.
+* Tweaked: Units spawn one at a time from a shared queue to avoid lag spikes.
+* Tweaked: More AI groups are handed over to the headless clients.
+* Tweaked: Improved server and client performance by replacing permanent loops, full unit scans and repeated broadcasts.
+* Tweaked: Renamed the `Missionframework` folder to `src`.
+* Tweaked: Missions are now linted and built with [HEMTT](https://hemtt.dev) instead of the Node.js build tool.
+* Fixed: GM East enemy preset did not load because of a missing comma.
+
 ## 0.96.8 (TBD)
 * Added: Czech translation. Thanks to [MJVEVERUSKA](https://github.com/MJVEVERUSKA)
 * Added: Ability to carry ressource crates.

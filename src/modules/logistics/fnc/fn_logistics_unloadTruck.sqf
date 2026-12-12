@@ -1,0 +1,46 @@
+/*
+    File: fn_logistics_unloadTruck.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Unloads all crates of a transport vehicle and places them behind it.
+
+    Parameter(s):
+        _truck - Transport vehicle to unload [OBJECT, defaults to objNull]
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+params [
+    ["_truck", objNull, [objNull]]
+];
+
+if ((_truck getVariable ["KPLIB_ammo_truck_load", 0]) <= 0) exitWith {};
+
+private _config = KPLIB_transportConfigMap getOrDefault [typeOf _truck, []];
+private _offset = [_config, TRUCK_CONFIG_UNLOAD_OFFSET, 0] call KPLIB_fnc_core_selectOrDefault;
+private _crates = attachedObjects _truck;
+
+_truck setVariable ["KPLIB_ammo_truck_load", 0, true];
+["KPLIB_core_event_protectionChanged", [_truck, false]] call CBA_fnc_globalEvent;
+
+{
+    [
+        KPLIB_fnc_logistics_unloadCrate,
+        [_x, _truck, _offset - _forEachIndex * CRATE_UNLOAD_SPACING],
+        _forEachIndex * CRATE_UNLOAD_INTERVAL
+    ] call CBA_fnc_waitAndExecute;
+} forEach _crates;
+
+[{
+    params ["_truck"];
+
+    ["KPLIB_core_event_protectionChanged", [_truck, true]] call CBA_fnc_globalEvent;
+    [localize "STR_BOX_UNLOADED"] call KPLIB_fnc_core_showHint;
+}, [_truck], (count _crates) * CRATE_UNLOAD_INTERVAL + CRATE_UNLOAD_SETTLE_DELAY] call CBA_fnc_waitAndExecute;

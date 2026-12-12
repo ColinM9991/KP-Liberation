@@ -1,0 +1,16 @@
+class KPLIB {
+    #include "modules\core\CfgFunctions.hpp"
+    #include "modules\persistence\CfgFunctions.hpp"
+    #include "modules\campaign\CfgFunctions.hpp"
+    #include "modules\fob\CfgFunctions.hpp"
+    #include "modules\resources\CfgFunctions.hpp"
+    #include "modules\command\CfgFunctions.hpp"
+    #include "modules\build\CfgFunctions.hpp"
+    #include "modules\logistics\CfgFunctions.hpp"
+    #include "modules\player\CfgFunctions.hpp"
+    #include "modules\profile\CfgFunctions.hpp"
+    #include "modules\enemy\CfgFunctions.hpp"
+    #include "modules\civilian\CfgFunctions.hpp"
+    #include "modules\intel\CfgFunctions.hpp"
+    #include "modules\hud\CfgFunctions.hpp"
+};

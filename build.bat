@@ -1,21 +1,26 @@
 @echo off
+setlocal
+cd /d "%~dp0"
 
-rem Check that https://nodejs.org/en/download/ exists before continuing
-where /q node
+rem Check that HEMTT exists before continuing
+where /q hemtt
 if ERRORLEVEL 1 (
-    echo node is missing. Ensure it is installed. It can be downloaded from:
-    echo https://nodejs.org/en/download/
+    echo HEMTT is missing. Install it with:
+    echo winget install hemtt
     timeout 30
-    exit /b
+    exit /b 1
 )
 
-rem CD into build tool directory
-cd %~dp0_tools/build-tool
+rem Lint the mission code once
+hemtt check
+if ERRORLEVEL 1 exit /b 1
 
-rem Install dependencies and build missions
-call npm install --silent
-call npx gulp
+rem Build the mission folders and PBOs. The same lints run again for every map, so they go to a file
+if not exist build mkdir build
+hemtt build 2> build\lints.txt
+if ERRORLEVEL 1 (
+    echo The build failed, see build\lints.txt
+    exit /b 1
+)
 
 echo.
-
-cd %~dp0

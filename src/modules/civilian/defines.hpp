@@ -1,0 +1,194 @@
+/*
+    File: defines.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Shared macros and constants of the civilian module.
+*/
+
+#define SVAR(var, val) (KPLIB_civilianLogic set [#var, val])
+#define GVAR(var) (KPLIB_civilianLogic get #var)
+#define PSVAR(var, val) (missionNamespace setVariable ["KPLIB_civilian_" + #var, val, true])
+#define PGVAR(var, default) (missionNamespace getVariable ["KPLIB_civilian_" + #var, default])
+
+#define NEVER -99999
+
+#define REPUTATION_MIN -100
+#define REPUTATION_MAX 100
+#define REPUTATION_FRIENDLY 25
+#define REPUTATION_HOSTILE -25
+#define REPUTATION_TIER_SIZE 25
+#define REPUTATION_MAX_TIER 3
+#define TOWN_RANGE 1000
+
+#define QUESTION_RANGE 4
+#define QUESTION_ACTION_PRIORITY -848
+#define QUESTION_COOLDOWN 300
+#define QUESTION_TIP_CHANCE_FRIENDLY 60
+#define QUESTION_TIP_CHANCE_NEUTRAL 20
+#define QUESTION_LIE_CHANCE 30
+#define QUESTION_ENEMY_RANGE 1500
+#define QUESTION_LIE_MIN_DISTANCE 300
+#define QUESTION_LIE_SPREAD 500
+#define TIP_MARKER_PREFIX "KPLIB_civilian_tip_"
+#define TIP_MARKER_OFFSET 75
+#define TIP_MARKER_TIME 300
+#define RESISTANCE_FRIENDLY 0.6
+#define GUERILLA_KILL_STRENGTH -1
+#define GUERILLA_SURVIVOR_STRENGTH 2
+
+#define IGNORED_BUILDINGS_FILE "modules\civilian\data\ignoredBuildings\%1.sqf"
+#define IGNORED_BUILDINGS_DEFAULT "altis"
+#define BUILDING_COUNT_RADIUS_FACTOR 1.5
+
+#define POPULATION_CAPTURED_CLEANUP_DELAY 600
+#define SECTOR_CIVILIANS_MIN 3
+#define SECTOR_CIVILIANS_RANDOM 7
+#define SECTOR_CIVILIANS_CAPITAL_BONUS 10
+#define SECTOR_CIVILIANS_SPREAD 75
+#define SECTOR_CIVILIANS_CAPITAL_SPREAD 2.5
+#define WANDER_RADIUS 150
+
+#define WOUNDED_INTERVAL 1
+#define WOUNDED_MIN 2
+#define WOUNDED_RANDOM 2
+#define WOUNDED_DAMAGE 0.5
+#define WOUNDED_POSITION_ATTEMPTS 20
+#define WOUNDED_PLAYER_CLEARANCE 30
+#define WOUNDED_PLAYER_RANGE 300
+#define WOUNDED_CLEANUP_DELAY 60
+#define WOUNDED_RECOVERY_DELAY 2
+#define WOUNDED_MARKER_SIZE 25
+#define WOUNDED_MARKER_OFFSET 20
+#define WOUNDED_DISABLED_AI ["ANIM", "TARGET", "AUTOTARGET", "MOVE"]
+#define WOUNDED_ANIMATIONS ["Acts_CivilInjuredHead_1", "Acts_CivilInjuredArms_1", "Acts_CivilInjuredChest_1", "Acts_CivilInjuredLegs_1", "Acts_CivilInjuredGeneral_1", "Acts_SittingWounded_loop"]
+#define WOUNDED_HEALED_ANIMATION "AinjPpneMstpSnonWnonDnon_kneel"
+#define WOUNDED_BANDAGES ["ACE_elasticBandage", "ACE_fieldDressing", "ACE_packingBandage", "ACE_quikclot"]
+
+#define IED_INTERVAL 1
+#define IED_CLASSES ["IEDLandBig_F", "IEDLandSmall_F", "IEDUrbanBig_F", "IEDUrbanSmall_F"]
+#define IED_DISGUISE_CLASSES ["Land_GarbageBags_F", "Land_GarbagePallet_F", "Land_Garbage_square3_F", "Land_JunkPile_F", "Land_Tyre_F", "Land_GarbageHeap_01_F", "Land_Sacks_heap_F", "Land_CratesWooden_F"]
+#define IED_COMMAND_AMMO "IEDUrbanBig_Remote_Ammo"
+#define IED_VBIED_AMMO "IEDLandBig_Remote_Ammo"
+#define IED_BOMBER_AMMO "IEDUrbanSmall_Remote_Ammo"
+#define IED_AMBUSH_RADIUS 200
+#define IED_AMBUSH_LIFETIME 1800
+#define IED_SITE_RANGE 800
+#define IED_SITE_MARGIN 200
+#define IED_SITE_SPACING 60
+#define IED_MAX_SITES 40
+#define IED_ROAD_OFFSET_MIN 2
+#define IED_ROAD_OFFSET_MAX 8
+#define IED_ROAD_SEARCH 250
+#define IED_TRIGGERS [["pressure", 1], ["command", 1]]
+#define IED_VARIANTS [["single", 6], ["chain", 1.5], ["secondary", 1.5], ["vbied", 1]]
+#define IED_CHAIN_SPACING 20
+#define IED_SECONDARY_DISTANCE 25
+#define IED_DECOYS_MIN 2
+#define IED_DECOYS_RANDOM 3
+#define IED_DECOY_RANGE 60
+#define IED_KILL_RADIUS 12
+#define IED_VBIED_RADIUS 18
+#define IED_DETONATION_DELAY 1.5
+#define IED_TRIGGERMAN_MIN 80
+#define IED_TRIGGERMAN_MAX 220
+#define IED_TRIGGERMAN_ATTEMPTS 10
+#define IED_BLAST_CHECK_RADIUS 15
+#define IED_BLAST_REPUTATION 3
+#define IED_BLAST_BUILDING_RADIUS 40
+#define IED_BLAST_SETTLE 3
+#define IED_CLEAR_REPUTATION 2
+#define IED_SEARCH_RANGE 3
+#define IED_SEARCH_CACHE 1
+#define IED_BOMBER_REPUTATION -50
+#define IED_BOMBER_CHANCE 30
+#define IED_BOMBER_SIGHT 200
+#define IED_BOMBER_RANGE 7
+#define IED_PLANT_COUNT 2
+#define IED_PLANT_RADIUS 300
+#define IED_HOSTILE_BELOW 0.6
+#define IED_CLEANUP_DELAY 300
+#define IED_REPUTATION_STEP -33
+
+#define GUERILLA_POSITION_ATTEMPTS 20
+#define GUERILLA_START_DISTANCE 1200
+#define GUERILLA_START_SPREAD 400
+#define GUERILLA_START_CLEARANCE 500
+#define GUERILLA_VEHICLE_CHANCE 25
+#define GUERILLA_VEHICLE_DELAY 30
+#define GUERILLA_WITHDRAW_DELAY 60
+#define GUERILLA_BASE_SIZE 6
+#define GUERILLA_DIRECTIONS ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+
+#define AMBUSH_SECTOR_INTERVAL 10
+#define AMBUSH_INTERVAL 1
+#define AMBUSH_BLOCK_TIME 1800
+#define AMBUSH_GRACE_TIME 30
+#define AMBUSH_BUILDING_RADIUS 75
+#define AMBUSH_MIN_POSITIONS 10
+#define AMBUSH_TRIGGER_RANGE 140
+#define AMBUSH_WITHDRAW_DELAY 60
+
+#define CONVOY_AMBUSH_ROAD_RADIUS 400
+#define CONVOY_AMBUSH_MARKER "KPLIB_civilian_convoyAmbush"
+#define CONVOY_AMBUSH_PLAYER_RANGE 250
+#define CONVOY_AMBUSH_CRATE_SIZE 100
+#define CONVOY_AMBUSH_CRATE_SPREAD 60
+#define CONVOY_AMBUSH_AMMO_STRENGTH 3
+#define CONVOY_AMBUSH_CRATE_STRENGTH 2
+#define PATROL_INTERVAL 30
+#define PATROL_REST_MIN 150
+#define PATROL_REST_RANDOM 150
+#define PATROL_SPAWN_CLEARANCE 1000
+#define PATROL_SPAWN_PLAYER_RANGE 3500
+#define PATROL_PLAYER_RANGE 4000
+#define PATROL_SECTOR_RANGE 5000
+#define PATROL_WALKER_CHANCE 33
+#define PATROL_ROAD_RADIUS 200
+#define PATROL_SPEED_WALKER 1.4
+#define PATROL_SPEED_CAR 12
+#define PATROL_PROFILE_TYPE "civilianTraffic"
+
+#define HOSTAGE_COUNT 2
+#define HOSTAGE_ANIMATION "Acts_AidlPsitMstpSsurWnonDnon_loop"
+#define HOSTAGE_REPUTATION 5
+
+#define CELL_PROFILE_TYPE "guerillaCell"
+#define CELL_INTERVAL 300
+#define CELL_MAX 4
+#define CELL_MIN_TIER 2
+#define CELL_REST_TIME 1800
+#define CELL_PATROL_RADIUS 150
+#define CELL_FRIENDLY_ABOVE 0.6
+
+#define GRAD_CIVS_SECTOR_EXCLUSION 200
+#define GRAD_CIVS_FOB_EXCLUSION 150
+
+#define INFORMANT_INTERVAL 1
+#define INFORMANT_MARKER "KPLIB_civilian_informant"
+#define INFORMANT_MARKER_SIZE 500
+#define INFORMANT_MARKER_OFFSET 200
+#define INFORMANT_HOUSE_RADIUS 100
+#define INFORMANT_PLAYER_RANGE 150
+#define INFORMANT_FOB_RANGE 30
+#define INFORMANT_SETTLE_DELAY 10
+#define INFORMANT_TASK_DELAY 6
+#define INFORMANT_CLEANUP_DELAY 600
+#define INFORMANT_REPUTATION_GAIN 2
+
+#define HVT_MARKER "KPLIB_civilian_hvt"
+#define HVT_ZONE_MARKER "KPLIB_civilian_hvtZone"
+#define HVT_SPAWN_MIN_DISTANCE 2000
+#define HVT_SPAWN_MAX_DISTANCE 999999
+#define HVT_ROAD_RADIUS 400
+#define HVT_GUARDS 4
+#define HVT_PLAYER_RANGE 1000
+#define HVT_READINESS_FACTOR 0.6
+
+#define CIVIL_AFFAIRS_INTERVAL 300
+#define CIVIL_AFFAIRS_RANGE 3000
+#define CIVIL_AFFAIRS_STEP 1
+#define CIVIL_AFFAIRS_CAP 20

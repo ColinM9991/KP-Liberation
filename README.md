@@ -189,3 +189,36 @@ class Missions
     };
 };
 ```
+
+## Building
+The missions are linted and built with [HEMTT](https://hemtt.dev):
+
+```
+winget install hemtt
+```
+
+| Command | Result |
+| --- | --- |
+| `hemtt check` | Lints the mission code. Takes a few seconds. |
+| `hemtt build` | Writes every mission to `build/<mission>.<map>` and its PBO to `build/pbo`. |
+| `build.bat` | Runs both. `hemtt build` repeats the lints for every map, so they go to `build/lints.txt`. |
+
+For local testing, link a folder from `build` into `Documents\Arma 3\missions`. The build updates the files in the folder and never replaces the folder itself, so the link keeps working.
+
+| Folder | Content |
+| --- | --- |
+| `src` | The mission code, shared by every map |
+| `Missionbasefiles` | The `mission.sqm` of every map |
+| `_tools/_presets.json` | The missions to build and their preset values |
+| `addons` | One nearly empty folder for every mission, filled in memory during the build |
+| `include` | Arma 3 files that the mission includes, so HEMTT can find them |
+| `.hemtt` | HEMTT settings and the build hooks |
+
+To add a mission, add it to `_tools/_presets.json` and copy one of the folders in `addons`. Name the folder `<missionName>_<map>` in lower case and change the name in its `$PBOPREFIX$` file.
+
+## Releasing
+Run the **Release** workflow from the Actions tab and choose `patch`, `minor` or `major`. It increases the version by [SemVer](https://semver.org), builds every mission and publishes a GitHub release with the PBOs attached.
+
+* The release type is applied to the highest `vX.Y.Z` tag. The version in `.hemtt/project.toml` is the lowest version that can be released.
+* Tick **beta** to publish a pre-release such as `1.0.0-beta.1`. Run it again with the same type for `beta.2`, and without **beta** for the final version.
+* The workflow does not commit anything, the new version is only in the tag and the PBOs.

@@ -16,12 +16,12 @@ function Add-MissionFiles($profileDir) {
     # ensure that $targetDir directory exists
     New-Item -ItemType Directory -Path $targetDir -ErrorAction SilentlyContinue | Out-Null
 
-    # Link Missionframework into editor mission directory
+    # Link src into editor mission directory
     (gi "$targetDir/$devMission").Delete()
-    New-Item -ItemType Junction -Path "$targetDir/$devMission" -Value "$repoRoot/Missionframework" -Force
+    New-Item -ItemType Junction -Path "$targetDir/$devMission" -Value "$repoRoot/src" -Force
 
     $baseMission = Get-Item "$repoRoot/Missionbasefiles/$devMission"
-    New-Item -ItemType HardLink  -Path "$repoRoot/Missionframework/mission.sqm" -Value "$baseMission/mission.sqm" -Force
+    New-Item -ItemType HardLink  -Path "$repoRoot/src/mission.sqm" -Value "$baseMission/mission.sqm" -Force
 }
 
 $targetProfileDir = Get-TargetProfileDir

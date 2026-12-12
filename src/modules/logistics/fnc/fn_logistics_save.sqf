@@ -1,0 +1,24 @@
+/*
+    File: fn_logistics_save.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Adds the logistic convoys to the save data.
+
+    Parameter(s):
+        _data - Save data by key [HASHMAP, defaults to an empty hashmap]
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+params [
+    ["_data", createHashMap, [createHashMap]]
+];
+
+_data set ["logistics", PGVAR(convoys, [])];

@@ -1,5 +1,5 @@
 # dev mission.sqm
-/Missionframework/mission.sqm
+/src/mission.sqm
 
 # Tools local configs
 /_tools/config.ps1
@@ -7,6 +7,14 @@
 # Build directory
 /build/
 
+# HEMTT
+/.hemttout/
+*.hemttprivatekey
+*.biprivatekey
+
 # KP-Steam
 steam_appid.txt
 kp_steam*.log
+
+# graphify output
+/graphify-out/
