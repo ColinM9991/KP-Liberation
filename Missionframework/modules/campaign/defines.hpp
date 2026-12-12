@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -19,8 +19,7 @@
 #define SECTOR_BLUFOR_NEAR(sector) (sector getVariable ["KPLIB_campaign_bluforNear", 0])
 #define SECTOR_ELAPSED(sector) (time - (sector getVariable ["KPLIB_campaign_stateTime", time]))
 #define SECTOR_DEFENDERS(sector) (sector getVariable ["KPLIB_campaign_defenders", grpNull])
-#define SECTOR_SCAN_DUE(sector) (time >= (sector getVariable ["KPLIB_campaign_nextScan", 0]))
-#define SECTOR_SCHEDULE_SCAN(sector) (sector setVariable ["KPLIB_campaign_nextScan", time + SECTOR_SCAN_INTERVAL])
+#define SECTOR_POSITION(sector) (sector getVariable "KPLIB_campaign_position")
 
 #define SECTOR_SCAN_INTERVAL 1
 

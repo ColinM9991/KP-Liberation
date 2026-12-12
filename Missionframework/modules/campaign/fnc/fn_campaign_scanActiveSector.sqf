@@ -2,7 +2,7 @@
     File: fn_campaign_scanActiveSector.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,12 +22,8 @@ params [
     ["_sector", locationNull, [locationNull]]
 ];
 
-if !(SECTOR_SCAN_DUE(_sector)) exitWith {};
-
-SECTOR_SCHEDULE_SCAN(_sector);
-
 private _marker = SECTOR_MARKER(_sector);
-private _position = markerPos _marker;
+private _position = SECTOR_POSITION(_sector);
 private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select (_marker in KPLIB_sectors_capital);
 
 _sector setVariable ["KPLIB_campaign_owner", [_position, _captureRadius] call KPLIB_fnc_campaign_getAreaOwner];

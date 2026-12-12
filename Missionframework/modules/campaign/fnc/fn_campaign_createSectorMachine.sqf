@@ -2,11 +2,12 @@
     File: fn_campaign_createSectorMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine every sector runs through on the server.
+        Creates the state machine every sector runs through on the server. It processes the sectors
+        KPLIB_fnc_campaign_getScanSectors lists, one per frame.
         Enemy sectors: enemy, activating, spawning, active, then captured or back to enemy. A failed activation waits in cooldown.
         Player sectors: held, contested, defending, vulnerable, then lost or defended. Only one sector or FOB is attacked at a time.
 
@@ -19,7 +20,7 @@
 
 #include "..\defines.hpp"
 
-private _stateMachine = [GVAR(sectors), true] call CBA_statemachine_fnc_create;
+private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_statemachine_fnc_create;
 
 [_stateMachine, {}, {}, {}, "idle"] call CBA_statemachine_fnc_addState;
 

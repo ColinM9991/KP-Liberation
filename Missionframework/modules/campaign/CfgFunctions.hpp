@@ -20,6 +20,7 @@ class Campaign {
     class campaign_save {};
     class campaign_start {};
     class campaign_createSectorMachine {};
+    class campaign_getScanSectors {};
     class campaign_enterState {};
     class campaign_scanEnemySector {};
     class campaign_scanActiveSector {};
