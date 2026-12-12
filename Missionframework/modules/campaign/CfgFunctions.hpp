@@ -67,4 +67,9 @@ class Campaign {
     class campaign_secureObjective {};
     class campaign_getNearObjective {};
     class campaign_addObjectiveAction {};
+    class campaign_registerObjective {};
+    class campaign_isObjectiveOpen {};
+    class campaign_completeObjective {};
+    class campaign_updateObjectives {};
+    class campaign_registerObjectiveKinds {};
 };

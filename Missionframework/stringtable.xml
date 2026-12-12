@@ -7201,6 +7201,36 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_OBJECTIVE_DONE">
+            <Original>%4 at %1 dealt with. Objectives left: %2.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_TERMINAL">
+            <Original>Data terminal</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_CACHE">
+            <Original>Weapons cache</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_COMMS">
+            <Original>Radio set</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_OFFICER">
+            <Original>Enemy officer</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_DEPOT">
+            <Original>Vehicle depot</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_HOSTAGES">
+            <Original>Hostages</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_ARTILLERY">
+            <Original>Artillery piece</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_COMMS_CUT">
+            <Original>%1 can no longer call for reinforcements.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_HOSTAGES_FREED">
+            <Original>The hostages at %1 are free. The town will remember it.</Original>
+        </Key>
         <Key ID="STR_SECONDARY_TOO_MANY">
             <Original>%1 missions are already running. Finish one first.</Original>
         </Key>
@@ -7253,7 +7283,7 @@
             <Original>The garrison of %1 is beaten. Secure the remaining objectives (%2) to take the sector.</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_SECURED">
-            <Original>%3 secured an objective at %1. Objectives left: %2.</Original>
+            <Original>%3 secured the %4 at %1. Objectives left: %2.</Original>
         </Key>
         <Key ID="STR_FOB_UPGRADE_CIVIL_AFFAIRS">
             <Original>Civil affairs office (nearby towns grow friendlier)</Original>

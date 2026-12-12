@@ -21,6 +21,21 @@
 ["barracks", "KPLIB_b_barracks", "STR_FOB_UPGRADE_BARRACKS", "Land_Cargo_HQ_V2_F", [400, 0, 0]] call KPLIB_fnc_fob_registerUpgrade;
 
 if (isServer) then {
+    ["cache", createHashMapFromArray [
+        ["title", "STR_OBJECTIVE_CACHE"],
+        ["sectorTypes", ["military", "factory", "capital"]],
+        ["canHold", true],
+        ["create", KPLIB_fnc_resources_createCache]
+    ]] call KPLIB_fnc_campaign_registerObjective;
+
+    ["KPLIB_campaign_event_objectiveSecured", {
+        params ["", "", ["_name", "", [""]], ["_kind", "", [""]], ["_position", [0, 0, 0], [[]]]];
+
+        if (_kind isEqualTo "cache" && {_name isNotEqualTo ""}) then {
+            [KPLIB_b_crateAmmo, CACHE_CRATE_AMOUNT, _position] call KPLIB_fnc_resources_createCrate;
+        };
+    }] call CBA_fnc_addEventHandler;
+
     KPLIB_resourcesLogic = [true] call CBA_fnc_createNamespace;
     publicVariable "KPLIB_resourcesLogic";
 

@@ -119,6 +119,10 @@
 #define PATROL_SPEED_CAR 12
 #define PATROL_PROFILE_TYPE "civilianTraffic"
 
+#define HOSTAGE_COUNT 2
+#define HOSTAGE_ANIMATION "Acts_AidlPsitMstpSsurWnonDnon_loop"
+#define HOSTAGE_REPUTATION 5
+
 #define CELL_PROFILE_TYPE "guerillaCell"
 #define CELL_INTERVAL 300
 #define CELL_MAX 4

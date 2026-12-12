@@ -51,8 +51,10 @@ if (_statics isNotEqualTo []) then {
     private _crew = createGroup [KPLIB_side_enemy, true];
 
     {
+        _x params ["_variable", "_default"];
+
         private _static = createVehicle [
-            missionNamespace getVariable _x,
+            missionNamespace getVariable [_variable, _default],
             _position getPos [INSTALLATION_SPACING * (1 + floor (_forEachIndex / 2)), _direction + 90 + 180 * _forEachIndex],
             [],
             0,

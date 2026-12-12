@@ -66,6 +66,21 @@ if (isServer) then {
         }]
     ]] call KPLIB_fnc_profile_registerType;
 
+    ["hostages", createHashMapFromArray [
+        ["title", "STR_OBJECTIVE_HOSTAGES"],
+        ["sectorTypes", ["city", "capital"]],
+        ["canHold", true],
+        ["create", KPLIB_fnc_civilian_createHostages]
+    ]] call KPLIB_fnc_campaign_registerObjective;
+
+    ["KPLIB_campaign_event_objectiveSecured", {
+        params [["_marker", "", [""]], "", ["_name", "", [""]], ["_kind", "", [""]], ["_position", [0, 0, 0], [[]]]];
+
+        if (_kind isEqualTo "hostages" && {_name isNotEqualTo ""}) then {
+            [_marker, _position] call KPLIB_fnc_civilian_freeHostages;
+        };
+    }] call CBA_fnc_addEventHandler;
+
     ["KPLIB_persistence_event_load", KPLIB_fnc_civilian_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_civilian_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_civilian_start;}] call CBA_fnc_addEventHandler;

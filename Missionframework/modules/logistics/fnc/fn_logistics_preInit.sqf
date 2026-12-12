@@ -19,6 +19,28 @@
 #include "..\defines.hpp"
 
 if (isServer) then {
+    ["depot", createHashMapFromArray [
+        ["title", "STR_OBJECTIVE_DEPOT"],
+        ["sectorTypes", ["military", "factory", "capital"]],
+        ["outdoors", true],
+        ["create", {
+            params ["", "_spot"];
+
+            if (KPLIB_o_armyVehiclesLight isEqualTo []) exitWith {objNull};
+
+            private _vehicle = createVehicle [selectRandom KPLIB_o_armyVehiclesLight, _spot, [], 0, "NONE"];
+
+            _vehicle setDir (random 360);
+
+            _vehicle
+        }],
+        ["isOpen", {
+            params ["_vehicle"];
+
+            alive _vehicle && {!(_vehicle getVariable ["KPLIB_captured", false])}
+        }]
+    ]] call KPLIB_fnc_campaign_registerObjective;
+
     KPLIB_logisticsLogic = [true] call CBA_fnc_createNamespace;
     publicVariable "KPLIB_logisticsLogic";
 

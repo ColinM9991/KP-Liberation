@@ -26,6 +26,7 @@ params [
 
 if (
     !(_marker in ([] call KPLIB_fnc_campaign_getActiveSectors))
+    || {_marker in GVAR(silencedSectors)}
     || {[_marker] call KPLIB_fnc_campaign_isPlayerSector}
     || {[_tower] call KPLIB_fnc_campaign_isPlayerSector}
     || {([] call KPLIB_fnc_campaign_isCapitalActive) && {([_marker] call KPLIB_fnc_campaign_getSectorType) isNotEqualTo "capital"}}

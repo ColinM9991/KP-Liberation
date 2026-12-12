@@ -27,6 +27,8 @@ private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture *
 
 _sector setVariable ["KPLIB_campaign_owner", [_position, _captureRadius] call KPLIB_fnc_campaign_getAreaOwner];
 
+[_sector] call KPLIB_fnc_campaign_updateObjectives;
+
 if (
     SECTOR_OWNER(_sector) isEqualTo KPLIB_side_player
     && {!(_sector getVariable ["KPLIB_campaign_objectivesHinted", true])}

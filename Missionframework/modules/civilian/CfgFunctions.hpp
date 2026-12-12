@@ -81,4 +81,6 @@ class Civilian {
     class civilian_updateCells {};
     class civilian_spawnCell {};
     class civilian_despawnCell {};
+    class civilian_createHostages {};
+    class civilian_freeHostages {};
 };

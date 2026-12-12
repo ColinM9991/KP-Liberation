@@ -71,6 +71,9 @@
 #define PRODUCTION_RESOURCE_ICONS [UI_ICON_SUPPLIES, UI_ICON_AMMO, UI_ICON_FUEL, UI_ICON_SUPPLIES]
 #define SECTOR_CRATE_ATTEMPTS 10
 #define SVAR(var, val) (KPLIB_resourcesLogic setVariable [#var, val])
+
+#define CACHE_CLASS "Box_East_Wps_F"
+#define CACHE_CRATE_AMOUNT 100
 #define GVAR(var) (KPLIB_resourcesLogic getVariable #var)
 
 #define CRATE_CLASSES [KPLIB_b_crateSupply, KPLIB_b_crateAmmo, KPLIB_b_crateFuel]

@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_campaign_event_objectiveSecureRequested handler on the server. Secures a sector objective for the players.
+        KPLIB_campaign_event_objectiveSecureRequested handler on the server. Secures a sector objective for the players with the hold action.
 
     Parameter(s):
         _object - Objective [OBJECT, defaults to objNull]
@@ -29,13 +29,6 @@ if (
     || {(_player distance _object) > OBJECTIVE_SERVER_RANGE}
 ) exitWith {};
 
-(_object getVariable ["KPLIB_campaign_objectiveData", ["", ""]]) params ["_marker", "_area"];
+[_object, name _player] call KPLIB_fnc_campaign_completeObjective;
 
-private _sector = GVAR(sectorsByMarker) getOrDefault [_marker, locationNull];
-private _objects = (_sector getVariable ["KPLIB_campaign_objectives", []]) - [_object];
-
-_sector setVariable ["KPLIB_campaign_objectives", _objects];
-deleteMarker _area;
 deleteVehicle _object;
-
-["KPLIB_campaign_event_objectiveSecured", [_marker, {alive _x} count _objects, name _player]] call CBA_fnc_globalEvent;

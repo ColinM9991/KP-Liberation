@@ -28,6 +28,8 @@ if (isServer) then {
     SVAR(playtimeStart, 0);
     SVAR(towers, createHashMap);
     SVAR(journal, []);
+    SVAR(objectiveKinds, createHashMap);
+    [] call KPLIB_fnc_campaign_registerObjectiveKinds;
     SVAR(session, 1);
 
     [[]] call KPLIB_fnc_campaign_setPlayerSectors;
@@ -78,9 +80,16 @@ if (hasInterface) then {
         }, _key] call CBA_fnc_addEventHandlerArgs;
     } forEach [
         ["KPLIB_campaign_event_objectivesCreated", "STR_OBJECTIVE_CREATED"],
-        ["KPLIB_campaign_event_objectivesPending", "STR_OBJECTIVE_PENDING"],
-        ["KPLIB_campaign_event_objectiveSecured", "STR_OBJECTIVE_SECURED"]
+        ["KPLIB_campaign_event_objectivesPending", "STR_OBJECTIVE_PENDING"]
     ];
+
+    ["KPLIB_campaign_event_objectiveSecured", {
+        params [["_marker", "", [""]], ["_count", 0, [0]], ["_name", "", [""]], "", "", ["_title", "", [""]]];
+
+        private _key = ["STR_OBJECTIVE_SECURED", "STR_OBJECTIVE_DONE"] select (_name isEqualTo "");
+
+        [format [localize _key, markerText _marker, _count, _name, localize _title]] call CBA_fnc_notify;
+    }] call CBA_fnc_addEventHandler;
 
     {
         _x params ["_event", "_notification"];

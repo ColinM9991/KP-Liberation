@@ -36,6 +36,7 @@ SVAR(recon, []);
 SVAR(installationKinds, createHashMap);
 SVAR(installationObjects, createHashMap);
 SVAR(mortarTimes, createHashMap);
+SVAR(silencedSectors, []);
 SVAR(reinforcementRequests, []);
 SVAR(reinforcementTarget, "");
 SVAR(reinforcementCall, 0);
@@ -116,6 +117,18 @@ if (isServer) then {
     ["installation", [] call KPLIB_fnc_enemy_getInstallationOperation] call KPLIB_fnc_enemy_registerOperation;
 
     ["KPLIB_enemy_event_playersSighted", KPLIB_fnc_enemy_addSightings] call CBA_fnc_addEventHandler;
+
+    [] call KPLIB_fnc_enemy_registerObjectives;
+
+    ["KPLIB_campaign_event_objectiveSecured", {
+        params [["_marker", "", [""]], "", "", ["_kind", "", [""]]];
+
+        if (_kind isNotEqualTo "comms") exitWith {};
+
+        GVAR(silencedSectors) pushBackUnique _marker;
+
+        ["KPLIB_intel_event_warningIssued", ["STR_OBJECTIVE_COMMS_CUT", [markerText _marker]]] call CBA_fnc_globalEvent;
+    }] call CBA_fnc_addEventHandler;
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;

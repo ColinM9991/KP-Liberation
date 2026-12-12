@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Counts the objectives of a sector that are not secured yet.
+        Counts the objectives of a sector that are not dealt with yet.
 
     Parameter(s):
         _sector - Sector [LOCATION, defaults to locationNull]
@@ -19,5 +19,4 @@ params [
     ["_sector", locationNull, [locationNull]]
 ];
 
-
-{alive _x} count (_sector getVariable ["KPLIB_campaign_objectives", []])
+{[_x] call KPLIB_fnc_campaign_isObjectiveOpen} count (_sector getVariable ["KPLIB_campaign_objectives", []])
