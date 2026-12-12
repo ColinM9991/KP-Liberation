@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Removes the garrison this machine spawned for a sector.
+        Removes the garrison this machine spawned for a sector and reports what is left of it to the server.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]
@@ -25,6 +25,11 @@ params [
 
 private _units = GVAR(garrisons) deleteAt _marker;
 private _queue = GVAR(garrisonQueues) deleteAt _marker;
+private _plan = GVAR(garrisonPlans) deleteAt _marker;
+
+if (!_captured && {!isNil "_units"} && {!isNil "_queue"} && {!isNil "_plan"}) then {
+    [_marker, _units, _queue, _plan] call KPLIB_fnc_enemy_reportGarrison;
+};
 
 if (!isNil "_queue") then {
     _queue resize 0;

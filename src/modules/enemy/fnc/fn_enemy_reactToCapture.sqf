@@ -34,6 +34,7 @@ private _increase = switch (_sectorType) do {
 
 [_increase] call KPLIB_fnc_enemy_addReadiness;
 GVAR(fortifications) deleteAt _marker;
+GVAR(garrisonRecords) deleteAt _marker;
 GVAR(silencedSectors) deleteAt (GVAR(silencedSectors) find _marker);
 
 [] call KPLIB_fnc_enemy_redirectBattlegroups;

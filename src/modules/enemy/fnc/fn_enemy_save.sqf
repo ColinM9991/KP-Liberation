@@ -23,4 +23,4 @@ params [
 
 _data set ["enemyReadiness", PGVAR(readiness, 0)];
 _data set ["weights", PGVAR(weights, WEIGHTS_DEFAULT)];
-_data set ["enemyCommander", [GVAR(budget), GVAR(fortifications) toArray false, GVAR(knownFobs)]];
+_data set ["enemyCommander", [GVAR(budget), GVAR(fortifications) toArray false, GVAR(knownFobs), GVAR(garrisonRecords) toArray false]];

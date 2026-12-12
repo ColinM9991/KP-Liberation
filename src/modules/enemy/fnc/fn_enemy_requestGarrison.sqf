@@ -22,9 +22,10 @@ params [
 
 private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
 private _fortification = [_marker] call KPLIB_fnc_enemy_getFortification;
+private _record = [_marker] call KPLIB_fnc_enemy_getGarrisonRecord;
 
 if (isNull _headlessClient) exitWith {
-    ["KPLIB_enemy_event_garrisonRequested", [_marker, _fortification]] call CBA_fnc_localEvent;
+    ["KPLIB_enemy_event_garrisonRequested", [_marker, _fortification, _record]] call CBA_fnc_localEvent;
 };
 
-["KPLIB_enemy_event_garrisonRequested", [_marker, _fortification], _headlessClient] call CBA_fnc_targetEvent;
+["KPLIB_enemy_event_garrisonRequested", [_marker, _fortification, _record], _headlessClient] call CBA_fnc_targetEvent;

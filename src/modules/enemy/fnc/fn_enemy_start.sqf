@@ -23,6 +23,7 @@ SVAR(orphanPatrols, [PATROL_PROFILE_TYPE] call KPLIB_fnc_profile_getProfiles);
 [] call KPLIB_fnc_enemy_startPatrols;
 [KPLIB_fnc_enemy_publishPatrols, SIGHTING_PUBLISH_INTERVAL] call CBA_fnc_addPerFrameHandler;
 [KPLIB_fnc_enemy_updateKnowledge, KNOWLEDGE_INTERVAL] call CBA_fnc_addPerFrameHandler;
+[KPLIB_fnc_enemy_updateGarrisons, GARRISON_UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
 if (KPLIB_param_aggressivity >= ATTACK_MIN_AGGRESSIVITY) then {
     [KPLIB_fnc_enemy_updateCommander, COMMANDER_INTERVAL] call CBA_fnc_addPerFrameHandler;

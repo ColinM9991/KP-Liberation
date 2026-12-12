@@ -11,6 +11,7 @@
     Parameter(s):
         _marker        - Sector marker [STRING, defaults to ""]
         _fortification - Fortification level of the sector [NUMBER, defaults to 0]
+        _record - Remaining strength of the garrison [ARRAY, defaults to []]
 
     Returns:
         Nothing
@@ -20,7 +21,8 @@
 
 params [
     ["_marker", "", [""]],
-    ["_fortification", 0, [0]]
+    ["_fortification", 0, [0]],
+    ["_record", [], [[]]]
 ];
 
 private _position = markerPos _marker;
@@ -30,7 +32,7 @@ private _queue = [];
 GVAR(garrisons) set [_marker, _units];
 GVAR(garrisonQueues) set [_marker, _queue];
 
-([_marker, _fortification] call KPLIB_fnc_enemy_getGarrisonComposition) params [
+([_marker, _fortification, _record] call KPLIB_fnc_enemy_getGarrisonComposition) params [
     "_squadType", "_squadCount", "_vehicles", "_buildingUnits", "_buildingRange"
 ];
 
@@ -91,6 +93,11 @@ for "_squad" from 1 to _squadCount do {
 
     _queue pushBack [KPLIB_fnc_enemy_startGarrisonSquad, [_holder, _position]];
 };
+
+private _plannedInfantry = {(_x select 0) in GARRISON_INFANTRY_STEPS} count _queue;
+private _plan = [_plannedInfantry, count _vehicles];
+
+GVAR(garrisonPlans) set [_marker, _plan];
 
 _queue pushBack [{
     [{

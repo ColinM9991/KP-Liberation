@@ -19,6 +19,13 @@ class Enemy {
     class enemy_getGarrisonComposition {};
     class enemy_spawnGarrison {};
     class enemy_removeGarrison {};
+    class enemy_getGarrisonRecord {};
+    class enemy_reportGarrison {};
+    class enemy_storeGarrison {};
+    class enemy_updateGarrisons {};
+    class enemy_completeTransfer {};
+    class enemy_getTransferOperation {};
+    class enemy_isConvoyAlive {};
     class enemy_deleteGarrison {};
     class enemy_reactToCapture {};
     class enemy_surrenderUnits {};

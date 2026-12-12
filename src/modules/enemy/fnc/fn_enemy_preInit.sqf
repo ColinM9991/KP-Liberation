@@ -26,6 +26,9 @@ SVAR(budget, COMMANDER_START_BUDGET);
 SVAR(fortifications, createHashMap);
 SVAR(lastIncomingTime, NEVER);
 SVAR(garrisonQueues, createHashMap);
+SVAR(garrisonPlans, createHashMap);
+SVAR(garrisonRecords, createHashMap);
+SVAR(transfers, []);
 SVAR(defenders, []);
 SVAR(defenderRanges, createHashMap);
 SVAR(patrols, []);
@@ -135,19 +138,24 @@ if (isServer) then {
     [CONVOY_PROFILE_TYPE, createHashMapFromArray [
         ["spawn", KPLIB_fnc_enemy_spawnConvoy],
         ["despawn", KPLIB_fnc_enemy_despawnConvoy],
-        ["isAlive", {
-            params ["_profile"];
-
-            ((([_profile, "data", createHashMap] call KPLIB_fnc_profile_get) getOrDefault ["objects", []]) findIf {
-                alive _x && {canMove _x} && {alive (driver _x)} && {!(_x getVariable ["KPLIB_captured", false])}
-            }) > -1
-        }],
+        ["isAlive", KPLIB_fnc_enemy_isConvoyAlive],
         ["destroyed", {
             params ["_profile"];
 
             ([_profile, "data", createHashMap] call KPLIB_fnc_profile_get) set ["isAbandoned", true];
 
             ["KPLIB_enemy_event_convoyDestroyed", [_profile]] call CBA_fnc_localEvent;
+        }]
+    ]] call KPLIB_fnc_profile_registerType;
+
+    [TRANSFER_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_enemy_spawnConvoy],
+        ["despawn", KPLIB_fnc_enemy_despawnConvoy],
+        ["isAlive", KPLIB_fnc_enemy_isConvoyAlive],
+        ["destroyed", {
+            params ["_profile"];
+
+            ([_profile, "data", createHashMap] call KPLIB_fnc_profile_get) set ["isAbandoned", true];
         }]
     ]] call KPLIB_fnc_profile_registerType;
 
@@ -158,6 +166,7 @@ if (isServer) then {
     ["recon", [] call KPLIB_fnc_enemy_getReconOperation] call KPLIB_fnc_enemy_registerOperation;
     ["installation", [] call KPLIB_fnc_enemy_getInstallationOperation] call KPLIB_fnc_enemy_registerOperation;
     ["plantIeds", [] call KPLIB_fnc_enemy_getPlantIedsOperation] call KPLIB_fnc_enemy_registerOperation;
+    ["transfer", [] call KPLIB_fnc_enemy_getTransferOperation] call KPLIB_fnc_enemy_registerOperation;
 
     ["KPLIB_enemy_event_playersSighted", KPLIB_fnc_enemy_addSightings] call CBA_fnc_addEventHandler;
 
@@ -185,8 +194,12 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
 
     ["KPLIB_campaign_event_garrisonSpawned", KPLIB_fnc_enemy_watchGarrison] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_garrisonReported", KPLIB_fnc_enemy_storeGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_enemy_reactToCapture] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorLost", {
+        params [["_marker", "", [""]]];
+
+        GVAR(garrisonRecords) deleteAt _marker;
         [] call KPLIB_fnc_enemy_redirectBattlegroups;
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorDefended", {

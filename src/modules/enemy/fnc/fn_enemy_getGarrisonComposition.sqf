@@ -11,6 +11,7 @@
     Parameter(s):
         _marker        - Sector marker [STRING, defaults to ""]
         _fortification - Fortification level of the sector [NUMBER, defaults to 0]
+        _record - Remaining strength of the garrison from enemy_getGarrisonRecord [ARRAY, defaults to []]
 
     Returns:
         [squad type, squad count, vehicle classnames, building units, building range] [ARRAY]
@@ -20,7 +21,8 @@
 
 params [
     ["_marker", "", [""]],
-    ["_fortification", 0, [0]]
+    ["_fortification", 0, [0]],
+    ["_record", [], [[]]]
 ];
 
 private _readiness = [] call KPLIB_fnc_enemy_getReadiness;
@@ -129,6 +131,17 @@ if (_fortification > 0) then {
 
     if (_fortification >= 2) then _addMilitiaVehicle;
     if (_fortification >= FORTIFY_MAX_LEVEL) then _addAdaptiveVehicle;
+};
+
+if (_record isNotEqualTo []) then {
+    _record params [["_factor", 1, [0]], ["_savedVehicles", [], [[]]], ["_vehiclesKnown", false, [false]]];
+
+    _squadCount = round (_squadCount * _factor);
+    _buildingUnits = round (_buildingUnits * _factor);
+
+    if (_vehiclesKnown) then {
+        _vehicles = +_savedVehicles;
+    };
 };
 
 if (_buildingUnits > 0 && {KPLIB_param_adaptive}) then {
