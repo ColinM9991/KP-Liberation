@@ -55,6 +55,7 @@ class Campaign {
     class campaign_getSectorsInRange {};
     class campaign_getNearestSector {};
     class campaign_getAreaOwner {};
+    class campaign_getOwnerByCounts {};
     class campaign_getActivationRange {};
     class campaign_addJournalEntry {};
     class campaign_sendJournal {};

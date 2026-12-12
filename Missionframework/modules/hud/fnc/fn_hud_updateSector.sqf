@@ -36,7 +36,9 @@ if (!_hasSector) exitWith {
 private _position = markerPos _sector;
 private _sectorType = [_sector] call KPLIB_fnc_campaign_getSectorType;
 private _radius = KPLIB_range_sectorCapture * ([1, CAPITAL_CAPTURE_RADIUS_FACTOR] select (_sectorType isEqualTo "capital"));
-private _color = switch ([_position, _radius] call KPLIB_fnc_campaign_getAreaOwner) do {
+([_position, _radius, [KPLIB_side_player, KPLIB_side_enemy]] call KPLIB_fnc_core_countUnitsBySide) params ["_players", "_enemies"];
+
+private _color = switch ([_players, _enemies] call KPLIB_fnc_campaign_getOwnerByCounts) do {
     case KPLIB_side_player: {KPLIB_color_player};
     case KPLIB_side_enemy: {KPLIB_color_enemy};
     case KPLIB_side_resistance: {"ColorCivilian"};
@@ -47,7 +49,7 @@ CAPTURE_MARKER setMarkerPosLocal _position;
 CAPTURE_MARKER setMarkerColorLocal _color;
 CAPTURE_MARKER setMarkerSizeLocal [_radius, _radius];
 
-private _ratio = [_sector] call KPLIB_fnc_campaign_getPlayerRatio;
+private _ratio = [[0, 1] select ([_sector] call KPLIB_fnc_campaign_isPlayerSector), _players / ((_players + _enemies) max 1)] select (_players + _enemies > 0);
 private _subtitle = switch (_sectorType) do {
     case "capital": {localize "STR_HUD_CAPITAL"};
     case "city": {localize "STR_HUD_CITY"};

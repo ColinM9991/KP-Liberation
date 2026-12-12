@@ -23,11 +23,4 @@ params [
     ["_radius", KPLIB_range_sectorCapture, [0]]
 ];
 
-([_position, _radius, [KPLIB_side_player, KPLIB_side_enemy]] call KPLIB_fnc_core_countUnitsBySide) params ["_players", "_enemies"];
-private _ratio = [0, _players / ((_players + _enemies) max 1)] select (_players + _enemies > 0);
-
-if (_players > 0 && {(_enemies <= CAPTURE_MAX_ENEMIES && {_ratio > CAPTURE_RATIO_MIN}) || {_ratio > CAPTURE_RATIO}}) exitWith {KPLIB_side_player};
-if (_players == 0 && {_enemies > CAPTURE_MAX_ENEMIES}) exitWith {KPLIB_side_enemy};
-if (_players == 0) exitWith {KPLIB_side_civilian};
-
-KPLIB_side_resistance
+([_position, _radius, [KPLIB_side_player, KPLIB_side_enemy]] call KPLIB_fnc_core_countUnitsBySide) call KPLIB_fnc_campaign_getOwnerByCounts

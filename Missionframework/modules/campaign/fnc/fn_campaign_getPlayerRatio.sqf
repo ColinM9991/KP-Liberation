@@ -22,7 +22,7 @@ params [
 ];
 
 private _position = markerPos _sector;
-private _range = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * 1.4] select ((KPLIB_sectors_types getOrDefault [_sector, ""]) isEqualTo "capital");
+private _range = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select ((KPLIB_sectors_types getOrDefault [_sector, ""]) isEqualTo "capital");
 ([_position, _range, [KPLIB_side_player, KPLIB_side_enemy]] call KPLIB_fnc_core_countUnitsBySide) params ["_players", "_enemies"];
 
 if (_players + _enemies == 0) exitWith {
