@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -47,6 +47,7 @@ class Campaign {
     class campaign_getVehicleUnlocks {};
     class campaign_assignVehicleUnlocks {};
     class campaign_spawnTowers {};
+    class campaign_getSectorsInRange {};
     class campaign_getNearestSector {};
     class campaign_getAreaOwner {};
     class campaign_getActivationRange {};

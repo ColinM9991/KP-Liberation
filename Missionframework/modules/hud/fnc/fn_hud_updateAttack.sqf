@@ -31,7 +31,12 @@ private _timer = "";
 if (_hasAttack) then {
     (_attacks select 0) params ["_position", "_endTime"];
 
-    _name = [_position] call KPLIB_fnc_fob_getLocationName;
+    if (_position isNotEqualTo GVAR(attackPosition)) then {
+        SVAR(attackPosition, _position);
+        SVAR(attackName, [_position] call KPLIB_fnc_fob_getLocationName);
+    };
+
+    _name = GVAR(attackName);
     _timer = [_endTime] call KPLIB_fnc_core_getAttackTimerText;
 };
 

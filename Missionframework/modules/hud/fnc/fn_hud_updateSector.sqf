@@ -22,7 +22,7 @@ params [
     ["_overlay", displayNull, [displayNull]]
 ];
 
-private _sector = [KPLIB_range_sectorActivation] call KPLIB_fnc_campaign_getNearestSector;
+private _sector = player getVariable ["KPLIB_nearSector", ""];
 private _hasSector = _sector isNotEqualTo "";
 
 {

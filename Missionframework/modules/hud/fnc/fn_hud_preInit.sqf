@@ -25,6 +25,8 @@ KPLIB_hudLogic = createHashMap;
 
 SVAR(ticks, 0);
 SVAR(overloadHintShown, false);
+SVAR(attackPosition, []);
+SVAR(attackName, "");
 
 ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_hud_start;}] call CBA_fnc_addEventHandler;
 

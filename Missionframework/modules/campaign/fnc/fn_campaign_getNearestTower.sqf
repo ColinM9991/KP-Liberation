@@ -2,7 +2,7 @@
     File: fn_campaign_getNearestTower.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,11 +26,8 @@ params [
 private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
 private _heldByPlayer = _side isNotEqualTo KPLIB_side_enemy;
 
-private _towers = (KPLIB_sectors_tower select {(_x in _playerSectors) isEqualTo _heldByPlayer}) apply {[(markerPos _x) distance2D _position, _x]};
-_towers = _towers select {(_x select 0) <= _radius};
+private _towers = ([_position, _radius] call KPLIB_fnc_campaign_getSectorsInRange) select {
+    _x in KPLIB_sectors_tower && {(_x in _playerSectors) isEqualTo _heldByPlayer}
+};
 
-if (_towers isEqualTo []) exitWith {""};
-
-_towers sort true;
-
-(_towers select 0) select 1
+_towers param [0, ""]

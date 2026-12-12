@@ -2,11 +2,12 @@
     File: fn_campaign_initSectors.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sorts the sector and spawn point markers of the map into the sector registry.
+        Sorts the sector and spawn point markers of the map into the sector registry and caches
+        the sector positions for range searches, as sector markers never move.
         Tower sectors get their grid position appended to the marker text.
 
     Parameter(s):
@@ -18,10 +19,12 @@
 
 KPLIB_sectors_airSpawn = [];
 KPLIB_sectors_all = [];
+KPLIB_sectors_byPosition = createHashMap;
 KPLIB_sectors_capital = [];
 KPLIB_sectors_city = [];
 KPLIB_sectors_factory = [];
 KPLIB_sectors_military = [];
+KPLIB_sectors_positions = [];
 KPLIB_sectors_spawn = [];
 KPLIB_sectors_tower = [];
 
@@ -38,6 +41,8 @@ KPLIB_sectors_tower = [];
 } forEach allMapMarkers;
 
 KPLIB_sectors_all = KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory + KPLIB_sectors_military + KPLIB_sectors_tower;
+KPLIB_sectors_byPosition = createHashMapFromArray (KPLIB_sectors_all apply {[markerPos _x, _x]});
+KPLIB_sectors_positions = keys KPLIB_sectors_byPosition;
 
 if (isServer) then {
     {

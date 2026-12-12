@@ -21,12 +21,4 @@ params [
     ["_position", getPos player, [[]], [2, 3]]
 ];
 
-private _sectors = (KPLIB_sectors_all select {(markerPos _x) distance2D _position < _radius}) apply {
-    [(markerPos _x) distance2D _position, _x]
-};
-
-if (_sectors isEqualTo []) exitWith {""};
-
-_sectors sort true;
-
-(_sectors select 0) select 1
+([_position, _radius] call KPLIB_fnc_campaign_getSectorsInRange) param [0, ""]
