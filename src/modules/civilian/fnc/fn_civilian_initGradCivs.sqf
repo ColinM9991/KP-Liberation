@@ -27,4 +27,6 @@
     [getMarkerPos _x, GRAD_CIVS_SECTOR_EXCLUSION] call KPLIB_fnc_civilian_addGradCivsExclusion;
 } forEach (["startbase_marker"] + KPLIB_sectors_military + KPLIB_sectors_tower + KPLIB_sectors_factory);
 
+publicVariable "grad_civs_common_exclusion_zones";
+
 [format ["Initialized GRAD CIVS with exclusion zones: %1", grad_civs_common_exclusion_zones], "GRAD CIVS"] call KPLIB_fnc_core_log;
