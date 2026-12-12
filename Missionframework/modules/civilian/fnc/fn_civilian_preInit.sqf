@@ -1,0 +1,91 @@
+/*
+    File: fn_civilian_preInit.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Sets up the civilian module: reputation and guerilla strength, the population of active
+        sectors, wounded civilians, IEDs, ambushes and the reactions to what players do to civilians.
+
+    Parameter(s):
+        None
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+KPLIB_civilianLogic = createHashMap;
+
+SVAR(ignoredBuildings, []);
+SVAR(sectorBuildings, createHashMap);
+SVAR(sectorUnits, createHashMap);
+SVAR(sectorGuerilla, createHashMap);
+SVAR(blockedSectors, createHashMap);
+SVAR(wounded, []);
+SVAR(ieds, []);
+SVAR(ambushes, []);
+SVAR(patrols, []);
+
+if (isServer) then {
+    KPLIB_use_liberation_civilians = !isClass (configFile >> "CfgPatches" >> "grad_civs_main");
+    publicVariable "KPLIB_use_liberation_civilians";
+
+    ["KPLIB_persistence_event_load", KPLIB_fnc_civilian_load] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_save", KPLIB_fnc_civilian_save] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_civilian_start;}] call CBA_fnc_addEventHandler;
+
+    addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_civilian_handleKill;}];
+
+    ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_civilian_requestPopulation] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_sectorDeactivated", {
+        ["KPLIB_civilian_event_populationReleased", _this] call CBA_fnc_globalEvent;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_civilian_handleCapture] call CBA_fnc_addEventHandler;
+
+    ["KPLIB_fob_event_built", {
+        params [["_position", [0, 0, 0], [[]]]];
+
+        if (KPLIB_use_liberation_civilians) exitWith {};
+
+        [_position, GRAD_CIVS_FOB_EXCLUSION] call KPLIB_fnc_civilian_addGradCivsExclusion;
+        publicVariable "grad_civs_common_exclusion_zones";
+    }] call CBA_fnc_addEventHandler;
+
+    ["KPLIB_logistics_event_vehicleSeized", {
+        ["KPLIB_civilian_event_message", ["STR_CR_VEHICLEMSG", []]] call CBA_fnc_globalEvent;
+        [-KPLIB_cr_vehicle_penalty] call KPLIB_fnc_civilian_changeReputation;
+        stats_civilian_vehicles_seized = stats_civilian_vehicles_seized + 1;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_logistics_event_convoyAdvanced", KPLIB_fnc_civilian_tryConvoyAmbush] call CBA_fnc_addEventHandler;
+
+    ["KPLIB_civilian_event_guerillaStrengthChangeRequested", KPLIB_fnc_civilian_addGuerillaStrength] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_iedDetonated", {
+        stats_ieds_detonated = stats_ieds_detonated + 1;
+        publicVariable "stats_ieds_detonated";
+    }] call CBA_fnc_addEventHandler;
+};
+
+if (isServer || !hasInterface) then {
+    SVAR(ignoredBuildings, [] call KPLIB_fnc_civilian_getIgnoredBuildings);
+
+    ["KPLIB_civilian_event_populationRequested", KPLIB_fnc_civilian_populateSector] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_populationReleased", KPLIB_fnc_civilian_releaseSector] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_ambushRequested", KPLIB_fnc_civilian_spawnAmbush] call CBA_fnc_addEventHandler;
+};
+
+if (hasInterface) then {
+    ["KPLIB_civilian_event_message", KPLIB_fnc_civilian_showMessage] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_notification", {
+        _this call BIS_fnc_showNotification;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_woundedSpawned", KPLIB_fnc_civilian_addHealAction] call CBA_fnc_addEventHandler;
+};
+
+["KPLIB_civilian_event_informantCaptured", KPLIB_fnc_civilian_releaseInformant] call CBA_fnc_addEventHandler;
+["KPLIB_civilian_event_informantArrived", KPLIB_fnc_civilian_seatInformant] call CBA_fnc_addEventHandler;
+
+["Module initialized", "CIVILIAN"] call KPLIB_fnc_core_log;

@@ -63,7 +63,7 @@ private _squad = createGroup [KPLIB_side_enemy, true];
     _squad leaveVehicle _vehicle;
     (units _squad) allowGetIn false;
 
-    [_squad, _position, 250, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 5]] call KPLIB_fnc_enemy_addWaypoints;
+    [_squad, _position, 250, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 5]] call KPLIB_fnc_core_addWaypoints;
 
     [{
         params ["_vehicle", "", "", "_crewCount"];
@@ -77,8 +77,8 @@ private _squad = createGroup [KPLIB_side_enemy, true];
                 deleteWaypoint _x;
             } forEachReversed (waypoints _crew);
 
-            [_crew, _objective, 100, ["SAD"], ["NORMAL", "COMBAT", "RED", 30]] call KPLIB_fnc_enemy_addWaypoints;
-            [_crew, _objective, 100, ["SAD", "CYCLE"]] call KPLIB_fnc_enemy_addWaypoints;
+            [_crew, _objective, 100, ["SAD"], ["NORMAL", "COMBAT", "RED", 30]] call KPLIB_fnc_core_addWaypoints;
+            [_crew, _objective, 100, ["SAD", "CYCLE"]] call KPLIB_fnc_core_addWaypoints;
 
             [KPLIB_fnc_enemy_directBattlegroup, [_squad], TRANSPORT_ATTACK_DELAY] call CBA_fnc_waitAndExecute;
         }, _this, TRANSPORT_LEAVE_DELAY] call CBA_fnc_waitAndExecute;

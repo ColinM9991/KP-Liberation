@@ -1,17 +1,11 @@
-KPLIB_use_liberation_civilians = !(isClass (configfile >> "CfgPatches" >> "grad_civs_main"));
-publicVariable "KPLIB_use_liberation_civilians";
 
 // AI
-add_civ_waypoints = compile preprocessFileLineNumbers "scripts\server\ai\add_civ_waypoints.sqf";
 prisonner_ai = compile preprocessFileLineNumbers "scripts\server\ai\prisonner_ai.sqf";
 
 // Secondary objectives
 fob_hunting = compile preprocessFileLineNumbers "scripts\server\secondary\fob_hunting.sqf";
 convoy_hijack = compile preprocessFileLineNumbers "scripts\server\secondary\convoy_hijack.sqf";
 search_and_rescue = compile preprocessFileLineNumbers "scripts\server\secondary\search_and_rescue.sqf";
-
-// Sector
-ied_manager = compile preprocessFileLineNumbers "scripts\server\sector\ied_manager.sqf";
 
 execVM "scripts\server\base\startgame.sqf";
 execVM "scripts\server\base\huron_manager.sqf";
@@ -32,44 +26,18 @@ execVM "scripts\server\game\playtime.sqf";
         [_sector] call KPLIB_fnc_spawnSectorIntel;
     };
 }] call CBA_fnc_addEventHandler;
-["KPLIB_campaign_event_sectorCaptured", {
-    params ["_sector"];
+["KPLIB_civilian_event_informantDelivered", {
+    params ["_intel"];
 
-    [_sector] spawn F_cr_liberatedSector;
-    if ((random 100) <= KPLIB_cr_wounded_chance || (count ([] call KPLIB_fnc_campaign_getPlayerSectors)) == 1) then {
-        [_sector] spawn civrep_wounded_civs;
-    };
-    asymm_blocked_sectors pushBack [_sector, time];
-    publicVariable "asymm_blocked_sectors";
+    resources_intel = resources_intel + _intel;
+    publicVariable "resources_intel";
 }] call CBA_fnc_addEventHandler;
-["KPLIB_fob_event_built", {
-    params ["_fobPos"];
 
-    if !(KPLIB_use_liberation_civilians) then {
-        [[_fobPos, 150, 150, 0, false]] call grad_civs_common_fnc_addExclusionZone;
-        publicVariable "grad_civs_common_exclusion_zones";
-    };
-}] call CBA_fnc_addEventHandler;
-["KPLIB_logistics_event_vehicleSeized", {
-    [0] remoteExec ["KPLIB_fnc_crGlobalMsg"];
-    [KPLIB_cr_vehicle_penalty, true] call F_cr_changeCR;
-    stats_civilian_vehicles_seized = stats_civilian_vehicles_seized + 1;
-}] call CBA_fnc_addEventHandler;
-["KPLIB_logistics_event_convoyAmbushed", {
-    _this spawn logistic_convoy_ambush;
-}] call CBA_fnc_addEventHandler;
 ["KPLIB_persistence_event_load", {_this call KPLIB_fnc_applySaveData}] call CBA_fnc_addEventHandler;
 ["KPLIB_persistence_event_save", {_this call KPLIB_fnc_collectSaveData}] call CBA_fnc_addEventHandler;
 [] call KPLIB_fnc_persistence_init;
 execVM "scripts\server\game\spawn_radio_towers.sqf";
 [] call KPLIB_fnc_core_initFpsMarker;
-if (KPLIB_use_liberation_civilians) then {
-	manage_one_civilian_patrol = compileFinal preprocessFileLineNumbers "scripts\server\patrols\manage_one_civilian_patrol.sqf";
-	execVM "scripts\server\patrols\civilian_patrols.sqf";
-} else {
-    execVM "scripts\server\patrols\init_grad_civs.sqf";
-};
-
 
 // Select FOB templates
 switch (KPLIB_presetEnemy) do {
@@ -107,14 +75,7 @@ switch (KPLIB_presetEnemy) do {
     };
 };
 
-// Civil Reputation
-execVM "scripts\server\civrep\init_module.sqf";
 
-// Civil Informant
-execVM "scripts\server\civinformant\init_module.sqf";
-
-// Asymmetric Threats
-execVM "scripts\server\asymmetric\init_module.sqf";
 
 [] call KPLIB_fnc_core_initGroupCleanup;
 
@@ -140,25 +101,3 @@ if (KPLIB_param_restart > 0) then {
     [] call KPLIB_fnc_resources_update;
 }] call CBA_fnc_addEventHandler;
 
-addMissionEventHandler ["EntityKilled", {
-    params ["_unit", "_killer"];
-
-    if !(_unit isKindOf "Man") exitWith {};
-
-    private _byPlayer = isPlayer _killer && {side _killer == KPLIB_side_player};
-
-    if (side (group _unit) == KPLIB_side_resistance) then {
-        KPLIB_guerilla_strength = (KPLIB_guerilla_strength - 1) max 0;
-        publicVariable "KPLIB_guerilla_strength";
-
-        if (_byPlayer && {(KPLIB_side_player getFriend KPLIB_side_resistance) >= 0.6}) then {
-            [3, [name _unit]] remoteExec ["KPLIB_fnc_crGlobalMsg"];
-            [KPLIB_cr_resistance_penalty, true] spawn F_cr_changeCR;
-        };
-    };
-
-    if (side (group _unit) == KPLIB_side_civilian && {_byPlayer}) then {
-        [2, [name _unit]] remoteExec ["KPLIB_fnc_crGlobalMsg"];
-        [KPLIB_cr_kill_penalty, true] spawn F_cr_changeCR;
-    };
-}];

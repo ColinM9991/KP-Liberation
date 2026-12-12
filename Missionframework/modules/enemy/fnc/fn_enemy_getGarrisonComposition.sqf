@@ -6,14 +6,14 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Decides what defends a sector: squad type and count, vehicles, units inside buildings, IEDs and whether guerillas join the fight.
-        The garrison grows with the enemy combat readiness, the difficulty and the unit cap setting. A bad civil reputation adds IEDs.
+        Decides what defends a sector: squad type and count, vehicles and units inside buildings.
+        The garrison grows with the enemy combat readiness, the difficulty and the unit cap setting.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]
 
     Returns:
-        [squad type, squad count, vehicle classnames, building units, building range, IED count, guerillas join] [ARRAY]
+        [squad type, squad count, vehicle classnames, building units, building range] [ARRAY]
 */
 
 params [
@@ -30,8 +30,6 @@ private _squadCount = 0;
 private _vehicles = [];
 private _buildingUnits = 0;
 private _buildingRange = 50;
-private _iedCount = 0;
-private _guerillaPossible = false;
 
 private _addSquadIf = {
     if (_this) then {_squadCount = _squadCount + 1;};
@@ -44,13 +42,6 @@ private _addAdaptiveVehicle = {
 };
 private _rollAbove = {
     (random 100) > _this
-};
-private _rollIeds = {
-    params ["_base", "_dice", "_max"];
-
-    if (KPLIB_civ_rep >= 0) exitWith {0};
-
-    (round (_base + (ceil (random _dice)) * (round (KPLIB_civ_rep / -33)) * _difficulty)) min _max
 };
 
 switch (true) do {
@@ -71,10 +62,8 @@ switch (true) do {
             if ((33 / _difficulty) call _rollAbove) then _addAdaptiveVehicle;
         };
 
-        _guerillaPossible = true;
         _buildingUnits = round (50 * _populationFactor);
         _buildingRange = 200;
-        _iedCount = [2, 4, 16] call _rollIeds;
     };
     case (_marker in KPLIB_sectors_city): {
         if (_readiness < 50) then {_squadType = "militia";};
@@ -92,10 +81,8 @@ switch (true) do {
             };
         };
 
-        _guerillaPossible = true;
         _buildingUnits = round ((18 + round (_readiness / 10)) * _populationFactor);
         _buildingRange = 120;
-        _iedCount = [0, 4, 12] call _rollIeds;
     };
     case (_marker in KPLIB_sectors_military): {
         _squadCount = 2;
@@ -121,10 +108,8 @@ switch (true) do {
         if (66 call _rollAbove) then _addAdaptiveVehicle;
         if (33 call _rollAbove) then _addMilitiaVehicle;
 
-        _guerillaPossible = true;
         _buildingUnits = round ((18 + round (_readiness / 10)) * _populationFactor);
         _buildingRange = 120;
-        _iedCount = [0, 3, 8] call _rollIeds;
     };
     case (_marker in KPLIB_sectors_tower): {
         _squadCount = 1;
@@ -139,8 +124,4 @@ if (_buildingUnits > 0 && {KPLIB_param_adaptive}) then {
     _buildingUnits = round (_buildingUnits * ([] call KPLIB_fnc_enemy_getStrengthFactor));
 };
 
-private _guerilla = _guerillaPossible
-    && {(random 100) <= KPLIB_resistance_sector_chance}
-    && {([] call KPLIB_fnc_crGetMulti) > 0};
-
-[_squadType, _squadCount, _vehicles select {!isNil "_x"}, _buildingUnits, _buildingRange, _iedCount, _guerilla]
+[_squadType, _squadCount, _vehicles select {!isNil "_x"}, _buildingUnits, _buildingRange]

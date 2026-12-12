@@ -53,7 +53,6 @@ class Logistics {
     class logistics_unloadConvoy {};
     class logistics_loadConvoy {};
     class logistics_processTravel {};
-    class logistics_tryAmbush {};
     class logistics_processAbort {};
     class logistics_addConvoy {};
     class logistics_removeConvoy {};
@@ -66,4 +65,7 @@ class Logistics {
     class logistics_updateConvoyList {};
     class logistics_showConvoy {};
     class logistics_requestConvoyChange {};
+    class logistics_canBeAmbushed {};
+    class logistics_getConvoyPosition {};
+    class logistics_ambushConvoy {};
 };

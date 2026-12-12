@@ -48,4 +48,6 @@ class Core {
     class core_getEnemyCount {};
     class core_handleKill {};
     class core_isTickDue {};
+    class core_addWaypoints {};
+    class core_resetWaypoints {};
 };

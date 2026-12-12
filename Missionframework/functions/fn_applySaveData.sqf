@@ -44,9 +44,7 @@ KPLIB_statNames = [
     };
 } forEach (_data getOrDefault ["stats", []]);
 
-KPLIB_civ_rep = _data getOrDefault ["civRep", 0];
 KPLIB_clearances = _data getOrDefault ["clearances", []];
-KPLIB_guerilla_strength = (_data getOrDefault ["guerillaStrength", 0]) max 0;
 resources_intel = _data getOrDefault ["intel", 0];
 KPLIB_sectorTowers = _data getOrDefault ["sectorTowers", []];
 
@@ -56,29 +54,6 @@ KPLIB_classnamesToSave = KPLIB_classnamesToSave arrayIntersect KPLIB_classnamesT
 {
     _x setVariable ["KPLIB_edenObject", true];
 } forEach (allMissionObjects "");
-
-if (count _data > 0) then {
-    private _resistanceEnemy = [0, 1] select (KPLIB_civ_rep < 25);
-    private _resistanceFriendly = [0, 1] select (KPLIB_civ_rep >= -25);
-
-    KPLIB_side_resistance setFriend [KPLIB_side_enemy, _resistanceEnemy];
-    KPLIB_side_enemy setFriend [KPLIB_side_resistance, _resistanceEnemy];
-    KPLIB_side_resistance setFriend [KPLIB_side_player, _resistanceFriendly];
-    KPLIB_side_player setFriend [KPLIB_side_resistance, _resistanceFriendly];
-
-    if (KPLIB_civrep_debug) then {
-        [format ["%1 getFriend %2: %3 - %1 getFriend %4: %5", KPLIB_side_resistance, KPLIB_side_enemy, KPLIB_side_resistance getFriend KPLIB_side_enemy, KPLIB_side_player, KPLIB_side_resistance getFriend KPLIB_side_player], "CIVREP"] call KPLIB_fnc_core_log;
-    };
-
-    setDate (_data get "dateTime");
-
-    {
-        _x params ["_centerPos", "_radius"];
-        [_centerPos, _radius] call KPLIB_fnc_createClearance;
-    } forEach KPLIB_clearances;
-
-    [_data] call KPLIB_fnc_spawnSavedObjects;
-};
 
 KPLIB_vehicle_to_military_base_links = (_data getOrDefault ["vehicleUnlocks", []]) select {
     (_x select 0) in KPLIB_b_vehToUnlock && {(_x select 1) in KPLIB_sectors_military}
@@ -106,7 +81,5 @@ if (_newLinks > 0) then {
     "stats_ieds_detonated",
     "KPLIB_clearances",
     "KPLIB_vehicle_to_military_base_links",
-    "KPLIB_civ_rep",
-    "KPLIB_guerilla_strength",
     "resources_intel"
 ];

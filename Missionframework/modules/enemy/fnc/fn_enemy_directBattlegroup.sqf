@@ -30,6 +30,6 @@ _group setVariable ["KPLIB_isBattleGroup", true];
 
 ["KPLIB_enemy_event_attackIncoming", [_objective]] call CBA_fnc_globalEvent;
 
-[_group] call KPLIB_fnc_enemy_resetWaypoints;
-[_group, _objective, 100, ["MOVE"], ["NORMAL", "AWARE", "YELLOW", 30]] call KPLIB_fnc_enemy_addWaypoints;
-[_group, _objective, 100, ["SAD", "SAD", "SAD", "CYCLE"]] call KPLIB_fnc_enemy_addWaypoints;
+[_group] call KPLIB_fnc_core_resetWaypoints;
+[_group, _objective, 100, ["MOVE"], ["NORMAL", "AWARE", "YELLOW", 30]] call KPLIB_fnc_core_addWaypoints;
+[_group, _objective, 100, ["SAD", "SAD", "SAD", "CYCLE"]] call KPLIB_fnc_core_addWaypoints;

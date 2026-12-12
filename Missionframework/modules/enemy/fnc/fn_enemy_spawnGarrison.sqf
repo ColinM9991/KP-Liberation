@@ -30,7 +30,7 @@ GVAR(garrisons) set [_marker, _units];
 GVAR(garrisonQueues) set [_marker, _queue];
 
 ([_marker] call KPLIB_fnc_enemy_getGarrisonComposition) params [
-    "_squadType", "_squadCount", "_vehicles", "_buildingUnits", "_buildingRange", "_iedCount", "_guerilla"
+    "_squadType", "_squadCount", "_vehicles", "_buildingUnits", "_buildingRange"
 ];
 
 if (KPLIB_sectorspawn_debug) then {
@@ -69,7 +69,6 @@ for "_squad" from 1 to _squadCount do {
     _queue pushBack ["squad", [_squadType]];
 };
 
-_queue pushBack ["civilians", [_buildingRange, _iedCount, _guerilla]];
 _queue pushBack ["done", []];
 
 [_marker, _units, _queue] call KPLIB_fnc_enemy_processGarrisonQueue;

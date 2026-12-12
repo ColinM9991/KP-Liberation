@@ -62,19 +62,6 @@ switch (_step) do {
 
         _units append (units _group);
     };
-    case "civilians": {
-        _arguments params ["_buildingRange", "_iedCount", "_guerilla"];
-
-        if (KPLIB_use_liberation_civilians && {KPLIB_param_civActivity > 0}) then {
-            _units append ([_marker] call KPLIB_fnc_spawnCivilians);
-        };
-
-        [_marker, _buildingRange, _iedCount] spawn ied_manager;
-
-        if (_guerilla) then {
-            [_marker] spawn sector_guerilla;
-        };
-    };
     case "done": {
         [{
             ["KPLIB_campaign_event_garrisonSpawned", _this] call CBA_fnc_serverEvent;

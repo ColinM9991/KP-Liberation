@@ -42,8 +42,6 @@ class Enemy {
     class enemy_spawnMilitiaCrew {};
     class enemy_spawnVehicle {};
     class enemy_spawnSquad {};
-    class enemy_resetWaypoints {};
-    class enemy_addWaypoints {};
     class enemy_directBattlegroup {};
     class enemy_redirectBattlegroups {};
     class enemy_spawnBattlegroup {};

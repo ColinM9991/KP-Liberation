@@ -44,7 +44,7 @@ for "_plane" from 1 to _count do {
     (crew _vehicle) joinSilent _group;
 };
 
-[_group] call KPLIB_fnc_enemy_resetWaypoints;
-[_group, _objective, 500, ["MOVE", "MOVE", "MOVE"], ["FULL", "AWARE", "RED"]] call KPLIB_fnc_enemy_addWaypoints;
-[_group, _objective, 500, ["SAD", "SAD", "SAD", "SAD", "SAD", "SAD", "CYCLE"]] call KPLIB_fnc_enemy_addWaypoints;
+[_group] call KPLIB_fnc_core_resetWaypoints;
+[_group, _objective, 500, ["MOVE", "MOVE", "MOVE"], ["FULL", "AWARE", "RED"]] call KPLIB_fnc_core_addWaypoints;
+[_group, _objective, 500, ["SAD", "SAD", "SAD", "SAD", "SAD", "SAD", "CYCLE"]] call KPLIB_fnc_core_addWaypoints;
 _group setCurrentWaypoint [_group, 2];

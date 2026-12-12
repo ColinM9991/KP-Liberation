@@ -26,7 +26,7 @@ if (((units _group) findIf {alive _x}) == -1) exitWith {};
 private _home = _group getVariable ["KPLIB_enemy_defenceHome", getPos (leader _group)];
 private _speed = ["LIMITED", "NORMAL"] select (isNull (objectParent (leader _group)));
 
-[_group] call KPLIB_fnc_enemy_resetWaypoints;
+[_group] call KPLIB_fnc_core_resetWaypoints;
 
 {
     [
@@ -35,7 +35,7 @@ private _speed = ["LIMITED", "NORMAL"] select (isNull (objectParent (leader _gro
         DEFENCE_WAYPOINT_PLACEMENT,
         [_x],
         [[], [_speed, "COMBAT", "YELLOW"]] select (_forEachIndex == 0)
-    ] call KPLIB_fnc_enemy_addWaypoints;
+    ] call KPLIB_fnc_core_addWaypoints;
 } forEach ["SAD", "SAD", "SAD", "SAD", "CYCLE"];
 
 _group setCurrentWaypoint [_group, 0];

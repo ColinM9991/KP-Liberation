@@ -1,0 +1,37 @@
+/*
+    File: fn_civilian_spawnSectorIeds.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Places IEDs around an activated town when the civilians dislike the players. The worse the
+        reputation and the higher the difficulty, the more there are.
+
+    Parameter(s):
+        _sector - Sector marker [STRING, defaults to ""]
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+params [
+    ["_sector", "", [""]]
+];
+
+private _reputation = [] call KPLIB_fnc_civilian_getReputation;
+
+if (_reputation >= 0) exitWith {};
+
+(switch (true) do {
+    case (_sector in KPLIB_sectors_capital): {[2, 4, 16, 200]};
+    case (_sector in KPLIB_sectors_city): {[0, 4, 12, 120]};
+    default {[0, 3, 8, 120]};
+}) params ["_base", "_dice", "_limit", "_radius"];
+
+private _count = (round (_base + (ceil (random _dice)) * (round (_reputation / IED_REPUTATION_STEP)) * KPLIB_param_difficulty)) min _limit;
+
+[_sector, _radius, _count, false] call KPLIB_fnc_civilian_spawnIeds;

@@ -1,0 +1,73 @@
+/*
+    File: CfgFunctions.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Functions of the civilian module.
+*/
+
+class Civilian {
+    file = "modules\civilian\fnc";
+
+    class civilian_preInit {
+        preInit = 1;
+    };
+    class civilian_load {};
+    class civilian_save {};
+    class civilian_start {};
+    class civilian_getReputation {};
+    class civilian_getReputationTier {};
+    class civilian_changeReputation {};
+    class civilian_applyReputation {};
+    class civilian_getGuerillaStrength {};
+    class civilian_addGuerillaStrength {};
+    class civilian_getResistanceTier {};
+    class civilian_showMessage {};
+    class civilian_handleKill {};
+    class civilian_getIgnoredBuildings {};
+    class civilian_countBuildings {};
+    class civilian_handleCapture {};
+    class civilian_rewardLiberation {};
+    class civilian_spawnWounded {};
+    class civilian_createWoundedMachine {};
+    class civilian_healWounded {};
+    class civilian_addHealAction {};
+    class civilian_requestPopulation {};
+    class civilian_populateSector {};
+    class civilian_releaseSector {};
+    class civilian_spawnSectorCivilians {};
+    class civilian_addWanderWaypoints {};
+    class civilian_spawnSectorIeds {};
+    class civilian_spawnIeds {};
+    class civilian_isSectorHot {};
+    class civilian_createIedMachine {};
+    class civilian_spawnGuerillaGroup {};
+    class civilian_equipGuerilla {};
+    class civilian_spawnSectorGuerilla {};
+    class civilian_spawnGuerillaVehicle {};
+    class civilian_withdrawGuerilla {};
+    class civilian_updateAmbushSectors {};
+    class civilian_spawnAmbush {};
+    class civilian_createAmbushMachine {};
+    class civilian_launchAmbush {};
+    class civilian_tryConvoyAmbush {};
+    class civilian_spawnConvoyAmbush {};
+    class civilian_updateConvoyAmbush {};
+    class civilian_initGradCivs {};
+    class civilian_addGradCivsExclusion {};
+    class civilian_startPatrols {};
+    class civilian_spawnPatrol {};
+    class civilian_handlePatrolDamage {};
+    class civilian_retirePatrol {};
+    class civilian_startInformant {};
+    class civilian_spawnInformant {};
+    class civilian_surrenderInformant {};
+    class civilian_releaseInformant {};
+    class civilian_deliverInformant {};
+    class civilian_seatInformant {};
+    class civilian_startHvtTask {};
+    class civilian_updateHvtTask {};
+};

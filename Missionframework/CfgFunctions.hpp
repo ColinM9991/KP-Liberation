@@ -9,6 +9,7 @@ class KPLIB {
     #include "modules\logistics\CfgFunctions.hpp"
     #include "modules\player\CfgFunctions.hpp"
     #include "modules\enemy\CfgFunctions.hpp"
+    #include "modules\civilian\CfgFunctions.hpp"
 
     class functions {
         file = "functions";
@@ -17,7 +18,6 @@ class KPLIB {
         class allowCrewInImmobile       {};
         class checkCrateValue           {};
         class consumeFobResources       {};
-        class crAddAceAction            {};
         class crateFromStorage          {};
         class crateToStorage            {};
         class collectSaveData           {};
@@ -25,8 +25,6 @@ class KPLIB {
         class createClearance           {};
         class createClearanceConfirm    {};
         class createCrate               {};
-        class crGetMulti                {};
-        class crGlobalMsg               {};
         class fillStorage               {};
         class forceBluforCrew           {};
         class getCrateHeight            {};
@@ -35,7 +33,6 @@ class KPLIB {
         class getMilitaryId             {};
         class getMobileRespawns         {};
         class getNearestSector          {};
-        class getResistanceTier         {};
         class getSectorOwnership        {};
         class getSectorRange            {};
         class getStoragePositions       {};
@@ -44,8 +41,6 @@ class KPLIB {
         class potatoScan                {};
         class setFobMass                {};
         class sortStorage               {};
-        class spawnCivilians            {};
-        class spawnGuerillaGroup        {};
         class spawnSavedObjects         {};
     };
     class functions_ui {

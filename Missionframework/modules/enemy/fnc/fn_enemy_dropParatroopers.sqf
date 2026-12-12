@@ -40,14 +40,14 @@ private _jumpers = units _paratroopers;
 [{
     params ["_helicopter", "_position", "_pilots", "_paratroopers"];
 
-    [_pilots] call KPLIB_fnc_enemy_resetWaypoints;
-    [_paratroopers] call KPLIB_fnc_enemy_resetWaypoints;
+    [_pilots] call KPLIB_fnc_core_resetWaypoints;
+    [_paratroopers] call KPLIB_fnc_core_resetWaypoints;
 
     _helicopter flyInHeight PARATROOPER_FLIGHT_HEIGHT;
 
-    [_pilots, _position, 200, ["SAD", "SAD", "SAD"], ["UNCHANGED", "COMBAT", "RED"]] call KPLIB_fnc_enemy_addWaypoints;
-    [_pilots, _position, 200, ["SAD", "SAD"]] call KPLIB_fnc_enemy_addWaypoints;
+    [_pilots, _position, 200, ["SAD", "SAD", "SAD"], ["UNCHANGED", "COMBAT", "RED"]] call KPLIB_fnc_core_addWaypoints;
+    [_pilots, _position, 200, ["SAD", "SAD"]] call KPLIB_fnc_core_addWaypoints;
     _pilots setCurrentWaypoint [_pilots, 1];
 
-    [_paratroopers, _position, 100, ["SAD", "SAD", "SAD", "SAD", "SAD"]] call KPLIB_fnc_enemy_addWaypoints;
+    [_paratroopers, _position, 100, ["SAD", "SAD", "SAD", "SAD", "SAD"]] call KPLIB_fnc_core_addWaypoints;
 }, _this, (count _jumpers) * PARATROOPER_JUMP_INTERVAL + 1] call CBA_fnc_waitAndExecute;

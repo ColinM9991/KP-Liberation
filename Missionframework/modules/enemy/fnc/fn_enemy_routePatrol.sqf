@@ -24,15 +24,15 @@ params [
 
 if (isNull _group) exitWith {};
 
-[_group] call KPLIB_fnc_enemy_resetWaypoints;
+[_group] call KPLIB_fnc_core_resetWaypoints;
 
 private _target = GVAR(reinforcementTarget);
 
 if (_target isNotEqualTo "") exitWith {
     private _position = markerPos _target;
 
-    [_group, _position, REINFORCEMENT_WAYPOINT_PLACEMENT, ["MOVE"], ["FULL", "SAFE", "YELLOW", 30]] call KPLIB_fnc_enemy_addWaypoints;
-    [_group, _position, REINFORCEMENT_WAYPOINT_PLACEMENT, ["SAD", "SAD", "CYCLE"], ["LIMITED"]] call KPLIB_fnc_enemy_addWaypoints;
+    [_group, _position, REINFORCEMENT_WAYPOINT_PLACEMENT, ["MOVE"], ["FULL", "SAFE", "YELLOW", 30]] call KPLIB_fnc_core_addWaypoints;
+    [_group, _position, REINFORCEMENT_WAYPOINT_PLACEMENT, ["SAD", "SAD", "CYCLE"], ["LIMITED"]] call KPLIB_fnc_core_addWaypoints;
 };
 
 private _origin = getPos (leader _group);
@@ -41,8 +41,8 @@ private _sectors = (KPLIB_sectors_all - ([] call KPLIB_fnc_campaign_getPlayerSec
 };
 
 {
-    [_group, markerPos _x, PATROL_WAYPOINT_PLACEMENT, ["MOVE"], ["NORMAL", "SAFE", "YELLOW", 30]] call KPLIB_fnc_enemy_addWaypoints;
+    [_group, markerPos _x, PATROL_WAYPOINT_PLACEMENT, ["MOVE"], ["NORMAL", "SAFE", "YELLOW", 30]] call KPLIB_fnc_core_addWaypoints;
 } forEach _sectors;
 
-[_group, _origin, PATROL_WAYPOINT_PLACEMENT, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 100]] call KPLIB_fnc_enemy_addWaypoints;
-[_group, _origin, PATROL_WAYPOINT_PLACEMENT, ["CYCLE"]] call KPLIB_fnc_enemy_addWaypoints;
+[_group, _origin, PATROL_WAYPOINT_PLACEMENT, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 100]] call KPLIB_fnc_core_addWaypoints;
+[_group, _origin, PATROL_WAYPOINT_PLACEMENT, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;

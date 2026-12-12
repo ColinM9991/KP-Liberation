@@ -48,7 +48,7 @@ if (_updateValues) then {
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_HELIPAD) ctrlSetText ([([] call KPLIB_fnc_resources_getHeliCount), "/", ([] call KPLIB_fnc_resources_getHeliSlots)] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_PLANE) ctrlSetText ([([] call KPLIB_fnc_resources_getPlaneCount), "/", ([] call KPLIB_fnc_resources_getPlaneSlots)] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_ALERT) ctrlSetText ([round ([] call KPLIB_fnc_enemy_getReadiness), "%"] joinString "");
-    (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_CIVREP) ctrlSetText ([KPLIB_civ_rep,"%"] joinString "");
+    (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_CIVREP) ctrlSetText ([([] call KPLIB_fnc_civilian_getReputation),"%"] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_INTEL) ctrlSetText str round resources_intel;
 
     private _color_readiness = [0.8,0.8,0.8,1];
@@ -61,8 +61,8 @@ if (_updateValues) then {
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_ALERT) ctrlSetTextColor _color_readiness;
 
     private _color_reputation = [0.8,0.8,0.8,1];
-    if (KPLIB_civ_rep >= 25) then {_color_reputation = [0,0.7,0,1]};
-    if (KPLIB_civ_rep <= -25) then {_color_reputation = [0.7,0,0,1]};
+    if (([] call KPLIB_fnc_civilian_getReputation) >= 25) then {_color_reputation = [0,0.7,0,1]};
+    if (([] call KPLIB_fnc_civilian_getReputation) <= -25) then {_color_reputation = [0.7,0,0,1]};
 
     (_overlay displayCtrl IDC_OVERLAY_RSC_PIC_CIVREP) ctrlSetTextColor _color_reputation;
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_CIVREP) ctrlSetTextColor _color_reputation;

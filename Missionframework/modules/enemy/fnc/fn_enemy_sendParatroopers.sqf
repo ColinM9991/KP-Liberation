@@ -60,17 +60,17 @@ for "_member" from 1 to PARATROOPER_COUNT do {
     _unit moveInCargo _helicopter;
 };
 
-[_pilots] call KPLIB_fnc_enemy_resetWaypoints;
-[_paratroopers] call KPLIB_fnc_enemy_resetWaypoints;
+[_pilots] call KPLIB_fnc_core_resetWaypoints;
+[_paratroopers] call KPLIB_fnc_core_resetWaypoints;
 
 _helicopter flyInHeight PARATROOPER_FLIGHT_HEIGHT;
 
-[_pilots, _position, 25, ["MOVE", "MOVE"], ["FULL", "CARELESS", "BLUE", 100]] call KPLIB_fnc_enemy_addWaypoints;
-[_pilots, _position, 700, ["MOVE", "MOVE", "MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 100]] call KPLIB_fnc_enemy_addWaypoints;
+[_pilots, _position, 25, ["MOVE", "MOVE"], ["FULL", "CARELESS", "BLUE", 100]] call KPLIB_fnc_core_addWaypoints;
+[_pilots, _position, 700, ["MOVE", "MOVE", "MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 100]] call KPLIB_fnc_core_addWaypoints;
 _pilots setCurrentWaypoint [_pilots, 1];
 
-[_paratroopers, _position, 100, ["MOVE"], ["NORMAL", "COMBAT", "YELLOW", 50]] call KPLIB_fnc_enemy_addWaypoints;
-[_paratroopers, _position, 100, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 50]] call KPLIB_fnc_enemy_addWaypoints;
+[_paratroopers, _position, 100, ["MOVE"], ["NORMAL", "COMBAT", "YELLOW", 50]] call KPLIB_fnc_core_addWaypoints;
+[_paratroopers, _position, 100, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 50]] call KPLIB_fnc_core_addWaypoints;
 
 [{
     params ["_helicopter", "_position"];

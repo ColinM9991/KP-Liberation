@@ -25,11 +25,9 @@ params [
 _convoy params ["", "_trucks", "", "", "_cargoA", "_cargoB", "_loaded", "_status", "_time"];
 
 if (_time > 1) exitWith {
-    if ([_convoy] call KPLIB_fnc_logistics_tryAmbush) then {
-        [_convoy, false] call KPLIB_fnc_logistics_resetConvoy;
-    } else {
-        _convoy set [CONVOY_TIME, _time - 1];
-    };
+    _convoy set [CONVOY_TIME, _time - 1];
+
+    ["KPLIB_logistics_event_convoyAdvanced", [_convoy]] call CBA_fnc_localEvent;
 };
 
 private _isAtB = _status == STATUS_TO_B;
