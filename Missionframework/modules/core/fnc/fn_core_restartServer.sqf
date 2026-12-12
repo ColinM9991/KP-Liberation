@@ -19,7 +19,7 @@
 
 ["Restart timeout elapsed, attempting server shutdown.", "RESTART"] call KPLIB_fnc_core_log;
 
-private _password = call compile preprocessFileLineNumbers RESTART_PASSWORD_FILE;
+private _password = call compileScript [RESTART_PASSWORD_FILE];
 private _command = ["#restart", "#restartserver"] select ((productVersion select 6) isEqualTo "Windows");
 private _result = ["Shutdown failed!", "Shutting down server!"] select (_password serverCommand _command);
 

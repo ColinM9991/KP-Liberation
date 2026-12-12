@@ -25,7 +25,7 @@ private _center = markerPos _spawn;
 
 [_spawn, _center] call KPLIB_fnc_enemy_reserveSpawnPoint;
 
-([] call (compile preprocessFileLineNumbers (selectRandom ([] call KPLIB_fnc_intel_getFobTemplates)))) params [
+([] call (compileScript [selectRandom ([] call KPLIB_fnc_intel_getFobTemplates)])) params [
     "_objectSpecs", "_objectiveSpecs", "_defenderSpecs", "_corners"
 ];
 

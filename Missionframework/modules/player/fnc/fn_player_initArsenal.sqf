@@ -24,26 +24,14 @@ if (KPLIB_param_useArsenalPreset) then {
     KPLIB_arsenalAllowed = [];
     KPLIB_arsenalAllowedExtension = [];
 
-    switch (KPLIB_presetArsenal) do {
-        case  1: {[] call compile preprocessFileLineNumbers "presets\arsenal\custom.sqf";};
-        case  2: {[] call compile preprocessFileLineNumbers "presets\arsenal\rhsusaf.sqf";};
-        case  3: {[] call compile preprocessFileLineNumbers "presets\arsenal\3cbBAF.sqf";};
-        case  4: {[] call compile preprocessFileLineNumbers "presets\arsenal\gm_west.sqf";};
-        case  5: {[] call compile preprocessFileLineNumbers "presets\arsenal\gm_east.sqf";};
-        case  6: {[] call compile preprocessFileLineNumbers "presets\arsenal\csat.sqf";};
-        case  7: {[] call compile preprocessFileLineNumbers "presets\arsenal\unsung.sqf";};
-        case  8: {[] call compile preprocessFileLineNumbers "presets\arsenal\sfp.sqf";};
-        case  9: {[] call compile preprocessFileLineNumbers "presets\arsenal\bwmod.sqf";};
-        case  10: {[] call compile preprocessFileLineNumbers "presets\arsenal\vanilla_nato_mtp.sqf";};
-        case  11: {[] call compile preprocessFileLineNumbers "presets\arsenal\vanilla_nato_tropic.sqf";};
-        case  12: {[] call compile preprocessFileLineNumbers "presets\arsenal\vanilla_nato_wdl.sqf";};
-        case  13: {[] call compile preprocessFileLineNumbers "presets\arsenal\vanilla_csat_hex.sqf";};
-        case  14: {[] call compile preprocessFileLineNumbers "presets\arsenal\vanilla_csat_ghex.sqf";};
-        case  15: {[] call compile preprocessFileLineNumbers "presets\arsenal\vanilla_aaf.sqf";};
-        case  16: {[] call compile preprocessFileLineNumbers "presets\arsenal\vanilla_ldf.sqf";};
-        default  {[] call compile preprocessFileLineNumbers "presets\arsenal\blacklist.sqf";};
-    };
-    [] call compile preprocessFileLineNumbers "presets\arsenal\allowedExtension.sqf";
+    private _presetFiles = [
+        "custom", "rhsusaf", "3cbBAF", "gm_west", "gm_east", "csat", "unsung", "sfp", "bwmod", "vanilla_nato_mtp", "vanilla_nato_tropic",
+        "vanilla_nato_wdl", "vanilla_csat_hex", "vanilla_csat_ghex", "vanilla_aaf", "vanilla_ldf"
+    ];
+    private _presetFile = [_presetFiles, KPLIB_presetArsenal - 1, "blacklist"] call KPLIB_fnc_core_selectOrDefault;
+
+    [] call compileScript [format ["presets\arsenal\%1.sqf", _presetFile]];
+    [] call compileScript ["presets\arsenal\allowedExtension.sqf"];
 
     private _blacklist = createHashMapFromArray (KPLIB_arsenalBlacklist apply {[_x, true]});
     private _crawled = [[], [], [], []];

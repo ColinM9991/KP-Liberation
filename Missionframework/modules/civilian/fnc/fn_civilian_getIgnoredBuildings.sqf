@@ -30,4 +30,4 @@ if !(fileExists _file) then {
     _file = format [IGNORED_BUILDINGS_FILE, IGNORED_BUILDINGS_DEFAULT];
 };
 
-call compile preprocessFileLineNumbers _file
+call compileScript [_file]

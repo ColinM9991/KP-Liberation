@@ -42,7 +42,7 @@ private _presets = [
 
     private _file = format ["presets\%1\%2.sqf", _folder, [_files, _index, "custom"] call KPLIB_fnc_core_selectOrDefault];
     [format ["Loading %1", _file], "PRESETS"] call KPLIB_fnc_core_log;
-    [] call compile preprocessFileLineNumbers _file;
+    [] call compileScript [_file];
 } forEach _presets;
 
 ["KPLIB_core_event_presetsLoaded", []] call CBA_fnc_localEvent;

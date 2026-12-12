@@ -16,7 +16,7 @@
 */
 
 {
-    [] call compile preprocessFileLineNumbers _x;
+    [] call compileScript [_x];
 } forEach [
     "KPLIB_config.sqf",
     "KPLIB_whitelists.sqf",
@@ -27,4 +27,4 @@
 [] call KPLIB_fnc_core_applySettings;
 [] call KPLIB_fnc_core_loadPresets;
 
-[] call compile preprocessFileLineNumbers "KPLIB_objectInits.sqf";
+[] call compileScript ["KPLIB_objectInits.sqf"];
