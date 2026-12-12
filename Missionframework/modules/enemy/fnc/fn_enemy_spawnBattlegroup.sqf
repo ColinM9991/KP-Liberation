@@ -10,7 +10,7 @@
         infantry squads or vehicles, which arrive one after the other.
 
     Parameter(s):
-        _marker - Marker to spawn near, "" for anywhere [STRING, defaults to ""]
+        _target - Marker or position to spawn near, "" for anywhere [STRING or ARRAY, defaults to ""]
         _infantryOnly - Spawn infantry squads instead of vehicles [BOOL, defaults to false]
 
     Returns:
@@ -20,13 +20,14 @@
 #include "..\defines.hpp"
 
 params [
-    ["_marker", "", [""]],
+    ["_target", "", ["", []]],
     ["_infantryOnly", false, [false]]
 ];
 
 if (KPLIB_endgame isEqualTo 1) exitWith {};
 
-private _spawnMarker = [[2000, 1000] select _infantryOnly, 3000, false, markerPos _marker] call KPLIB_fnc_enemy_getSpawnPoint;
+private _origin = if (_target isEqualType "") then [{markerPos _target}, {_target}];
+private _spawnMarker = [[2000, 1000] select _infantryOnly, 3000, false, _origin] call KPLIB_fnc_enemy_getSpawnPoint;
 
 if (_spawnMarker isEqualTo "") exitWith {};
 
@@ -37,8 +38,6 @@ private _size = (round (KPLIB_battlegroup_size * ([] call KPLIB_fnc_enemy_getStr
 if (_readiness < 60) then {
     _size = round (_size * 0.65);
 };
-
-SVAR(lastBattlegroupTime, CBA_missionTime);
 
 ["KPLIB_enemy_event_battlegroupSpawned", [_spawnMarker]] call CBA_fnc_globalEvent;
 

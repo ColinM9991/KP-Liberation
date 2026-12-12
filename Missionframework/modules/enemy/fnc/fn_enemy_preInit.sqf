@@ -20,7 +20,9 @@
 KPLIB_enemyLogic = createHashMap;
 
 SVAR(garrisons, createHashMap);
-SVAR(lastBattlegroupTime, NEVER);
+SVAR(operations, createHashMap);
+SVAR(pendingOperations, 0);
+SVAR(budget, COMMANDER_START_BUDGET);
 SVAR(lastIncomingTime, NEVER);
 SVAR(garrisonQueues, createHashMap);
 SVAR(defenders, []);
@@ -40,6 +42,10 @@ if (isServer) then {
         ["despawn", KPLIB_fnc_enemy_despawnPatrol],
         ["canSpawn", {([] call KPLIB_fnc_core_getEnemyCount) <= KPLIB_cap_patrol}]
     ]] call KPLIB_fnc_profile_registerType;
+
+    ["raid", [] call KPLIB_fnc_enemy_getRaidOperation] call KPLIB_fnc_enemy_registerOperation;
+    ["counterAttack", [] call KPLIB_fnc_enemy_getCounterAttackOperation] call KPLIB_fnc_enemy_registerOperation;
+    ["airStrike", [] call KPLIB_fnc_enemy_getAirStrikeOperation] call KPLIB_fnc_enemy_registerOperation;
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;

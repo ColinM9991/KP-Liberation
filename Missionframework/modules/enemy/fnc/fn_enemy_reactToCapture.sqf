@@ -38,4 +38,4 @@ private _increase = switch (true) do {
 private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select (_marker in KPLIB_sectors_capital);
 [markerPos _marker, _captureRadius * CAPTURE_SURRENDER_RADIUS_FACTOR, false] call KPLIB_fnc_enemy_surrenderUnits;
 
-[KPLIB_fnc_enemy_counterAttack, [_marker], COUNTER_ATTACK_DELAY] call CBA_fnc_waitAndExecute;
+["counterAttack", _marker] call KPLIB_fnc_enemy_planOperation;
