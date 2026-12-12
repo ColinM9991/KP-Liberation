@@ -1,0 +1,89 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: Which part of the version to increase
+        type: choice
+        required: true
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only release the default branch
+        if: github.ref_name != github.event.repository.default_branch
+        run: |
+          echo "::error::Run this workflow from the default branch"
+          exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # The last version is the highest vX.Y.Z tag, or the version in project.toml when that is higher.
+      # The new version only goes into this build and the tag. Nothing is committed, as master is protected.
+      - name: Set the version
+        id: version
+        env:
+          RELEASE_TYPE: ${{ inputs.type }}
+        run: |
+          part() { sed -nE "s/^$1 = ([0-9]+)\r?$/\1/p" .hemtt/project.toml; }
+          project="$(part major).$(part minor).$(part patch)"
+          tag="$(git tag --list | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)"
+          last="$(printf '%s\n' "$project" "${tag#v}" | sort -V | tail -n 1)"
+          [[ "$last" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+          IFS=. read -r major minor patch <<< "$last"
+          case "$RELEASE_TYPE" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+            *) exit 1 ;;
+          esac
+          version="$major.$minor.$patch"
+
+          sed -i -E "s/^major = .*/major = $major/; s/^minor = .*/minor = $minor/; s/^patch = .*/patch = $patch/" .hemtt/project.toml
+          sed -i -E "/<Key ID=\"STR_MISSION_VERSION\">/{n;s|<Original>.*</Original>|<Original>v$version</Original>|}" src/stringtable.xml
+          grep -q "<Original>v$version</Original>" src/stringtable.xml
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "previous_tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Releasing v$version, last version was $last" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Setup HEMTT
+        uses: arma-actions/hemtt@v1
+        with:
+          version: v1.24.0
+
+      - name: Lint
+        run: hemtt check
+
+      - name: Assemble and pack
+        run: |
+          mkdir -p build
+          hemtt build 2> build/lints.txt || { tail -n 200 build/lints.txt; exit 1; }
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          PREVIOUS_TAG: ${{ steps.version.outputs.previous_tag }}
+        run: |
+          gh release create "v$VERSION" build/pbo/*.pbo \
+            --target "$GITHUB_SHA" \
+            --title "v$VERSION" \
+            --generate-notes \
+            ${PREVIOUS_TAG:+--notes-start-tag "$PREVIOUS_TAG"}

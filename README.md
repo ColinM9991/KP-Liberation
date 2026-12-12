@@ -215,3 +215,8 @@ For local testing, link a folder from `build` into `Documents\Arma 3\missions`. 
 | `.hemtt` | HEMTT settings and the build hooks |
 
 To add a mission, add it to `_tools/_presets.json` and copy one of the folders in `addons`. Name the folder `<missionName>_<map>` in lower case and change the name in its `$PBOPREFIX$` file.
+
+## Releasing
+Run the **Release** workflow from the Actions tab and choose `patch`, `minor` or `major`. It increases the version by [SemVer](https://semver.org), builds every mission and publishes a GitHub release with the PBOs attached.
+
+The last version is the highest `vX.Y.Z` tag, or the version in `.hemtt/project.toml` when that is higher. The workflow does not commit anything, the new version is only in the tag and the PBOs.
