@@ -29,6 +29,8 @@ SVAR(wounded, []);
 SVAR(ieds, []);
 SVAR(ambushes, []);
 SVAR(patrols, []);
+SVAR(cells, createHashMap);
+SVAR(cellTimes, createHashMap);
 SVAR(townReputation, createHashMap);
 SVAR(civilAffairs, createHashMap);
 SVAR(questionedTowns, createHashMap);
@@ -42,6 +44,26 @@ if (isServer) then {
     [PATROL_PROFILE_TYPE, createHashMapFromArray [
         ["spawn", KPLIB_fnc_civilian_spawnPatrol],
         ["despawn", KPLIB_fnc_civilian_despawnPatrol]
+    ]] call KPLIB_fnc_profile_registerType;
+
+    [CELL_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_civilian_spawnCell],
+        ["despawn", KPLIB_fnc_civilian_despawnCell],
+        ["getStrength", {
+            params ["_profile"];
+
+            ([_profile, "data", createHashMap] call KPLIB_fnc_profile_get) getOrDefault ["count", 0]
+        }],
+        ["takeLosses", {
+            params ["_profile", "_losses"];
+
+            private _data = [_profile, "data", createHashMap] call KPLIB_fnc_profile_get;
+            private _count = ((_data getOrDefault ["count", 0]) - round _losses) max 0;
+
+            _data set ["count", _count];
+
+            _count > 0
+        }]
     ]] call KPLIB_fnc_profile_registerType;
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_civilian_load] call CBA_fnc_addEventHandler;

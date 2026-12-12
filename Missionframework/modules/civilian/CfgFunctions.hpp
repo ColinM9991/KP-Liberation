@@ -78,4 +78,7 @@ class Civilian {
     class civilian_spawnGuerillaUnit {};
     class civilian_startSectorGuerilla {};
     class civilian_updateCivilAffairs {};
+    class civilian_updateCells {};
+    class civilian_spawnCell {};
+    class civilian_despawnCell {};
 };
