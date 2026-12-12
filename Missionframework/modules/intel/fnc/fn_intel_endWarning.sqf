@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Handler of KPLIB_enemy_event_operationLaunched and KPLIB_enemy_event_operationCancelled on the
-        server. Removes the map marker of an intercepted raid. When the raid launched, the players are
-        rewarded later if they still hold what it was sent against.
+        Removes the map marker of an intercepted raid once it launched or was cancelled.
 
     Parameter(s):
         _type - Name of the operation [STRING, defaults to ""]

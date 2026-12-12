@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_persistence_event_save handler. Refreshes the persistence record of every player who is online
-        and stores all records.
+        KPLIB_persistence_event_save handler. Stores the persistence records of the players.
 
     Parameter(s):
         _data - Save data by key [HASHMAP, defaults to an empty hashmap]

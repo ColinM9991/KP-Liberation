@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Turns a spawned profile back into data with the despawn code of its type. The profile is removed
-        when the code reports that nothing is left of the group.
+        Turns a spawned profile back into data with the despawn code of its type.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

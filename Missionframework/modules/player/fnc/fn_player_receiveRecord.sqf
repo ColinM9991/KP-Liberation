@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_player_event_recordReceived handler on the client. Keeps the persistence record for the deploy
-        dialog and puts the respawn loadout of the last session back on.
+        KPLIB_player_event_recordReceived handler on the client. Keeps the persistence record for the deploy dialog.
 
     Parameter(s):
         _record - Persistence record of this player [ARRAY, defaults to []]

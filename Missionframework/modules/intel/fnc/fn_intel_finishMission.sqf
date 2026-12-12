@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Ends the running secondary mission: clears its markers, pays out its rewards, tells the players how it went and saves the campaign.
+        Ends the running secondary mission and pays out its rewards.
 
     Parameter(s):
         _notification - Notification class with the outcome [STRING, defaults to ""]

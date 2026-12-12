@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_player_event_recordRequested handler on the server. Sends a joining player the persistence record kept for them.
+        KPLIB_player_event_recordRequested handler on the server. Sends a joining player their persistence record.
 
     Parameter(s):
         _unit - Unit of the player who joined [OBJECT, defaults to objNull]

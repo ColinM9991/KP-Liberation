@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Plans an operation of the enemy commander against a target when the commander can afford it and
-        the operation wants the target. The cost is taken from the budget now and the operation launches
-        after its preparation time. KPLIB_enemy_event_operationPlanned tells the other modules what is coming.
+        Plans an operation of the enemy commander against a target and schedules its launch.
 
     Parameter(s):
         _type - Name of the operation [STRING, defaults to ""]

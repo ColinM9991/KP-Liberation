@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Despawn code of the patrol profiles. Stores who is left of a patrol in the data of its profile and
-        deletes the units. A crew that lost its vehicle goes on as infantry. Vehicles the players captured stay.
+        Despawn code of the patrol profiles. Stores who is left of a patrol and deletes the units.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

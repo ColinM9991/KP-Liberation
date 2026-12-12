@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Removes a profile. A spawned group is despawned first. The profile itself is deleted once the state
-        machine has finished its current pass, so the pass never meets a deleted profile.
+        Removes a profile.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

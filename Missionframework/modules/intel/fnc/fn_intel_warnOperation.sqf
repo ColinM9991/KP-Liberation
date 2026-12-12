@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_enemy_event_operationPlanned handler on the server. While the players hold a radio tower
-        they intercept what the enemy commander prepares: everyone is told, and a planned raid is marked
-        on the map until it launches.
+        KPLIB_enemy_event_operationPlanned handler on the server. Warns the players of an operation they intercepted.
 
     Parameter(s):
         _type - Name of the operation [STRING, defaults to ""]

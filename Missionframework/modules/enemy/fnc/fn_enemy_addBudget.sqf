@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds strength points to the budget of the enemy commander, or takes them away. The budget stays
-        between zero and its cap.
+        Adds strength points to the budget of the enemy commander, or takes them away.
 
     Parameter(s):
         _amount - Strength points to add [NUMBER, defaults to 0]

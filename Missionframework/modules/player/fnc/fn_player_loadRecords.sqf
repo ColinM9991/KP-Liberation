@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_persistence_event_load handler. Restores the persistence records of the players and drops
-        the ones that are older than the configured age.
+        KPLIB_persistence_event_load handler. Restores the persistence records of the players.
 
     Parameter(s):
         _data - Save data by key [HASHMAP, defaults to an empty hashmap]

@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Moves a virtual profile along its route by its speed and the time since it last moved. The move is
-        a straight step towards the next position of the route, with no path finding.
+        Moves a virtual profile along its route by its speed and the time since it last moved.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

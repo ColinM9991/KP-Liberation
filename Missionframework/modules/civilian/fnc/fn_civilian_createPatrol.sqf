@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the walkers or the car of a civilian traffic slot as a profile at a quiet town near the
-        players. The traffic travels between the towns around it as data and spawns when players come close.
+        Creates the walkers or the car of a civilian traffic slot as a profile at a quiet town near the players.
 
     Parameter(s):
         _patrol - Traffic slot [LOCATION, defaults to locationNull]

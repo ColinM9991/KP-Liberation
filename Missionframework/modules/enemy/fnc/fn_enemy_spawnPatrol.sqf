@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawn code of the patrol profiles. Spawns the infantry squad or the crewed vehicle of a patrol
-        where the profile is, gives it its waypoints and hands it to a headless client.
+        Spawn code of the patrol profiles. Spawns the squad or vehicle of a patrol and gives it its waypoints.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

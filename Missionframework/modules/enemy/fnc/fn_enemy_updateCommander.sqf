@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Planning step of the enemy commander, run once a minute on the server. Adds the income to the
-        budget, then scores every operation it can afford against every target the operation offers and
-        plans the best one. The work is a few dozen scores over sectors and FOBs, nothing is spawned here.
+        Planning step of the enemy commander. Adds the income and plans the best operation it can afford.
 
     Parameter(s):
         None

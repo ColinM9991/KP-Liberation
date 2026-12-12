@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Works out the strength points the enemy commander earns per planning step. The income follows the
-        share of the map the enemy still holds, weighted by sector type, so that taking capitals, bases
-        and factories starves it. Aggressivity, the adaptive strength and the readiness scale it.
+        Works out the strength points the enemy commander earns per planning step.
 
     Parameter(s):
         None

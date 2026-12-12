@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawn code of the civilian traffic profiles. Spawns the walkers or the car with its driver where
-        the profile is, sends them on along the route of the profile and hands them to a headless client.
+        Spawn code of the civilian traffic profiles. Spawns the walkers or the car and sends them on.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

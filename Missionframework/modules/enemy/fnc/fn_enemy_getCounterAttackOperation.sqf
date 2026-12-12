@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Builds the definition of the counter attack operation: a battlegroup against a sector the players
-        just captured. It is planned from the capture, not from the planning step, so it offers no targets.
-        The readier the enemy, the likelier it answers. A capital is always answered.
+        Builds the definition of the counter attack operation: a battlegroup against a sector the players just captured.
 
     Parameter(s):
         None

@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Changes the civilian reputation on the server and sets the standing of the resistance to match.
-        When a town is given, the change counts a second time for that town alone, so the people there
-        remember what happened on their doorstep.
+        Changes the civilian reputation on the server, overall and for the town it happened in.
 
     Parameter(s):
         _amount - Reputation to add, negative to lose [NUMBER, defaults to 0]

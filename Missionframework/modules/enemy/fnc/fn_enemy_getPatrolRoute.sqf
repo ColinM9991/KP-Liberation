@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Builds the route of a virtual patrol: to the sector that called for reinforcements when there is
-        one, otherwise around the enemy sectors near a position and back.
+        Builds the route of a virtual patrol.
 
     Parameter(s):
         _origin - Position the patrol starts from [ARRAY, defaults to [0, 0, 0]]

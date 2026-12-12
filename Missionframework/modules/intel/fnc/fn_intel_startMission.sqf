@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_intel_event_missionRequested handler on the server. Starts a registered secondary mission when the players can pay for it.
+        KPLIB_intel_event_missionRequested handler on the server. Starts a registered secondary mission.
 
     Parameter(s):
         _name - Name of the mission to start [STRING, defaults to ""]

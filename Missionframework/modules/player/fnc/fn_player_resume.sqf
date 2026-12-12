@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Puts the player back where their persistence record says they left: position, loadout and wounds.
-        When the floor they stood on is gone they are set on the ground below.
+        Puts the player back where their persistence record says they left.
 
     Parameter(s):
         _record - Persistence record of this player [ARRAY, defaults to []]

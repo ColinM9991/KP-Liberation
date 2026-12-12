@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Builds the definition of the air strike operation: an air wing against a player who uses the
-        tanks or aircraft the enemy has suffered most from. The wing flies to where that player is at launch.
+        Builds the definition of the air strike operation: an air wing against players in tanks or aircraft.
 
     Parameter(s):
         None

@@ -7,8 +7,6 @@
 
     Description:
         Records what a deployed player carries, where they stand and how hurt they are on the server.
-        The record reaches the disk with the next campaign save.
-        A dead player loses the record. Without ACE, a player who leaves while incapacitated loses it too.
 
     Parameter(s):
         _unit - Unit of the player [OBJECT, defaults to objNull]

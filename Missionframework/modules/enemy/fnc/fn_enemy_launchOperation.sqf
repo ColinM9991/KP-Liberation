@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Launches a planned operation of the enemy commander. An operation that can not start any more
-        gives its cost back. KPLIB_enemy_event_operationLaunched and KPLIB_enemy_event_operationCancelled
-        tell the other modules how it went.
+        Launches a planned operation of the enemy commander, or gives its cost back when it can not start.
 
     Parameter(s):
         _type - Name of the operation [STRING, defaults to ""]

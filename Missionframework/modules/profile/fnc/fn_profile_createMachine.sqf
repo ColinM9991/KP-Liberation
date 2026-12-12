@@ -6,10 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine over the profiles. It handles one profile per frame, so the cost of a
-        frame does not grow with the number of profiles. A virtual profile moves along its route and spawns
-        when a player comes within the spawn distance. A spawned profile follows its group and goes back to
-        data once every player is further away than the spawn distance plus a margin.
+        Creates the state machine over the profiles.
 
     Parameter(s):
         None

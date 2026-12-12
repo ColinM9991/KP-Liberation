@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_civilian_event_questioned handler on the server. A civilian answers a player by how the
-        town sees the players: a friendly town often points out the nearest enemy group, a neutral one
-        rarely does, and a hostile one may send the players the wrong way. A town gives one lead per cooldown.
+        KPLIB_civilian_event_questioned handler on the server. Lets a civilian answer by how the town sees the players.
 
     Parameter(s):
         _civilian - Civilian who was asked [OBJECT, defaults to objNull]

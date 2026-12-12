@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Builds the definition of the raid operation: a battlegroup against a player FOB or sector. The
-        commander prefers FOBs and valuable sectors that lie close to ground it still holds.
+        Builds the definition of the raid operation: a battlegroup against a player FOB or sector.
 
     Parameter(s):
         None

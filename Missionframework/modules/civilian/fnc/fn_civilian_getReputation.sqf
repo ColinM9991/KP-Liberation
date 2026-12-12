@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Gets the civilian reputation of the players. With a town, returns how the people of that town see
-        the players, which only the server knows; other machines get the overall reputation.
+        Gets the civilian reputation of the players, overall or of one town.
 
     Parameter(s):
         _town - Sector marker of the town [STRING, defaults to ""]

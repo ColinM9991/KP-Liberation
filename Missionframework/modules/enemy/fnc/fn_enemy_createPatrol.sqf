@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the patrol of a slot as a profile near an enemy spawn point away from the players. The
-        patrol travels between the enemy sectors around it as data and spawns when players come close.
+        Creates the patrol of a slot as a profile near an enemy spawn point away from the players.
 
     Parameter(s):
         _patrol - Patrol slot [LOCATION, defaults to locationNull]

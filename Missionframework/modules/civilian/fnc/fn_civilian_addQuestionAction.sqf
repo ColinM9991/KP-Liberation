@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_core_event_playerSpawned handler on clients. Adds the action to question the civilian the
-        player looks at. Each civilian answers once.
+        KPLIB_core_event_playerSpawned handler on clients. Adds the action to question a civilian.
 
     Parameter(s):
         _player - Player unit [OBJECT, defaults to objNull]

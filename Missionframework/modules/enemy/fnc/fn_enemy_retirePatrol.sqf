@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Ends the patrol of a slot, removes what is left of it and lets the slot rest before it may send out the next one.
+        Ends the patrol of a slot and lets the slot rest.
 
     Parameter(s):
         _patrol - Patrol slot [LOCATION, defaults to locationNull]

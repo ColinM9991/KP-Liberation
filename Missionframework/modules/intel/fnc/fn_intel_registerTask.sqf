@@ -6,12 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Registers a secondary mission the players can start from the missions dialog. Runs on every
-        machine, because the dialog shows the registered missions. The definition holds:
-        "title" and "briefing" - stringtable keys,
-        "image" - picture shown with the briefing,
-        "getCost" - code that returns the intel the mission costs,
-        "start" - code that gets [spawn point marker] on the server and returns whether the mission started.
+        Registers a secondary mission the players can start from the missions dialog.
 
     Parameter(s):
         _name - Name of the mission [STRING, defaults to ""]

@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Moves the player to the place selected in the deploy dialog and applies the selected loadout.
-        The resume entry restores the persistence record instead, any other entry discards it.
+        Moves the player to the place selected in the deploy dialog, or resumes their persistence record.
 
     Parameter(s):
         None

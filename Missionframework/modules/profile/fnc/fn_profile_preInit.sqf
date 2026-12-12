@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the profile state on the server. A profile is a group that is kept as data while no
-        player is near and spawned when one comes close.
+        Creates the profile state on the server.
 
     Parameter(s):
         None

@@ -6,12 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Registers a kind of operation the enemy commander can plan. The definition holds:
-        "cost" - strength points the operation takes from the budget [NUMBER],
-        "getPreparation" - code that returns the seconds between planning and launch,
-        "getTargets" - code that returns what the operation could be run against now,
-        "getScore" - code that gets [target] and returns how much the commander wants it, 0 or less when it is not possible,
-        "launch" - code that gets [target] and returns whether the operation started.
+        Registers a kind of operation the enemy commander can plan.
 
     Parameter(s):
         _type - Name of the operation [STRING, defaults to ""]

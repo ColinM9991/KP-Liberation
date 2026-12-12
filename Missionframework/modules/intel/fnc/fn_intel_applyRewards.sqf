@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Pays out the rewards of a mission on the server, so every mission rewards the same way:
-        "intel" adds intel, "readinessScale" multiplies the enemy readiness, "reputation" changes the civilian reputation.
+        Pays out the rewards of a mission on the server.
 
     Parameter(s):
         _rewards - Rewards as [name, amount] pairs [ARRAY of ARRAYs, defaults to []]

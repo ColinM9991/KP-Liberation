@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Despawn code of the civilian traffic profiles. Stores who is left in the data of the profile and
-        deletes the units and their car, unless a player sits in the car.
+        Despawn code of the civilian traffic profiles. Stores who is left and deletes the units.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

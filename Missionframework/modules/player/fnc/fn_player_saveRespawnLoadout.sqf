@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Remembers what the player carries now as the loadout to respawn with and tells the server, which
-        keeps it in the persistence record.
+        Remembers what the player carries now as the loadout to respawn with.
 
     Parameter(s):
         None
