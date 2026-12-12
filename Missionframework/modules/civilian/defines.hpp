@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -31,6 +31,8 @@
 #define BUILDING_COUNT_RADIUS_FACTOR 1.5
 
 #define POPULATION_CAPTURED_CLEANUP_DELAY 600
+#define POPULATION_STEP_INTERVAL 0.25
+#define POPULATION_START_DELAY 0.1
 #define SECTOR_CIVILIANS_MIN 3
 #define SECTOR_CIVILIANS_RANDOM 7
 #define SECTOR_CIVILIANS_CAPITAL_BONUS 10

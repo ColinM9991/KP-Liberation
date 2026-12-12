@@ -2,7 +2,7 @@
     File: fn_enemy_spawnGarrison.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -71,4 +71,4 @@ for "_squad" from 1 to _squadCount do {
 
 _queue pushBack ["done", []];
 
-[_marker, _units, _queue] call KPLIB_fnc_enemy_processGarrisonQueue;
+[KPLIB_fnc_enemy_processGarrisonQueue, [_marker, _units, _queue], GARRISON_STEP_DELAY] call CBA_fnc_waitAndExecute;

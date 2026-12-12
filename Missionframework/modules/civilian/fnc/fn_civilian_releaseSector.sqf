@@ -2,7 +2,7 @@
     File: fn_civilian_releaseSector.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,6 +23,12 @@ params [
     ["_sector", "", [""]],
     ["_captured", false, [false]]
 ];
+
+private _steps = GVAR(populationSteps) deleteAt _sector;
+
+if (!isNil "_steps") then {
+    _steps resize 0;
+};
 
 private _units = GVAR(sectorUnits) deleteAt _sector;
 

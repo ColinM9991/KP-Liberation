@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -38,9 +38,10 @@ class Civilian {
     class civilian_requestPopulation {};
     class civilian_populateSector {};
     class civilian_releaseSector {};
-    class civilian_spawnSectorCivilians {};
+    class civilian_getSectorCivilianCount {};
+    class civilian_spawnSectorCivilian {};
     class civilian_addWanderWaypoints {};
-    class civilian_spawnSectorIeds {};
+    class civilian_getSectorIedPlan {};
     class civilian_spawnIeds {};
     class civilian_isSectorHot {};
     class civilian_createIedMachine {};

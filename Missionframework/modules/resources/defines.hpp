@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -63,6 +63,8 @@
 #define PRODUCTION_RESOURCE_COLORS [[0, 0.75, 0, 1], [0.75, 0, 0, 1], [0.75, 0.75, 0, 1], [1, 1, 1, 1]]
 #define PRODUCTION_RESOURCE_NAMES ["STR_MANPOWER", "STR_AMMO", "STR_FUEL"]
 #define SECTOR_CRATE_ATTEMPTS 10
+#define SECTOR_CRATE_STEP_INTERVAL 0.25
+#define SECTOR_CRATE_START_DELAY 0.18
 #define SVAR(var, val) (KPLIB_resourcesLogic setVariable [#var, val])
 #define GVAR(var) (KPLIB_resourcesLogic getVariable #var)
 

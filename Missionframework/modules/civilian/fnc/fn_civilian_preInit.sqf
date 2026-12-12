@@ -23,6 +23,7 @@ KPLIB_civilianLogic = createHashMap;
 SVAR(ignoredBuildings, []);
 SVAR(sectorBuildings, createHashMap);
 SVAR(sectorUnits, createHashMap);
+SVAR(populationSteps, createHashMap);
 SVAR(sectorGuerilla, createHashMap);
 SVAR(blockedSectors, createHashMap);
 SVAR(wounded, []);

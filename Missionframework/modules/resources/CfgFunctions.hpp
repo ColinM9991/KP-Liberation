@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -51,6 +51,7 @@ class Resources {
     class resources_showProductionSite {};
     class resources_requestProductionChange {};
     class resources_spawnSectorCrates {};
+    class resources_spawnSectorCrate {};
     class resources_applyCrateLoose {};
     class resources_createCrate {};
     class resources_getCrateHeight {};

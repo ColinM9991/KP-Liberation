@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,6 +21,7 @@
 #define ACTION_CACHE_TIME 1
 #define DOCUMENT_YIELD 8
 #define SECTOR_INTEL_RANGE 150
+#define SECTOR_INTEL_DELAY 0.05
 #define SECTOR_INTEL_MIN 2
 #define SECTOR_INTEL_RANDOM 3
 #define SECTOR_INTEL_POSITIONS_PER_ITEM 4

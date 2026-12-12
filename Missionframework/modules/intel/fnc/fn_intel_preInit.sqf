@@ -2,7 +2,7 @@
     File: fn_intel_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -29,7 +29,9 @@ if (isServer) then {
     ["KPLIB_persistence_event_load", KPLIB_fnc_intel_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_intel_save] call CBA_fnc_addEventHandler;
 
-    ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_intel_spawnSectorIntel] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_sectorActivated", {
+        [KPLIB_fnc_intel_spawnSectorIntel, _this, SECTOR_INTEL_DELAY] call CBA_fnc_waitAndExecute;
+    }] call CBA_fnc_addEventHandler;
     ["KPLIB_civilian_event_informantDelivered", KPLIB_fnc_intel_addIntel] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_unitSurrendered", KPLIB_fnc_intel_addPrisoner] call CBA_fnc_addEventHandler;
 
