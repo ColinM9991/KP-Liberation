@@ -44,8 +44,8 @@ if (_members isNotEqualTo GVAR(squadMembers)) then {
 {
     private _health = 1 - damage _x;
 
-    _list lnbSetTextRight [[_forEachIndex, 1], format ["%1%2", round (_health * 100), "%"]];
-    _list lnbSetColorRight [[_forEachIndex, 1], [_health] call KPLIB_fnc_player_getHealthColor];
+    _list lnbSetTextRight [[_forEachIndex, 2], format ["%1%2", round (_health * 100), "%"]];
+    _list lnbSetColorRight [[_forEachIndex, 2], [_health] call KPLIB_fnc_player_getHealthColor];
 } forEach _members;
 
 [] call KPLIB_fnc_player_showSquadMember;

@@ -25,7 +25,6 @@ import ctrlStaticPictureKeepAspect;
 import ctrlButtonPictureKeepAspect;
 import ctrlStructuredText;
 import ctrlButton;
-import ctrlButtonClose;
 import ctrlListbox;
 import ctrlListNBox;
 import ctrlCombo;
@@ -112,11 +111,20 @@ class KPLIB_ui_buttonTab: KPLIB_ui_button {
     colorBackgroundDisabled[] = {0, 0, 0, 0};
     colorTextDisabled[] = {1, 1, 1, 1};
 };
+class KPLIB_ui_buttonOverlay: KPLIB_ui_buttonTab {
+    colorBackgroundActive[] = {1, 1, 1, 0.15};
+    colorFocused[] = {0, 0, 0, 0};
+};
 class KPLIB_ui_buttonPrimary: KPLIB_ui_button {
     default = 1;
     colorBackground[] = UI_COLOR_ACTIVE;
 };
-class KPLIB_ui_buttonClose: ctrlButtonClose {
+class KPLIB_ui_buttonClose: ctrlButtonPictureKeepAspect {
+    text = "\a3\ui_f\data\GUI\Rsc\RscDisplayArcadeMap\icon_exit_cross_ca.paa";
+    tooltip = "$STR_DISP_CLOSE";
+    colorBackground[] = {0, 0, 0, 0};
+    colorBackgroundActive[] = {0, 0, 0, 0.3};
+    colorFocused[] = {0, 0, 0, 0};
     onButtonClick = "(ctrlParent (_this select 0)) closeDisplay 2;";
 };
 class KPLIB_ui_listbox: ctrlListbox {
@@ -135,7 +143,8 @@ class KPLIB_ui_listRich: KPLIB_ui_listNBox {
     colorSelectRight[] = {1, 1, 1, 1};
     colorSelect2Right[] = {1, 1, 1, 1};
     colorTextRight[] = UI_COLOR_MUTED;
-    columns[] = {0, 0.55};
+    font = UI_FONT_LIST;
+    columns[] = {0, 0.46, 0.8};
     drawSideArrows = 0;
     idcLeft = -1;
     idcRight = -1;

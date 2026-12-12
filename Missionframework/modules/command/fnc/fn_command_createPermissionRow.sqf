@@ -53,12 +53,15 @@ _label ctrlSetTextColor ([UI_RGBA_WHITE, UI_RGBA_MUTED] select _isDim);
 private _cells = [];
 
 {
-    private _cell = ["KPLIB_ui_buttonIcon", [
+    private _position = [
         PERMISSIONS_NAME_WIDTH + _forEachIndex * PERMISSIONS_COLUMN_WIDTH + PERMISSIONS_CELL_OFFSET_X,
         _y + PERMISSIONS_CELL_OFFSET_Y,
         PERMISSIONS_CELL_WIDTH,
         PERMISSIONS_CELL_HEIGHT
-    ]] call _create;
+    ];
+    private _background = ["ctrlStatic", _position] call _create;
+    private _picture = ["ctrlStaticPictureKeepAspect", _position] call _create;
+    private _cell = ["KPLIB_ui_buttonOverlay", _position] call _create;
 
     _cell ctrlSetTooltip localize format ["STR_PERMISSIONS_TOOLTIP_%1", _x];
     _cell setVariable ["KPLIB_command_target", [_uid, _name, _forEachIndex]];
@@ -68,7 +71,7 @@ private _cells = [];
         ((_control getVariable "KPLIB_command_target") + [ctrlParent _control]) call KPLIB_fnc_command_togglePermission;
     }];
 
-    _cells pushBack _cell;
+    _cells pushBack [_background, _picture];
 } forEach PERMISSIONS_KEYS;
 
 {

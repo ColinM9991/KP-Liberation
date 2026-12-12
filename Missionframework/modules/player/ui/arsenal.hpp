@@ -17,7 +17,6 @@
 #define ARSENAL_AT(N) (ARSENAL_BODY_Y + UI_H(N))
 #define ARSENAL_INNER_X (ARSENAL_X + UI_W(UI_PAD))
 #define ARSENAL_INNER_W (ARSENAL_W - 2 * UI_PAD)
-#define ARSENAL_HALF_W ((ARSENAL_INNER_W - UI_GAP) / 2)
 
 class liberation_arsenal {
     idd = 5251;
@@ -80,14 +79,14 @@ class liberation_arsenal {
             x = ARSENAL_INNER_X;
             y = ARSENAL_AT(8);
             w = UI_W(ARSENAL_INNER_W);
-            h = UI_H(80);
+            h = UI_H(72);
         };
         class LoadButton: KPLIB_ui_buttonPrimary {
             idc = 202;
             text = "$STR_LOAD_LOADOUT";
             action = "[false] call KPLIB_fnc_player_loadArsenalLoadout";
             x = ARSENAL_INNER_X;
-            y = ARSENAL_AT(90);
+            y = ARSENAL_AT(82);
             w = UI_W(ARSENAL_INNER_W);
             h = UI_H(UI_BTN_H);
         };
@@ -95,14 +94,14 @@ class liberation_arsenal {
             text = "$STR_EDIT_LOADOUT";
             action = "[] call KPLIB_fnc_player_editLoadout";
             x = ARSENAL_INNER_X;
-            y = ARSENAL_AT(98);
-            w = UI_W(ARSENAL_HALF_W);
+            y = ARSENAL_AT(90);
+            w = UI_W(ARSENAL_INNER_W);
             h = UI_H(UI_BTN_H);
         };
         class RespawnButton: EditButton {
             text = "$STR_MAKE_RESPAWN_LOADOUT";
             action = "[] call KPLIB_fnc_player_saveRespawnLoadout";
-            x = ARSENAL_INNER_X + UI_W(ARSENAL_HALF_W + UI_GAP);
+            y = ARSENAL_AT(98);
         };
         class PlayersCombo: KPLIB_ui_combo {
             idc = 203;

@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds a row with an icon, a name, a dim sub text and a right-aligned value to a rich list.
+        Adds a row with an icon, a name, a dim sub text and a right-aligned value to a rich list, shortening text that would not fit its column.
 
     Parameter(s):
         _list - Rich list control [CONTROL, defaults to controlNull]
@@ -21,6 +21,8 @@
         Row index [NUMBER]
 */
 
+#include "..\ui\style.hpp"
+
 params [
     ["_list", controlNull, [controlNull]],
     ["_name", "", [""]],
@@ -31,10 +33,39 @@ params [
     ["_data", "", [""]]
 ];
 
-private _row = _list lnbAddRow [_name, _sub];
+private _columns = (lnbGetColumnsPosition _list) + [1];
+private _width = (ctrlPosition _list) select 2;
+private _size = ctrlFontHeight _list;
+private _fit = {
+    params ["_text", "_space"];
+
+    if ((getTextWidth [_text, UI_FONT_LIST, _size]) <= _space) exitWith {_text};
+
+    private _chars = toArray _text;
+    while {_chars isNotEqualTo [] && {(getTextWidth [(toString _chars) + "...", UI_FONT_LIST, _size]) > _space}} do {
+        _chars deleteAt (count _chars - 1);
+    };
+
+    (toString _chars) + "..."
+};
+
+private _hasSub = _sub isNotEqualTo "";
+private _valueColumn = [1, 2] select _hasSub;
+_value = [_value, _width * ((_columns select 3) - (_columns select _valueColumn)) - 0.016] call _fit;
+
+private _iconWidth = [0, pixelW * pixelGrid * 3] select (_icon isNotEqualTo "");
+private _nameSpace = [
+    _width - (getTextWidth [_value, UI_FONT_LIST, _size]) - 0.032,
+    _width * (_columns select 1)
+] select _hasSub;
+
+private _row = _list lnbAddRow [
+    [_name, _nameSpace - _iconWidth - 0.016] call _fit,
+    [_sub, _width * ((_columns select 2) - (_columns select 1)) - 0.016] call _fit
+];
 
 _list lnbSetColor [[_row, 1], [1, 1, 1, 0.6]];
-_list lnbSetTextRight [[_row, 1], _value];
+_list lnbSetTextRight [[_row, _valueColumn], _value];
 
 if (_icon isNotEqualTo "") then {
     _list lnbSetPicture [[_row, 0], _icon];

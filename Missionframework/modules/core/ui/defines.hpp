@@ -26,7 +26,7 @@
 #define UI_PAD 2
 #define UI_BUTTON 26
 #define UI_FOOTER (UI_ROW + 2 * UI_GAP)
-#define UI_BTN_W 24
+#define UI_BTN_W 30
 #define UI_BTN_H 7
 #define UI_LIST_ROW 6
 #define UI_BAR 1.2

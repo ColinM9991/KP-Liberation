@@ -12,6 +12,8 @@
 #ifndef UI_STYLE_INCLUDED
 #define UI_STYLE_INCLUDED
 
+#define UI_FONT_LIST "RobotoCondensedLight"
+
 #define UI_ICON_SUPPLIES "\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa"
 #define UI_ICON_AMMO "\a3\ui_f\data\igui\cfg\simpletasks\types\rearm_ca.paa"
 #define UI_ICON_FUEL "\a3\ui_f\data\igui\cfg\simpletasks\types\refuel_ca.paa"
@@ -31,7 +33,7 @@
 #define UI_ICON_DOWNLOAD "\a3\ui_f\data\igui\cfg\simpletasks\types\download_ca.paa"
 #define UI_ICON_HEAL "\a3\ui_f\data\igui\cfg\simpletasks\types\heal_ca.paa"
 #define UI_ICON_DONE "\a3\ui_f\data\igui\cfg\simpletasks\types\documents_ca.paa"
-#define UI_ICON_CHECK "\a3\ui_f\data\igui\cfg\holdactions\holdaction_secure_ca.paa"
+#define UI_ICON_CHECK "\a3\ui_f\data\map\diary\icons\taskSucceeded_ca.paa"
 #define UI_ICON_RANK "\a3\ui_f\data\gui\cfg\ranks\%1_gs.paa"
 #define UI_ICON_KILLED "\a3\ui_f\data\igui\cfg\simpletasks\types\kill_ca.paa"
 #define UI_ICON_TIME "\a3\ui_f\data\igui\cfg\simpletasks\types\wait_ca.paa"
