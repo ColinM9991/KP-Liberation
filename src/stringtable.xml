@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Localization contributors:
-        English | Updated: 0.96.8
+        English | Updated: 1.0.0
             KP Liberation Dev Team  - https://github.com/KillahPotatoes
 
         Chinese Simplified | Updated: pre 0.96.7a
@@ -19,10 +19,10 @@
         French | Updated: pre 0.96.7a
             zbug                    - https://github.com/GreuhZbug
 
-        German | Updated: 0.96.8
+        German | Updated: 1.0.0
             Wyqer                   - https://github.com/Wyqer
 
-        Italian | Updated: 0.96.8
+        Italian | Updated: 1.0.0
             k4s0                    - https://github.com/k4s0
 
         Portuguese | Updated: pre 0.96.7a
@@ -46,10 +46,10 @@
 <Project name="Liberation">
     <Package name="Liberation">
         <Key ID="STR_MISSION_TITLE">
-            <Original>CTI 34 KP Liberation v0.96.8 dev</Original>
+            <Original>CTI 34 KP Liberation v1.0.0</Original>
         </Key>
         <Key ID="STR_MISSION_VERSION">
-            <Original>v0.96.8 dev</Original>
+            <Original>v1.0.0</Original>
         </Key>
         <Key ID="STR_Deploy_OnPoint">
             <Original>Deploy</Original>

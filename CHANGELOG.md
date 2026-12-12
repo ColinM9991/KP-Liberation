@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.96.8 (TBD)
+## 1.0.0 (TBD)
 * Added: Czech translation. Thanks to [MJVEVERUSKA](https://github.com/MJVEVERUSKA)
 * Added: Ability to carry ressource crates.
 * Added: Scripts/configs to setup and run development environment from VSCode tasks

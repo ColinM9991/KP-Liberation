@@ -12,6 +12,10 @@ on:
           - patch
           - minor
           - major
+      beta:
+        description: Publish as a beta (X.Y.Z-beta.N)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,35 +37,46 @@ jobs:
         with:
           fetch-depth: 0
 
-      # The last version is the highest vX.Y.Z tag, or the version in project.toml when that is higher.
+      # The release type is applied to the highest vX.Y.Z tag. The version in project.toml is the lowest version that
+      # can be released. A beta gets the next free -beta.N number for that version.
       # The new version only goes into this build and the tag. Nothing is committed, as master is protected.
       - name: Set the version
         id: version
         env:
           RELEASE_TYPE: ${{ inputs.type }}
+          BETA: ${{ inputs.beta }}
         run: |
           part() { sed -nE "s/^$1 = ([0-9]+)\r?$/\1/p" .hemtt/project.toml; }
           project="$(part major).$(part minor).$(part patch)"
-          tag="$(git tag --list | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)"
-          last="$(printf '%s\n' "$project" "${tag#v}" | sort -V | tail -n 1)"
-          [[ "$last" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$project" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          previous="$(git tag --list | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)"
+          last="${previous#v}"
 
-          IFS=. read -r major minor patch <<< "$last"
+          IFS=. read -r major minor patch <<< "${last:-0.0.0}"
           case "$RELEASE_TYPE" in
             major) major=$((major + 1)); minor=0; patch=0 ;;
             minor) minor=$((minor + 1)); patch=0 ;;
             patch) patch=$((patch + 1)) ;;
             *) exit 1 ;;
           esac
-          version="$major.$minor.$patch"
+          core="$(printf '%s\n' "$project" "$major.$minor.$patch" | sort -V | tail -n 1)"
+          if [ "$core" = "$last" ]; then exit 1; fi
+          IFS=. read -r major minor patch <<< "$core"
+
+          version="$core"
+          if [ "$BETA" = "true" ]; then
+            beta="$(git tag --list "v$core-beta.*" | sed -nE 's/^.*-beta\.([0-9]+)$/\1/p' | sort -n | tail -n 1)"
+            if [ -n "$beta" ]; then previous="v$core-beta.$beta"; fi
+            version="$core-beta.$((${beta:-0} + 1))"
+          fi
 
           sed -i -E "s/^major = .*/major = $major/; s/^minor = .*/minor = $minor/; s/^patch = .*/patch = $patch/" .hemtt/project.toml
           sed -i -E "/<Key ID=\"STR_MISSION_VERSION\">/{n;s|<Original>.*</Original>|<Original>v$version</Original>|}" src/stringtable.xml
           grep -q "<Original>v$version</Original>" src/stringtable.xml
 
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "previous_tag=$tag" >> "$GITHUB_OUTPUT"
-          echo "Releasing v$version, last version was $last" >> "$GITHUB_STEP_SUMMARY"
+          echo "previous_tag=$previous" >> "$GITHUB_OUTPUT"
+          echo "Releasing v$version, previous release was ${previous:-none}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup HEMTT
         uses: arma-actions/hemtt@v1
@@ -81,9 +96,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
           PREVIOUS_TAG: ${{ steps.version.outputs.previous_tag }}
+          BETA: ${{ inputs.beta }}
         run: |
           gh release create "v$VERSION" build/pbo/*.pbo \
             --target "$GITHUB_SHA" \
             --title "v$VERSION" \
             --generate-notes \
+            --prerelease="$BETA" \
             ${PREVIOUS_TAG:+--notes-start-tag "$PREVIOUS_TAG"}

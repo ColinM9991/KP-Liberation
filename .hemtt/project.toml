@@ -2,7 +2,7 @@ name = "KP Liberation"
 prefix = "kp_liberation"
 
 [version]
-major = 0
-minor = 96
-patch = 8
+major = 1
+minor = 0
+patch = 0
 git_hash = 0
