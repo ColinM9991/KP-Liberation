@@ -33,9 +33,9 @@ graphify query "what happens when a sector is captured"
 
 ## Claude Code hooks
 
-`graphify install --project --platform claude` created `.claude/` and the graphify section in `CLAUDE.md`. The hooks remind Claude to query the graph before it searches. They call `graphify` by name, so it has to be on the `PATH`.
+`graphify install --project --platform claude` created the graphify files in `.claude/` and the graphify section that is now in `AGENTS.md`. The hooks remind Claude to query the graph before it searches. They call `graphify` by name, so it has to be on the `PATH`.
 
-Running that command again restores graphify's own text in `CLAUDE.md`, which says to run `graphify update .`. Put the `build_sqf_graph.py` instruction back afterwards.
+Running that command again adds graphify's own section to `CLAUDE.md`, which says to run `graphify update .`. Remove that section afterwards. `CLAUDE.md` should only import `AGENTS.md`.
 
 The hooks do not react when a `.sqf` file is opened directly, because graphify does not count it as source code. They do react to searches.
 

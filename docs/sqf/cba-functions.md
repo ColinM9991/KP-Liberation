@@ -2,7 +2,7 @@
 
 Source: https://cbateam.github.io/CBA_A3/docs/index/General.html (indexed 2026-12-11). Docs for a function are at `https://cbateam.github.io/CBA_A3/docs/files/<path>`.
 
-Verdicts follow the order of preference in `CLAUDE.md`:
+Verdicts follow the order of preference in `AGENTS.md`:
 
 - **Use**: CBA adds extensibility, modularity, event handling or a clear performance or design benefit.
 - **Native**: an engine command does the job. Use the command named.
