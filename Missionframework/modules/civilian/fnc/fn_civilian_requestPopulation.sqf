@@ -15,9 +15,15 @@
         Nothing
 */
 
+#include "..\defines.hpp"
+
 params [
     ["_sector", "", [""]]
 ];
+
+if (!(_sector in GVAR(sectorBuildings)) && {([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city"]}) then {
+    GVAR(sectorBuildings) set [_sector, [_sector] call KPLIB_fnc_civilian_countBuildings];
+};
 
 private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
 private _reputation = [_sector] call KPLIB_fnc_civilian_getReputation;

@@ -17,10 +17,6 @@
 
 #include "..\defines.hpp"
 
-{
-    GVAR(sectorBuildings) set [_x, [_x] call KPLIB_fnc_civilian_countBuildings];
-} forEach (KPLIB_sectors_city + KPLIB_sectors_capital);
-
 [KPLIB_fnc_civilian_updateAmbushSectors, AMBUSH_SECTOR_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
 [] call KPLIB_fnc_civilian_startInformant;
