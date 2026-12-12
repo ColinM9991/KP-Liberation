@@ -27,6 +27,11 @@ private _objects = [];
 private _groups = [];
 private _mines = [];
 
+private _placed = GVAR(placedObjects) select {!isNull _x};
+private _candidates = (_placed + (vehicles - _placed)) select {(typeOf _x) in _classes};
+
+SVAR(placedObjects, _placed);
+
 private _footGroups = allGroups select {
     side _x isEqualTo KPLIB_side_player
     && {isNull objectParent (leader _x)}
@@ -41,11 +46,7 @@ private _footGroups = allGroups select {
         private _hasCrew = ((crew _x) findIf {!isPlayer _x}) isNotEqualTo -1 && {_class in KPLIB_b_allVeh_classes};
 
         _objects pushBack [_class, getPosWorld _x, vectorDirVisual _x, vectorUpVisual _x, _hasCrew];
-    } forEach ((_fob nearObjects _range) select {
-        getObjectType _x >= SAVE_MIN_OBJECT_TYPE
-        && {(typeOf _x) in _classes}
-        && {[_x] call KPLIB_fnc_fob_isSavedObject}
-    });
+    } forEach ((_candidates inAreaArray [_fob, _range, _range]) select {[_x] call KPLIB_fnc_fob_isSavedObject});
 
     {
         private _units = (units _x) select {

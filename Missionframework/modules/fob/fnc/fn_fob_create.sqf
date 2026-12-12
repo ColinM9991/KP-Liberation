@@ -38,6 +38,7 @@ if (_createBuilding) then {
     _building setPos _buildingPosition;
     _building setVectorUp [0, 0, 1];
     [_building] call KPLIB_fnc_core_addObjectInit;
+    [_building] call KPLIB_fnc_fob_trackObject;
 };
 
 ["stats_fobs_built"] call KPLIB_fnc_campaign_addStat;

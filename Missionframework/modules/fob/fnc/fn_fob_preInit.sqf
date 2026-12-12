@@ -39,12 +39,15 @@ if (isServer) then {
     SVAR(sites, []);
     SVAR(clearances, []);
     SVAR(savedClasses, createHashMap);
+    SVAR(placedObjects, []);
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_fob_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_fob_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_fob_start] call CBA_fnc_addEventHandler;
 
     ["KPLIB_fob_event_repackageRequested", KPLIB_fnc_fob_repackage] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_objectPlaced", KPLIB_fnc_fob_trackObject] call CBA_fnc_addEventHandler;
+    ["KPLIB_build_event_itemBuilt", {[_this] call KPLIB_fnc_fob_trackObject;}] call CBA_fnc_addEventHandler;
     ["KPLIB_fob_event_clearanceRequested", {
         params [["_position", [0, 0, 0], [[]], [2, 3]], ["_radius", 0, [0]]];
 

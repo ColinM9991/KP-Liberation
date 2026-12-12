@@ -40,6 +40,7 @@ private _objects = [];
         _object setPosWorld _position;
         _object setVectorDirAndUp [_vectorDir, _vectorUp];
         _objects pushBack _object;
+        [_object] call KPLIB_fnc_fob_trackObject;
 
         [_object] call KPLIB_fnc_core_addObjectInit;
 

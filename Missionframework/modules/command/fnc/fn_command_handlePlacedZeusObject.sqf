@@ -20,6 +20,8 @@ params [
     ["_object", objNull, [objNull]]
 ];
 
+["KPLIB_fob_event_objectPlaced", [_object]] call CBA_fnc_serverEvent;
+
 private _isVehicle = _object in vehicles;
 private _isCrate = (typeOf _object) in KPLIB_crates;
 
