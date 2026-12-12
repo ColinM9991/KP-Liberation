@@ -25,6 +25,8 @@
 
 [] call KPLIB_fnc_civilian_startInformant;
 
+[KPLIB_fnc_civilian_updateCivilAffairs, CIVIL_AFFAIRS_INTERVAL] call CBA_fnc_addPerFrameHandler;
+
 if (!KPLIB_use_liberation_civilians) exitWith {
     [] call KPLIB_fnc_civilian_initGradCivs;
 };

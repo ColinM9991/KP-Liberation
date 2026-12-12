@@ -7240,6 +7240,12 @@
         <Key ID="STR_ACTION_CATEGORY_FIELD">
             <Original>Field</Original>
         </Key>
+        <Key ID="STR_FOB_UPGRADE_CIVIL_AFFAIRS">
+            <Original>Civil affairs office (nearby towns grow friendlier)</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_CIVIL_AFFAIRS">
+            <Original>Civil affairs work has won over %1.</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">

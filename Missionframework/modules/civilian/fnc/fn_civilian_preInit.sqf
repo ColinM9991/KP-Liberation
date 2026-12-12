@@ -30,10 +30,13 @@ SVAR(ieds, []);
 SVAR(ambushes, []);
 SVAR(patrols, []);
 SVAR(townReputation, createHashMap);
+SVAR(civilAffairs, createHashMap);
 SVAR(questionedTowns, createHashMap);
 SVAR(tipCount, 0);
 
 KPLIB_use_liberation_civilians = !isClass (configFile >> "CfgPatches" >> "grad_civs_main");
+
+["civilAffairs", "KPLIB_b_civilAffairs", "STR_FOB_UPGRADE_CIVIL_AFFAIRS", "Land_Cargo_House_V2_F", [300, 0, 0]] call KPLIB_fnc_fob_registerUpgrade;
 
 if (isServer) then {
     [PATROL_PROFILE_TYPE, createHashMapFromArray [

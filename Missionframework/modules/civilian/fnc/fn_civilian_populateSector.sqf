@@ -9,7 +9,8 @@
         KPLIB_civilian_event_populationRequested handler. Spawns the civilians, IEDs and guerillas of an activated sector.
 
     Parameter(s):
-        _sector - Activated sector [STRING, defaults to ""]
+        _sector     - Activated sector [STRING, defaults to ""]
+        _reputation - Reputation of the players in the sector [NUMBER, defaults to 0]
 
     Returns:
         Nothing
@@ -18,7 +19,8 @@
 #include "..\defines.hpp"
 
 params [
-    ["_sector", "", [""]]
+    ["_sector", "", [""]],
+    ["_reputation", 0, [0]]
 ];
 
 private _units = [];
@@ -34,7 +36,7 @@ if (KPLIB_use_liberation_civilians && {KPLIB_param_civActivity > 0}) then {
 };
 
 if (_sector in (KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory)) then {
-    ([_sector] call KPLIB_fnc_civilian_getSectorIedPlan) params ["_iedCount", "_iedRadius"];
+    ([_sector, _reputation] call KPLIB_fnc_civilian_getSectorIedPlan) params ["_iedCount", "_iedRadius"];
 
     for "_ied" from 1 to _iedCount do {
         _steps pushBack [KPLIB_fnc_civilian_spawnIeds, [_sector, _iedRadius, 1, false]];

@@ -9,7 +9,8 @@
         Decides how many IEDs are placed around an activated town and how far out.
 
     Parameter(s):
-        _sector - Sector marker [STRING, defaults to ""]
+        _sector     - Sector marker [STRING, defaults to ""]
+        _reputation - Reputation of the players in the sector [NUMBER, defaults to 0]
 
     Returns:
         Number of IEDs and placement radius [ARRAY]
@@ -18,10 +19,9 @@
 #include "..\defines.hpp"
 
 params [
-    ["_sector", "", [""]]
+    ["_sector", "", [""]],
+    ["_reputation", 0, [0]]
 ];
-
-private _reputation = [] call KPLIB_fnc_civilian_getReputation;
 
 if (_reputation >= 0) exitWith {[0, 0]};
 

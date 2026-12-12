@@ -20,9 +20,10 @@ params [
 ];
 
 private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
+private _reputation = [_sector] call KPLIB_fnc_civilian_getReputation;
 
 if (isNull _headlessClient) exitWith {
-    ["KPLIB_civilian_event_populationRequested", [_sector]] call CBA_fnc_localEvent;
+    ["KPLIB_civilian_event_populationRequested", [_sector, _reputation]] call CBA_fnc_localEvent;
 };
 
-["KPLIB_civilian_event_populationRequested", [_sector], _headlessClient] call CBA_fnc_targetEvent;
+["KPLIB_civilian_event_populationRequested", [_sector, _reputation], _headlessClient] call CBA_fnc_targetEvent;

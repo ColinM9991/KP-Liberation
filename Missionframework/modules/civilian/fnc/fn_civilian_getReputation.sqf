@@ -26,4 +26,6 @@ private _reputation = PGVAR(reputation, 0);
 
 if (_town isEqualTo "") exitWith {_reputation};
 
-REPUTATION_MIN max ((_reputation + (GVAR(townReputation) getOrDefault [_town, 0])) min REPUTATION_MAX)
+private _local = (GVAR(townReputation) getOrDefault [_town, 0]) + (GVAR(civilAffairs) getOrDefault [_town, 0]);
+
+REPUTATION_MIN max ((_reputation + _local) min REPUTATION_MAX)

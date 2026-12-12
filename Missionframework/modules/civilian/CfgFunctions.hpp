@@ -77,4 +77,5 @@ class Civilian {
     class civilian_getGuerillaGroupSize {};
     class civilian_spawnGuerillaUnit {};
     class civilian_startSectorGuerilla {};
+    class civilian_updateCivilAffairs {};
 };

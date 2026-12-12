@@ -27,3 +27,4 @@ _data set ["guerillaStrength", PGVAR(guerillaStrength, 0)];
 private _townReputation = GVAR(townReputation);
 
 _data set ["townReputation", (keys _townReputation) apply {[_x, _townReputation get _x]}];
+_data set ["civilAffairs", GVAR(civilAffairs) toArray false];

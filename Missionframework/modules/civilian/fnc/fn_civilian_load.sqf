@@ -28,8 +28,10 @@ PSVAR(reputation, _reputation);
 PSVAR(guerillaStrength, _strength);
 
 private _townReputation = createHashMapFromArray (_data getOrDefault ["townReputation", []]);
+private _civilAffairs = createHashMapFromArray (_data getOrDefault ["civilAffairs", []]);
 
 SVAR(townReputation, _townReputation);
+SVAR(civilAffairs, _civilAffairs);
 
 if (count _data > 0) then {
     [] call KPLIB_fnc_civilian_applyReputation;
