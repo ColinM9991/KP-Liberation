@@ -20,7 +20,15 @@
 private _radio = GVAR(radioMod);
 private _own = group player;
 private _groups = (groups KPLIB_side_player) select {isPlayer leader _x};
-private _sorted = [_groups, [], {_x getVariable [COMMS_GROUP_VARIABLE, 0]}] call BIS_fnc_sortBy;
+private _order = [];
+
+{
+    _order pushBack [_x getVariable [COMMS_GROUP_VARIABLE, 0], _forEachIndex];
+} forEach _groups;
+
+_order sort true;
+
+private _sorted = _order apply {_groups select (_x select 1)};
 private _lines = [localize "STR_COMMS_INTRO"];
 
 if (_radio isEqualTo RADIO_NONE) then {

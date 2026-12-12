@@ -67,8 +67,10 @@ if (_direction < 0) then {
     _camera = "camera" camCreate [0, 0, 0];
     _camera cameraEffect ["internal", "back"];
     _camera camCommit 0;
-    _camera setDir _direction;
-    [_camera, _pitch, 0] call BIS_fnc_setPitchBank;
+    _camera setVectorDirAndUp [
+        [(sin _direction) * (cos _pitch), (cos _direction) * (cos _pitch), sin _pitch],
+        [-(sin _direction) * (sin _pitch), -(cos _direction) * (sin _pitch), cos _pitch]
+    ];
 
     SVAR(cinematicCamera, _camera);
 };

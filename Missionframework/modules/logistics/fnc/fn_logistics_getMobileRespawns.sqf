@@ -27,4 +27,12 @@ private _vehicles = vehicles select {
     && {!surfaceIsWater (getPosATL _x)}
 };
 
-[_vehicles, [], {(getPosATL _x) select 0}, "ASCEND"] call BIS_fnc_sortBy
+private _order = [];
+
+{
+    _order pushBack [(getPosATL _x) select 0, _forEachIndex];
+} forEach _vehicles;
+
+_order sort true;
+
+_order apply {_vehicles select (_x select 1)}
