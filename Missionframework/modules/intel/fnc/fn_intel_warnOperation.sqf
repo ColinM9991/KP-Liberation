@@ -34,7 +34,7 @@ if (
     || {(KPLIB_sectors_tower arrayIntersect ([] call KPLIB_fnc_campaign_getPlayerSectors)) isEqualTo []}
 ) exitWith {};
 
-private _position = if (_target isEqualType objNull) then [{getPos _target}, {_target select 0}];
+private _position = [_target] call KPLIB_fnc_enemy_getTargetPosition;
 private _place = markerText ([WARNING_SECTOR_RANGE, _position] call KPLIB_fnc_campaign_getNearestSector);
 
 if (_place isEqualTo "") then {

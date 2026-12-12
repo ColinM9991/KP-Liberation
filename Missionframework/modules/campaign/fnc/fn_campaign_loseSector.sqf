@@ -2,7 +2,7 @@
     File: fn_campaign_loseSector.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,6 +26,7 @@ private _playerSectors = PGVAR(playerSectors, []) - [_marker];
 
 PSVAR(playerSectors, _playerSectors);
 ["stats_sectors_lost"] call KPLIB_fnc_campaign_addStat;
+["STR_JOURNAL_SECTOR_LOST", [markerText _marker]] call KPLIB_fnc_campaign_addJournalEntry;
 
 ["KPLIB_campaign_event_sectorLost", [_marker]] call CBA_fnc_globalEvent;
 

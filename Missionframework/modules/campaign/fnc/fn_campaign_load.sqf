@@ -2,7 +2,7 @@
     File: fn_campaign_load.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -35,8 +35,12 @@ private _stats = GVAR(stats);
 } forEach (_data getOrDefault ["stats", []]);
 
 private _towers = _data getOrDefault ["sectorTowers", []];
+private _journal = _data getOrDefault ["journal", []];
+private _session = (_data getOrDefault ["session", 0]) + 1;
 
 SVAR(playtimeStart, CBA_missionTime);
 SVAR(towers, _towers);
+SVAR(journal, _journal);
+SVAR(session, _session);
 
 [_data getOrDefault ["vehicleUnlocks", []]] call KPLIB_fnc_campaign_assignVehicleUnlocks;

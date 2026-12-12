@@ -28,6 +28,7 @@ deleteMarker MISSION_MARKER;
 deleteMarker MISSION_ZONE_MARKER;
 
 ["stats_secondary_objectives"] call KPLIB_fnc_campaign_addStat;
+["STR_JOURNAL_MISSION"] call KPLIB_fnc_campaign_addJournalEntry;
 [_rewards] call KPLIB_fnc_intel_applyRewards;
 
 PSVAR(mission, MISSION_NONE);

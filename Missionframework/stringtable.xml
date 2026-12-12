@@ -7165,6 +7165,39 @@
         <Key ID="STR_COMMS_NO_PLAN">
             <Original>Your squad has no radio net yet.</Original>
         </Key>
+        <Key ID="STR_JOURNAL_TITLE">
+            <Original>Situation report</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_EMPTY">
+            <Original>Nothing to report yet.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_NOTIFY">
+            <Original>Situation report: %1 events since you were last here. Open the map and look under Liberation.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_SECTOR_CAPTURED">
+            <Original>%1 was captured.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_SECTOR_LOST">
+            <Original>%1 was lost to the enemy.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_FOB_BUILT">
+            <Original>FOB %1 was built.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_FOB_LOST">
+            <Original>FOB %1 was lost.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_MISSION">
+            <Original>A secondary mission was completed.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_RAID">
+            <Original>The enemy attacked near %1.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_COUNTER_ATTACK">
+            <Original>The enemy counterattacked %1.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_AIR_STRIKE">
+            <Original>Enemy aircraft struck near %1.</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">

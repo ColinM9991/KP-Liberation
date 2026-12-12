@@ -20,6 +20,7 @@
 
 createHashMapFromArray [
     ["cost", COUNTER_ATTACK_COST],
+    ["journal", "STR_JOURNAL_COUNTER_ATTACK"],
     ["getPreparation", {COUNTER_ATTACK_DELAY}],
     ["getTargets", {[]}],
     ["getScore", {

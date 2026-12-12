@@ -28,6 +28,7 @@ private _canRaid = {
 
 createHashMapFromArray [
     ["cost", RAID_COST],
+    ["journal", "STR_JOURNAL_RAID"],
     ["canRaid", _canRaid],
     ["getPreparation", {RAID_PREPARATION / KPLIB_param_aggressivity}],
     ["getTargets", {

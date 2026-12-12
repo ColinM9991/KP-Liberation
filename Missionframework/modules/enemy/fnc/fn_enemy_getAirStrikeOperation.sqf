@@ -20,6 +20,7 @@
 
 createHashMapFromArray [
     ["cost", AIR_STRIKE_COST],
+    ["journal", "STR_JOURNAL_AIR_STRIKE"],
     ["getPreparation", {AIR_STRIKE_PREPARATION}],
     ["getTargets", {
         if (([] call KPLIB_fnc_enemy_getReadiness) < AIR_RESPONSE_READINESS) exitWith {[]};

@@ -52,4 +52,9 @@ class Campaign {
     class campaign_getNearestSector {};
     class campaign_getAreaOwner {};
     class campaign_getActivationRange {};
+    class campaign_addJournalEntry {};
+    class campaign_sendJournal {};
+    class campaign_receiveJournal {};
+    class campaign_appendJournal {};
+    class campaign_showJournal {};
 };

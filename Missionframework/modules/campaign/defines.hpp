@@ -68,3 +68,9 @@
     "stats_secondary_objectives", "stats_sectors_liberated", "stats_sectors_lost", "stats_potato_respawns", "stats_supplies_produced",\
     "stats_supplies_spent", "stats_vehicles_recycled"\
 ]
+
+#define JOURNAL_LIMIT 60
+#define JOURNAL_BRIEF_LIMIT 25
+#define JOURNAL_RECORD "journal"
+#define JOURNAL_PROFILE_KEY "KPLIB_campaign_session"
+#define JOURNAL_HEADING_SIZE 16

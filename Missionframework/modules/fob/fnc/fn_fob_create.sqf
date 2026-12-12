@@ -41,6 +41,7 @@ if (_createBuilding) then {
 };
 
 ["stats_fobs_built"] call KPLIB_fnc_campaign_addStat;
+["STR_JOURNAL_FOB_BUILT", [[_position] call KPLIB_fnc_fob_getName]] call KPLIB_fnc_campaign_addJournalEntry;
 
 ["KPLIB_fob_event_built", [_position, [_position] call KPLIB_fnc_fob_getName]] call CBA_fnc_globalEvent;
 

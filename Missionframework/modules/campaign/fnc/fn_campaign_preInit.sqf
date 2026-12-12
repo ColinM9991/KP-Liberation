@@ -2,7 +2,7 @@
     File: fn_campaign_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -27,6 +27,8 @@ if (isServer) then {
     SVAR(stats, createHashMap);
     SVAR(playtimeStart, 0);
     SVAR(towers, []);
+    SVAR(journal, []);
+    SVAR(session, 1);
 
     PSVAR(playerSectors, []);
     PSVAR(activeSectors, []);
@@ -35,6 +37,7 @@ if (isServer) then {
     ["KPLIB_persistence_event_load", KPLIB_fnc_campaign_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_campaign_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_campaign_start] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_journalRequested", KPLIB_fnc_campaign_sendJournal] call CBA_fnc_addEventHandler;
 
     addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_campaign_recordKill;}];
 
@@ -53,7 +56,15 @@ if (isServer) then {
 };
 
 if (hasInterface) then {
-    ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_campaign_initMarkers;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerReady", {
+        [] call KPLIB_fnc_campaign_initMarkers;
+
+        private _lastSession = missionProfileNamespace getVariable [JOURNAL_PROFILE_KEY, 0];
+
+        ["KPLIB_campaign_event_journalRequested", [player, _lastSession]] call CBA_fnc_serverEvent;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_journalReceived", KPLIB_fnc_campaign_receiveJournal] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_journalAdded", KPLIB_fnc_campaign_appendJournal] call CBA_fnc_addEventHandler;
 
     {
         _x params ["_event", "_notification"];
