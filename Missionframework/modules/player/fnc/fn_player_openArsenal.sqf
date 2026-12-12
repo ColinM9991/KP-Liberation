@@ -31,14 +31,13 @@ _loadouts sort true;
 SVAR(arsenalLoadouts, _loadouts);
 
 private _list = _display displayCtrl ARSENAL_IDC_LIST;
-{
-    _list lbAdd (_x select 0);
-} forEach _loadouts;
-_list lbSetCurSel 0;
+[] call KPLIB_fnc_player_updateLoadoutList;
+(_display displayCtrl ARSENAL_IDC_SEARCH) ctrlAddEventHandler ["EditChanged", {
+    [] call KPLIB_fnc_player_updateLoadoutList;
+}];
 _list ctrlAddEventHandler ["MouseButtonDblClick", {
     [true] call KPLIB_fnc_player_loadArsenalLoadout;
 }];
-(_display displayCtrl ARSENAL_IDC_LOAD) ctrlEnable (_loadouts isNotEqualTo []);
 
 private _players = allPlayers - (entities "HeadlessClient_F") - [player];
 SVAR(arsenalPlayers, _players);

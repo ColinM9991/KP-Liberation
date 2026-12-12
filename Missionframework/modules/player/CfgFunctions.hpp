@@ -39,7 +39,7 @@ class Player {
     class player_updateDeployPositions {};
     class player_updateDeployButton {};
     class player_showDeployPosition {};
-    class player_toggleDeployMap {};
+    class player_showOptionsTab {};
     class player_deploy {};
     class player_closeDeploy {};
     class player_showDeployInfo {};
@@ -54,6 +54,7 @@ class Player {
     class player_getNameTag {};
     class player_openArsenal {};
     class player_openArsenalEditor {};
+    class player_updateLoadoutList {};
     class player_loadArsenalLoadout {};
     class player_editLoadout {};
     class player_saveRespawnLoadout {};
@@ -70,12 +71,14 @@ class Player {
     class player_closeSquad {};
     class player_initArsenal {};
     class player_startTutorial {};
+    class player_stepHowToPlay {};
     class player_createTutorialMachine {};
     class player_getTutorialPaths {};
     class player_createTutorialTask {};
     class player_enterTutorialState {};
     class player_updateTutorialTasks {};
     class player_getGroupIcon {};
+    class player_getHealthColor {};
     class player_updateGroupIcons {};
     class player_broadcastTeamColors {};
     class player_getUnitPositionId {};

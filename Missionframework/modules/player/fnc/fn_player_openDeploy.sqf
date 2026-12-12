@@ -2,7 +2,7 @@
     File: fn_player_openDeploy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -20,7 +20,6 @@
 
 SVAR(forceRedeploy, false);
 SVAR(deployBackpack, backpack player);
-SVAR(deployFullMap, false);
 SVAR(deployPositions, []);
 SVAR(deployLoadouts, [] call KPLIB_fnc_player_getSavedLoadouts);
 
@@ -41,7 +40,6 @@ _camera camCommit 0;
 
 SVAR(deployCamera, _camera);
 SVAR(deployTarget, _target);
-SVAR(deployMapPosition, ctrlPosition (_display displayCtrl DEPLOY_IDC_MAP));
 
 _loadouts lbAdd "--";
 

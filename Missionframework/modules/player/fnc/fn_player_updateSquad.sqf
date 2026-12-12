@@ -2,7 +2,7 @@
     File: fn_player_updateSquad.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -27,18 +27,25 @@ if (!alive player) exitWith {
 };
 
 private _members = (units group player) select {alive _x};
+private _list = _display displayCtrl SQUAD_IDC_LIST;
 
 if (_members isNotEqualTo GVAR(squadMembers)) then {
-    private _list = _display displayCtrl SQUAD_IDC_LIST;
     private _selected = _members find GVAR(squadSelected);
 
     SVAR(squadMembers, _members);
 
-    lbClear _list;
+    lnbClear _list;
     {
-        _list lbAdd ([_x, true] call KPLIB_fnc_player_getUnitName);
+        [_list, [_x, true] call KPLIB_fnc_player_getUnitName, getText (configOf _x >> "displayName"), "", UI_ICON_USER] call KPLIB_fnc_core_addListRow;
     } forEach _members;
-    _list lbSetCurSel (_selected max 0);
+    _list lnbSetCurSelRow (_selected max 0);
 };
+
+{
+    private _health = 1 - damage _x;
+
+    _list lnbSetTextRight [[_forEachIndex, 1], format ["%1%2", round (_health * 100), "%"]];
+    _list lnbSetColorRight [[_forEachIndex, 1], [_health] call KPLIB_fnc_player_getHealthColor];
+} forEach _members;
 
 [] call KPLIB_fnc_player_showSquadMember;

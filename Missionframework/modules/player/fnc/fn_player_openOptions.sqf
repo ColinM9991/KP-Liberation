@@ -24,6 +24,7 @@ private _display = findDisplay OPTIONS_IDD;
 private _options = GVAR(options);
 
 [_display] call KPLIB_fnc_player_showRankData;
+[_display, 0] call KPLIB_fnc_player_showOptionsTab;
 
 {
     _x params ["_idc", "_name"];
@@ -43,22 +44,23 @@ private _options = GVAR(options);
 } forEach OPTIONS_COMBOS;
 
 {
-    _x params ["_idc", "_valueIdc", "_name", "_minimum", "_maximum", "_step", "_scale"];
+    _x params ["_idc", "_valueIdc", "_name", "_minimum", "_maximum", "_step", "_scale", "_format"];
 
     private _control = _display displayCtrl _idc;
     private _valueControl = _display displayCtrl _valueIdc;
     private _value = round ((_options get _name) / _scale);
 
     _control setVariable ["KPLIB_valueControl", _valueControl];
+    _control setVariable ["KPLIB_valueFormat", _format];
     _control sliderSetRange [_minimum, _maximum];
     _control sliderSetSpeed [_step, _step];
     _control sliderSetPosition _value;
     _control ctrlAddEventHandler ["SliderPosChanged", {
         params ["_control", "_value"];
 
-        (_control getVariable "KPLIB_valueControl") ctrlSetText format ["%1%2", round _value, "%"];
+        (_control getVariable "KPLIB_valueControl") ctrlSetText format [_control getVariable "KPLIB_valueFormat", round _value, "%"];
     }];
-    _valueControl ctrlSetText format ["%1%2", _value, "%"];
+    _valueControl ctrlSetText format [_format, _value, "%"];
 } forEach OPTIONS_SLIDERS;
 
 {

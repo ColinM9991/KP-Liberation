@@ -2,7 +2,7 @@
     File: fn_player_updateDeployButton.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -19,7 +19,7 @@
 #include "..\defines.hpp"
 
 private _display = findDisplay DEPLOY_IDD;
-private _entry = [GVAR(deployPositions), lbCurSel (_display displayCtrl DEPLOY_IDC_LIST), []] call KPLIB_fnc_core_selectOrDefault;
+private _entry = [GVAR(deployPositions), lnbCurSelRow (_display displayCtrl DEPLOY_IDC_LIST), []] call KPLIB_fnc_core_selectOrDefault;
 
 if (_entry isEqualTo []) exitWith {};
 

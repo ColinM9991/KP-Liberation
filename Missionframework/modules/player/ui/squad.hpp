@@ -10,15 +10,19 @@
 */
 
 #define SQUAD_W 200
-#define SQUAD_CONTENT_H 92
+#define SQUAD_CONTENT_H 116
 #define SQUAD_X UI_CENTER_X(SQUAD_W)
 #define SQUAD_Y UI_CENTER_Y(UI_TITLE + SQUAD_CONTENT_H)
 #define SQUAD_BODY_Y (SQUAD_Y + UI_H(UI_TITLE))
-#define SQUAD_LIST_W 48
-#define SQUAD_INFO_X 52
-#define SQUAD_INFO_W 50
-#define SQUAD_VIEW_X 104
-#define SQUAD_HALF_W 23.5
+#define SQUAD_AT(N) (SQUAD_BODY_Y + UI_H(N))
+#define SQUAD_LIST_X (SQUAD_X + UI_W(UI_PAD))
+#define SQUAD_LIST_W 50
+#define SQUAD_INFO_X (SQUAD_X + UI_W(54))
+#define SQUAD_INFO_W 60
+#define SQUAD_VIEW_X (SQUAD_X + UI_W(116))
+#define SQUAD_VIEW_W (SQUAD_W - 116 - UI_PAD)
+#define SQUAD_KEY_W 26
+#define SQUAD_HALF_W ((SQUAD_LIST_W - UI_GAP) / 2)
 
 class liberation_squad {
     idd = 5155;
@@ -38,11 +42,60 @@ class liberation_squad {
             w = UI_W(SQUAD_W);
             h = UI_H(SQUAD_CONTENT_H);
         };
-        class InfoBackground: KPLIB_ui_section {
-            x = SQUAD_X + UI_W(SQUAD_INFO_X);
-            y = SQUAD_BODY_Y + UI_H(UI_PAD);
+        class HealthKey: KPLIB_ui_textMuted {
+            text = "$STR_HEALTH";
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(15);
+            w = UI_W(SQUAD_KEY_W);
+            h = UI_H(UI_ROW);
+        };
+        class HealthTrack: KPLIB_ui_track {
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(20.5);
             w = UI_W(SQUAD_INFO_W);
-            h = UI_H(56);
+            h = UI_H(UI_BAR);
+        };
+        class DistanceKey: KPLIB_ui_textMuted {
+            text = "$STR_DISTANCE";
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(24);
+            w = UI_W(SQUAD_KEY_W);
+            h = UI_H(UI_ROW);
+        };
+        class PrimaryKey: KPLIB_ui_textMuted {
+            text = "$STR_PRIMARY_WEAPON";
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(29);
+            w = UI_W(SQUAD_KEY_W);
+            h = UI_H(UI_ROW);
+        };
+        class PrimaryMagsKey: KPLIB_ui_textMuted {
+            text = "$STR_AMMO";
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(34);
+            w = UI_W(SQUAD_KEY_W);
+            h = UI_H(UI_ROW);
+        };
+        class SecondaryKey: KPLIB_ui_textMuted {
+            text = "$STR_SECONDARY_WEAPON";
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(39);
+            w = UI_W(SQUAD_KEY_W);
+            h = UI_H(UI_ROW);
+        };
+        class SecondaryMagsKey: KPLIB_ui_textMuted {
+            text = "$STR_AMMO";
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(44);
+            w = UI_W(SQUAD_KEY_W);
+            h = UI_H(UI_ROW);
+        };
+        class VehicleKey: KPLIB_ui_textMuted {
+            text = "$STR_SQUAD_SEAT";
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(49);
+            w = UI_W(SQUAD_KEY_W);
+            h = UI_H(UI_ROW);
         };
     };
 
@@ -53,141 +106,151 @@ class liberation_squad {
             w = UI_W(UI_TITLE);
             h = UI_H(UI_TITLE);
         };
-        class SquadList: KPLIB_ui_listbox {
+        class SquadList: KPLIB_ui_listRich {
             idc = 101;
-            x = SQUAD_X + UI_W(UI_PAD);
-            y = SQUAD_BODY_Y + UI_H(UI_PAD);
+            x = SQUAD_LIST_X;
+            y = SQUAD_AT(UI_PAD);
             w = UI_W(SQUAD_LIST_W);
-            h = UI_H(62);
+            h = UI_H(SQUAD_CONTENT_H - 2 * UI_PAD - 3 * (UI_BTN_H + UI_GAP));
         };
         class ResupplyButton: KPLIB_ui_button {
             idc = 210;
             text = "$STR_RESUPPLY";
-            tooltip = "$STR_RESUPPLY_TOOLTIP";
             action = "['resupply'] call KPLIB_fnc_player_requestSquadAction";
-            x = SQUAD_X + UI_W(UI_PAD);
-            y = SQUAD_BODY_Y + UI_H(66);
+            x = SQUAD_LIST_X;
+            y = SQUAD_AT(SQUAD_CONTENT_H - UI_PAD - 3 * UI_BTN_H - 2 * UI_GAP);
             w = UI_W(SQUAD_LIST_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(UI_BTN_H);
         };
         class RemoveButton: KPLIB_ui_button {
             idc = 211;
             text = "$STR_REMOVE_MEMBER";
-            tooltip = "$STR_REMOVE_MEMBER_TOOLTIP";
             action = "['remove'] call KPLIB_fnc_player_requestSquadAction";
-            x = SQUAD_X + UI_W(UI_PAD);
-            y = SQUAD_BODY_Y + UI_H(72);
+            x = SQUAD_LIST_X;
+            y = SQUAD_AT(SQUAD_CONTENT_H - UI_PAD - 2 * UI_BTN_H - 1 * UI_GAP);
             w = UI_W(SQUAD_LIST_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(UI_BTN_H);
         };
         class ReplaceButton: KPLIB_ui_button {
             idc = 212;
             text = "$STR_DEPLOY_ON_MEMBER";
-            tooltip = "$STR_DEPLOY_ON_MEMBER_TOOLTIP";
             action = "['deploy'] call KPLIB_fnc_player_requestSquadAction";
-            x = SQUAD_X + UI_W(UI_PAD);
-            y = SQUAD_BODY_Y + UI_H(78);
+            x = SQUAD_LIST_X;
+            y = SQUAD_AT(SQUAD_CONTENT_H - UI_PAD - 1 * UI_BTN_H - 0 * UI_GAP);
             w = UI_W(SQUAD_LIST_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(UI_BTN_H);
         };
         class CancelButton: KPLIB_ui_button {
             idc = 214;
             text = "$STR_RECYCLING_CANCEL";
             action = "[] call KPLIB_fnc_player_requestSquadAction";
-            x = SQUAD_X + UI_W(UI_PAD);
-            y = SQUAD_BODY_Y + UI_H(84);
+            x = SQUAD_LIST_X;
+            y = SQUAD_AT(SQUAD_CONTENT_H - UI_PAD - 1 * UI_BTN_H - 0 * UI_GAP);
             w = UI_W(SQUAD_HALF_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(UI_BTN_H);
         };
         class ConfirmButton: KPLIB_ui_buttonPrimary {
             idc = 213;
             text = "$STR_CONFIRM";
             action = "[] call KPLIB_fnc_player_confirmSquadAction";
-            x = SQUAD_X + UI_W(UI_PAD + SQUAD_LIST_W - SQUAD_HALF_W);
-            y = SQUAD_BODY_Y + UI_H(84);
+            x = SQUAD_LIST_X + UI_W(SQUAD_HALF_W + UI_GAP);
+            y = SQUAD_AT(SQUAD_CONTENT_H - UI_PAD - 1 * UI_BTN_H - 0 * UI_GAP);
             w = UI_W(SQUAD_HALF_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(UI_BTN_H);
         };
-        class NameLabel: KPLIB_ui_text {
+        class NameLabel: KPLIB_ui_textName {
             idc = 201;
-            font = UI_FONT_TITLE;
-            sizeEx = UI_TEXT_L;
-            x = SQUAD_X + UI_W(SQUAD_INFO_X + UI_GAP);
-            y = SQUAD_BODY_Y + UI_H(UI_PAD);
-            w = UI_W(SQUAD_INFO_W - 2 * UI_GAP);
-            h = UI_H(UI_TITLE);
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(UI_PAD);
+            w = UI_W(SQUAD_INFO_W);
+            h = UI_H(7);
         };
-        class ClassLabel: NameLabel {
+        class ClassLabel: KPLIB_ui_textSmall {
             idc = 202;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(9);
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(9);
+            w = UI_W(SQUAD_INFO_W);
             h = UI_H(UI_ROW);
         };
-        class HealthLabel: NameLabel {
+        class HealthLabel: KPLIB_ui_textRight {
             idc = 203;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(15);
+            font = UI_FONT_NUMBER;
+            x = SQUAD_INFO_X + UI_W(SQUAD_KEY_W);
+            y = SQUAD_AT(15);
+            w = UI_W(SQUAD_INFO_W - SQUAD_KEY_W);
             h = UI_H(UI_ROW);
         };
-        class DistanceLabel: NameLabel {
+        class HealthBar: KPLIB_ui_progress {
+            idc = 215;
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(20.5);
+            w = UI_W(SQUAD_INFO_W);
+            h = UI_H(UI_BAR);
+        };
+        class DistanceLabel: KPLIB_ui_textRight {
             idc = 204;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(21);
+            x = SQUAD_INFO_X + UI_W(SQUAD_KEY_W);
+            y = SQUAD_AT(24);
+            w = UI_W(SQUAD_INFO_W - SQUAD_KEY_W);
             h = UI_H(UI_ROW);
         };
-        class PrimaryLabel: NameLabel {
+        class PrimaryLabel: KPLIB_ui_textRight {
             idc = 205;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(28);
+            x = SQUAD_INFO_X + UI_W(SQUAD_KEY_W);
+            y = SQUAD_AT(29);
+            w = UI_W(SQUAD_INFO_W - SQUAD_KEY_W);
             h = UI_H(UI_ROW);
         };
-        class PrimaryMagsLabel: NameLabel {
+        class PrimaryMagsLabel: KPLIB_ui_textRight {
             idc = 206;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(34);
+            x = SQUAD_INFO_X + UI_W(SQUAD_KEY_W);
+            y = SQUAD_AT(34);
+            w = UI_W(SQUAD_INFO_W - SQUAD_KEY_W);
             h = UI_H(UI_ROW);
         };
-        class SecondaryLabel: NameLabel {
+        class SecondaryLabel: KPLIB_ui_textRight {
             idc = 207;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(41);
+            x = SQUAD_INFO_X + UI_W(SQUAD_KEY_W);
+            y = SQUAD_AT(39);
+            w = UI_W(SQUAD_INFO_W - SQUAD_KEY_W);
             h = UI_H(UI_ROW);
         };
-        class SecondaryMagsLabel: NameLabel {
+        class SecondaryMagsLabel: KPLIB_ui_textRight {
             idc = 208;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(47);
+            x = SQUAD_INFO_X + UI_W(SQUAD_KEY_W);
+            y = SQUAD_AT(44);
+            w = UI_W(SQUAD_INFO_W - SQUAD_KEY_W);
             h = UI_H(UI_ROW);
         };
-        class VehicleLabel: NameLabel {
+        class VehicleLabel: KPLIB_ui_textRight {
             idc = 209;
-            font = "RobotoCondensedLight";
-            sizeEx = UI_TEXT_M;
-            y = SQUAD_BODY_Y + UI_H(53);
+            x = SQUAD_INFO_X + UI_W(SQUAD_KEY_W);
+            y = SQUAD_AT(49);
+            w = UI_W(SQUAD_INFO_W - SQUAD_KEY_W);
             h = UI_H(UI_ROW);
         };
         class DeployMap: KPLIB_ui_map {
             idc = 100;
-            x = SQUAD_X + UI_W(SQUAD_INFO_X);
-            y = SQUAD_BODY_Y + UI_H(60);
+            x = SQUAD_INFO_X;
+            y = SQUAD_AT(56);
             w = UI_W(SQUAD_INFO_W);
-            h = UI_H(SQUAD_CONTENT_H - 60 - UI_PAD);
+            h = UI_H(SQUAD_CONTENT_H - 56 - UI_PAD);
         };
         class PiPZone: KPLIB_ui_picture {
             idc = 333;
             style = ST_PICTURE;
-            text = "#(argb,512,512,1)r2t(rtt,1.333)";
-            x = SQUAD_X + UI_W(SQUAD_VIEW_X);
-            y = SQUAD_BODY_Y + UI_H(UI_PAD);
-            w = UI_W(SQUAD_W - SQUAD_VIEW_X - UI_PAD);
-            h = UI_H(SQUAD_CONTENT_H - 2 * UI_PAD);
+            text = "#(argb,512,512,1)r2t(rtt,0.8)";
+            x = SQUAD_VIEW_X;
+            y = SQUAD_AT(UI_PAD);
+            w = UI_W(SQUAD_VIEW_W);
+            h = UI_H(SQUAD_CONTENT_H - 2 * UI_PAD - UI_ROW - UI_GAP);
+        };
+        class CameraCaption: KPLIB_ui_textSmall {
+            idc = 216;
+            x = SQUAD_VIEW_X;
+            y = SQUAD_AT(SQUAD_CONTENT_H - UI_PAD - UI_ROW);
+            w = UI_W(SQUAD_VIEW_W);
+            h = UI_H(UI_ROW);
         };
     };
 };

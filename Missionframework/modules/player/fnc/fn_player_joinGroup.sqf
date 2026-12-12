@@ -19,7 +19,7 @@
 
 
 private _list = (findDisplay OPTIONS_IDD) displayCtrl OPTIONS_IDC_GROUPS;
-private _group = [GVAR(optionsGroups), lbCurSel _list, grpNull] call KPLIB_fnc_core_selectOrDefault;
+private _group = [GVAR(optionsGroups), lnbCurSelRow _list, grpNull] call KPLIB_fnc_core_selectOrDefault;
 
 if (isNull _group || {_group == group player}) exitWith {};
 

@@ -28,26 +28,26 @@ private _side = side _own;
 private _groups = allGroups select {side _x == _side && {isPlayer leader _x}};
 private _members = (units _own) select {isPlayer _x && {_x != player}};
 private _isLeader = leader _own == player;
-private _entries = _groups apply {
-    format ["%1%2 - %3 (%4)", ["", ">> "] select (_x == _own), groupId _x, name leader _x, count units _x]
-};
+private _entries = _groups apply {[groupId _x, name leader _x, str count units _x, _x == _own]};
 private _signature = [_entries, _members, _isLeader];
 
 if (_signature isEqualTo GVAR(optionsSignature)) exitWith {};
 
 private _list = _display displayCtrl OPTIONS_IDC_GROUPS;
 private _combo = _display displayCtrl OPTIONS_IDC_MEMBERS;
-private _selected = [GVAR(optionsGroups), lbCurSel _list, _own] call KPLIB_fnc_core_selectOrDefault;
+private _selected = [GVAR(optionsGroups), lnbCurSelRow _list, _own] call KPLIB_fnc_core_selectOrDefault;
 
 if !(_selected in _groups) then {
     _selected = _own;
 };
 
-lbClear _list;
+lnbClear _list;
 {
-    _list lbAdd _x;
+    _x params ["_name", "_leader", "_count", "_isOwn"];
+
+    [_list, _name, _leader, _count, UI_ICON_UNITS, [UI_RGBA_MUTED, UI_RGBA_ACTIVE] select _isOwn] call KPLIB_fnc_core_addListRow;
 } forEach _entries;
-_list lbSetCurSel (_groups find _selected);
+_list lnbSetCurSelRow (_groups find _selected);
 
 lbClear _combo;
 {

@@ -24,6 +24,15 @@ params [
 ];
 
 private _hasRanks = isClass (configFile >> "CfgPatches" >> "KP_Ranks");
+private _rankName = if (_hasRanks) then {
+    [] call KPR_fnc_getRankName
+} else {
+    getText (configFile >> "CfgRanks" >> str rankId player >> "displayName")
+};
+
+(_display displayCtrl OPTIONS_IDC_INSIGNIA) ctrlSetText format [UI_ICON_RANK, toLower rank player];
+(_display displayCtrl OPTIONS_IDC_PLAYER_NAME) ctrlSetText name player;
+(_display displayCtrl OPTIONS_IDC_PLAYER_SUB) ctrlSetText format ["%1 · %2", _rankName, groupId group player];
 
 {
     (_display displayCtrl _x) ctrlShow _hasRanks;
@@ -38,6 +47,6 @@ private _score = if (KPR_levelSystem) then {
     localize "STR_KPPLM_NOLVLSYSTEM"
 };
 
-(_display displayCtrl OPTIONS_IDC_RANK) ctrlSetText ([] call KPR_fnc_getRankName);
+(_display displayCtrl OPTIONS_IDC_RANK) ctrlSetText _rankName;
 (_display displayCtrl OPTIONS_IDC_SCORE) ctrlSetText _score;
 (_display displayCtrl OPTIONS_IDC_PLAYTIME) ctrlSetText ([] call KPR_fnc_getPlaytime);

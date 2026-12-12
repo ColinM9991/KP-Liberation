@@ -95,6 +95,8 @@ SVAR(cinematicCamera, objNull);
 SVAR(cinematicLastShot, -1);
 SVAR(cinematicLastPosition, []);
 SVAR(respawnLoadout, []);
+SVAR(respawnLoadoutName, "");
+SVAR(lastLoadoutName, "");
 SVAR(record, []);
 SVAR(arsenalBackpack, "");
 SVAR(arsenalLoadouts, []);

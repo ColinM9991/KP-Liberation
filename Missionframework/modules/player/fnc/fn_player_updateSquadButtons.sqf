@@ -2,7 +2,7 @@
     File: fn_player_updateSquadButtons.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -25,5 +25,6 @@ private _manageable = !_pending && {[GVAR(squadSelected)] call KPLIB_fnc_player_
 (_display displayCtrl SQUAD_IDC_RESUPPLY) ctrlEnable _manageable;
 (_display displayCtrl SQUAD_IDC_REMOVE) ctrlEnable (_manageable && {leader group player isEqualTo player});
 (_display displayCtrl SQUAD_IDC_DEPLOY) ctrlEnable _manageable;
-(_display displayCtrl SQUAD_IDC_CONFIRM) ctrlEnable _pending;
-(_display displayCtrl SQUAD_IDC_CANCEL) ctrlEnable _pending;
+(_display displayCtrl SQUAD_IDC_DEPLOY) ctrlShow !_pending;
+(_display displayCtrl SQUAD_IDC_CONFIRM) ctrlShow _pending;
+(_display displayCtrl SQUAD_IDC_CANCEL) ctrlShow _pending;

@@ -2,7 +2,7 @@
     File: fn_player_showSquadMember.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ private _display = findDisplay SQUAD_IDD;
 
 if (isNull _display) exitWith {};
 
-private _index = lbCurSel (_display displayCtrl SQUAD_IDC_LIST);
+private _index = lnbCurSelRow (_display displayCtrl SQUAD_IDC_LIST);
 private _members = GVAR(squadMembers);
 private _member = objNull;
 
@@ -67,23 +67,24 @@ if (_view isNotEqualTo GVAR(squadView)) then {
     _camera camCommit 0;
 };
 
-private _damage = damage _member;
+private _healthValue = 1 - damage _member;
+private _healthColor = [_healthValue] call KPLIB_fnc_player_getHealthColor;
 private _health = _display displayCtrl SQUAD_IDC_HEALTH;
+private _healthBar = _display displayCtrl SQUAD_IDC_HEALTH_BAR;
+private _name = [_member, true] call KPLIB_fnc_player_getUnitName;
 
-(_display displayCtrl SQUAD_IDC_NAME) ctrlSetText ([_member, true] call KPLIB_fnc_player_getUnitName);
+(_display displayCtrl SQUAD_IDC_NAME) ctrlSetText _name;
 (_display displayCtrl SQUAD_IDC_CLASS) ctrlSetText (getText (configOf _member >> "displayName"));
-(_display displayCtrl SQUAD_IDC_DISTANCE) ctrlSetText (format ["%1 %2m", localize "STR_DISTANCE", round (player distance _member)]);
+(_display displayCtrl SQUAD_IDC_DISTANCE) ctrlSetText (format ["%1 m", round (player distance _member)]);
+(_display displayCtrl SQUAD_IDC_CAPTION) ctrlSetText format [localize "STR_SQUAD_CAMERA", _name];
 
-_health ctrlSetText (format ["%1 %2%3", localize "STR_HEALTH", round (100 - (_damage * 100)), "%"]);
-_health ctrlSetTextColor (switch (true) do {
-    case (_damage > 0.8): {[1, 0, 0, 1]};
-    case (_damage > 0.6): {[1, 0.5, 0, 1]};
-    case (_damage > 0.4): {[1, 1, 0, 1]};
-    default {[1, 1, 1, 1]};
-});
+_health ctrlSetText (format ["%1%2", round (_healthValue * 100), "%"]);
+_health ctrlSetTextColor _healthColor;
+_healthBar progressSetPosition _healthValue;
+_healthBar ctrlSetTextColor _healthColor;
 
 {
-    _x params ["_weapon", "_loaded", "_label", "_weaponIdc", "_ammoIdc"];
+    _x params ["_weapon", "_loaded", "_weaponIdc", "_ammoIdc"];
 
     private _name = localize "STR_NONE";
     private _magazines = 0;
@@ -97,11 +98,11 @@ _health ctrlSetTextColor (switch (true) do {
         };
     };
 
-    (_display displayCtrl _weaponIdc) ctrlSetText (format ["%1: %2", localize _label, _name]);
-    (_display displayCtrl _ammoIdc) ctrlSetText (format ["%1: %2", localize "STR_AMMO", _magazines]);
+    (_display displayCtrl _weaponIdc) ctrlSetText _name;
+    (_display displayCtrl _ammoIdc) ctrlSetText str _magazines;
 } forEach [
-    [primaryWeapon _member, primaryWeaponMagazine _member, "STR_PRIMARY_WEAPON", SQUAD_IDC_PRIMARY, SQUAD_IDC_PRIMARY_AMMO],
-    [secondaryWeapon _member, secondaryWeaponMagazine _member, "STR_SECONDARY_WEAPON", SQUAD_IDC_SECONDARY, SQUAD_IDC_SECONDARY_AMMO]
+    [primaryWeapon _member, primaryWeaponMagazine _member, SQUAD_IDC_PRIMARY, SQUAD_IDC_PRIMARY_AMMO],
+    [secondaryWeapon _member, secondaryWeaponMagazine _member, SQUAD_IDC_SECONDARY, SQUAD_IDC_SECONDARY_AMMO]
 ];
 
 private _seat = "";
@@ -114,9 +115,9 @@ if (!isNull _vehicle) then {
         default {"STR_PASSENGER"};
     };
 
-    _seat = format ["%1 (%2)", localize _role, getText (configOf _vehicle >> "displayName")];
+    _seat = format ["%1 · %2", localize _role, getText (configOf _vehicle >> "displayName")];
 };
 
-(_display displayCtrl SQUAD_IDC_VEHICLE) ctrlSetText _seat;
+(_display displayCtrl SQUAD_IDC_VEHICLE) ctrlSetText ([_seat, "-"] select (_seat isEqualTo ""));
 
 [] call KPLIB_fnc_player_updateSquadButtons;

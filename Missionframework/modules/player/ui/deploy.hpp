@@ -6,18 +6,20 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Deploy dialog to pick a loadout and a spawn point.
+        Deploy dialog to pick a loadout and a spawn point on the map.
 */
 
-#define DEPLOY_W 80
-#define DEPLOY_CONTENT_H 122
+#define DEPLOY_W 176
+#define DEPLOY_CONTENT_H 120
+#define DEPLOY_SIDE_W 58
 #define DEPLOY_X (safeZoneX + UI_W(16))
-#define DEPLOY_Y UI_CENTER_Y(UI_TITLE + DEPLOY_CONTENT_H + UI_FOOTER)
+#define DEPLOY_Y UI_CENTER_Y(UI_TITLE + DEPLOY_CONTENT_H)
 #define DEPLOY_BODY_Y (DEPLOY_Y + UI_H(UI_TITLE))
-#define DEPLOY_FOOTER_Y (DEPLOY_BODY_Y + UI_H(DEPLOY_CONTENT_H))
+#define DEPLOY_BODY_BOTTOM (DEPLOY_BODY_Y + UI_H(DEPLOY_CONTENT_H))
 #define DEPLOY_INNER_X (DEPLOY_X + UI_W(UI_PAD))
-#define DEPLOY_INNER_W (DEPLOY_W - 2 * UI_PAD)
-#define DEPLOY_MAP_Y 74
+#define DEPLOY_MAP_X (DEPLOY_INNER_X + UI_W(DEPLOY_SIDE_W + UI_PAD))
+#define DEPLOY_MAP_W (DEPLOY_W - DEPLOY_SIDE_W - 3 * UI_PAD)
+#define DEPLOY_MAP_H (DEPLOY_CONTENT_H - 3 * UI_PAD - UI_BTN_H)
 
 class liberation_deploy {
     idd = 5201;
@@ -38,22 +40,16 @@ class liberation_deploy {
             w = UI_W(DEPLOY_W);
             h = UI_H(DEPLOY_CONTENT_H);
         };
-        class Footer: KPLIB_ui_footer {
-            x = DEPLOY_X;
-            y = DEPLOY_FOOTER_Y;
-            w = UI_W(DEPLOY_W);
-            h = UI_H(UI_FOOTER);
-        };
-        class LabelLoadout: KPLIB_ui_textMuted {
+        class LabelLoadout: KPLIB_ui_textSmall {
             text = "$STR_LOADOUT";
             x = DEPLOY_INNER_X;
             y = DEPLOY_BODY_Y + UI_H(UI_PAD);
-            w = UI_W(DEPLOY_INNER_W);
+            w = UI_W(DEPLOY_SIDE_W);
             h = UI_H(UI_ROW);
         };
         class LabelDeploy: LabelLoadout {
             text = "$STR_SPAWN_POINT";
-            y = DEPLOY_BODY_Y + UI_H(15);
+            y = DEPLOY_BODY_Y + UI_H(16);
         };
     };
 
@@ -62,39 +58,38 @@ class liberation_deploy {
             idc = 203;
             x = DEPLOY_INNER_X;
             y = DEPLOY_BODY_Y + UI_H(8);
-            w = UI_W(DEPLOY_INNER_W);
+            w = UI_W(DEPLOY_SIDE_W);
             h = UI_H(UI_ROW);
         };
-        class DeployList: KPLIB_ui_listbox {
+        class DeployList: KPLIB_ui_listRich {
             idc = 201;
             x = DEPLOY_INNER_X;
-            y = DEPLOY_BODY_Y + UI_H(21);
-            w = UI_W(DEPLOY_INNER_W);
-            h = UI_H(DEPLOY_MAP_Y - 21 - UI_PAD);
+            y = DEPLOY_BODY_Y + UI_H(22);
+            w = UI_W(DEPLOY_SIDE_W);
+            h = UI_H(DEPLOY_CONTENT_H - 22 - UI_PAD);
         };
         class DeployMap: KPLIB_ui_map {
             idc = 251;
-            x = DEPLOY_INNER_X;
-            y = DEPLOY_BODY_Y + UI_H(DEPLOY_MAP_Y);
-            w = UI_W(DEPLOY_INNER_W);
-            h = UI_H(DEPLOY_CONTENT_H - DEPLOY_MAP_Y - UI_PAD);
+            x = DEPLOY_MAP_X;
+            y = DEPLOY_BODY_Y + UI_H(UI_PAD);
+            w = UI_W(DEPLOY_MAP_W);
+            h = UI_H(DEPLOY_MAP_H);
         };
-        class MapButton: KPLIB_ui_button {
-            text = "<>";
-            action = "[] call KPLIB_fnc_player_toggleDeployMap";
-            x = DEPLOY_INNER_X + UI_W(DEPLOY_INNER_W - UI_ROW);
-            y = DEPLOY_BODY_Y + UI_H(DEPLOY_MAP_Y);
-            w = UI_W(UI_ROW);
-            h = UI_H(UI_ROW);
+        class Status: KPLIB_ui_textMuted {
+            idc = 204;
+            x = DEPLOY_MAP_X;
+            y = UI_BTN_Y(DEPLOY_BODY_BOTTOM);
+            w = UI_W(DEPLOY_MAP_W - UI_BTN_W - UI_GAP);
+            h = UI_H(UI_BTN_H);
         };
         class DeployButton: KPLIB_ui_buttonPrimary {
             idc = 202;
             text = "$STR_DEPLOY_BUTTON";
             action = "[] call KPLIB_fnc_player_deploy";
-            x = DEPLOY_INNER_X;
-            y = DEPLOY_FOOTER_Y + UI_H(UI_GAP);
-            w = UI_W(DEPLOY_INNER_W);
-            h = UI_H(UI_ROW);
+            x = UI_BTN_X(DEPLOY_X, DEPLOY_W, 0);
+            y = UI_BTN_Y(DEPLOY_BODY_BOTTOM);
+            w = UI_W(UI_BTN_W);
+            h = UI_H(UI_BTN_H);
         };
     };
 };

@@ -2,7 +2,7 @@
     File: fn_player_showDeployPosition.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -18,7 +18,7 @@
 #include "..\defines.hpp"
 
 private _display = findDisplay DEPLOY_IDD;
-private _index = lbCurSel (_display displayCtrl DEPLOY_IDC_LIST);
+private _index = lnbCurSelRow (_display displayCtrl DEPLOY_IDC_LIST);
 private _entry = [GVAR(deployPositions), _index, []] call KPLIB_fnc_core_selectOrDefault;
 
 if (_entry isEqualTo []) exitWith {};
@@ -32,12 +32,14 @@ _target setPosATL (_entry select DEPLOY_ENTRY_POSITION);
 [] call KPLIB_fnc_player_updateDeployButton;
 
 private _position = getPos _target;
-private _mapPosition = [_position, _position vectorAdd DEPLOY_MAP_FULL_OFFSET] select GVAR(deployFullMap);
+private _nearby = count ([_position, DEPLOY_NEARBY_RADIUS] call KPLIB_fnc_core_getNearbyPlayers);
 
 "spawn_marker" setMarkerPosLocal _position;
 ctrlMapAnimClear _map;
-_map ctrlMapAnimAdd [0, DEPLOY_MAP_ZOOM, _mapPosition];
+_map ctrlMapAnimAdd [0.5, DEPLOY_MAP_ZOOM, _position];
 ctrlMapAnimCommit _map;
+
+(_display displayCtrl DEPLOY_IDC_STATUS) ctrlSetText format [localize "STR_DEPLOY_STATUS", _entry select DEPLOY_ENTRY_LABEL, _nearby];
 
 ([DEPLOY_PREVIEW_FOB, DEPLOY_PREVIEW_BASE] select (_index == 0)) params ["_startDistance", "_endDistance", "_altitude"];
 

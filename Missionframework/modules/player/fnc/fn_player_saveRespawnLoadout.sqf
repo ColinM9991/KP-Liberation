@@ -20,6 +20,9 @@
 private _loadout = getUnitLoadout player;
 
 SVAR(respawnLoadout, _loadout);
+SVAR(respawnLoadoutName, GVAR(lastLoadoutName));
 ["KPLIB_player_event_respawnLoadoutSaved", [player, _loadout]] call CBA_fnc_serverEvent;
 
 hint localize "STR_MAKE_RESPAWN_LOADOUT_HINT";
+
+[] call KPLIB_fnc_player_updateLoadoutList;

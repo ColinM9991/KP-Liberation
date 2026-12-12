@@ -2,7 +2,7 @@
     File: fn_player_loadArsenalLoadout.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,12 +22,18 @@ params [
     ["_close", false, [false]]
 ];
 
-private _index = lbCurSel ((findDisplay ARSENAL_IDD) displayCtrl ARSENAL_IDC_LIST);
+private _list = (findDisplay ARSENAL_IDD) displayCtrl ARSENAL_IDC_LIST;
+private _row = lnbCurSelRow _list;
+
+if (_row < 0) exitWith {};
+
+private _name = _list lnbData [_row, 0];
 private _loadouts = GVAR(arsenalLoadouts);
+private _loadout = _loadouts param [_loadouts findIf {(_x select 0) isEqualTo _name}, []];
 
-if (_index < 0 || {_index >= count _loadouts}) exitWith {};
+if (_loadout isEqualTo []) exitWith {};
 
-private _loadout = _loadouts select _index;
+SVAR(lastLoadoutName, _name);
 
 [_loadout] call KPLIB_fnc_player_applySavedLoadout;
 
