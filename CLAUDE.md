@@ -125,20 +125,18 @@ Each module lives in `Missionframework/modules/<module>/`:
     defines.hpp
     fnc/
         fn_<module>_preInit.sqf
-        fn_<module>_postInit.sqf
         fn_<module>_<name>.sqf
     ui/
         defines.hpp
         <dialog>.hpp
 ```
 
-- `CfgFunctions.hpp` declares `class <Module> { file = "modules\<module>\fnc"; ... };` with `preInit = 1` and `postInit = 1` on the entry points. Functions are named `KPLIB_fnc_<module>_<name>`.
+- `CfgFunctions.hpp` declares `class <Module> { file = "modules\<module>\fnc"; ... };` with `preInit = 1` on the entry point. Functions are named `KPLIB_fnc_<module>_<name>`.
 - The root `CfgFunctions.hpp` includes modules in dependency order. Folders have no number prefix.
 - `preInit` only declares state, registers settings and registers event handlers. It never waits and never touches world objects.
-- `postInit` starts the module's work, after the save is loaded on the server and after the player is ready on clients.
-- Only add the files a module needs. No README, no empty `postInit`, no empty save handlers.
-- A module calls functions only from modules below it. Everything else goes through CBA events.
-- Modules in the same layer do not call each other, with one exception: in the top layer the order is enemy, civilian, intel, and a module may call the ones before it.
+- There is no `init.sqf`. Core starts the mission from `CBA_settingsInitialized`, and a module starts its work from the events it registered for in `preInit`: `KPLIB_persistence_event_loaded` on the server once the save is restored, `KPLIB_core_event_playerReady` on a client once the player unit is alive, and `KPLIB_core_event_playerSpawned` on every spawn.
+- Only add the files a module needs. No README, no empty start function, no empty save handlers.
+- The call order of the modules is core, persistence, campaign, fob, resources, command, build, logistics, player, enemy, civilian, intel, hud. A module calls functions only from modules before it in that order. Everything else goes through CBA events.
 - A module owns its state. Other modules read it through the owner's getter functions and never write it.
 - The server validates every request a client sends, even when the client already checked it.
 
