@@ -39,7 +39,7 @@ private _journal = _data getOrDefault ["journal", []];
 private _session = (_data getOrDefault ["session", 0]) + 1;
 
 SVAR(playtimeStart, CBA_missionTime);
-SVAR(towers, _towers);
+SVAR(towers, createHashMapFromArray _towers);
 SVAR(journal, _journal);
 SVAR(session, _session);
 

@@ -28,7 +28,7 @@ if (_row < 0) exitWith {};
 
 private _sector = _list lnbData [_row, 0];
 private _production = [] call KPLIB_fnc_resources_getProduction;
-private _site = _production param [_production findIf {(_x select PRODUCTION_SECTOR) isEqualTo _sector}, []];
+private _site = [_production, (["production", _production, PRODUCTION_SECTOR] call KPLIB_fnc_core_indexList) getOrDefault [_sector, -1], []] call KPLIB_fnc_core_selectOrDefault;
 
 if (_site isEqualTo []) exitWith {};
 

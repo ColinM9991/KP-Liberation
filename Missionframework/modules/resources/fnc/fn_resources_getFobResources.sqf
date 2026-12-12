@@ -2,7 +2,7 @@
     File: fn_resources_getFobResources.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,4 +23,6 @@ params [
 
 private _fobResources = PGVAR(fobResources, []);
 
-[_fobResources, _fobResources findIf {(_x select 0) isEqualTo _fob}, [[0, 0, 0], 0, 0, 0, false, false]] call KPLIB_fnc_core_selectOrDefault
+private _index = (["fobResources", _fobResources] call KPLIB_fnc_core_indexList) getOrDefault [_fob, -1];
+
+[_fobResources, _index, [[0, 0, 0], 0, 0, 0, false, false]] call KPLIB_fnc_core_selectOrDefault

@@ -27,8 +27,8 @@ params [
 
 if (isNull _player || {!(_resource in [0, 1, 2])}) exitWith {};
 
+private _index = (["production", PGVAR(production, []), PRODUCTION_SECTOR] call KPLIB_fnc_core_indexList) getOrDefault [_sector, -1];
 private _production = +PGVAR(production, []);
-private _index = _production findIf {(_x select PRODUCTION_SECTOR) == _sector};
 
 if (_index == -1) exitWith {};
 

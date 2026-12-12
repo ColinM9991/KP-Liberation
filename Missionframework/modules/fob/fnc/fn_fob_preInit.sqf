@@ -37,7 +37,7 @@ if (isServer) then {
     PSVAR(attacks, []);
     PSVAR(upgrades, []);
     SVAR(sites, []);
-    SVAR(clearances, []);
+    SVAR(clearances, createHashMap);
     SVAR(savedClasses, createHashMap);
     SVAR(placedObjects, []);
 

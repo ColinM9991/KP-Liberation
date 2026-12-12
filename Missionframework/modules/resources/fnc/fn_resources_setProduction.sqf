@@ -27,10 +27,11 @@ if (PGVAR(production, []) isEqualTo _production) exitWith {};
 
 PSVAR(production, _production);
 
+private _siteIndexes = ["production", _production, PRODUCTION_SECTOR] call KPLIB_fnc_core_indexList;
 private _markers = PGVAR(productionMarkers, []) apply {
     _x params ["_sector", "", "", "", "_name"];
 
-    private _site = [_production, _production findIf {(_x select PRODUCTION_SECTOR) == _sector}, []] call KPLIB_fnc_core_selectOrDefault;
+    private _site = [_production, _siteIndexes getOrDefault [_sector, -1], []] call KPLIB_fnc_core_selectOrDefault;
 
     if (_site isEqualTo []) then {
         _x

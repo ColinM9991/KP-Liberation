@@ -25,7 +25,7 @@ params [
 
 private _clearances = GVAR(clearances);
 
-if ((_clearances findIf {(_x select 0) isEqualTo _position}) isNotEqualTo -1) exitWith {};
+if (_position in _clearances) exitWith {};
 
 [_position, _radius] call KPLIB_fnc_core_clearTerrain;
-_clearances pushBack [_position, _radius];
+_clearances set [_position, _radius];

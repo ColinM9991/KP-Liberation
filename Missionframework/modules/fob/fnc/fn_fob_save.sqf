@@ -2,7 +2,7 @@
     File: fn_fob_save.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,6 +22,6 @@ params [
 ];
 
 _data set ["fobs", PGVAR(fobs, [])];
-_data set ["clearances", GVAR(clearances)];
+_data set ["clearances", GVAR(clearances) toArray false];
 
 [_data] call KPLIB_fnc_fob_saveObjects;

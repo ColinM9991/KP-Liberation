@@ -21,15 +21,8 @@
 private _towers = GVAR(towers);
 
 {
-    private _sector = _x;
-    private _index = _towers findIf {(_x select 0) isEqualTo _sector};
-
-    if (_index isEqualTo -1) then {
-        _index = _towers pushBack [_sector, selectRandom KPLIB_radioTowerClassnames];
-    };
-
-    private _position = markerPos _sector;
-    private _tower = createVehicle [(_towers select _index) select 1, _position, [], 0, "CAN_COLLIDE"];
+    private _position = markerPos _x;
+    private _tower = createVehicle [_towers getOrDefaultCall [_x, {selectRandom KPLIB_radioTowerClassnames}, true], _position, [], 0, "CAN_COLLIDE"];
     _tower setPos _position;
     _tower setVectorUp [0, 0, 1];
     _tower addEventHandler ["HandleDamage", {0}];

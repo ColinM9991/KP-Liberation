@@ -2,7 +2,7 @@
     File: fn_resources_removeProductionSite.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,7 +23,7 @@ params [
 
 private _production = PGVAR(production, []);
 
-if ((_production findIf {(_x select PRODUCTION_SECTOR) == _sector}) == -1) exitWith {};
+if !(_sector in (["production", _production, PRODUCTION_SECTOR] call KPLIB_fnc_core_indexList)) exitWith {};
 
 private _storage = [_sector] call KPLIB_fnc_resources_getSectorStorage;
 

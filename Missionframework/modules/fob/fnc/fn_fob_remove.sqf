@@ -2,7 +2,7 @@
     File: fn_fob_remove.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -34,9 +34,4 @@ if (_siteIndex isNotEqualTo -1) then {
     (_sites deleteAt _siteIndex) call CBA_fnc_deleteNamespace;
 };
 
-private _clearances = GVAR(clearances);
-private _clearanceIndex = _clearances findIf {(_x select 0) isEqualTo _position};
-
-if (_clearanceIndex isNotEqualTo -1) then {
-    _clearances deleteAt _clearanceIndex;
-};
+GVAR(clearances) deleteAt _position;

@@ -26,7 +26,7 @@ if (isServer) then {
 
     SVAR(stats, createHashMap);
     SVAR(playtimeStart, 0);
-    SVAR(towers, []);
+    SVAR(towers, createHashMap);
     SVAR(journal, []);
     SVAR(session, 1);
 
