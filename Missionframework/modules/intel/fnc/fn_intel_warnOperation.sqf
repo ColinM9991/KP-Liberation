@@ -51,8 +51,8 @@ if (_type isNotEqualTo "raid") exitWith {};
 private _count = GVAR(warningCount) + 1;
 private _marker = createMarker [format ["%1%2", WARNING_MARKER_PREFIX, _count], _position];
 
-_marker setMarkerType "hd_warning";
-_marker setMarkerColor KPLIB_color_enemyActive;
+_marker setMarkerTypeLocal "hd_warning";
+_marker setMarkerColorLocal KPLIB_color_enemyActive;
 _marker setMarkerText (localize "STR_INTEL_WARNING_MARKER");
 
 SVAR(warningCount, _count);

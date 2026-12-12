@@ -90,9 +90,9 @@ private _mark = {
     params ["_name", "_position", "_text", "_size"];
 
     private _marker = createMarker [format ["KPLIB_intel_convoy%1", _name], _position];
-    _marker setMarkerType "o_armor";
-    _marker setMarkerColor KPLIB_color_enemyActive;
-    _marker setMarkerText (localize _text);
+    _marker setMarkerTypeLocal "o_armor";
+    _marker setMarkerColorLocal KPLIB_color_enemyActive;
+    _marker setMarkerTextLocal (localize _text);
     _marker setMarkerSize [_size, _size];
 
     _markers pushBack _marker;

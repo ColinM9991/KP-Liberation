@@ -53,9 +53,9 @@ for "_index" from 1 to (WOUNDED_MIN + ceil (random WOUNDED_RANDOM)) do {
         format ["KPLIB_civilian_wounded_%1_%2", _sector, _index],
         _position vectorAdd [(random (2 * WOUNDED_MARKER_OFFSET)) - WOUNDED_MARKER_OFFSET, (random (2 * WOUNDED_MARKER_OFFSET)) - WOUNDED_MARKER_OFFSET, 0]
     ];
-    _marker setMarkerShape "ELLIPSE";
-    _marker setMarkerSize [WOUNDED_MARKER_SIZE, WOUNDED_MARKER_SIZE];
-    _marker setMarkerColor "ColorCIV";
+    _marker setMarkerShapeLocal "ELLIPSE";
+    _marker setMarkerSizeLocal [WOUNDED_MARKER_SIZE, WOUNDED_MARKER_SIZE];
+    _marker setMarkerColorLocal "ColorCIV";
     _marker setMarkerAlpha 0.35;
 
     _civilian setVariable ["KPLIB_civilian_woundedSector", _sector];

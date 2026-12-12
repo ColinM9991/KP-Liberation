@@ -2,7 +2,7 @@
     File: fn_core_initFpsMarker.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -33,7 +33,7 @@ if (!isServer) then {
 };
 
 private _marker = createMarker [format ["fpsmarker%1", _source], [0, -500 - (500 * _position)]];
-_marker setMarkerType "mil_start";
+_marker setMarkerTypeLocal "mil_start";
 _marker setMarkerSize [0.7, 0.7];
 
 [{
@@ -47,6 +47,6 @@ _marker setMarkerSize [0.7, 0.7];
         default {"ColorGREEN"};
     };
 
-    _marker setMarkerColor _color;
+    _marker setMarkerColorLocal _color;
     _marker setMarkerText format ["%1: %2 fps, %3 local groups, %4 local units", _source, (round (_fps * 100)) / 100, {local _x} count allGroups, {local _x} count allUnits];
 }, FPS_MARKER_INTERVAL, [_marker, _source]] call CBA_fnc_addPerFrameHandler;

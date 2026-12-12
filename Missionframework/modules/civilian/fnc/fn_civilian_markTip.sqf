@@ -25,8 +25,8 @@ params [
 private _count = GVAR(tipCount) + 1;
 private _marker = createMarker [format ["%1%2", TIP_MARKER_PREFIX, _count], _position];
 
-_marker setMarkerType "hd_unknown";
-_marker setMarkerColor KPLIB_color_enemyActive;
+_marker setMarkerTypeLocal "hd_unknown";
+_marker setMarkerColorLocal KPLIB_color_enemyActive;
 _marker setMarkerText (localize "STR_CIV_TIP_MARKER");
 
 SVAR(tipCount, _count);

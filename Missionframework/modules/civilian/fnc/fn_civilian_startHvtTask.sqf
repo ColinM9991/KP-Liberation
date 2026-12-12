@@ -45,13 +45,13 @@ for "_guard" from 1 to HVT_GUARDS do {
 
 private _markerPosition = _position vectorAdd [INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), 0];
 private _marker = createMarker [HVT_MARKER, _markerPosition];
-_marker setMarkerType "hd_unknown";
+_marker setMarkerTypeLocal "hd_unknown";
 _marker setMarkerColor KPLIB_color_enemyActive;
 
 private _zone = createMarker [HVT_ZONE_MARKER, _markerPosition];
-_zone setMarkerShape "ELLIPSE";
-_zone setMarkerBrush "FDiagonal";
-_zone setMarkerSize [INFORMANT_MARKER_SIZE, INFORMANT_MARKER_SIZE];
+_zone setMarkerShapeLocal "ELLIPSE";
+_zone setMarkerBrushLocal "FDiagonal";
+_zone setMarkerSizeLocal [INFORMANT_MARKER_SIZE, INFORMANT_MARKER_SIZE];
 _zone setMarkerColor KPLIB_color_enemyActive;
 
 ["KPLIB_core_event_notificationRequested", ["lib_civ_hvt_start", [markerText ([10000, _markerPosition] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;

@@ -31,8 +31,8 @@ private _position = getPosATL _road;
 ["KPLIB_core_event_notificationRequested", ["lib_asymm_convoy_ambush", [markerText ([10000, _position] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 private _marker = createMarker [CONVOY_AMBUSH_MARKER, _position];
-_marker setMarkerType "hd_ambush";
-_marker setMarkerColor "ColorIndependent";
+_marker setMarkerTypeLocal "hd_ambush";
+_marker setMarkerColorLocal "ColorIndependent";
 _marker setMarkerDir (random 360);
 
 for "_index" from 1 to _trucks do {
