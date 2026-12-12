@@ -47,7 +47,7 @@ private _isCommandable = {
 
     (_units findIf {alive _x}) isNotEqualTo -1
     && {!(_commander in _units)}
-    && {(_units findIf {ZEUS_SUPPORT_HQ_NAME in (str _x)}) isEqualTo -1}
+    && {(_units findIf {ZEUS_SUPPORT_HQ_NAME in (vehicleVarName _x)}) isEqualTo -1}
 };
 
 private _commanded = hcAllGroups _commander;

@@ -40,7 +40,7 @@ private _editable = allUnits select {
         side group _x isEqualTo KPLIB_side_player
         || {KPLIB_param_zeusAddEnemies && {side group _x isNotEqualTo KPLIB_side_civilian}}
     }
-    && {!(ZEUS_SUPPORT_HQ_NAME in (str _x))}
+    && {!(ZEUS_SUPPORT_HQ_NAME in (vehicleVarName _x))}
 };
 
 _editable append (vehicles select {
