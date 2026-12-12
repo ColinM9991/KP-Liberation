@@ -92,6 +92,6 @@ private _pool = [KPLIB_o_armyVehicles, KPLIB_o_armyVehiclesLight] select (([] ca
     };
 } forEach RESCUE_VEHICLE_CHANCES;
 
-[_crashSite, "lib_intel_sar"] call KPLIB_fnc_intel_markMission;
+[MISSION_RESCUE, _crashSite, "lib_intel_sar"] call KPLIB_fnc_intel_markMission;
 
 true

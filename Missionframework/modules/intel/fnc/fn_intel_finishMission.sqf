@@ -1,15 +1,16 @@
 /*
     File: fn_intel_finishMission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
-    Date: 2026-12-11
+    Date: 2026-12-12
     Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Ends the running secondary mission and pays out its rewards.
+        Ends a running secondary mission and pays out its rewards.
 
     Parameter(s):
-        _notification - Notification class with the outcome [STRING, defaults to ""]
+        _name - Name of the mission [STRING, defaults to ""]
+        _notification - Notification class with the outcome, "" for none [STRING, defaults to ""]
         _rewards - Rewards as [name, amount] pairs [ARRAY of ARRAYs, defaults to []]
 
     Returns:
@@ -18,22 +19,31 @@
 
 #include "..\defines.hpp"
 
-
 params [
+    ["_name", MISSION_NONE, [""]],
     ["_notification", "", [""]],
     ["_rewards", [], [[]]]
 ];
 
-deleteMarker MISSION_MARKER;
-deleteMarker MISSION_ZONE_MARKER;
+if !([_name] call KPLIB_fnc_intel_isTaskRunning) exitWith {};
 
-["stats_secondary_objectives"] call KPLIB_fnc_campaign_addStat;
-["STR_JOURNAL_MISSION"] call KPLIB_fnc_campaign_addJournalEntry;
+deleteMarker format ["%1_%2", MISSION_MARKER, _name];
+deleteMarker format ["%1_%2", MISSION_ZONE_MARKER, _name];
+
 [_rewards] call KPLIB_fnc_intel_applyRewards;
 
-PSVAR(mission, MISSION_NONE);
+if (_rewards isNotEqualTo []) then {
+    ["stats_secondary_objectives"] call KPLIB_fnc_campaign_addStat;
+    ["STR_JOURNAL_MISSION"] call KPLIB_fnc_campaign_addJournalEntry;
+};
 
-["KPLIB_core_event_notificationRequested", [_notification, []]] call CBA_fnc_globalEvent;
+private _running = PGVAR(running, []) - [_name];
+
+PSVAR(running, _running);
+
+if (_notification isNotEqualTo "") then {
+    ["KPLIB_core_event_notificationRequested", [_notification, []]] call CBA_fnc_globalEvent;
+};
 
 [{
     [] call KPLIB_fnc_persistence_save;

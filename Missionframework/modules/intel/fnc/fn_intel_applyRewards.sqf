@@ -29,6 +29,9 @@ params [
         case "readinessScale": {
             [_amount] call KPLIB_fnc_enemy_scaleReadiness;
         };
+        case "enemyBudget": {
+            [_amount] call KPLIB_fnc_enemy_addBudget;
+        };
         case "reputation": {
             [_amount] call KPLIB_fnc_civilian_changeReputation;
         };

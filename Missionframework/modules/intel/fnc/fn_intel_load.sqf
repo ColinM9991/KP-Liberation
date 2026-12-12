@@ -24,4 +24,5 @@ params [
 private _intel = _data getOrDefault ["intel", 0];
 
 PSVAR(intel, _intel);
-PSVAR(mission, MISSION_NONE);
+PSVAR(running, []);
+PSVAR(offers, createHashMap);

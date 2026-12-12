@@ -7201,6 +7201,12 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_SECONDARY_TOO_MANY">
+            <Original>%1 missions are already running. Finish one first.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_OFFERED">
+            <Original>Radio intercept: %1 is on the task board for free for the next 20 minutes.</Original>
+        </Key>
         <Key ID="STR_INTEL_WARNING_INSTALLATION">
             <Original>Radio intercept: the enemy is setting up a position outside %1. It will be ready in about %2 minutes.</Original>
         </Key>
@@ -7259,7 +7265,7 @@
             <Original>Observation post (marks enemy movement around the FOB)</Original>
         </Key>
         <Key ID="STR_DEPLOY_RESUME_SUB">
-            <Original>where you left off</Original>
+            <Original>Previous position</Original>
         </Key>
         <Key ID="STR_DEPLOY_STATUS">
             <Original>%1 · %2 players nearby</Original>

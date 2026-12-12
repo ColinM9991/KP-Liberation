@@ -1,12 +1,12 @@
 /*
     File: fn_intel_startMission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
-    Date: 2026-12-11
+    Date: 2026-12-12
     Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_intel_event_missionRequested handler on the server. Starts a registered secondary mission.
+        KPLIB_intel_event_missionRequested handler on the server. Starts a registered secondary mission next to the ones already running.
 
     Parameter(s):
         _name - Name of the mission to start [STRING, defaults to ""]
@@ -18,26 +18,40 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_name", MISSION_NONE, [""]],
     ["_player", objNull, [objNull]]
 ];
 
-if (!(_name in GVAR(tasks)) || {PGVAR(mission, MISSION_NONE) isNotEqualTo MISSION_NONE}) exitWith {};
+private _running = PGVAR(running, []);
+
+if (!(_name in GVAR(tasks)) || {_name in _running} || {count _running >= MISSION_MAX_RUNNING}) exitWith {};
 
 private _definition = GVAR(tasks) get _name;
-private _cost = [] call (_definition get "getCost");
+private _cost = [_name] call KPLIB_fnc_intel_getTaskCost;
 
 if (_cost > ([] call KPLIB_fnc_intel_getIntel)) exitWith {};
 
-private _spawn = [MISSION_SPAWN_MIN_DISTANCE, MISSION_SPAWN_MAX_DISTANCE, false] call KPLIB_fnc_enemy_getSpawnPoint;
+private _spawn = "";
 
-if (_spawn isEqualTo "") exitWith {
+if (_definition getOrDefault ["needsSpawn", true]) then {
+    _spawn = [MISSION_SPAWN_MIN_DISTANCE, MISSION_SPAWN_MAX_DISTANCE, false] call KPLIB_fnc_enemy_getSpawnPoint;
+};
+
+if ((_definition getOrDefault ["needsSpawn", true]) && {_spawn isEqualTo ""}) exitWith {
     ["KPLIB_intel_event_missionRefused", ["STR_SECONDARY_NOT_ENOUGH_TERRITORY"], _player] call CBA_fnc_targetEvent;
 };
 
-if !([_spawn] call (_definition get "start")) exitWith {};
+if !([_spawn] call (_definition get "start")) exitWith {
+    ["KPLIB_intel_event_missionRefused", ["STR_SECONDARY_NOT_ENOUGH_TERRITORY"], _player] call CBA_fnc_targetEvent;
+};
 
 [-_cost] call KPLIB_fnc_intel_addIntel;
-PSVAR(mission, _name);
+
+private _offers = PGVAR(offers, createHashMap);
+
+_offers deleteAt _name;
+PSVAR(offers, _offers);
+
+_running = _running + [_name];
+PSVAR(running, _running);

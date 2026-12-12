@@ -6,11 +6,12 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Registers a secondary mission the players can start from the missions dialog.
+        Registers a secondary mission the players can start from the task board.
 
     Parameter(s):
         _name - Name of the mission [STRING, defaults to ""]
-        _definition - Values and code by name [HASHMAP, defaults to an empty hashmap]
+        _definition - Values and code by name: "title", "briefing", "image", "getCost", "start" and, when the mission
+                      picks its own place, "needsSpawn" set to false [HASHMAP, defaults to an empty hashmap]
 
     Returns:
         Nothing

@@ -35,6 +35,9 @@ class Intel {
     class intel_markMission {};
     class intel_finishMission {};
     class intel_registerTask {};
+    class intel_getTaskCost {};
+    class intel_offerTask {};
+    class intel_isTaskRunning {};
     class intel_applyRewards {};
     class intel_warnOperation {};
     class intel_canIntercept {};

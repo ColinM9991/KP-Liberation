@@ -35,7 +35,7 @@ if ((_pilots findIf _isMissing) > -1) exitWith {};
     private _rescued = _this select {alive _x};
 
     if (_rescued isEqualTo []) exitWith {
-        ["lib_intel_sar_failed"] call KPLIB_fnc_intel_finishMission;
+        [MISSION_RESCUE, "lib_intel_sar_failed"] call KPLIB_fnc_intel_finishMission;
     };
 
     private _group = createGroup [KPLIB_side_player, true];
@@ -49,5 +49,5 @@ if ((_pilots findIf _isMissing) > -1) exitWith {};
         } forEach _this;
     }, _rescued, PRISONER_CLEANUP_DELAY] call CBA_fnc_waitAndExecute;
 
-    ["lib_intel_sar_succeeded", [["intel", RESCUE_INTEL_PER_PILOT * (count _rescued)]]] call KPLIB_fnc_intel_finishMission;
+    [MISSION_RESCUE, "lib_intel_sar_succeeded", [["intel", RESCUE_INTEL_PER_PILOT * (count _rescued)]]] call KPLIB_fnc_intel_finishMission;
 }, _pilots, RESCUE_END_DELAY] call CBA_fnc_waitAndExecute;
