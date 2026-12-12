@@ -18,7 +18,6 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_player", objNull, [objNull]],
     ["_lastSession", 0, [0]]

@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 private _entries = +GVAR(journalEntries);
 private _lines = [];
 private _day = "";

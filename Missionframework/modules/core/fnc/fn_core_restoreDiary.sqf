@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 if (!hasInterface || {player diarySubjectExists DIARY_SUBJECT}) exitWith {};
 
 private _records = GVAR(diaryRecords);

@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 private _classes = UPGRADE_CLASSES;
 
 {

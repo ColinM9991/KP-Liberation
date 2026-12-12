@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 private _group = group player;
 
 if (leader _group isEqualTo player && {(_group getVariable [COMMS_GROUP_VARIABLE, 0]) isEqualTo 0}) then {

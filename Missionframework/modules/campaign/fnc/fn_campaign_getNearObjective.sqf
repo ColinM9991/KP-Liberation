@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 private _default = [-1, objNull];
 
 PGVAR(objectiveCache, _default) params ["_checkedAt", "_object"];

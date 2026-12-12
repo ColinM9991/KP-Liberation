@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_channel", 0, [0]]
 ];

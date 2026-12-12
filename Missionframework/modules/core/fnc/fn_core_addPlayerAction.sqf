@@ -29,7 +29,6 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_player", objNull, [objNull]],
     ["_id", "", [""]],

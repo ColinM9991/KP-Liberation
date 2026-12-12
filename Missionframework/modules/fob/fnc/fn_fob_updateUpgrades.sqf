@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 if (!isServer) exitWith {};
 
 private _classes = UPGRADE_CLASSES;

@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 private _radio = GVAR(radioMod);
 private _own = group player;
 private _groups = (groups KPLIB_side_player) select {isPlayer leader _x};

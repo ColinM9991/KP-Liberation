@@ -18,7 +18,6 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_key", "", [""]],
     ["_arguments", [], [[]]]

@@ -19,7 +19,6 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_session", 0, [0]],
     ["_entries", [], [[]]],

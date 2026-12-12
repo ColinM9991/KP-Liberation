@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 createHashMapFromArray [
     ["cost", FORTIFY_COST],
     ["getPreparation", {FORTIFY_PREPARATION}],

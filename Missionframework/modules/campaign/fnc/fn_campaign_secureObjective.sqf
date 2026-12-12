@@ -18,7 +18,6 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_object", objNull, [objNull]],
     ["_player", objNull, [objNull]]

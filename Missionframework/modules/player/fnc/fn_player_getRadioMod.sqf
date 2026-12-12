@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 if (isClass (configFile >> "CfgPatches" >> "tfar_core") || {isClass (configFile >> "CfgPatches" >> "task_force_radio")}) exitWith {RADIO_TFAR};
 
 if (isClass (configFile >> "CfgPatches" >> "acre_api")) exitWith {RADIO_ACRE};

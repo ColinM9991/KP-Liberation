@@ -17,7 +17,6 @@
 
 #include "..\defines.hpp"
 
-
 private _channel = (group player) getVariable [COMMS_GROUP_VARIABLE, 0];
 private _radio = GVAR(radioMod);
 

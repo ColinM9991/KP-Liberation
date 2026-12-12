@@ -18,7 +18,6 @@
 
 #include "..\defines.hpp"
 
-
 params [
     ["_name", "", [""]],
     ["_position", [], [[]]]
