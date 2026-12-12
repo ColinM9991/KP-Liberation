@@ -43,7 +43,7 @@ private _addList = {
 ["KPLIB_param_unitcap", "STR_PARAMS_UNITCAP", _mission,
     [0.5, 0.75, 1, 1.25, 1.5, 2],
     ["STR_PARAMS_UNITCAP1", "STR_PARAMS_UNITCAP2", "STR_PARAMS_UNITCAP3", "STR_PARAMS_UNITCAP4", "STR_PARAMS_UNITCAP5", "STR_PARAMS_UNITCAP6"] apply {localize _x},
-    1
+    0.75
 ] call _addList;
 ["KPLIB_param_profileRange", "STR_PARAMS_PROFILERANGE", _mission,
     [1000, 1500, 2000, 2500, 3000],
@@ -59,7 +59,7 @@ private _addList = {
 ["KPLIB_param_difficulty", "STR_PARAMS_DIFFICULTY", _mission,
     [0.5, 0.75, 1, 1.25, 1.5, 2, 4, 10],
     ["STR_PARAMS_DIFFICULTY1", "STR_PARAMS_DIFFICULTY2", "STR_PARAMS_DIFFICULTY3", "STR_PARAMS_DIFFICULTY4", "STR_PARAMS_DIFFICULTY5", "STR_PARAMS_DIFFICULTY6", "STR_PARAMS_DIFFICULTY7", "STR_PARAMS_DIFFICULTY8"] apply {localize _x},
-    1.5
+    2
 ] call _addList;
 ["KPLIB_param_aggressivity", "STR_AGGRESSIVITY_PARAM", _mission,
     [0.25, 0.5, 1, 2, 4],
@@ -96,7 +96,7 @@ private _addList = {
     [8, 6, 4, 3, 2, 1] apply {str (24 / _x)},
     4
 ] call _addList;
-["KPLIB_param_shorterNights", "STR_SHORTER_NIGHTS_PARAM", _mission, false] call _addCheckbox;
+["KPLIB_param_shorterNights", "STR_SHORTER_NIGHTS_PARAM", _mission, true] call _addCheckbox;
 ["KPLIB_param_weather", "STR_WEATHER_PARAM", _mission,
     [1, 2, 3],
     ["STR_WEATHER_PARAM1", "STR_WEATHER_PARAM2", "STR_WEATHER_PARAM3"] apply {localize _x},
@@ -111,7 +111,7 @@ private _addList = {
 ["KPLIB_param_arsenalType", "STR_PARAMS_ARSENAL", _mission,
     [false, true],
     ["STR_PARAMS_ARSENAL_BI", "STR_PARAMS_ARSENAL_ACE"] apply {localize _x},
-    false
+    true
 ] call _addList;
 ["KPLIB_param_directArsenal", "STR_PARAMS_DIRECTARSENAL", _mission, false] call _addCheckbox;
 ["KPLIB_param_victoryCondition", "STR_PARAMS_VICTORYCONDITION", _mission,
@@ -120,8 +120,8 @@ private _addList = {
     1
 ] call _addList;
 
-["KPLIB_param_fatigue", "STR_PARAMS_FATIGUE", _gameplay, true] call _addCheckbox;
-["KPLIB_param_weaponSway", "STR_PARAM_WEAPSWAY", _gameplay, true] call _addCheckbox;
+["KPLIB_param_fatigue", "STR_PARAMS_FATIGUE", _gameplay, false] call _addCheckbox;
+["KPLIB_param_weaponSway", "STR_PARAM_WEAPSWAY", _gameplay, false] call _addCheckbox;
 ["KPLIB_param_useArsenalPreset", "STR_PARAMS_ARSENALUSEPRESET", _gameplay,
     [false, true],
     ["STR_PARAMS_NORESTRICTIONS", "STR_PARAMS_USEPRESET"] apply {localize _x},
@@ -132,7 +132,7 @@ private _addList = {
 ["KPLIB_param_mobileRespawnCooldown", "STR_PARAM_RESPAWN_COOLDOWN", _gameplay,
     [0, 300, 600, 900, 1200, 1800, 3600],
     [_disabled, "5", "10", "15", "20", "30", "60"],
-    600
+    300
 ] call _addList;
 ["KPLIB_param_playerPersistence", "STR_PARAMS_PLAYERPERSISTENCE", _gameplay,
     [0, 24, 72, 168],
@@ -182,7 +182,7 @@ private _addList = {
 ] call _addList;
 ["KPLIB_param_introCinematic", "STR_PARAMS_INTRO", _technical, false] call _addCheckbox;
 ["KPLIB_param_deployCinematic", "STR_PARAMS_DEPLOYMENTCAMERA", _technical, false] call _addCheckbox;
-["KPLIB_param_cmdrWhitelist", "STR_WHITELIST_PARAM", _technical, false] call _addCheckbox;
+["KPLIB_param_cmdrWhitelist", "STR_WHITELIST_PARAM", _technical, true] call _addCheckbox;
 ["KPLIB_param_restart", "STR_RESTART_PARAM", _technical,
     [0, 1, 2, 3, 4, 5, 6],
     [_disabled, "1", "2", "3", "4", "5", "6"],
