@@ -35,3 +35,5 @@ if (_siteIndex isNotEqualTo -1) then {
 };
 
 GVAR(clearances) deleteAt _position;
+
+["KPLIB_fob_event_removed", [_position]] call CBA_fnc_localEvent;

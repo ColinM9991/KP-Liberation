@@ -52,6 +52,8 @@ if (isNull _zeus || {(_zeus getVariable ["KPLIB_limited", false]) isNotEqualTo _
     GVAR(zeusByUid) set [_uid, _zeus];
 };
 
+[_zeus] call KPLIB_fnc_command_updateZeusArea;
+
 _player assignCurator _zeus;
 
 ["KPLIB_command_event_zeusAssigned", [_zeus, _limited], _player] call CBA_fnc_targetEvent;

@@ -36,6 +36,8 @@ class Command {
     class command_savePermissions {};
     class command_requestZeus {};
     class command_createZeus {};
+    class command_updateZeusArea {};
+    class command_updateZeusAreas {};
     class command_initAssignedZeus {};
     class command_handlePlacedZeusObject {};
     class command_syncZeusObjects {};

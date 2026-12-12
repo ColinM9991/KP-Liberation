@@ -37,6 +37,8 @@ if (isServer) then {
 
         _zeus addCuratorAddons _addons;
     }] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_built", KPLIB_fnc_command_updateZeusAreas] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_removed", KPLIB_fnc_command_updateZeusAreas] call CBA_fnc_addEventHandler;
 };
 
 if (hasInterface) then {
