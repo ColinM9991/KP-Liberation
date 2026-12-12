@@ -21,19 +21,19 @@ params [
     ["_profile", locationNull, [locationNull]]
 ];
 
-
 if !([_profile] call KPLIB_fnc_profile_exists) exitWith {};
 
-private _group = _profile getVariable ["group", grpNull];
-
 _profile setVariable ["removed", true];
-_profile setVariable ["group", grpNull];
 
-if (!isNull _group) then {
+if (_profile getVariable ["isReal", false]) then {
     private _definition = GVAR(types) get (_profile getVariable ["type", ""]);
 
-    [_profile, _group] call (_definition get "despawn");
+    [_profile, _profile getVariable ["group", grpNull]] call (_definition get "despawn");
 };
+
+_profile setVariable ["group", grpNull];
+_profile setVariable ["groups", []];
+_profile setVariable ["isReal", false];
 
 GVAR(profiles) deleteAt (GVAR(profiles) find _profile);
 GVAR(removed) pushBack _profile;

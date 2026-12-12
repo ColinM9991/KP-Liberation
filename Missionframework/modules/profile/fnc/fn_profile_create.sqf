@@ -48,6 +48,9 @@ _profile setVariable ["routeIndex", 0];
 _profile setVariable ["speed", _speed];
 _profile setVariable ["data", _data];
 _profile setVariable ["group", grpNull];
+_profile setVariable ["groups", []];
+_profile setVariable ["isReal", false];
+_profile setVariable ["spawnedAt", 0];
 _profile setVariable ["movedAt", CBA_missionTime];
 _profile setVariable ["removed", false];
 

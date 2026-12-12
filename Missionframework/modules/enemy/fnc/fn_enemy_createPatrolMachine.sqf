@@ -31,8 +31,13 @@ private _stateMachine = [{
 
 [_stateMachine, "idle", "spawning", {
     CBA_missionTime >= (_this getVariable "readyAt")
-    && {count ([] call KPLIB_fnc_campaign_getPlayerSectors) >= PATROL_MIN_SECTORS}
-    && {([] call KPLIB_fnc_enemy_getReadiness) >= (_this getVariable "readiness") / KPLIB_param_difficulty}
+    && {
+        GVAR(orphanPatrols) isNotEqualTo []
+        || {
+            count ([] call KPLIB_fnc_campaign_getPlayerSectors) >= PATROL_MIN_SECTORS
+            && {([] call KPLIB_fnc_enemy_getReadiness) >= (_this getVariable "readiness") / KPLIB_param_difficulty}
+        }
+    }
 }, {}, "due"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "spawning", "active", {
@@ -49,7 +54,7 @@ private _stateMachine = [{
 
 [_stateMachine, "active", "idle", {
     CBA_missionTime - (_this getVariable "startedAt") > PATROL_LIFETIME
-    && {isNull ([_this getVariable "profile", "group", grpNull] call KPLIB_fnc_profile_get)}
+    && {!([_this getVariable "profile", "isReal", false] call KPLIB_fnc_profile_get)}
 }, {
     [_this] call KPLIB_fnc_enemy_retirePatrol;
 }, "expired"] call CBA_statemachine_fnc_addTransition;

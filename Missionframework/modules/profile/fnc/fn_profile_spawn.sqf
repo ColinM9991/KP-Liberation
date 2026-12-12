@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Turns a virtual profile into a group with the spawn code of its type.
+        Turns a virtual profile into one or more groups with the spawn code of its type.
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]
@@ -21,8 +21,11 @@ params [
     ["_profile", locationNull, [locationNull]]
 ];
 
-
 private _definition = GVAR(types) get (_profile getVariable ["type", ""]);
-private _group = [_profile] call (_definition get "spawn");
+private _result = [_profile] call (_definition get "spawn");
+private _groups = if (_result isEqualType []) then [{_result}, {[_result]}];
 
-_profile setVariable ["group", _group];
+_profile setVariable ["groups", _groups];
+_profile setVariable ["group", _groups param [0, grpNull]];
+_profile setVariable ["isReal", true];
+_profile setVariable ["spawnedAt", CBA_missionTime];

@@ -21,12 +21,12 @@ params [
     ["_profile", locationNull, [locationNull]]
 ];
 
-
 private _definition = GVAR(types) get (_profile getVariable ["type", ""]);
-private _group = _profile getVariable ["group", grpNull];
-private _isLeft = [_profile, _group] call (_definition get "despawn");
+private _isLeft = [_profile, _profile getVariable ["group", grpNull]] call (_definition get "despawn");
 
 _profile setVariable ["group", grpNull];
+_profile setVariable ["groups", []];
+_profile setVariable ["isReal", false];
 _profile setVariable ["movedAt", CBA_missionTime];
 
 if (!_isLeft) then {

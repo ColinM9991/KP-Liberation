@@ -29,6 +29,7 @@ SVAR(garrisonQueues, createHashMap);
 SVAR(defenders, []);
 SVAR(defenderRanges, createHashMap);
 SVAR(patrols, []);
+SVAR(orphanPatrols, []);
 SVAR(reinforcementRequests, []);
 SVAR(reinforcementTarget, "");
 SVAR(reinforcementCall, 0);
@@ -43,7 +44,10 @@ if (isServer) then {
     [PATROL_PROFILE_TYPE, createHashMapFromArray [
         ["spawn", KPLIB_fnc_enemy_spawnPatrol],
         ["despawn", KPLIB_fnc_enemy_despawnPatrol],
-        ["canSpawn", {([] call KPLIB_fnc_core_getEnemyCount) <= KPLIB_cap_patrol}]
+        ["canSpawn", {([] call KPLIB_fnc_core_getEnemyCount) <= KPLIB_cap_patrol}],
+        ["getStrength", KPLIB_fnc_enemy_getProfileStrength],
+        ["takeLosses", KPLIB_fnc_enemy_weakenProfile],
+        ["persistent", true]
     ]] call KPLIB_fnc_profile_registerType;
 
     ["raid", [] call KPLIB_fnc_enemy_getRaidOperation] call KPLIB_fnc_enemy_registerOperation;

@@ -37,7 +37,7 @@ private _stateMachine = [{
 
 [_stateMachine, "virtual", "real", {
     [_this] call KPLIB_fnc_profile_exists
-    && {[_this, KPLIB_param_profileRange] call KPLIB_fnc_profile_isPlayerNear}
+    && {[_this, KPLIB_param_profileRange] call KPLIB_fnc_profile_isNeeded}
     && {[_this] call ((GVAR(types) get (_this getVariable "type")) getOrDefault ["canSpawn", {true}])}
 }, {
     [_this] call KPLIB_fnc_profile_spawn;
@@ -45,16 +45,15 @@ private _stateMachine = [{
 
 [_stateMachine, "real", "virtual", {
     [_this] call KPLIB_fnc_profile_exists
-    && {!([_this getVariable ["group", grpNull]] call KPLIB_fnc_core_isGroupSpawning)}
-    && {((units (_this getVariable ["group", grpNull])) findIf {alive _x}) isEqualTo -1}
+    && {[_this] call KPLIB_fnc_profile_isDestroyed}
 }, {
-    [_this] call KPLIB_fnc_profile_remove;
+    [_this] call KPLIB_fnc_profile_destroy;
 }, "destroyed"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "real", "virtual", {
     [_this] call KPLIB_fnc_profile_exists
-    && {!([_this getVariable ["group", grpNull]] call KPLIB_fnc_core_isGroupSpawning)}
-    && {!([_this, KPLIB_param_profileRange + DESPAWN_MARGIN] call KPLIB_fnc_profile_isPlayerNear)}
+    && {!([_this] call KPLIB_fnc_profile_isSpawning)}
+    && {!([_this, KPLIB_param_profileRange + DESPAWN_MARGIN] call KPLIB_fnc_profile_isNeeded)}
 }, {
     [_this] call KPLIB_fnc_profile_despawn;
 }, "playersGone"] call CBA_statemachine_fnc_addTransition;

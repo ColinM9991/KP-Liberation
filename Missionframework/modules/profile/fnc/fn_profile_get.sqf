@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reads a value of a profile: "type", "side", "position", "route", "routeIndex", "speed", "data" or "group".
+        Reads a value of a profile: "type", "side", "position", "route", "routeIndex", "speed", "data", "group", "groups" or "isReal".
 
     Parameter(s):
         _profile - Profile [LOCATION, defaults to locationNull]

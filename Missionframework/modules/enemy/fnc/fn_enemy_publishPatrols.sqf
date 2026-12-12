@@ -23,7 +23,7 @@ private _positions = [];
 {
     private _profile = _x getVariable ["profile", locationNull];
 
-    if ([_profile] call KPLIB_fnc_profile_exists && {isNull ([_profile, "group", grpNull] call KPLIB_fnc_profile_get)}) then {
+    if ([_profile] call KPLIB_fnc_profile_exists && {!([_profile, "isReal", false] call KPLIB_fnc_profile_get)}) then {
         ([_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get) params ["_posX", "_posY"];
 
         _positions pushBack [round _posX, round _posY, 0];

@@ -28,4 +28,13 @@ class Profile {
     class profile_isPlayerNear {};
     class profile_spawn {};
     class profile_despawn {};
+    class profile_destroy {};
+    class profile_isSpawning {};
+    class profile_isDestroyed {};
+    class profile_isNeeded {};
+    class profile_getProfiles {};
+    class profile_save {};
+    class profile_load {};
+    class profile_fight {};
+    class profile_resolveFight {};
 };

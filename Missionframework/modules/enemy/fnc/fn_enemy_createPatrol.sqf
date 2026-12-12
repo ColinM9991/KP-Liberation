@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the patrol of a slot as a profile near an enemy spawn point away from the players.
+        Gives a slot its patrol: one restored from the save, or a new profile near an enemy spawn point away from the players.
 
     Parameter(s):
         _patrol - Patrol slot [LOCATION, defaults to locationNull]
@@ -21,6 +21,14 @@
 params [
     ["_patrol", locationNull, [locationNull]]
 ];
+
+private _orphans = GVAR(orphanPatrols) select {[_x] call KPLIB_fnc_profile_exists};
+
+if (_orphans isNotEqualTo []) exitWith {
+    _patrol setVariable ["profile", _orphans deleteAt 0];
+    _patrol setVariable ["startedAt", CBA_missionTime];
+    SVAR(orphanPatrols, _orphans);
+};
 
 private _marker = [PATROL_SPAWN_MIN_DISTANCE, PATROL_SPAWN_MAX_DISTANCE, true] call KPLIB_fnc_enemy_getSpawnPoint;
 

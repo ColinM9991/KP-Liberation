@@ -19,6 +19,7 @@
 #include "..\defines.hpp"
 
 [] call KPLIB_fnc_enemy_updateReadiness;
+SVAR(orphanPatrols, [PATROL_PROFILE_TYPE] call KPLIB_fnc_profile_getProfiles);
 [] call KPLIB_fnc_enemy_startPatrols;
 [KPLIB_fnc_enemy_publishPatrols, SIGHTING_PUBLISH_INTERVAL] call CBA_fnc_addPerFrameHandler;
 

@@ -10,7 +10,8 @@
 
     Parameter(s):
         _type - Name of the type [STRING, defaults to ""]
-        _definition - Code by name [HASHMAP, defaults to an empty hashmap]
+        _definition - Code by name: "spawn" and "despawn", and when wanted "canSpawn", "isActive", "isAlive", "destroyed",
+                      "getStrength", "takeLosses" and the value "persistent" [HASHMAP, defaults to an empty hashmap]
 
     Returns:
         Nothing
