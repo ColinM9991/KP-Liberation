@@ -36,6 +36,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 [_stateMachine, {}, {
     [_this] call KPLIB_fnc_campaign_enterState;
     _this setVariable ["KPLIB_campaign_garrisoned", false];
+    [_this] call KPLIB_fnc_campaign_createObjectives;
     ["KPLIB_campaign_event_sectorActivated", [SECTOR_MARKER(_this)]] call CBA_fnc_localEvent;
 }, {}, "spawning"] call CBA_statemachine_fnc_addState;
 
@@ -114,7 +115,9 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 }, {}, "garrisonSpawned"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "active", "captured", {
-    KPLIB_endgame isEqualTo 0 && {SECTOR_OWNER(_this) isEqualTo KPLIB_side_player}
+    KPLIB_endgame isEqualTo 0
+    && {SECTOR_OWNER(_this) isEqualTo KPLIB_side_player}
+    && {([_this] call KPLIB_fnc_campaign_countObjectives) isEqualTo 0}
 }, {}, "garrisonDefeated"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "active", "enemy", {

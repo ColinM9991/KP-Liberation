@@ -57,4 +57,10 @@ class Campaign {
     class campaign_receiveJournal {};
     class campaign_appendJournal {};
     class campaign_showJournal {};
+    class campaign_createObjectives {};
+    class campaign_countObjectives {};
+    class campaign_removeObjectives {};
+    class campaign_secureObjective {};
+    class campaign_getNearObjective {};
+    class campaign_addObjectiveAction {};
 };

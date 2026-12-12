@@ -27,6 +27,19 @@ private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture *
 
 _sector setVariable ["KPLIB_campaign_owner", [_position, _captureRadius] call KPLIB_fnc_campaign_getAreaOwner];
 
+if (
+    SECTOR_OWNER(_sector) isEqualTo KPLIB_side_player
+    && {!(_sector getVariable ["KPLIB_campaign_objectivesHinted", true])}
+) then {
+    private _remaining = [_sector] call KPLIB_fnc_campaign_countObjectives;
+
+    _sector setVariable ["KPLIB_campaign_objectivesHinted", true];
+
+    if (_remaining > 0) then {
+        ["KPLIB_campaign_event_objectivesPending", [_marker, _remaining]] call CBA_fnc_globalEvent;
+    };
+};
+
 private _presenceRange = ([_sector getVariable ["KPLIB_campaign_opforCount", 0]] call KPLIB_fnc_campaign_getActivationRange) + DESPAWN_RANGE_MARGIN;
 
 if (([_position, _presenceRange, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount) isEqualTo 0) exitWith {};

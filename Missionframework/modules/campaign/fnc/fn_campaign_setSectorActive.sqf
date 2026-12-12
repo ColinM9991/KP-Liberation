@@ -2,7 +2,7 @@
     File: fn_campaign_setSectorActive.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,6 +28,8 @@ private _activeSectors = PGVAR(activeSectors, []) - [_marker];
 
 if (_active) then {
     _activeSectors pushBack _marker;
+} else {
+    [_sector] call KPLIB_fnc_campaign_removeObjectives;
 };
 
 PSVAR(activeSectors, _activeSectors);

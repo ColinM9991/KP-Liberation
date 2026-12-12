@@ -74,3 +74,18 @@
 #define JOURNAL_RECORD "journal"
 #define JOURNAL_PROFILE_KEY "KPLIB_campaign_session"
 #define JOURNAL_HEADING_SIZE 16
+
+#define OBJECTIVE_CLASSES ["Land_DataTerminal_01_F", "Land_SatellitePhone_F"]
+#define OBJECTIVE_COUNTS [[KPLIB_sectors_capital, 3], [KPLIB_sectors_military, 2]]
+#define OBJECTIVE_RADIUS_FACTOR 0.6
+#define OBJECTIVE_SEARCH_RADIUS 30
+#define OBJECTIVE_MARKER_PREFIX "KPLIB_campaign_objective_"
+#define OBJECTIVE_MARKER_RADIUS 40
+#define OBJECTIVE_MARKER_OFFSET 30
+#define OBJECTIVE_MARKER_ALPHA 0.6
+#define OBJECTIVE_ACTION_RANGE 5
+#define OBJECTIVE_CHECK_INTERVAL 1
+#define OBJECTIVE_SERVER_RANGE 10
+#define OBJECTIVE_HOLD_TIME 8
+#define OBJECTIVE_ACTION_PRIORITY 1000
+#define OBJECTIVE_ICON "\a3\ui_f\data\igui\cfg\holdactions\holdaction_hack_ca.paa"

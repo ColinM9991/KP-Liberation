@@ -84,6 +84,7 @@ private _addList = {
 ] call _addList;
 ["KPLIB_param_bluforDefenders", "STR_PARAM_BLUFOR_DEFENDERS", _mission, true] call _addCheckbox;
 ["KPLIB_param_autodanger", "STR_PARAM_AUTODANGER", _mission, true] call _addCheckbox;
+["KPLIB_param_sectorObjectives", "STR_PARAMS_SECTOROBJECTIVES", _mission, true] call _addCheckbox;
 ["KPLIB_param_timeMulti", "STR_PARAMS_DAYDURATION", _mission,
     [8, 6, 4, 3, 2, 1],
     [8, 6, 4, 3, 2, 1] apply {str (24 / _x)},

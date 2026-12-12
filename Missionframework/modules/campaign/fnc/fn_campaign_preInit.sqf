@@ -38,6 +38,7 @@ if (isServer) then {
     ["KPLIB_persistence_event_save", KPLIB_fnc_campaign_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_campaign_start] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_journalRequested", KPLIB_fnc_campaign_sendJournal] call CBA_fnc_addEventHandler;
+    ["KPLIB_campaign_event_objectiveSecureRequested", KPLIB_fnc_campaign_secureObjective] call CBA_fnc_addEventHandler;
 
     addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_campaign_recordKill;}];
 
@@ -65,6 +66,21 @@ if (hasInterface) then {
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_journalReceived", KPLIB_fnc_campaign_receiveJournal] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_journalAdded", KPLIB_fnc_campaign_appendJournal] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerSpawned", KPLIB_fnc_campaign_addObjectiveAction] call CBA_fnc_addEventHandler;
+
+    {
+        _x params ["_event", "_key"];
+
+        [_event, {
+            params [["_marker", "", [""]], ["_count", 0, [0]], ["_name", "", [""]]];
+
+            [format [localize _thisArgs, markerText _marker, _count, _name]] call CBA_fnc_notify;
+        }, _key] call CBA_fnc_addEventHandlerArgs;
+    } forEach [
+        ["KPLIB_campaign_event_objectivesCreated", "STR_OBJECTIVE_CREATED"],
+        ["KPLIB_campaign_event_objectivesPending", "STR_OBJECTIVE_PENDING"],
+        ["KPLIB_campaign_event_objectiveSecured", "STR_OBJECTIVE_SECURED"]
+    ];
 
     {
         _x params ["_event", "_notification"];

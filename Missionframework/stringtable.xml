@@ -7207,6 +7207,21 @@
         <Key ID="STR_FOB_UPGRADE_SIGNALS">
             <Original>Signals mast (intercepts enemy radio traffic)</Original>
         </Key>
+        <Key ID="STR_PARAMS_SECTOROBJECTIVES">
+            <Original>Sectors have objectives to secure before they are captured</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_ACTION">
+            <Original>Secure objective</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_CREATED">
+            <Original>%1: %2 objectives are marked on the map. Secure them and beat the garrison to take the sector.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_PENDING">
+            <Original>The garrison of %1 is beaten. Secure the remaining objectives (%2) to take the sector.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_SECURED">
+            <Original>%3 secured an objective at %1. Objectives left: %2.</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">
