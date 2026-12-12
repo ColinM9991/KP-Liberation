@@ -2,7 +2,7 @@
     File: fn_civilian_load.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,6 +26,7 @@ private _strength = (_data getOrDefault ["guerillaStrength", 0]) max 0;
 
 PSVAR(reputation, _reputation);
 PSVAR(guerillaStrength, _strength);
+SVAR(townReputation, createHashMapFromArray (_data getOrDefault ["townReputation", []]));
 
 if (count _data > 0) then {
     [] call KPLIB_fnc_civilian_applyReputation;

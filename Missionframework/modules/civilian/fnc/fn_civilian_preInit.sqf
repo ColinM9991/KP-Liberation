@@ -29,6 +29,9 @@ SVAR(wounded, []);
 SVAR(ieds, []);
 SVAR(ambushes, []);
 SVAR(patrols, []);
+SVAR(townReputation, createHashMap);
+SVAR(questionedTowns, createHashMap);
+SVAR(tipCount, 0);
 
 KPLIB_use_liberation_civilians = !isClass (configFile >> "CfgPatches" >> "grad_civs_main");
 
@@ -49,6 +52,7 @@ if (isServer) then {
         ["KPLIB_civilian_event_populationReleased", _this] call CBA_fnc_globalEvent;
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_civilian_handleCapture] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_questioned", KPLIB_fnc_civilian_answerQuestion] call CBA_fnc_addEventHandler;
 
     ["KPLIB_fob_event_built", {
         params [["_position", [0, 0, 0], [[]]]];
@@ -82,6 +86,7 @@ if (isServer || !hasInterface) then {
 
 if (hasInterface) then {
     ["KPLIB_civilian_event_message", KPLIB_fnc_civilian_showMessage] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerSpawned", KPLIB_fnc_civilian_addQuestionAction] call CBA_fnc_addEventHandler;
     ["KPLIB_civilian_event_woundedSpawned", KPLIB_fnc_civilian_addHealAction] call CBA_fnc_addEventHandler;
 };
 

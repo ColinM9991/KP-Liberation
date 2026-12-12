@@ -59,6 +59,10 @@ class Civilian {
     class civilian_updateConvoyAmbush {};
     class civilian_initGradCivs {};
     class civilian_addGradCivsExclusion {};
+    class civilian_getTown {};
+    class civilian_addQuestionAction {};
+    class civilian_answerQuestion {};
+    class civilian_markTip {};
     class civilian_startPatrols {};
     class civilian_createPatrol {};
     class civilian_spawnPatrol {};

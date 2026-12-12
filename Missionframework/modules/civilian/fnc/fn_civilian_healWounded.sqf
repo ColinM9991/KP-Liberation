@@ -2,7 +2,7 @@
     File: fn_civilian_healWounded.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -34,6 +34,6 @@ params [
 }, _civilian, WOUNDED_RECOVERY_DELAY] call CBA_fnc_waitAndExecute;
 
 ["KPLIB_civilian_event_message", ["STR_CR_HEALMSG", [name _civilian]]] call CBA_fnc_globalEvent;
-[KPLIB_cr_wounded_gain] call KPLIB_fnc_civilian_changeReputation;
+[KPLIB_cr_wounded_gain, [getPos _civilian] call KPLIB_fnc_civilian_getTown] call KPLIB_fnc_civilian_changeReputation;
 
 ["stats_civilians_healed"] call KPLIB_fnc_campaign_addStat;

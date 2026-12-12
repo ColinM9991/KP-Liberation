@@ -7108,6 +7108,21 @@
         <Key ID="STR_INTEL_DEFENDED">
             <Original>The attack near %1 was beaten off. Intel gained: %2.</Original>
         </Key>
+        <Key ID="STR_CIV_QUESTION">
+            <Original>Question civilian</Original>
+        </Key>
+        <Key ID="STR_CIV_ANSWER_NOTHING">
+            <Original>%1 has nothing to tell you.</Original>
+        </Key>
+        <Key ID="STR_CIV_ANSWER_REFUSE">
+            <Original>%1 refuses to talk to you.</Original>
+        </Key>
+        <Key ID="STR_CIV_ANSWER_TIP">
+            <Original>%1 points out something on your map.</Original>
+        </Key>
+        <Key ID="STR_CIV_TIP_MARKER">
+            <Original>Civilian tip</Original>
+        </Key>
         <Key ID="STR_PLAYER_RESUME">
             <Original>Resume</Original>
         </Key>

@@ -2,7 +2,7 @@
     File: fn_civilian_save.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,3 +23,7 @@ params [
 
 _data set ["civRep", PGVAR(reputation, 0)];
 _data set ["guerillaStrength", PGVAR(guerillaStrength, 0)];
+
+private _townReputation = GVAR(townReputation);
+
+_data set ["townReputation", (keys _townReputation) apply {[_x, _townReputation get _x]}];

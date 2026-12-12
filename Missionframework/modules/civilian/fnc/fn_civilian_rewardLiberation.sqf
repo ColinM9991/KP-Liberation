@@ -2,7 +2,7 @@
     File: fn_civilian_rewardLiberation.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -40,6 +40,6 @@ if (_destroyed > 0) then {
 private _penalty = _destroyed * KPLIB_cr_building_penalty;
 private _gain = KPLIB_cr_sector_gain * ([1, 2] select _isCapital);
 
-[_gain - _penalty] call KPLIB_fnc_civilian_changeReputation;
+[_gain - _penalty, _sector] call KPLIB_fnc_civilian_changeReputation;
 
 [format ["Civilian sector %1 (%2) captured. Penalty: %3", markerText _sector, _sector, _penalty], "CIVREP"] call KPLIB_fnc_core_log;
