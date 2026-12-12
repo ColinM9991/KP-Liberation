@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -35,6 +35,7 @@
 #define DEPLOY_ENTRY_NAME 0
 #define DEPLOY_ENTRY_POSITION 1
 #define DEPLOY_ENTRY_VEHICLE 2
+#define DEPLOY_ENTRY_RESUME 3
 #define DEPLOY_SCATTER 5
 #define DEPLOY_VEHICLE_DISTANCE 5
 #define DEPLOY_VEHICLE_SCATTER 3
@@ -52,6 +53,9 @@
 #define DEPLOY_CAMERA_PATH [[[0, 500, 250], 0.5], [[0, 450, 225], 1.75], [[0, 100, 40], 0.25], [[0, 80, 30], 1.75], [[0, 8, 2.8], 0.25], [[0, 6, 2.25], 1.75], [[0, 0.4, 1.75], 1]]
 #define DEPLOY_INFO_DELAY 0.5
 #define DEPLOY_INFO_SECTOR_RADIUS 2000
+
+#define RESUME_FLOOR_ABOVE 0.5
+#define RESUME_FLOOR_BELOW 2
 
 #define HALO_IDD 5203
 #define HALO_SCATTER 250

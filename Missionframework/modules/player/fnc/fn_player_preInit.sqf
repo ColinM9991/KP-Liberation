@@ -21,10 +21,14 @@
 KPLIB_playerLogic = createHashMap;
 
 if (isServer) then {
+    SVAR(records, createHashMap);
+    SVAR(respawnLoadouts, createHashMap);
+
     addMissionEventHandler ["EntityKilled", {
         params ["_unit"];
 
         if (isPlayer _unit) then {
+            [getPlayerUID _unit, side group _unit] call KPLIB_fnc_player_deleteRecord;
             _unit connectTerminalToUAV objNull;
 
             if (!isNull objectParent _unit) then {
@@ -37,6 +41,24 @@ if (isServer) then {
         params ["_unit", "_items"];
 
         [format ["Found %1 at player %2", _items, name _unit], "BLACKLIST"] call KPLIB_fnc_core_log;
+    }] call CBA_fnc_addEventHandler;
+
+    addMissionEventHandler ["HandleDisconnect", {_this call KPLIB_fnc_player_handleDisconnect}];
+
+    ["KPLIB_persistence_event_load", KPLIB_fnc_player_loadRecords] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_save", KPLIB_fnc_player_saveRecords] call CBA_fnc_addEventHandler;
+    ["KPLIB_player_event_recordRequested", KPLIB_fnc_player_sendRecord] call CBA_fnc_addEventHandler;
+    ["KPLIB_player_event_recordDiscarded", {
+        params [["_unit", objNull, [objNull]]];
+
+        [getPlayerUID _unit, side group _unit] call KPLIB_fnc_player_deleteRecord;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_player_event_respawnLoadoutSaved", {
+        params [["_unit", objNull, [objNull]], ["_loadout", [], [[]]]];
+
+        private _key = [getPlayerUID _unit, side group _unit] call KPLIB_fnc_player_getRecordKey;
+
+        GVAR(respawnLoadouts) set [_key, _loadout];
     }] call CBA_fnc_addEventHandler;
 };
 
@@ -71,6 +93,7 @@ SVAR(cinematicCamera, objNull);
 SVAR(cinematicLastShot, -1);
 SVAR(cinematicLastPosition, []);
 SVAR(respawnLoadout, []);
+SVAR(record, []);
 SVAR(arsenalBackpack, "");
 SVAR(arsenalLoadouts, []);
 SVAR(arsenalPlayers, []);
@@ -108,6 +131,7 @@ SVAR(nameTagColors, _teamColors);
 
 ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_player_init;}] call CBA_fnc_addEventHandler;
 ["KPLIB_core_event_playerSpawned", KPLIB_fnc_player_handleSpawn] call CBA_fnc_addEventHandler;
+["KPLIB_player_event_recordReceived", KPLIB_fnc_player_receiveRecord] call CBA_fnc_addEventHandler;
 ["KPLIB_campaign_event_ended", {
     params [["_stats", [], [[]]]];
 

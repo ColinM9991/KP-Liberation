@@ -23,6 +23,8 @@ params [
     ["_corpse", objNull, [objNull]]
 ];
 
+_unit setVariable ["KPLIB_player_deployed", false, true];
+
 private _loadout = GVAR(respawnLoadout);
 
 if (_loadout isEqualTo []) then {

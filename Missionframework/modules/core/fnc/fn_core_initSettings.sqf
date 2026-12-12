@@ -122,6 +122,11 @@ private _addList = {
     [_disabled, "5", "10", "15", "20", "30", "60"],
     600
 ] call _addList;
+["KPLIB_param_playerPersistence", "STR_PARAMS_PLAYERPERSISTENCE", _gameplay,
+    [0, 24, 72, 168],
+    [_disabled, "24", "72", "168"],
+    72
+] call _addList;
 ["KPLIB_param_mobileArsenal", "STR_PARAMS_MOBILEARSENAL", _gameplay, true] call _addCheckbox;
 ["KPLIB_param_attackedFobRespawn", "STR_PARAMS_ATTACKEDSECTORRESPAWN", _gameplay, false] call _addCheckbox;
 ["KPLIB_param_logistic", "STR_PARAMS_AILOGISTICS", _gameplay, true] call _addCheckbox;

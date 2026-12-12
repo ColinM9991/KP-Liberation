@@ -107,4 +107,14 @@ class Player {
     class player_renameGroup {};
     class player_selectGroupLeader {};
     class player_saveOptions {};
+    class player_getRecordKey {};
+    class player_getClockHours {};
+    class player_deleteRecord {};
+    class player_saveRecord {};
+    class player_saveRecords {};
+    class player_handleDisconnect {};
+    class player_loadRecords {};
+    class player_sendRecord {};
+    class player_receiveRecord {};
+    class player_resume {};
 };

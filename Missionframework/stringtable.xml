@@ -7090,6 +7090,12 @@
         <Key ID="STR_SETTINGS_TECHNICAL">
             <Original>Technical</Original>
         </Key>
+        <Key ID="STR_PARAMS_PLAYERPERSISTENCE">
+            <Original>Player persistence (hours a record is kept)</Original>
+        </Key>
+        <Key ID="STR_PLAYER_RESUME">
+            <Original>Resume</Original>
+        </Key>
         <Key ID="STR_SETTINGS_DEBUG">
             <Original>Debug messages</Original>
         </Key>

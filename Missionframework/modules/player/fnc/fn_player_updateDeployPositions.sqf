@@ -21,7 +21,16 @@ private _display = findDisplay DEPLOY_IDD;
 
 if (isNull _display) exitWith {};
 
-private _positions = [[DEPLOY_BASE_NAME, getPosATL startbase]];
+private _positions = [];
+private _record = GVAR(record);
+
+if (_record isNotEqualTo []) then {
+    _record params ["", "", ["_savedPosition", [0, 0, 0]]];
+
+    _positions pushBack [format ["%1 - %2", localize "STR_PLAYER_RESUME", mapGridPosition _savedPosition], ASLToATL _savedPosition, objNull, true];
+};
+
+_positions pushBack [DEPLOY_BASE_NAME, getPosATL startbase];
 
 {
     _positions pushBack [format ["FOB %1 - %2", KPLIB_militaryAlphabet select _forEachIndex, mapGridPosition _x], _x];
