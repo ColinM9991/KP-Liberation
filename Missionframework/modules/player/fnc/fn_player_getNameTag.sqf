@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Works out what the name tag of a unit shows: its name, the colour of its team when it is in the
-        group of the player, an icon for its role and the distance the tag fades out at. The group
-        leader shows from further away.
+        Gets the name, colour, icon and range of the name tag of a unit.
 
     Parameter(s):
         _unit - Unit to describe [OBJECT, defaults to objNull]

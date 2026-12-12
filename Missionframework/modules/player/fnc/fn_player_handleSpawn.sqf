@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Prepares the player unit after the first spawn and after every respawn: the respawn loadout or
-        a bare kit, the player actions, and the fatigue and weapon sway settings. The actions are taken
-        off the previous unit, so that a corpse does not keep evaluating them.
+        Prepares the player unit after the first spawn and after every respawn.
 
     Parameter(s):
         _unit - New player unit [OBJECT, defaults to player]

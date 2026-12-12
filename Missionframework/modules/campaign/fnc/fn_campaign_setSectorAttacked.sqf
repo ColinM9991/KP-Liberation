@@ -2,12 +2,11 @@
     File: fn_campaign_setSectorAttacked.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds a sector to or removes it from the replicated list of sectors under attack.
-        An added sector is announced to every machine and gets the time at which it will be lost.
+        Adds a sector to or removes it from the list of sectors under attack.
 
     Parameter(s):
         _sector - Sector namespace [LOCATION, defaults to locationNull]

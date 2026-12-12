@@ -6,10 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Queues a list of steps on the work queue of this machine. The queue runs the steps of every list in
-        turn, at least one a frame and more while the frame budget lasts, so that heavy work such as spawning
-        is spread over frames instead of landing in one. Emptying the list cancels the steps that have not
-        run yet, and a step may add more steps to its own list.
+        Queues a list of steps on the work queue, which spreads them over frames.
 
     Parameter(s):
         _steps - Steps as [code, arguments], run in order [ARRAY, defaults to []]

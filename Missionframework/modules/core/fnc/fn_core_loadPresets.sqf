@@ -2,12 +2,11 @@
     File: fn_core_loadPresets.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Loads the player, enemy, resistance and civilian presets selected in KPLIB_config.sqf and removes classnames of mods that are not loaded.
-        Missing classnames logged here are only a problem when they belong to a mod that should be loaded.
+        Loads the selected player, enemy, resistance and civilian presets and removes classnames of mods that are not loaded.
 
     Parameter(s):
         None

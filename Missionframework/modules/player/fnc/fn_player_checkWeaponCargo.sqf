@@ -2,12 +2,11 @@
     File: fn_player_checkWeaponCargo.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Removes the weapons, attachments and loaded magazines the arsenal preset does not allow from
-        a uniform, vest or backpack. Allowed weapons are put back without their disallowed parts.
+        Removes the items the arsenal preset does not allow from a uniform, vest or backpack.
 
     Parameter(s):
         _container - Uniform, vest or backpack container [OBJECT, defaults to objNull]

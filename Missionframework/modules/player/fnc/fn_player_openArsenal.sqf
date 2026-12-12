@@ -2,12 +2,11 @@
     File: fn_player_openArsenal.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Opens the arsenal for the player: the arsenal itself in direct mode, otherwise the loadout
-        dialog with the saved loadouts and the other players to copy a loadout from.
+        Opens the arsenal or the loadout dialog for the player.
 
     Parameter(s):
         None

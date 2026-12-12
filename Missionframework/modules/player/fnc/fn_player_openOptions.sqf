@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Opens the player options dialog and fills it with the current options, the rank data of KP Ranks and
-        the list of groups. The group list refreshes while the dialog is open.
+        Opens the player options dialog.
 
     Parameter(s):
         None

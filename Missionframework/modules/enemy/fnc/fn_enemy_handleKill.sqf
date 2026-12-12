@@ -2,12 +2,11 @@
     File: fn_enemy_handleKill.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        EntityKilled handler on the server. A kill by the player side near an enemy capital raises the
-        readiness, and every such kill shifts the weights towards what the killer used.
+        EntityKilled handler on the server. Adjusts the enemy readiness and weights for kills by the player side.
 
     Parameter(s):
         _unit - Killed unit or vehicle [OBJECT, defaults to objNull]

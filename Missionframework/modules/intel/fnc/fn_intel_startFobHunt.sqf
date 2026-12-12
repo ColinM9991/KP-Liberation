@@ -2,12 +2,11 @@
     File: fn_intel_startFobHunt.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts the FOB hunt mission: builds an enemy FOB from a template at a spawn point far from
-        the players and mans it. The mission is won once every objective in it is destroyed.
+        Starts the FOB hunt mission.
 
     Parameter(s):
         _spawn - Spawn point marker to build at [STRING, defaults to ""]

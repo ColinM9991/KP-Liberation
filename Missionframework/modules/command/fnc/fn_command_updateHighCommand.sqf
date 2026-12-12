@@ -2,12 +2,11 @@
     File: fn_command_updateHighCommand.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Hands high command to the current commander and keeps the list of commanded groups up to date:
-        every player side group with a living member, except the group of the commander and the support module groups.
+        Hands high command to the current commander and keeps the commanded groups up to date.
 
     Parameter(s):
         _arguments - Unused [ANY]

@@ -2,12 +2,11 @@
     File: fn_intel_escapePrisoner.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_intel_event_prisonerEscaped handler on every machine. The machine an unguarded
-        prisoner is local to lets him join his side again and run for the nearest enemy sector.
+        KPLIB_intel_event_prisonerEscaped handler. Lets an unguarded prisoner run back to his side.
 
     Parameter(s):
         _unit - Escaping prisoner [OBJECT, defaults to objNull]

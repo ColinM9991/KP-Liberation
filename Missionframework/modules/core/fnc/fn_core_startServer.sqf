@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_persistence_event_loaded handler. Starts the server work that belongs to no other module:
-        time, fog and weather, the fps marker, the empty group cleanup, the restart timer and the
-        performance log. Removes AI units left around the respawn point.
+        KPLIB_persistence_event_loaded handler. Starts the server work that belongs to no other module.
 
     Parameter(s):
         None

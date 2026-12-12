@@ -2,12 +2,11 @@
     File: fn_enemy_watchGarrison.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_campaign_event_garrisonSpawned handler on the server. Starts watching the garrison of
-        a sector, so it can call for reinforcements once it is under pressure.
+        KPLIB_campaign_event_garrisonSpawned handler on the server. Starts watching a garrison for reinforcements.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]

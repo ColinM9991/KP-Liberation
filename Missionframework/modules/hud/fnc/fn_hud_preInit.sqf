@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sets up the hud module: the overlay that shows a player the resources of their FOB, the state
-        of the campaign, the nearest sector and the running attack. It reads from every other module,
-        so it is the last module in the call order.
+        Sets up the hud module.
 
     Parameter(s):
         None

@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Collects what the 3D overlay draws: the player led groups of the own side with their label for the
-        group icons and the nearby units of the player side with their name tag. The texts, colours and
-        icons are worked out here once a second so that the draw handler does not do it every frame.
+        Collects the groups and units the 3D overlay draws.
 
     Parameter(s):
         None

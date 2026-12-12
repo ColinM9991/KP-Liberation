@@ -2,12 +2,11 @@
     File: fn_player_getTutorialPaths.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Lists the paths of the commander tutorial that still have something to teach: "fob" until
-        there is a FOB or a captured sector, "factory" until a factory is captured.
+        Lists the paths of the commander tutorial that are not finished.
 
     Parameter(s):
         None

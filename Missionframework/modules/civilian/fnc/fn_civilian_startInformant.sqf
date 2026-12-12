@@ -2,13 +2,11 @@
     File: fn_civilian_startInformant.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine of the civilian informant. While the civilians like the players,
-        an informant shows up in one of their towns from time to time. He hides there for a while,
-        and players who capture him and bring him to a FOB get intel and sometimes a target.
+        Creates the state machine of the civilian informant.
 
     Parameter(s):
         None

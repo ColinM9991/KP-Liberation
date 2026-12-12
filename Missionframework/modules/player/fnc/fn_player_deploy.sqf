@@ -2,13 +2,11 @@
     File: fn_player_deploy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Moves the player to the place selected in the deploy dialog, applies the selected loadout,
-        closes the dialog and plays the deploy camera. Deploying to a mobile respawn starts its
-        cooldown.
+        Moves the player to the place selected in the deploy dialog and applies the selected loadout.
 
     Parameter(s):
         None

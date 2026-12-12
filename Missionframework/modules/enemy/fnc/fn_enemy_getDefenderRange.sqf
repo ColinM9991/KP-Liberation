@@ -2,13 +2,11 @@
     File: fn_enemy_getDefenderRange.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Gets the distance at which players make the defenders of a sector leave their positions.
-        It grows with the share of player units in the sector and is kept for half an interval, so
-        all defenders of a sector share one count per pass.
 
     Parameter(s):
         _sector - Defended sector, "" for none [STRING, defaults to ""]

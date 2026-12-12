@@ -2,13 +2,11 @@
     File: fn_core_initSettings.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Registers the mission settings with CBA, replacing the former lobby parameters while keeping their variable names.
-        Settings are server enforced. Gameplay and technical settings are read once during init and require a mission restart.
-        CBA persists the chosen values, which replaces the former save/load parameters option.
+        Registers the mission settings with CBA.
 
     Parameter(s):
         None

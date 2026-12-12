@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sorts the sector and spawn point markers of the map into the sector registry and caches
-        the sector positions for range searches, as sector markers never move.
-        Tower sectors get their grid position appended to the marker text.
+        Sorts the sector and spawn point markers of the map into the sector registry.
 
     Parameter(s):
         None

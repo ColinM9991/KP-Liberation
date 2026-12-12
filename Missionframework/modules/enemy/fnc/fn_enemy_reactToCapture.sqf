@@ -2,12 +2,11 @@
     File: fn_enemy_reactToCapture.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reaction of the enemy to a sector captured by the players: the combat readiness rises, the battlegroups get new orders,
-        the survivors near the sector may surrender and a counter attack is considered a little later.
+        Runs the reaction of the enemy to a sector captured by the players.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]

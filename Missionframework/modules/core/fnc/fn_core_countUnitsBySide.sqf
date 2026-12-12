@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Counts the units of several sides within a radius of a position with one pair of entity
-        searches, including vehicle crews. Captives and anything above UNIT_COUNT_MAX_ALTITUDE are ignored.
+        Counts the units of several sides within a radius of a position, including vehicle crews.
 
     Parameter(s):
         _pos - Position to count around [ARRAY, defaults to [0, 0, 0]]

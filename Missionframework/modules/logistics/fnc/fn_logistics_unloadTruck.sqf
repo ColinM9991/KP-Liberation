@@ -2,12 +2,11 @@
     File: fn_logistics_unloadTruck.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Unloads all crates of a transport vehicle and places them in a row behind it, one after the
-        other. The vehicle and the crates take no damage while they are moved.
+        Unloads all crates of a transport vehicle and places them behind it.
 
     Parameter(s):
         _truck - Transport vehicle to unload [OBJECT, defaults to objNull]

@@ -2,13 +2,11 @@
     File: fn_intel_updateRescue.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Per frame handler of the search and rescue mission, run every few seconds. The mission
-        ends once every pilot is either dead or at a FOB. Rescued pilots pay intel and leave the
-        enemy side.
+        Per frame handler of the search and rescue mission.
 
     Parameter(s):
         _arguments - The pilots [ARRAY]

@@ -2,12 +2,11 @@
     File: fn_civilian_startPatrols.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the slots of the civilian traffic between the towns and their state machine. Each
-        slot keeps one group of walkers or one car on the road near the players.
+        Creates the civilian traffic slots and their state machine.
 
     Parameter(s):
         None

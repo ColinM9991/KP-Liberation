@@ -2,20 +2,17 @@
     File: fn_player_getCinematicShots.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Lists the camera moves of the cinematic camera. Each one is [start offset, end offset, start
-        field of view, end field of view, direction, pitch]. Offsets are relative to the target on the
-        ground with an absolute height. Moves with a direction and pitch look that way and do not
-        follow the target.
+        Lists the camera moves of the cinematic camera.
 
     Parameter(s):
         None
 
     Returns:
-        Camera moves [ARRAY]
+        Camera moves as [start offset, end offset, start field of view, end field of view, direction, pitch] [ARRAY]
 */
 
 [

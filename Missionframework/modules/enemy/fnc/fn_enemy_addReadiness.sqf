@@ -2,12 +2,11 @@
     File: fn_enemy_addReadiness.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Raises or lowers the combat readiness of the enemy. It never drops below zero and stops at the
-        soft cap unless the difficulty is above the level the cap applies to.
+        Raises or lowers the combat readiness of the enemy.
 
     Parameter(s):
         _amount - Change in percent, negative to lower it [NUMBER, defaults to 0]

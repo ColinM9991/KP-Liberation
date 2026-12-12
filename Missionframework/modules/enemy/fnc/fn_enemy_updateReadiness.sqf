@@ -2,12 +2,11 @@
     File: fn_enemy_updateReadiness.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Moves the readiness over time and schedules its next run: up while the enemy is weak for the
-        number of sectors the players hold, down once the players hold nearly all of them.
+        Moves the enemy readiness over time.
 
     Parameter(s):
         None

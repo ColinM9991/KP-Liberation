@@ -2,12 +2,11 @@
     File: fn_player_nextCinematicShot.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts the next move of the cinematic camera and waits for it to finish. The first move shows
-        the start base. Later ones pick a random place and prefer a player or unit there as target.
+        Starts the next move of the cinematic camera.
 
     Parameter(s):
         None

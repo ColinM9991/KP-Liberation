@@ -2,12 +2,11 @@
     File: fn_enemy_getSquadComposition.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Picks the classes of an infantry squad. An army squad may come as an anti tank, anti air or
-        anti infantry squad, more likely the more the enemy has suffered from that threat.
+        Picks the classes of an infantry squad.
 
     Parameter(s):
         _type - "army" or "militia" [STRING, defaults to "army"]

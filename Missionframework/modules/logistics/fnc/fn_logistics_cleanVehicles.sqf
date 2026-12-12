@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Counts how long the vehicles of the player preset have stood empty away from every FOB and the
-        start base, and removes the ones that passed the time of the vehicle cleanup setting.
+        Removes player vehicles that stood empty away from every FOB for too long.
 
     Parameter(s):
         None

@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Updates the local map markers of the logistics module: Potato 01 and the empty vehicles when
-        map markers are enabled, and the mobile respawns when those are enabled.
+        Updates the local map markers of the logistics module.
 
     Parameter(s):
         None

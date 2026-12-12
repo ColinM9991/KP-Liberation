@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        CBA_settingsInitialized handler. Starts the mission on this machine once the CBA settings are known.
-        Clients wait for the server to finish first. Raises KPLIB_core_event_starting before the config
-        and presets are read and KPLIB_core_event_started after, which is when the server loads the save.
+        CBA_settingsInitialized handler. Starts the mission on this machine.
 
     Parameter(s):
         None

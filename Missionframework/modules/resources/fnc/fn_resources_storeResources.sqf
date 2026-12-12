@@ -2,12 +2,11 @@
     File: fn_resources_storeResources.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates crates for the given resources and stores them in the given storage areas, filling one
-        storage area after the other. Resources that do not fit are not stored.
+        Creates crates for the given resources and stores them in the given storage areas.
 
     Parameter(s):
         _storages - Storage areas [ARRAY, defaults to []]

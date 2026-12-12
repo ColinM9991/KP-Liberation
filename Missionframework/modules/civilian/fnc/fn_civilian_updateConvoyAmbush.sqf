@@ -2,13 +2,11 @@
     File: fn_civilian_updateConvoyAmbush.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Per frame handler of a convoy ambush, run once a second. The guerillas wait for a while,
-        counted only while no player is near. If they outlast that time they escape with the cargo
-        and the resistance grows stronger, otherwise the players have won the cargo back.
+        Per frame handler of a convoy ambush. Decides whether the guerillas escape with the cargo.
 
     Parameter(s):
         _arguments - Guerilla group, crates, position and seconds left [ARRAY]

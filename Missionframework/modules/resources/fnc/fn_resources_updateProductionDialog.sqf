@@ -2,12 +2,11 @@
     File: fn_resources_updateProductionDialog.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_resources_event_productionChanged handler. Rebuilds the site list of the production
-        dialog, coloured by what each site produces, and refreshes the selected site.
+        KPLIB_resources_event_productionChanged handler. Refreshes the production dialog.
 
     Parameter(s):
         None

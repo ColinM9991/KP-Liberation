@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Updates who controls an active sector and pushes its despawn time back while players are around.
-        The despawn delay grows by a minute for every minute the sector is active beyond the first five, up to the configured maximum.
+        Updates who controls an active sector and delays its despawn while players are around.
 
     Parameter(s):
         _sector - Sector namespace [LOCATION, defaults to locationNull]

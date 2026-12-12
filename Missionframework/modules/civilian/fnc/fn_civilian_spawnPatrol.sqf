@@ -2,13 +2,11 @@
     File: fn_civilian_spawnPatrol.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns the walkers or the car of a civilian traffic slot at a quiet town near the players
-        and sends them on a round through the towns around. Without such a town the slot retries
-        later.
+        Spawns the walkers or the car of a civilian traffic slot and sends them on their route.
 
     Parameter(s):
         _patrol - Traffic slot [LOCATION, defaults to locationNull]

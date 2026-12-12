@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the support requester and artillery provider modules of the BI support framework and
-        publishes them, so the units that may call support can be linked to them.
+        Creates the support requester and artillery provider modules.
 
     Parameter(s):
         None

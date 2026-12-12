@@ -2,12 +2,11 @@
     File: fn_command_createZeus.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Assigns a Zeus module to a player. The module of an earlier request is reused when it has the same limits.
-        A limited Zeus can not place, edit or destroy objects.
+        Assigns a Zeus module to a player.
 
     Parameter(s):
         _player - Player who becomes Zeus [OBJECT, defaults to objNull]

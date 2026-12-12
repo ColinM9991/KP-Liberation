@@ -2,13 +2,11 @@
     File: fn_intel_addPrisoner.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_enemy_event_unitSurrendered handler on the server. Follows a surrendered soldier, so
-        players who capture him and bring him to a FOB are paid in intel. Starts the prisoner state
-        machine on first use.
+        KPLIB_enemy_event_unitSurrendered handler on the server. Starts tracking a surrendered soldier as a prisoner.
 
     Parameter(s):
         _unit - Surrendered soldier [OBJECT, defaults to objNull]

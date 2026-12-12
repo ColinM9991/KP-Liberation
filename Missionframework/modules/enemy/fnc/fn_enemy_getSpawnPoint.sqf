@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Finds an enemy spawn point that is within a distance band of the player FOBs and sectors,
-        close to a sector the enemy still holds and clear of player side units.
+        Finds an enemy spawn point at a distance from the players and close to enemy held ground.
 
     Parameter(s):
         _min - Minimum distance to player FOBs, sectors and units [NUMBER, defaults to 2000]

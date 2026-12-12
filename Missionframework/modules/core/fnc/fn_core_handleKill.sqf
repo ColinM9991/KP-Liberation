@@ -2,12 +2,11 @@
     File: fn_core_handleKill.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        EntityKilled handler on the server. Removes the body or wreck of anything but a player after the
-        cleanup delay. Civilians are left to GRAD civs when it runs them.
+        EntityKilled handler on the server. Removes bodies and wrecks after the cleanup delay.
 
     Parameter(s):
         _unit - Killed unit or vehicle [OBJECT, defaults to objNull]

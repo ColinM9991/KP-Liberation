@@ -2,12 +2,11 @@
     File: fn_fob_create.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Registers a new FOB, announces it and schedules a save.
-        The FOB building is placed next to the given position when it does not exist yet, as for the prebuilt first FOB.
+        Registers a new FOB and announces it.
 
     Parameter(s):
         _position - Position of the FOB [ARRAY, defaults to [0, 0, 0]]

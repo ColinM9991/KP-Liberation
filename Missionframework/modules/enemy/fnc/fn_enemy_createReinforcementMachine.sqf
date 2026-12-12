@@ -2,13 +2,11 @@
     File: fn_enemy_createReinforcementMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine over the watched garrisons. A garrison holds until it has lost
-        enough units, calls the nearest enemy radio tower, and the reinforcements arrive after a
-        delay that grows with the distance to that tower.
+        Creates the state machine that lets garrisons call for reinforcements.
 
     Parameter(s):
         None

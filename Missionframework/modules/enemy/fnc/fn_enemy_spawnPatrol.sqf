@@ -2,12 +2,11 @@
     File: fn_enemy_spawnPatrol.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns the patrol of a slot near an enemy spawn point away from the players, gives it its
-        route and hands it to a headless client. Without a spawn point the slot retries later.
+        Spawns the patrol of a slot and gives it its route.
 
     Parameter(s):
         _patrol - Patrol slot [LOCATION, defaults to locationNull]

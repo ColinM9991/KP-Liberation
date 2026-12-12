@@ -2,12 +2,11 @@
     File: fn_civilian_updateAmbushSectors.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Keeps the list of player towns with players in them while the civilians are hostile. A town
-        that players enter may get an ambush, unless it was liberated only a short while ago.
+        Updates the list of player towns that may get an ambush.
 
     Parameter(s):
         None

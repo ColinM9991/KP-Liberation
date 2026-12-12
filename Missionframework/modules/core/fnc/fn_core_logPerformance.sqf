@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Logs the fps and the local group, unit and script counts of this machine to the server log.
-        Other modules add their own entries through KPLIB_core_event_diagnosticsCollected [entries].
+        Logs the fps and the group, unit and script counts of this machine to the server log.
 
     Parameter(s):
         None

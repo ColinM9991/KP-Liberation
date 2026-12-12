@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Makes the player side units, the buildable and captured vehicles and the resource crates editable for every Zeus,
-        and removes dead or attached objects again. Enemy units and vehicles are included when the setting allows it.
+        Keeps the objects every Zeus may edit up to date.
 
     Parameter(s):
         None

@@ -2,12 +2,11 @@
     File: fn_command_linkSupportModule.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Links the player unit to the support requester and artillery provider modules, if the support
-        module setting allows it for this player. A respawned player is unlinked from the old unit.
+        Links the player unit to the support modules, if the support module setting allows it.
 
     Parameter(s):
         _unit - New player unit [OBJECT, defaults to player]

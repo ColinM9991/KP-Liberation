@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates one enemy unit for a group that is spawned over several steps. The steps of a group share a
-        holder with the group and its spawn position. The group is created with its first unit, and nothing
-        is spawned while the holder has no position.
+        Creates one enemy unit for a group that is spawned over several steps.
 
     Parameter(s):
         _holder - Group and spawn position as [group, position] [ARRAY, defaults to []]

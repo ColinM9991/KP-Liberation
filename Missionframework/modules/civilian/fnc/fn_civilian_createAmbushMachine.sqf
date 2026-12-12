@@ -2,12 +2,11 @@
     File: fn_civilian_createAmbushMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine over the ambushes of this machine. The guerillas stay hidden
-        until players come close, attack, and withdraw once the players have left the town.
+        Creates the state machine of the town ambushes.
 
     Parameter(s):
         None

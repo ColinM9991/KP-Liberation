@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Finishes the start on a machine with a player once the player unit is alive. Creates the shared
-        selection marker, raises KPLIB_core_event_playerReady [player] once and
-        KPLIB_core_event_playerSpawned [new unit, old unit] now and on every respawn.
+        Finishes the start on a machine with a player and raises the player ready and spawned events.
 
     Parameter(s):
         None

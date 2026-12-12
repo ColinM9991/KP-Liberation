@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Checks if the local player may recycle the given object: a built or enemy vehicle without crew,
-        a decoration, a FOB storage area, an upgrade building or an ACE crate that stands in a FOB away
-        from the start base and has nothing attached to it.
+        Checks if the local player may recycle the given object.
 
     Parameter(s):
         _object - Object to check [OBJECT, defaults to objNull]

@@ -2,12 +2,11 @@
     File: fn_logistics_loadConvoy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Loads up to three crates of the cargo a convoy should take from the storage areas at a position
-        and takes one update off its time. Flags the convoy when the resources are not there.
+        Loads cargo for a convoy from the storage areas at a position.
 
     Parameter(s):
         _convoy - Convoy entry, changed in place [ARRAY, defaults to []]

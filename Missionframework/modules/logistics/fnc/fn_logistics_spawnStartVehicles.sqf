@@ -6,10 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns the start vehicles, such as boats and little birds, at the start base. Each entry of
-        START_VEHICLES in defines.hpp holds the variable name prefix of the placeholder objects and
-        the classname to spawn on them: the placeholders littlebird_0, littlebird_1 and so on each
-        get a KPLIB_b_addHeli. Add or remove an entry there to change the start vehicles.
+        Spawns the start vehicles at the start base.
 
     Parameter(s):
         None

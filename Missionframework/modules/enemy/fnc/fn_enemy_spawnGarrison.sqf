@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts spawning the garrison of an activated sector on this machine. The garrison is split
-        into steps of one unit or one vehicle on the work queue, so a large sector does not freeze a
-        frame.
+        Spawns the garrison of an activated sector on this machine.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]

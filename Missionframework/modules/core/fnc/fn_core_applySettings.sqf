@@ -2,12 +2,11 @@
     File: fn_core_applySettings.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reads the remaining lobby parameters (revive and save wipe) and scales the loaded config values by the mission settings.
-        Runs on every machine once the config files are loaded. Every machine reads the same settings and lobby parameters, so nothing is broadcast.
+        Applies the remaining lobby parameters and scales the config values by the mission settings.
 
     Parameter(s):
         None

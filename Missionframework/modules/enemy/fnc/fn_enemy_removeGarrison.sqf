@@ -2,12 +2,11 @@
     File: fn_enemy_removeGarrison.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Removes the garrison this machine spawned for a sector.
-        The garrison of a captured sector stays for a while, so the players can take prisoners and seize vehicles.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]

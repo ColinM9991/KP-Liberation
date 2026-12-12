@@ -2,12 +2,11 @@
     File: fn_resources_updateCounts.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Counts the player side units, helicopters and planes on the server. Units at the start base only count when they are players.
-        The counts are published only when they changed.
+        Counts the player side units, helicopters and planes on the server.
 
     Parameter(s):
         None

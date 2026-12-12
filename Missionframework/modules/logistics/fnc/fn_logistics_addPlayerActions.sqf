@@ -2,12 +2,11 @@
     File: fn_logistics_addPlayerActions.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds the logistics actions to a player unit: crate handling, truck unloading, storage areas,
-        recycling and unflipping. Each action shows while the player looks at a matching object.
+        Adds the logistics actions to a player unit.
 
     Parameter(s):
         _player - Player unit to add the actions to [OBJECT, defaults to player]

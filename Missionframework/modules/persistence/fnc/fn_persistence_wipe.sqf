@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Deletes the save from the mission profile of the server. A save from 0.96.8 or earlier that was not moved over yet is deleted from the
-        player profile too, so that the next load does not bring it back.
+        Deletes the save.
 
     Parameter(s):
         None

@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Applies the player options: terrain detail, radio chatter, view distance, vehicle sound volume,
-        the view distance adjustment by frame rate, the unit map markers and the 3D overlay.
-        Map markers and the overlay stay off while the mission disables map markers.
+        Applies the player options.
 
     Parameter(s):
         None

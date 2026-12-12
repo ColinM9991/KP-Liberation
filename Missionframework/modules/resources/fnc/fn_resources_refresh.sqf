@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Recalculates the FOB resources and the unit and aircraft counts right away instead of waiting for
-        the next timed update. Call it on the server after something changed them: a build, a recycle,
-        a FOB gained or lost. Does nothing until the save is loaded.
+        Recalculates the FOB resources and the unit and aircraft counts right away.
 
     Parameter(s):
         None

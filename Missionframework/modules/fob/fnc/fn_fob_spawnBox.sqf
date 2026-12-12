@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns the FOB box or truck at the start base and watches it until the first FOB is built.
-        A box that is destroyed or falls into the sea is replaced after a short delay.
+        Spawns the FOB box or truck at the start base and replaces it when it is lost.
 
     Parameter(s):
         None

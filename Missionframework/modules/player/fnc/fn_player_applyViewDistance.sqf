@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sets the view distance and the object view distance for what the player is in: on foot, a ground
-        vehicle or boat, or an aircraft. The distance is scaled by the frame rate factor.
+        Sets the view distance for what the player is in.
 
     Parameter(s):
         None

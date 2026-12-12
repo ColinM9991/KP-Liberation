@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns the saved buildings and vehicles, mines and AI groups of the FOBs. Objects whose
-        classname is no longer in the presets are skipped. Objects spawn without simulation and damage,
-        which are restored once all are placed.
+        Spawns the saved buildings, vehicles, mines and AI groups of the FOBs.
 
     Parameter(s):
         _data - Save data [HASHMAP, defaults to empty hashmap]

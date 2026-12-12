@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_campaign_event_sectorActivated handler on the server. Leaves a few resource crates at
-        a city or factory the first time it is activated in a session, one crate per step.
+        KPLIB_campaign_event_sectorActivated handler on the server. Leaves resource crates at a city or factory.
 
     Parameter(s):
         _sector - Activated sector [STRING, defaults to ""]

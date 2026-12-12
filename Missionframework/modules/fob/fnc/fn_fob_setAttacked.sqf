@@ -2,12 +2,11 @@
     File: fn_fob_setAttacked.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds a FOB to or removes it from the replicated list of FOBs under attack.
-        An added FOB is announced to every machine and gets the time at which it will be lost.
+        Adds a FOB to or removes it from the list of FOBs under attack.
 
     Parameter(s):
         _site - FOB namespace [LOCATION, defaults to locationNull]

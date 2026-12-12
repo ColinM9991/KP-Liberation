@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Gets the sectors within a radius of a position, nearest first. Uses the sector positions
-        cached by KPLIB_fnc_campaign_initSectors, so the search itself runs in the engine.
+        Gets the sectors within a radius of a position, nearest first.
 
     Parameter(s):
         _position - Position to look from [ARRAY, defaults to [0, 0, 0]]

@@ -2,13 +2,11 @@
     File: fn_player_updateState.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Updates the values on the player unit that the action conditions and the overlay read: nearest
-        FOB, access rights, distance to the start base, nearby arsenal and mobile respawn, nearest
-        sector and production site, and the assigned Zeus module.
+        Updates the values on the player unit that the action conditions and the overlay read.
 
     Parameter(s):
         None

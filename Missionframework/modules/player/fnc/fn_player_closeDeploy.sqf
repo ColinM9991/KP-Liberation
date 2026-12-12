@@ -2,13 +2,11 @@
     File: fn_player_closeDeploy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Cleans up after the deploy dialog closed: removes the preview camera, checks the gear against
-        the arsenal preset, shows the mobile respawn cooldown and waits for the next time the dialog
-        is needed. Does nothing when the clean up already ran.
+        Cleans up after the deploy dialog closed.
 
     Parameter(s):
         None

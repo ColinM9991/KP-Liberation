@@ -2,12 +2,11 @@
     File: fn_civilian_createWoundedMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine over the wounded civilians. A civilian waits for treatment, is
-        healed by a player and is removed some time after the players have left the town.
+        Creates the state machine of the wounded civilians.
 
     Parameter(s):
         None

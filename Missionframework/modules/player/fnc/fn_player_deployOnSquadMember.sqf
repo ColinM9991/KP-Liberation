@@ -2,12 +2,11 @@
     File: fn_player_deployOnSquadMember.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Puts the player in the place of a squad member: the member is removed and the player takes
-        its position, its wounds and, when the player is unarmed, its loadout.
+        Puts the player in the place of a squad member.
 
     Parameter(s):
         _member - Squad member [OBJECT, defaults to objNull]

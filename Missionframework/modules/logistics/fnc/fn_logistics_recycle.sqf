@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Recycles an object on the server. Checks that the FOB of the requesting player has a logistic
-        station and enough storage space, deletes the object and stores what it returns.
+        Recycles an object on the server and stores what it returns.
 
     Parameter(s):
         _object - Object to recycle [OBJECT, defaults to objNull]

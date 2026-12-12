@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Shows the overlay while the player is in the field and hides it in dialogs, Zeus, cinematics,
-        HALO jumps and build mode. Updates the attack timer on every run and the slower parts on
-        their own tick counts.
+        Shows or hides the overlay and updates its parts.
 
     Parameter(s):
         None

@@ -2,13 +2,11 @@
     File: fn_logistics_setRoute.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Gives a convoy on standby a route and the cargo to carry in each direction, and starts it at
-        position A. A resource can only be carried in one direction and two convoys cannot serve the
-        same pair of places.
+        Gives a convoy on standby a route and the cargo to carry in each direction.
 
     Parameter(s):
         _index - Index of the convoy [NUMBER, defaults to -1]

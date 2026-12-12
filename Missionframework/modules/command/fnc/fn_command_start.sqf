@@ -2,12 +2,11 @@
     File: fn_command_start.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts the server side of the module once the save is loaded: default permissions for the connected players,
-        the Zeus object synchronisation and, if enabled, high command for the commander.
+        Starts the server side of the command module once the save is loaded.
 
     Parameter(s):
         None

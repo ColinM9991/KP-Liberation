@@ -2,13 +2,11 @@
     File: fn_enemy_surrenderUnit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_enemy_event_surrenderRequested handler on the machine the unit is local to. An enemy
-        soldier on foot drops his gear, puts his hands up and waits to be captured. One in a
-        vehicle is removed.
+        KPLIB_enemy_event_surrenderRequested handler. Makes an enemy soldier surrender.
 
     Parameter(s):
         _unit - Soldier that surrenders [OBJECT, defaults to objNull]

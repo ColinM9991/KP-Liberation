@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_intel_event_missionRequested handler on the server. Starts a secondary mission when
-        none is running, the players can pay for it and the enemy still holds ground to place it
-        on. The intel is only spent when the mission could be set up.
+        KPLIB_intel_event_missionRequested handler on the server. Starts a secondary mission when the players can pay for it.
 
     Parameter(s):
         _index - Mission to start [NUMBER, defaults to -1]

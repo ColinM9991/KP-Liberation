@@ -2,12 +2,11 @@
     File: fn_resources_setProduction.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Publishes the production sites when they changed and keeps the facility list shown on the factory markers in step.
-        Every change to the production sites on the server goes through this function. The given array must not be the published one.
+        Publishes the production sites and updates the factory markers.
 
     Parameter(s):
         _production - Production site entries [ARRAY, defaults to []]

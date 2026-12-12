@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Gets the living units of a side that count as present on the ground, by the same rule as
-        KPLIB_fnc_core_getUnitsCount: captives and anything above UNIT_COUNT_MAX_ALTITUDE are left out.
-        Fetch the list once and test it against several areas with inAreaArray.
+        Gets the living units of a side that count as present on the ground.
 
     Parameter(s):
         _side - Side of the units [SIDE, defaults to KPLIB_side_player]

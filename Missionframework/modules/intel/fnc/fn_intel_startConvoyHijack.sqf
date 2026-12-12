@@ -2,13 +2,11 @@
     File: fn_intel_startConvoyHijack.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts the convoy hijack mission: an enemy supply convoy with an escort drives a round
-        between three spawn points. The mission ends when its ammo truck is stopped, and the ammo
-        crates on it are the reward.
+        Starts the convoy hijack mission.
 
     Parameter(s):
         _spawn - Spawn point marker the convoy starts at [STRING, defaults to ""]

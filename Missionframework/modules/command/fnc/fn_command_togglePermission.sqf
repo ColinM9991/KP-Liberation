@@ -2,12 +2,11 @@
     File: fn_command_togglePermission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Changes the permissions of one player in the open permissions dialog.
-        A permission number toggles that permission, a list of flags replaces all permissions of the player.
 
     Parameter(s):
         _uid - UID of the player, or "Default" [STRING, defaults to ""]

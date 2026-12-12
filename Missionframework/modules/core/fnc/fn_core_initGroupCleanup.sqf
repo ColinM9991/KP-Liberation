@@ -2,12 +2,11 @@
     File: fn_core_initGroupCleanup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Periodically marks every group to be deleted once empty, so empty groups do not build up towards the engine group limit.
-        Groups are marked on the machine that owns them.
+        Periodically marks every group to be deleted once it is empty.
 
     Parameter(s):
         None

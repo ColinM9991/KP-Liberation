@@ -2,12 +2,11 @@
     File: fn_core_loadConfig.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Loads the user editable config files from the mission root, applies the mission settings and loads the selected presets.
-        Runs on every machine. Clients run it after the server has finished its init.
+        Loads the config files from the mission root, applies the mission settings and loads the selected presets.
 
     Parameter(s):
         None

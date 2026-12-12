@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sets up the civilian module: reputation and guerilla strength, the population of active
-        sectors, wounded civilians, IEDs, ambushes and the reactions to what players do to civilians.
+        Sets up the civilian module.
 
     Parameter(s):
         None

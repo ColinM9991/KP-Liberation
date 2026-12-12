@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_fob_event_built handler. Schedules the drop of the start crates at the first FOB of a
-        fresh campaign. With the tutorial running, the drop waits for the tutorial to reach it.
+        KPLIB_fob_event_built handler. Schedules the drop of the start crates at the first FOB.
 
     Parameter(s):
         _position - Position of the new FOB [POSITION, defaults to [0, 0, 0]]

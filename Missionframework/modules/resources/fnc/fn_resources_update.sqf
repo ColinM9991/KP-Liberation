@@ -2,13 +2,11 @@
     File: fn_resources_update.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Recalculates the stored resources and buildings of every FOB, the global totals, the aircraft slots and the infantry cap on the server.
-        Each value is published only when it changed, which replaces their entries in the former synchronise_vars loop.
-        Only storage, slot, air control and logistic station classes are searched for, instead of every object in FOB range.
+        Recalculates the resources, buildings and caps of every FOB on the server.
 
     Parameter(s):
         None

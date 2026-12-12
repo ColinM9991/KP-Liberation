@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Checks if an object of a saved class near a FOB goes into the save: a living, resting object
-        that was built, seized or captured during the campaign. The caller has already matched the
-        class against the saved classes and dropped terrain objects.
+        Checks if an object near a FOB goes into the save.
 
     Parameter(s):
         _object - Object to check [OBJECT, defaults to objNull]

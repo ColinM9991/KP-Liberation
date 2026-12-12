@@ -2,11 +2,11 @@
     File: fn_core_createManagedUnit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates a unit in the given group and runs its object init, all in one unscheduled step. The unit is created in a temporary civilian group and then joined to the target group, because creating it directly in the target group would switch that group to the side in the unit's config.
+        Creates a unit in the given group and runs its object init.
 
     Parameter(s):
         _type - Unit class name [STRING, defaults to ""]

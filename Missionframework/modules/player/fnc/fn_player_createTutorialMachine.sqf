@@ -2,13 +2,11 @@
     File: fn_player_createTutorialMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine of the commander tutorial. It checks the tutorial once per
-        TUTORIAL_INTERVAL: an offer to play it, then one path for the first FOB and one for the first
-        factory, each a chain of tasks, until both are done.
+        Creates the state machine of the commander tutorial.
 
     Parameter(s):
         None

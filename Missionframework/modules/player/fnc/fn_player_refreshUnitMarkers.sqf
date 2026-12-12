@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Brings the unit map markers in line with the players of the own side and the AI of the own group:
-        one marker per unit on foot and one per vehicle they crew. Markers of everything else are removed.
+        Updates the unit map markers of the player.
 
     Parameter(s):
         None

@@ -2,13 +2,11 @@
     File: fn_civilian_startHvtTask.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reveals an enemy officer the informant knew about: he waits with a few guards next to a
-        broken down vehicle far from the players. Killing him before he moves on costs the enemy
-        readiness.
+        Starts the task to kill an enemy officer the informant revealed.
 
     Parameter(s):
         None

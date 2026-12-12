@@ -6,13 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        List function of the sector state machine. Once every SECTOR_SCAN_INTERVAL seconds it hands the
-        machine the sectors that need attention and nothing in between, so the machine does not walk
-        the whole map one sector per frame. A sector resting in the enemy state is only listed while
-        player side units are inside the activation range, a sector resting in the held state only
-        while enemy units are inside its capture area. Sectors in any other state, and resting sectors
-        whose owner changed, are always listed. The area tests are wider than the scans of the states,
-        which still make the decision.
+        List function of the sector state machine. Returns the sectors that may change state.
 
     Parameter(s):
         None

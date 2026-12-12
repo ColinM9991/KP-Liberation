@@ -2,13 +2,11 @@
     File: fn_player_updateDeployPositions.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Rebuilds the places the player can deploy to: the start base, every FOB and, once the cooldown
-        has passed, the mobile respawn vehicles. Refills the list of the deploy dialog when the places
-        changed.
+        Rebuilds the places the player can deploy to.
 
     Parameter(s):
         None

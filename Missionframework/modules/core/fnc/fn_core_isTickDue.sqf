@@ -2,13 +2,11 @@
     File: fn_core_isTickDue.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Tells whether an interval has passed since it last answered true for the given key, and
-        restarts the interval when it has. Lets a state machine list code release its list only
-        once per interval.
+        Tells whether an interval has passed for the given key and restarts it when it has.
 
     Parameter(s):
         _state - Hashmap that keeps the next due time [HASHMAP, defaults to an empty hashmap]

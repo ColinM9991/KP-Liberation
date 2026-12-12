@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Shows the resource column while the player is at a FOB or has the map open: the resources of
-        the FOB, or of all FOBs with global resources or on the map, the unit and aircraft slots, the
-        enemy readiness, the civilian reputation and the intel.
+        Updates the resource column of the overlay.
 
     Parameter(s):
         _overlay       - Overlay display [DISPLAY, defaults to displayNull]

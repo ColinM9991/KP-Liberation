@@ -2,13 +2,11 @@
     File: fn_logistics_processStop.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Advances a convoy that stands at one end of its route. It first unloads what it carries, then
-        loads what it should take along, and leaves when its time is up. A convoy with nothing left to
-        do goes back on standby.
+        Advances a convoy that stands at one end of its route.
 
     Parameter(s):
         _convoy - Convoy entry, changed in place [ARRAY, defaults to []]

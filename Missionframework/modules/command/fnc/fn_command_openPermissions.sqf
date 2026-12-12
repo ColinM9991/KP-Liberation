@@ -2,12 +2,11 @@
     File: fn_command_openPermissions.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Opens the permissions dialog with one row for the default permissions, one per connected player
-        and one per known player who is not connected. Changes are kept in the dialog until they are saved.
+        Opens the permissions dialog.
 
     Parameter(s):
         None

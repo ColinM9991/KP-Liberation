@@ -2,13 +2,11 @@
     File: fn_persistence_init.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts persistence on the server: applies the save wipe parameter, loads the save, saves when the last player leaves
-        and saves every KPLIB_save_interval seconds until the campaign ends, when the save is wiped.
-        Modules with saved state must register their KPLIB_persistence_event_load and KPLIB_persistence_event_save handlers before this runs.
+        Starts persistence on the server: loads the save and saves periodically and when the last player leaves.
 
     Parameter(s):
         None

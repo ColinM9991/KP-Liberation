@@ -2,13 +2,11 @@
     File: fn_resources_buildFacility.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         KPLIB_resources_event_facilityRequested handler. Builds a supply, ammo or fuel facility at a production site.
-        The server checks the cost against the crates in the sector storage and takes it from them. A facility costs FACILITY_COST of each resource
-        and FACILITY_COST_OWN_RESOURCE of the resource it will produce.
 
     Parameter(s):
         _sector   - Sector marker of the production site [STRING, defaults to ""]

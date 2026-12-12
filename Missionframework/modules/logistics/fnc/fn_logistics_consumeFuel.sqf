@@ -2,13 +2,11 @@
     File: fn_logistics_consumeFuel.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Drains fuel from the vehicles the local player has used, on the machine where each one is local
-        and while its engine runs, at the rate set in the config for idling, driving and driving near
-        top speed.
+        Drains fuel from the vehicles the local player has used.
 
     Parameter(s):
         None

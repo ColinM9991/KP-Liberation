@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine over the surrendered soldiers. A soldier waits to be captured,
-        follows his captor and is interrogated at a FOB. Left alone on the way he runs back to
-        his own side.
+        Creates the state machine of the surrendered soldiers.
 
     Parameter(s):
         None

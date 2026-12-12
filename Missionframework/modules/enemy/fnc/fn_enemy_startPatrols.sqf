@@ -2,12 +2,11 @@
     File: fn_enemy_startPatrols.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the patrol slots and their state machine. Each slot sends out one infantry or
-        vehicle patrol at a time once the enemy readiness has reached the level of the slot.
+        Creates the patrol slots and their state machine.
 
     Parameter(s):
         None

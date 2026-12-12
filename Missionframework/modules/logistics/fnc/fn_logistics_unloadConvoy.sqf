@@ -2,12 +2,11 @@
     File: fn_logistics_unloadConvoy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Unloads up to three crates of a convoy's cargo into the storage areas at a position and takes
-        one update off its time. Flags the convoy when there is no storage space.
+        Unloads the cargo of a convoy into the storage areas at a position.
 
     Parameter(s):
         _convoy - Convoy entry, changed in place [ARRAY, defaults to []]

@@ -2,12 +2,11 @@
     File: fn_intel_addActions.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_core_event_playerSpawned handler on clients. Adds the actions to capture a surrendered
-        unit, to pick up an intel document and to open the secondary missions.
+        KPLIB_core_event_playerSpawned handler on clients. Adds the capture, intel and secondary mission actions.
 
     Parameter(s):
         _player - Player unit [OBJECT, defaults to objNull]

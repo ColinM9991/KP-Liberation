@@ -2,13 +2,11 @@
     File: fn_intel_updateConvoyHijack.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Per frame handler of the convoy hijack mission, run every few seconds. Moves the convoy
-        marker, lets the escort react once the convoy is attacked and ends the mission when the
-        ammo truck or its driver is lost.
+        Per frame handler of the convoy hijack mission.
 
     Parameter(s):
         _arguments - Vehicles, convoy group, troop group, markers and whether the convoy was attacked [ARRAY]

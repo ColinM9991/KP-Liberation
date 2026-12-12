@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts the timed restart of a dedicated server. Announces the restart 30, 15 and 5 minutes and
-        60 seconds ahead and then tries to restart the server on every check.
+        Starts the timed restart of a dedicated server and announces it ahead.
 
     Parameter(s):
         None

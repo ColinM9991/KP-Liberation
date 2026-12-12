@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_civilian_event_populationRequested handler. Spawns the civilians of an activated
-        sector and, when the civilians have taken a side, IEDs against the players or guerillas
-        that join the fight. Everything is spawned in steps, one group or IED at a time.
+        KPLIB_civilian_event_populationRequested handler. Spawns the civilians, IEDs and guerillas of an activated sector.
 
     Parameter(s):
         _sector - Activated sector [STRING, defaults to ""]

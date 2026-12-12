@@ -2,13 +2,11 @@
     File: fn_fob_createAttackMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine every FOB runs through on the server.
-        A FOB is held until the enemy controls it, then contested, defending and vulnerable, and finally lost or defended.
-Only one sector or FOB is attacked at a time.
+        Creates the state machine that handles attacks on FOBs on the server.
 
     Parameter(s):
         None

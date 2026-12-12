@@ -2,12 +2,11 @@
     File: fn_intel_spawnSectorIntel.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_campaign_event_sectorActivated handler on the server. Hides intel documents in the
-        buildings of a military sector the first time it is activated in a session.
+        KPLIB_campaign_event_sectorActivated handler on the server. Places intel documents in a military sector.
 
     Parameter(s):
         _sector - Activated sector [STRING, defaults to ""]

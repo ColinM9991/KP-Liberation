@@ -2,13 +2,11 @@
     File: fn_persistence_migrateLegacySave.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Converts a save array from 0.96.8 and earlier into the key to data hashmap used by the current save format.
-        Saves from 0.96.5 to 0.96.8 start with the version array. Older saves start with the player sectors and use a different element order,
-        an hour instead of a date, per unit AI group data and two building classnames that have since changed.
+        Converts a save from 0.96.8 or earlier into the current save format.
 
     Parameter(s):
         _saveData - Legacy save array [ARRAY, defaults to []]

@@ -2,13 +2,11 @@
     File: fn_civilian_handleCapture.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_campaign_event_sectorCaptured handler on the server. Settles the reputation for the
-        liberated sector, may leave wounded civilians behind and keeps the sector free of ambushes
-        for a while.
+        KPLIB_campaign_event_sectorCaptured handler on the server. Applies the civilian effects of a liberated sector.
 
     Parameter(s):
         _sector - Captured sector [STRING, defaults to ""]

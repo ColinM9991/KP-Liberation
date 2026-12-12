@@ -2,12 +2,11 @@
     File: fn_enemy_createPatrolMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine over the patrol slots. A slot is idle until its patrol is due,
-        spawns it, follows it while it is active and rests after the patrol is gone.
+        Creates the state machine of the patrol slots.
 
     Parameter(s):
         None

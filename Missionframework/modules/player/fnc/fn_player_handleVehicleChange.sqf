@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Applies the options that depend on the vehicle of the player: view distance, sound volume and
-        the switch to third person view when the player is in a vehicle the option covers.
+        Applies the options that depend on the vehicle of the player.
 
     Parameter(s):
         None

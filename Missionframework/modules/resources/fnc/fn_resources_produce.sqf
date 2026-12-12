@@ -2,12 +2,11 @@
     File: fn_resources_produce.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Counts down the production timer of a site. When it runs out the timer restarts and a crate of the selected resource is added to the storage,
-        unless nothing is selected or the storage is full.
+        Counts down the production timer of a site and produces a crate when it runs out.
 
     Parameter(s):
         _site    - Production site entry, which is modified [ARRAY, defaults to []]

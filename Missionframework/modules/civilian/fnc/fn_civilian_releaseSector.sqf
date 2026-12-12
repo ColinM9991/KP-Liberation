@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_civilian_event_populationReleased handler. Removes the civilians of a deactivated
-        sector, later when the sector was captured, and lets its guerillas withdraw.
+        KPLIB_civilian_event_populationReleased handler. Removes the civilians and guerillas of a deactivated sector.
 
     Parameter(s):
         _sector - Deactivated sector [STRING, defaults to ""]

@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Finds a free position near a sector for a garrison squad and stores it in the holder of the squad.
-        The holder keeps no position when none is found, so the squad is not spawned.
+        Finds a free spawn position near a sector for a garrison squad.
 
     Parameter(s):
         _holder - Group and spawn position as [group, position] [ARRAY, defaults to []]

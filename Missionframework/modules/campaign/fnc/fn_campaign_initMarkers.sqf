@@ -2,12 +2,11 @@
     File: fn_campaign_initMarkers.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the vehicle unlock markers next to the military sectors, colours the sector markers and keeps the attack markers up to date.
-        Runs on every machine with an interface once the save is loaded.
+        Creates the vehicle unlock markers, colours the sector markers and keeps the attack markers up to date.
 
     Parameter(s):
         None

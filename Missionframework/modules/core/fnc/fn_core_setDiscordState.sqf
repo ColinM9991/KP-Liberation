@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Updates the Discord rich presence state. Without a state, it shows the start base, the nearest FOB or the nearest sector, based on the player's location variables. Discord is only told when the state changes.
+        Updates the Discord rich presence state.
 
     Parameter(s):
         _state - State text [STRING, defaults to ""]

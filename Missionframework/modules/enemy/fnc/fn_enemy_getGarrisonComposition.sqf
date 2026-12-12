@@ -2,12 +2,11 @@
     File: fn_enemy_getGarrisonComposition.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Decides what defends a sector: squad type and count, vehicles and units inside buildings.
-        The garrison grows with the enemy combat readiness, the difficulty and the unit cap setting.
+        Decides what defends a sector: squads, vehicles and units inside buildings.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]

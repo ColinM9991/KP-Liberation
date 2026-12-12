@@ -6,10 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine every sector runs through on the server. It processes the sectors
-        KPLIB_fnc_campaign_getScanSectors lists, one per frame.
-        Enemy sectors: enemy, activating, spawning, active, then captured or back to enemy. A failed activation waits in cooldown.
-        Player sectors: held, contested, defending, vulnerable, then lost or defended. Only one sector or FOB is attacked at a time.
+        Creates the state machine every sector runs through on the server: activation, capture and attacks on player sectors.
 
     Parameter(s):
         None

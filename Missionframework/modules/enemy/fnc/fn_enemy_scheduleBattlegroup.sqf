@@ -2,12 +2,11 @@
     File: fn_enemy_scheduleBattlegroup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Schedules the next random battlegroup. After the attack interval and the cooldown since the
-        last battlegroup, one spawns when there are enough players, readiness, unit cap and frame rate.
+        Schedules the next random battlegroup.
 
     Parameter(s):
         None

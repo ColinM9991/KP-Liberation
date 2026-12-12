@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the local enemy state and registers the module's event handlers.
-        The server reacts to the campaign events, the server and the headless clients spawn and remove garrisons.
+        Sets up the enemy module.
 
     Parameter(s):
         None

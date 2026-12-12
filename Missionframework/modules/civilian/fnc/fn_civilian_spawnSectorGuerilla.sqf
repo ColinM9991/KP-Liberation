@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sends a guerilla group, sometimes followed by a vehicle, from outside into the fight for an
-        activated sector. Whose side they are on depends on the civilian reputation. The first fighter
-        is created here, the others are added as steps to the population steps of the sector.
+        Sends a guerilla group, sometimes followed by a vehicle, into the fight for an activated sector.
 
     Parameter(s):
         _sector - Sector marker [STRING, defaults to ""]

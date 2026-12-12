@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Runs the work queue for one frame: takes one step from each queued list in turn until the frame
-        budget is spent, and always at least one step. Stops itself when no list is left.
+        Runs the work queue for one frame.
 
     Parameter(s):
         None

@@ -2,12 +2,11 @@
     File: fn_command_initPlayer.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sets up the command features of the local player: permission cache and warning, commander whitelist,
-        vehicle permission checks and the handling of objects placed through Zeus.
+        Sets up the command features of the local player.
 
     Parameter(s):
         None

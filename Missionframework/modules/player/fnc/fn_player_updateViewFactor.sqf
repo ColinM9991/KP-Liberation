@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Lowers the view distance factor when the frame rate stayed below the target of the player for
-        several samples in a row, and raises it again when the frame rate stayed above the target.
+        Adjusts the view distance factor to the frame rate.
 
     Parameter(s):
         None

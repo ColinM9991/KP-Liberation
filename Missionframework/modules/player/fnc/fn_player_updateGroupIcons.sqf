@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Shows the other groups of the player side on the map with an icon for their type and size,
-        once they left the respawn point and the start base. The icons are rebuilt regularly, so they
-        follow a group that changes its vehicle or size.
+        Shows the other groups of the player side on the map.
 
     Parameter(s):
         None

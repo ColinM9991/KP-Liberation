@@ -2,12 +2,11 @@
     File: fn_civilian_deliverInformant.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Settles an informant who reached a FOB: he sits down there, and once he has, the players get
-        their reputation and intel and, with some luck, the position of an enemy officer.
+        Rewards the players for an informant who reached a FOB.
 
     Parameter(s):
         _unit - Informant [OBJECT, defaults to objNull]

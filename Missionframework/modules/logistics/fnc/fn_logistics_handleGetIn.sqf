@@ -2,13 +2,11 @@
     File: fn_logistics_handleGetIn.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Handles the local player entering a vehicle. Starts fuel consumption for the vehicle, marks a
-        civilian vehicle as seized and an enemy vehicle as captured, and keeps a player who carries a
-        crate out of the vehicle.
+        Handles the local player entering a vehicle.
 
     Parameter(s):
         _player - Player who entered [OBJECT, defaults to objNull]

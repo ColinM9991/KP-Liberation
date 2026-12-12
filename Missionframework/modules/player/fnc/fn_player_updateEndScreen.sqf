@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Per frame handler of the end screen. Works through its steps: waiting, typing a line one
-        character at a time and clearing the page. Ends the cinematic when the dialog is closed.
+        Per frame handler of the end screen.
 
     Parameter(s):
         _arguments - Remaining steps, time the next step may run and typed characters [ARRAY]

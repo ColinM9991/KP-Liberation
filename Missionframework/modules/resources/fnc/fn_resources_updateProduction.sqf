@@ -2,13 +2,11 @@
     File: fn_resources_updateProduction.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Refreshes the storage position and stored resources of every production site on the server.
-        On a production tick every site with a storage also counts down its timer and produces a crate when it runs out.
-        Does nothing while no player is connected or once the campaign has ended.
+        Updates the production sites and runs their production on the server.
 
     Parameter(s):
         _tick - Whether this is a production tick [BOOL, defaults to false]

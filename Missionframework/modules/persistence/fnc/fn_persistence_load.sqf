@@ -6,11 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reads the save from the mission profile of the server and raises KPLIB_persistence_event_load with a key to data hashmap, which is empty when there is no save.
-        When the mission profile holds no save, the save is moved over from the player profile, where 0.96.8 and earlier kept it: it is written to the
-        mission profile and then deleted from the player profile, which is not used again.
-        Saves from 0.96.8 and earlier are converted with KPLIB_fnc_persistence_migrateLegacySave.
-        Sets KPLIB_saveLoaded and raises KPLIB_persistence_event_loaded once every module has restored its state.
+        Loads the save on the server and hands it to the modules. A save from 0.96.8 or earlier is migrated first.
 
     Parameter(s):
         None

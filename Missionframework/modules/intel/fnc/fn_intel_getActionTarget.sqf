@@ -2,13 +2,11 @@
     File: fn_intel_getActionTarget.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Finds what the capture or the pick up action of the player would act on: the nearest
-        surrendered unit or intel document within reach. The answer is kept for a moment, because
-        action conditions ask every frame.
+        Finds the surrendered unit or intel document the actions of the player would act on.
 
     Parameter(s):
         _kind - "captive" or "document" [STRING, defaults to "captive"]

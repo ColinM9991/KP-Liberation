@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Rolls how many IEDs are placed around an activated town and how far out. There are none unless
-        the civilians dislike the players. The worse the reputation and the higher the difficulty, the
-        more there are.
+        Decides how many IEDs are placed around an activated town and how far out.
 
     Parameter(s):
         _sector - Sector marker [STRING, defaults to ""]

@@ -2,12 +2,11 @@
     File: fn_player_updateTutorialTasks.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Completes the object tasks of the current commander tutorial step whose goal has been
-        reached: a crate that was stored, a prisoner that was taken or a civilian that was healed.
+        Completes the tasks of the current commander tutorial step whose goal has been reached.
 
     Parameter(s):
         _this - Tutorial namespace [LOCATION]

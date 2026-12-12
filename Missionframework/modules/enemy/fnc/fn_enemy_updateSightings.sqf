@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Marks the map grids in which enemy groups move within the scan range of a radio tower the
-        players hold. A grid gets darker with every group in it. Repeats itself after one to two minutes.
+        Marks the map grids in which enemy groups move near a player held radio tower.
 
     Parameter(s):
         None

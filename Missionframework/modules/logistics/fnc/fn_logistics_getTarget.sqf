@@ -7,9 +7,6 @@
 
     Description:
         Finds the object the local player looks at and the logistics actions that are possible on it.
-        A crate that is loaded or stored counts as the truck or storage area it is attached to. The
-        result is shared by the action conditions and worked out again when the player looks at
-        another object or TARGET_REFRESH_INTERVAL has passed.
 
     Parameter(s):
         None

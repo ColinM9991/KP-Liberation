@@ -2,12 +2,11 @@
     File: fn_resources_start.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_persistence_event_loaded handler. Assigns a random facility to every factory on a fresh campaign and starts the recurring
-        resource, unit count and production updates on the server.
+        KPLIB_persistence_event_loaded handler. Starts the recurring resource, unit count and production updates.
 
     Parameter(s):
         None

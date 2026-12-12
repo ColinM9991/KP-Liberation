@@ -2,12 +2,11 @@
     File: fn_player_init.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sets up the local player once the server is ready: state tracking, rating protection, an own
-        group, and the intro. The commander also gets the tutorial if it is enabled.
+        Sets up the local player once the server is ready.
 
     Parameter(s):
         None

@@ -2,13 +2,11 @@
     File: fn_enemy_scheduleAirResponse.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Schedules the next air response. After the attack interval, once the readiness is high and the
-        enemy has suffered enough from armour or aircraft, planes go after a player in a tank or an
-        aircraft.
+        Schedules the next air response against player armour and aircraft.
 
     Parameter(s):
         None

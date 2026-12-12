@@ -6,9 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Raises KPLIB_persistence_event_save with an empty hashmap for every module to add its own key, then writes the result with KPLIB_fnc_persistence_write.
-        Runs unscheduled so a save cannot interleave with another save or with game state changes.
-        Saved data must stay parseSimpleArray safe: no objects, groups, sides, code or hashmaps.
+        Collects the save data of every module and writes it.
 
     Parameter(s):
         None
