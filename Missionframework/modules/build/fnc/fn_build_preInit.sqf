@@ -2,7 +2,7 @@
     File: fn_build_preInit.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-24
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -145,11 +145,15 @@ if (hasInterface) then {
 		] call KPLIB_fnc_build_beginSingle;
 	}] call CBA_fnc_addEventHandler;
 
-	player addEventHandler ["Killed", {
-		if (KPLIB_isBuilding) then {
-			[] call KPLIB_fnc_build_end;
-		}
-	}];
+	["KPLIB_core_event_playerReady", {
+		params ["_player"];
+
+		_player addEventHandler ["Killed", {
+			if (KPLIB_isBuilding) then {
+				[] call KPLIB_fnc_build_end;
+			};
+		}];
+	}] call CBA_fnc_addEventHandler;
 };
 
 KPLIB_isBuilding = false;

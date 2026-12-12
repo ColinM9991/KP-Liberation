@@ -2,7 +2,7 @@
     File: fn_logistics_updateConvoys.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -39,4 +39,4 @@ if (_convoys isEqualTo [] || {([] call KPLIB_fnc_core_getPlayerCount) == 0}) exi
     };
 } forEach _convoys;
 
-PSVAR(convoys, _convoys);
+[_convoys] call KPLIB_fnc_logistics_setConvoys;

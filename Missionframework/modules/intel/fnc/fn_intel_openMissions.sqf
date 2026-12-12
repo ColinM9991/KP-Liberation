@@ -2,7 +2,7 @@
     File: fn_intel_openMissions.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -33,7 +33,11 @@ _list lbSetCurSel 0;
 [{
     params ["", "_handle"];
 
-    if (isNull (findDisplay MISSIONS_IDD) || {!alive player}) exitWith {
+    if (isNull (findDisplay MISSIONS_IDD)) exitWith {
+        [_handle] call CBA_fnc_removePerFrameHandler;
+    };
+
+    if (!alive player) exitWith {
         closeDialog 0;
         [_handle] call CBA_fnc_removePerFrameHandler;
     };

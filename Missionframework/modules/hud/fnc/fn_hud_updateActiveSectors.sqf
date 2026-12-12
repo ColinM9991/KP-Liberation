@@ -26,7 +26,7 @@ private _isOverloaded = ([] call KPLIB_fnc_core_getEnemyCount) >= KPLIB_cap_enem
 private _text = " ";
 
 if (_isOverloaded) then {
-    private _lines = [localize "STR_KPLIB_sectors_active"] + (([] call KPLIB_fnc_campaign_getActiveSectors) apply {markerText _x});
+    private _lines = [localize "STR_ACTIVE_SECTORS"] + (([] call KPLIB_fnc_campaign_getActiveSectors) apply {markerText _x});
 
     _text = format ["<t align='right' color='#e0e000'>%1<br/></t>", _lines joinString "<br/>"];
 
