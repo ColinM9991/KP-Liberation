@@ -2,7 +2,7 @@
     File: fn_core_log.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
 ];
 
 if (_text isEqualTo "" || {_tag isEqualTo ""}) exitWith {
-    ["Empty string given"] call BIS_fnc_error;
+    diag_log text "[KPLIB] [ERROR] Empty log text or tag given";
 };
 
 diag_log text format ["[KPLIB] [%1] %2", _tag, _text];

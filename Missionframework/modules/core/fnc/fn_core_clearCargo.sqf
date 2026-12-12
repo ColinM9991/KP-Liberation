@@ -2,7 +2,7 @@
     File: fn_core_clearCargo.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
 ];
 
 if (isNull _obj) exitWith {
-    ["Null object given"] call BIS_fnc_error;
+    ["Null object given", "ERROR"] call KPLIB_fnc_core_log;
 };
 
 private _type = typeOf _obj;

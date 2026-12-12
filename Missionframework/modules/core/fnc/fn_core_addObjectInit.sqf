@@ -22,7 +22,7 @@ params [
 ];
 
 if (isNull _object) exitWith {
-    ["Null object given"] call BIS_fnc_error;
+    ["Null object given", "ERROR"] call KPLIB_fnc_core_log;
 };
 
 private _type = typeOf _object;
