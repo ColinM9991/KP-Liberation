@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds the row of one player to the permissions dialog with one check cell per permission.
+        Adds the row of one player to the permissions dialog with one checkbox per permission.
 
     Parameter(s):
         _display - Permissions dialog [DISPLAY, defaults to displayNull]
@@ -53,25 +53,29 @@ _label ctrlSetTextColor ([UI_RGBA_WHITE, UI_RGBA_MUTED] select _isDim);
 private _cells = [];
 
 {
-    private _position = [
-        PERMISSIONS_NAME_WIDTH + _forEachIndex * PERMISSIONS_COLUMN_WIDTH + PERMISSIONS_CELL_OFFSET_X,
-        _y + PERMISSIONS_CELL_OFFSET_Y,
-        PERMISSIONS_CELL_WIDTH,
-        PERMISSIONS_CELL_HEIGHT
-    ];
-    private _background = ["ctrlStatic", _position] call _create;
-    private _picture = ["ctrlStaticPictureKeepAspect", _position] call _create;
-    private _cell = ["KPLIB_ui_buttonOverlay", _position] call _create;
+    private _cell = ["KPLIB_ui_checkbox", [
+        PERMISSIONS_NAME_WIDTH + _forEachIndex * PERMISSIONS_COLUMN_WIDTH + PERMISSIONS_CHECK_OFFSET_X,
+        _y + PERMISSIONS_CHECK_OFFSET_Y,
+        PERMISSIONS_CHECK_WIDTH,
+        PERMISSIONS_CHECK_HEIGHT
+    ]] call _create;
 
     _cell ctrlSetTooltip localize format ["STR_PERMISSIONS_TOOLTIP_%1", _x];
     _cell setVariable ["KPLIB_command_target", [_uid, _name, _forEachIndex]];
-    _cell ctrlAddEventHandler ["ButtonClick", {
-        params ["_control"];
+    _cell ctrlAddEventHandler ["CheckedChanged", {
+        params ["_control", "_checked"];
 
-        ((_control getVariable "KPLIB_command_target") + [ctrlParent _control]) call KPLIB_fnc_command_togglePermission;
+        (_control getVariable "KPLIB_command_target") params ["_uid", "", "_index"];
+        private _display = ctrlParent _control;
+        private _entry = (_display getVariable "KPLIB_command_permissions") getOrDefault [_uid, []];
+        private _flags = [_entry, PERMISSION_FLAGS, PERMISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
+
+        if ((_flags select _index) isEqualTo (_checked isEqualTo 1)) exitWith {};
+
+        ((_control getVariable "KPLIB_command_target") + [_display]) call KPLIB_fnc_command_togglePermission;
     }];
 
-    _cells pushBack [_background, _picture];
+    _cells pushBack _cell;
 } forEach PERMISSIONS_KEYS;
 
 {

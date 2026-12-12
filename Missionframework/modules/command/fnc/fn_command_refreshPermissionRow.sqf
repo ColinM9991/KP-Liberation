@@ -27,10 +27,5 @@ private _entry = (_display getVariable "KPLIB_command_permissions") getOrDefault
 private _flags = [_entry, PERMISSION_FLAGS, PERMISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
 
 {
-    _x params ["_background", "_picture"];
-
-    private _isGranted = _flags select _forEachIndex;
-
-    _picture ctrlSetText (["", UI_ICON_CHECK] select _isGranted);
-    _background ctrlSetBackgroundColor ([UI_RGBA_BUTTON, UI_RGBA_ACTIVE] select _isGranted);
+    _x cbSetChecked (_flags select _forEachIndex);
 } forEach ((_display getVariable "KPLIB_command_rows") getOrDefault [_uid, []]);
