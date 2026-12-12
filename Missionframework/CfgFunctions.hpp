@@ -8,6 +8,7 @@ class KPLIB {
     #include "modules\build\CfgFunctions.hpp"
     #include "modules\logistics\CfgFunctions.hpp"
     #include "modules\player\CfgFunctions.hpp"
+    #include "modules\profile\CfgFunctions.hpp"
     #include "modules\enemy\CfgFunctions.hpp"
     #include "modules\civilian\CfgFunctions.hpp"
     #include "modules\intel\CfgFunctions.hpp"

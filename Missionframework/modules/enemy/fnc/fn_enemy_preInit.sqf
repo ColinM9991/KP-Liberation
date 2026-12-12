@@ -35,6 +35,12 @@ SVAR(objectivePosition, []);
 ["KPLIB_enemy_event_surrenderRequested", KPLIB_fnc_enemy_surrenderUnit] call CBA_fnc_addEventHandler;
 
 if (isServer) then {
+    [PATROL_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_enemy_spawnPatrol],
+        ["despawn", KPLIB_fnc_enemy_despawnPatrol],
+        ["canSpawn", {([] call KPLIB_fnc_core_getEnemyCount) <= KPLIB_cap_patrol}]
+    ]] call KPLIB_fnc_profile_registerType;
+
     ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_enemy_start;}] call CBA_fnc_addEventHandler;

@@ -22,8 +22,7 @@ private _patrols = [];
 for "_index" from 1 to (ceil KPLIB_civilians_amount) do {
     private _patrol = [] call CBA_fnc_createNamespace;
 
-    _patrol setVariable ["group", grpNull];
-    _patrol setVariable ["vehicle", objNull];
+    _patrol setVariable ["profile", locationNull];
     _patrol setVariable ["readyAt", CBA_missionTime + PATROL_REST_MIN + random PATROL_REST_RANDOM];
 
     _patrols pushBack _patrol;
@@ -39,7 +38,7 @@ private _stateMachine = [{
 
 [_stateMachine, {}, {}, {}, "idle"] call CBA_statemachine_fnc_addState;
 [_stateMachine, {}, {
-    [_this] call KPLIB_fnc_civilian_spawnPatrol;
+    [_this] call KPLIB_fnc_civilian_createPatrol;
 }, {}, "spawning"] call CBA_statemachine_fnc_addState;
 [_stateMachine, {}, {}, {}, "active"] call CBA_statemachine_fnc_addState;
 
@@ -48,16 +47,16 @@ private _stateMachine = [{
 }, {}, "due"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "spawning", "active", {
-    !isNull (_this getVariable "group")
-}, {}, "spawned"] call CBA_statemachine_fnc_addTransition;
+    [_this getVariable "profile"] call KPLIB_fnc_profile_exists
+}, {}, "created"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "spawning", "idle", {true}, {}, "noPlace"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "active", "idle", {
-    private _group = _this getVariable "group";
+    private _profile = _this getVariable "profile";
 
-    ((units _group) findIf {alive _x}) == -1
-    || {([getPos (leader _group), PATROL_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []}
+    !([_profile] call KPLIB_fnc_profile_exists)
+    || {([[_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get, PATROL_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []}
 }, {
     [_this] call KPLIB_fnc_civilian_retirePatrol;
 }, "gone"] call CBA_statemachine_fnc_addTransition;

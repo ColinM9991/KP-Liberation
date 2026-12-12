@@ -63,7 +63,10 @@ class Enemy {
     class enemy_getDefenderRange {};
     class enemy_startPatrols {};
     class enemy_createPatrolMachine {};
+    class enemy_createPatrol {};
+    class enemy_getPatrolRoute {};
     class enemy_spawnPatrol {};
+    class enemy_despawnPatrol {};
     class enemy_retirePatrol {};
     class enemy_routePatrol {};
     class enemy_routePatrols {};

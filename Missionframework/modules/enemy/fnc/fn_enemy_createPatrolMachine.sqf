@@ -25,7 +25,7 @@ private _stateMachine = [{
 
 [_stateMachine, {}, {}, {}, "idle"] call CBA_statemachine_fnc_addState;
 [_stateMachine, {}, {
-    [_this] call KPLIB_fnc_enemy_spawnPatrol;
+    [_this] call KPLIB_fnc_enemy_createPatrol;
 }, {}, "spawning"] call CBA_statemachine_fnc_addState;
 [_stateMachine, {}, {}, {}, "active"] call CBA_statemachine_fnc_addState;
 
@@ -33,26 +33,25 @@ private _stateMachine = [{
     CBA_missionTime >= (_this getVariable "readyAt")
     && {count ([] call KPLIB_fnc_campaign_getPlayerSectors) >= PATROL_MIN_SECTORS}
     && {([] call KPLIB_fnc_enemy_getReadiness) >= (_this getVariable "readiness") / KPLIB_param_difficulty}
-    && {([] call KPLIB_fnc_core_getEnemyCount) <= KPLIB_cap_patrol}
 }, {}, "due"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "spawning", "active", {
-    !isNull (_this getVariable "group")
-}, {}, "spawned"] call CBA_statemachine_fnc_addTransition;
+    [_this getVariable "profile"] call KPLIB_fnc_profile_exists
+}, {}, "created"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "spawning", "idle", {true}, {}, "noSpawnPoint"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "active", "idle", {
-    (units (_this getVariable "group")) isEqualTo []
+    !([_this getVariable "profile"] call KPLIB_fnc_profile_exists)
 }, {
-    [_this, false] call KPLIB_fnc_enemy_retirePatrol;
+    [_this] call KPLIB_fnc_enemy_retirePatrol;
 }, "destroyed"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "active", "idle", {
     CBA_missionTime - (_this getVariable "startedAt") > PATROL_LIFETIME
-    && {([getPos (leader (_this getVariable "group")), PATROL_PLAYER_RANGE, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount) == 0}
+    && {isNull ([_this getVariable "profile", "group", grpNull] call KPLIB_fnc_profile_get)}
 }, {
-    [_this, true] call KPLIB_fnc_enemy_retirePatrol;
+    [_this] call KPLIB_fnc_enemy_retirePatrol;
 }, "expired"] call CBA_statemachine_fnc_addTransition;
 
 _stateMachine

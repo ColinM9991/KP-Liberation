@@ -33,6 +33,11 @@ SVAR(patrols, []);
 KPLIB_use_liberation_civilians = !isClass (configFile >> "CfgPatches" >> "grad_civs_main");
 
 if (isServer) then {
+    [PATROL_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_civilian_spawnPatrol],
+        ["despawn", KPLIB_fnc_civilian_despawnPatrol]
+    ]] call KPLIB_fnc_profile_registerType;
+
     ["KPLIB_persistence_event_load", KPLIB_fnc_civilian_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_civilian_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_civilian_start;}] call CBA_fnc_addEventHandler;

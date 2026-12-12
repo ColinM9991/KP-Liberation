@@ -136,9 +136,19 @@ Each module lives in `Missionframework/modules/<module>/`:
 - `preInit` only declares state, registers settings and registers event handlers. It never waits and never touches world objects.
 - There is no `init.sqf`. Core starts the mission from `CBA_settingsInitialized`, and a module starts its work from the events it registered for in `preInit`: `KPLIB_persistence_event_loaded` on the server once the save is restored, `KPLIB_core_event_playerReady` on a client once the player unit is alive, and `KPLIB_core_event_playerSpawned` on every spawn.
 - Only add the files a module needs. No README, no empty start function, no empty save handlers.
-- The call order of the modules is core, persistence, campaign, fob, resources, command, build, logistics, player, enemy, civilian, intel, hud. A module calls functions only from modules before it in that order. Everything else goes through CBA events.
+- The call order of the modules is core, persistence, campaign, fob, resources, command, build, logistics, player, profile, enemy, civilian, intel, hud. A module calls functions only from modules before it in that order. Everything else goes through CBA events.
 - A module owns its state. Other modules read it through the owner's getter functions and never write it.
 - The server validates every request a client sends, even when the client already checked it.
+
+## Locality and headless clients
+
+Every feature that creates AI offloads it to a headless client when one is connected.
+
+- Spawn AI groups on the server, then hand each group to `[] call KPLIB_fnc_core_getLessLoadedHC` with `setGroupOwner`. When it returns `objNull`, the server keeps the group.
+- Code that drives AI after spawning (waypoints, behaviour, combat mode, `doMove`) works on whichever machine owns the group. Check `local`, or send a CBA event to the owner with `CBA_fnc_targetEvent`. Never assume `isServer` owns a unit.
+- Event handlers fit a unit that may be remote: `MPKilled` or a CBA event instead of `Killed`, and local handlers are added again or checked after an ownership change.
+- The server keeps campaign state, persistence and resource counts. A headless client only runs AI and reports back with `CBA_fnc_serverEvent`.
+- Code that runs on every machine checks `hasInterface` before touching UI, the player unit or anything else player only, so it never runs on a headless client.
 
 ## Naming
 

@@ -1,61 +1,48 @@
 /*
     File: fn_civilian_spawnPatrol.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
-    Date: 2026-12-11
+    Date: 2026-12-12
     Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns the walkers or the car of a civilian traffic slot and sends them on their route.
+        Spawn code of the civilian traffic profiles. Spawns the walkers or the car with its driver where
+        the profile is, sends them on along the route of the profile and hands them to a headless client.
 
     Parameter(s):
-        _patrol - Traffic slot [LOCATION, defaults to locationNull]
+        _profile - Profile [LOCATION, defaults to locationNull]
 
     Returns:
-        Nothing
+        Group of the traffic [GROUP]
 */
 
 #include "..\defines.hpp"
 
 params [
-    ["_patrol", locationNull, [locationNull]]
+    ["_profile", locationNull, [locationNull]]
 ];
 
-_patrol setVariable ["group", grpNull];
-_patrol setVariable ["vehicle", objNull];
-_patrol setVariable ["readyAt", CBA_missionTime + PATROL_REST_MIN + random PATROL_REST_RANDOM];
 
-private _towns = KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory;
-private _origins = (_towns - ([] call KPLIB_fnc_campaign_getActiveSectors)) select {
-    ([markerPos _x, PATROL_SPAWN_CLEARANCE, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount) == 0
-    && {([markerPos _x, PATROL_SPAWN_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isNotEqualTo []}
-};
+private _position = [_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get;
+private _data = [_profile, "data", createHashMap] call KPLIB_fnc_profile_get;
+private _route = [_profile, "route", []] call KPLIB_fnc_profile_get;
+private _routeIndex = [_profile, "routeIndex", 0] call KPLIB_fnc_profile_get;
+private _group = createGroup [KPLIB_side_civilian, true];
 
-if (_origins isEqualTo []) exitWith {};
+{
+    private _unit = [_x, _position, _group, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
 
-private _center = markerPos (selectRandom _origins);
-private _group = grpNull;
-private _vehicle = objNull;
+    _unit addEventHandler ["HandleDamage", KPLIB_fnc_civilian_handlePatrolDamage];
+} forEach (_data getOrDefault ["units", []]);
 
-if ((random 100) < PATROL_WALKER_CHANCE) then {
-    _group = createGroup [KPLIB_side_civilian, true];
+if ("vehicle" in _data) then {
+    private _road = [_position, PATROL_ROAD_RADIUS, []] call BIS_fnc_nearestRoad;
+    private _vehiclePosition = [getPos _road, _position] select (isNull _road);
+    private _vehicle = createVehicle [_data get "vehicle", _vehiclePosition, [], 0, "NONE"];
+    private _driver = leader _group;
 
-    for "_member" from 1 to (1 + floor (random 2)) do {
-        [selectRandom KPLIB_c_units, _center, _group, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-    };
-} else {
-    private _road = [_center getPos [random 100, random 360], PATROL_ROAD_RADIUS, []] call BIS_fnc_nearestRoad;
-
-    if (isNull _road) exitWith {};
-
-    private _position = getPos _road;
-
-    _group = createGroup [KPLIB_side_civilian, true];
-    _vehicle = (selectRandom KPLIB_c_vehicles) createVehicle _position;
-    _vehicle setPos _position;
-
-    private _driver = [selectRandom KPLIB_c_units, _position, _group, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-
+    _vehicle setDamage (_data getOrDefault ["vehicleDamage", 0]);
+    _group addVehicle _vehicle;
     _driver moveInDriver _vehicle;
     _driver disableAI "FSM";
     _driver disableAI "AUTOCOMBAT";
@@ -63,38 +50,18 @@ if ((random 100) < PATROL_WALKER_CHANCE) then {
     _vehicle addEventHandler ["HandleDamage", KPLIB_fnc_civilian_handlePatrolDamage];
 };
 
-if (isNull _group) exitWith {};
-
-{
-    _x addEventHandler ["HandleDamage", KPLIB_fnc_civilian_handlePatrolDamage];
-} forEach (units _group);
-
-private _start = getPos (leader _group);
-private _route = (_towns select {
-    _start distance (markerPos _x) < PATROL_SECTOR_RANGE
-    && {([markerPos _x, PATROL_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isNotEqualTo []}
-}) call BIS_fnc_arrayShuffle;
-
 [_group] call KPLIB_fnc_core_resetWaypoints;
 
 {
-    private _road = [(markerPos _x) getPos [random 100, random 360], PATROL_ROAD_RADIUS, []] call BIS_fnc_nearestRoad;
-    private _settings = ["LIMITED", "SAFE", "BLUE", 100];
+    [_group, _x, 0, ["MOVE"], ["LIMITED", "SAFE", "BLUE", 100]] call KPLIB_fnc_core_addWaypoints;
+} forEach ((_route select [_routeIndex]) + (_route select [0, _routeIndex]));
 
-    if (isNull _road) then {
-        [_group, markerPos _x, 100, ["MOVE"], _settings] call KPLIB_fnc_core_addWaypoints;
-    } else {
-        [_group, getPos _road, 0, ["MOVE"], _settings] call KPLIB_fnc_core_addWaypoints;
-    };
-} forEach _route;
-
-[_group, _start, 100, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
-
-_patrol setVariable ["group", _group];
-_patrol setVariable ["vehicle", _vehicle];
+[_group, _position, 100, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
 
 private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
 
 if (!isNull _headlessClient) then {
     _group setGroupOwner (owner _headlessClient);
 };
+
+_group

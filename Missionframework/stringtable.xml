@@ -7093,6 +7093,9 @@
         <Key ID="STR_PARAMS_PLAYERPERSISTENCE">
             <Original>Player persistence (hours a record is kept)</Original>
         </Key>
+        <Key ID="STR_PARAMS_PROFILERANGE">
+            <Original>Distance at which patrols and traffic spawn (m)</Original>
+        </Key>
         <Key ID="STR_PLAYER_RESUME">
             <Original>Resume</Original>
         </Key>

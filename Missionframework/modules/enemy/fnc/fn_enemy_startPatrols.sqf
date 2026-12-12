@@ -42,7 +42,7 @@ private _patrols = [];
 
         _patrol setVariable ["readiness", _x];
         _patrol setVariable ["infantry", _infantry];
-        _patrol setVariable ["group", grpNull];
+        _patrol setVariable ["profile", locationNull];
         _patrol setVariable ["readyAt", CBA_missionTime + random PATROL_START_DELAY];
 
         _patrols pushBack _patrol;

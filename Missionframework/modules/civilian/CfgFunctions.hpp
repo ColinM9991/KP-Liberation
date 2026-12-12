@@ -60,7 +60,9 @@ class Civilian {
     class civilian_initGradCivs {};
     class civilian_addGradCivsExclusion {};
     class civilian_startPatrols {};
+    class civilian_createPatrol {};
     class civilian_spawnPatrol {};
+    class civilian_despawnPatrol {};
     class civilian_handlePatrolDamage {};
     class civilian_retirePatrol {};
     class civilian_startInformant {};
