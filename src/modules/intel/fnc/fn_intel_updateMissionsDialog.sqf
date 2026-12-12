@@ -30,7 +30,7 @@ private _running = PGVAR(running, []);
     private _color = [UI_RGBA_WHITE, MISSION_RUNNING_COLOR] select (_x in _running);
 
     _list lnbSetColor [[_forEachIndex, 0], _color];
-    _list lnbSetText [[_forEachIndex, 2], format [localize "STR_SECONDARY_COST_VALUE", [_x] call KPLIB_fnc_intel_getTaskCost]];
+    _list lnbSetTextRight [[_forEachIndex, 1], format [localize "STR_SECONDARY_COST_VALUE", [_x] call KPLIB_fnc_intel_getTaskCost]];
 } forEach GVAR(taskOrder);
 
 private _selected = [GVAR(taskOrder), lnbCurSelRow _list, MISSION_NONE] call KPLIB_fnc_core_selectOrDefault;

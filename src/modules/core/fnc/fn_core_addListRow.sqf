@@ -51,11 +51,12 @@ private _fit = {
 
 private _hasSub = _sub isNotEqualTo "";
 private _valueColumn = [1, 2] select _hasSub;
-_value = [_value, _width * ((_columns select 3) - (_columns select _valueColumn)) - 0.016] call _fit;
+private _valueEnd = _width * (_columns select (_valueColumn + 1));
+_value = [_value, _valueEnd - _width * (_columns select _valueColumn) - 0.016] call _fit;
 
 private _iconWidth = [0, pixelW * pixelGrid * 3] select (_icon isNotEqualTo "");
 private _nameSpace = [
-    _width - (_value getTextWidth [UI_FONT_LIST, _size]) - 0.032,
+    _valueEnd - (_value getTextWidth [UI_FONT_LIST, _size]) - 0.032,
     _width * (_columns select 1)
 ] select _hasSub;
 

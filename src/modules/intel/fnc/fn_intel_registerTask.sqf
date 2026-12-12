@@ -10,8 +10,8 @@
 
     Parameter(s):
         _name - Name of the mission [STRING, defaults to ""]
-        _definition - Values and code by name: "title", "briefing", "image", "getCost", "start" and, when the mission
-                      picks its own place, "needsSpawn" set to false [HASHMAP, defaults to an empty hashmap]
+        _definition - Values and code by name: "title", "briefing", "image", "getCost", "getReward", "start" and,
+                      when the mission picks its own place, "needsSpawn" set to false [HASHMAP, defaults to an empty hashmap]
 
     Returns:
         Nothing
@@ -25,7 +25,7 @@ params [
     ["_definition", createHashMap, [createHashMap]]
 ];
 
-private _missing = ["title", "briefing", "image", "getCost", "start"] select {!(_x in _definition)};
+private _missing = ["title", "briefing", "image", "getCost", "getReward", "start"] select {!(_x in _definition)};
 
 if (_name isEqualTo "" || {_missing isNotEqualTo []}) exitWith {
     [format ["Mission %1 is missing %2", _name, _missing], "INTEL"] call KPLIB_fnc_core_log;

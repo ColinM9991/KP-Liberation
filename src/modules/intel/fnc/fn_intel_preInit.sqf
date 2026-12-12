@@ -37,6 +37,7 @@ SVAR(roadblock, createHashMap);
     ["briefing", "STR_SECONDARY_BRIEFING0"],
     ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\destroy_ca.paa"],
     ["getCost", {KPLIB_secondary_missions_costs select 0}],
+    ["getReward", {format [localize "STR_SECONDARY_REWARD_ALERT", round (KPLIB_secondary_objective_impact * 100)]}],
     ["start", KPLIB_fnc_intel_startFobHunt]
 ]] call KPLIB_fnc_intel_registerTask;
 [MISSION_CONVOY, createHashMapFromArray [
@@ -44,6 +45,7 @@ SVAR(roadblock, createHashMap);
     ["briefing", "STR_SECONDARY_BRIEFING1"],
     ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa"],
     ["getCost", {KPLIB_secondary_missions_costs select 1}],
+    ["getReward", {format [localize "STR_SECONDARY_REWARD_ALERT", round ((1 - CONVOY_READINESS_FACTOR) * 100)]}],
     ["needsSpawn", false],
     ["start", KPLIB_fnc_intel_startConvoyHijack]
 ]] call KPLIB_fnc_intel_registerTask;
@@ -52,6 +54,7 @@ SVAR(roadblock, createHashMap);
     ["briefing", "STR_SECONDARY_BRIEFING2"],
     ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\heli_ca.paa"],
     ["getCost", {KPLIB_secondary_missions_costs select 2}],
+    ["getReward", {format [localize "STR_SECONDARY_REWARD_RESCUE", RESCUE_INTEL_PER_PILOT]}],
     ["start", KPLIB_fnc_intel_startRescue]
 ]] call KPLIB_fnc_intel_registerTask;
 
@@ -60,6 +63,7 @@ SVAR(roadblock, createHashMap);
     ["briefing", "STR_SECONDARY_COURIER_BRIEFING"],
     ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\documents_ca.paa"],
     ["getCost", {COURIER_COST}],
+    ["getReward", {format [localize "STR_SECONDARY_REWARD_COURIER", COURIER_INTEL]}],
     ["needsSpawn", false],
     ["start", KPLIB_fnc_intel_startCourier]
 ]] call KPLIB_fnc_intel_registerTask;
@@ -69,6 +73,7 @@ SVAR(roadblock, createHashMap);
     ["briefing", "STR_SECONDARY_ROADBLOCK_BRIEFING"],
     ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa"],
     ["getCost", {ROADBLOCK_COST}],
+    ["getReward", {format [localize "STR_SECONDARY_REWARD_ROADBLOCK", ROADBLOCK_INTEL]}],
     ["needsSpawn", false],
     ["start", KPLIB_fnc_intel_startRoadblock]
 ]] call KPLIB_fnc_intel_registerTask;

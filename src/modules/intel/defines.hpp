@@ -76,6 +76,7 @@
 #define MISSIONS_IDC_INTEL 107
 #define MISSIONS_IDC_TITLE 105
 #define MISSIONS_IDC_COST 108
+#define MISSIONS_IDC_REWARD 109
 #define MISSIONS_UPDATE_INTERVAL 0.5
 
 #define FOB_HUNT_TEMPLATE "modules\intel\data\fobTemplates\%1\template%2.sqf"

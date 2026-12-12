@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Shows the picture and the briefing of the mission selected in the missions dialog.
+        Shows the picture, briefing and reward of the mission selected in the missions dialog.
 
     Parameter(s):
         _list - List of missions [CONTROL, defaults to controlNull]
@@ -32,5 +32,6 @@ private _definition = GVAR(tasks) getOrDefault [[GVAR(taskOrder), _index, MISSIO
 (_display displayCtrl MISSIONS_IDC_IMAGE) ctrlSetText (_definition getOrDefault ["image", ""]);
 (_display displayCtrl MISSIONS_IDC_TITLE) ctrlSetText localize (_definition getOrDefault ["title", ""]);
 (_display displayCtrl MISSIONS_IDC_BRIEFING) ctrlSetStructuredText (parseText (localize (_definition getOrDefault ["briefing", ""])));
+(_display displayCtrl MISSIONS_IDC_REWARD) ctrlSetText (call (_definition getOrDefault ["getReward", {""}]));
 
 [] call KPLIB_fnc_intel_updateMissionsDialog;

@@ -22,6 +22,7 @@
 #define MISSIONS_BANNER_H 12
 #define MISSIONS_BRIEFING_Y (UI_PAD + MISSIONS_BANNER_H + UI_PAD)
 #define MISSIONS_COST_Y (MISSIONS_CONTENT_H - 2 * UI_PAD - UI_BTN_H - UI_ROW)
+#define MISSIONS_REWARD_Y (MISSIONS_COST_Y - UI_GAP - UI_ROW)
 
 class KPLIB_intel_missions {
     idd = 6842;
@@ -54,6 +55,13 @@ class KPLIB_intel_missions {
             w = UI_W(MISSIONS_DETAIL_W);
             h = UI_H(MISSIONS_BANNER_H);
         };
+        class RewardTitle: KPLIB_ui_section {
+            text = "$STR_SECONDARY_REWARD";
+            x = MISSIONS_DETAIL_X;
+            y = MISSIONS_AT(MISSIONS_REWARD_Y);
+            w = UI_W(MISSIONS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
         class CostTitle: KPLIB_ui_section {
             text = "$STR_SECONDARY_COST";
             x = MISSIONS_DETAIL_X;
@@ -81,6 +89,7 @@ class KPLIB_intel_missions {
         class MissionsList: KPLIB_ui_listRich {
             idc = 101;
             rowHeight = UI_H(12);
+            columns[] = {0, 0.62};
             onLBSelChanged = "_this call KPLIB_fnc_intel_showMission";
             x = MISSIONS_X + UI_W(UI_PAD);
             y = MISSIONS_AT(UI_PAD);
@@ -105,16 +114,24 @@ class KPLIB_intel_missions {
             x = MISSIONS_DETAIL_X;
             y = MISSIONS_AT(MISSIONS_BRIEFING_Y);
             w = UI_W(MISSIONS_DETAIL_W);
-            h = UI_H(MISSIONS_COST_Y - MISSIONS_BRIEFING_Y - UI_GAP);
+            h = UI_H(MISSIONS_REWARD_Y - MISSIONS_BRIEFING_Y - UI_GAP);
             class controls {
                 class MissionBriefingText: KPLIB_ui_structuredText {
                     idc = 102;
                     x = 0;
                     y = 0;
                     w = UI_W(MISSIONS_DETAIL_W - UI_PAD);
-                    h = UI_H(MISSIONS_COST_Y - MISSIONS_BRIEFING_Y - UI_GAP);
+                    h = UI_H(MISSIONS_REWARD_Y - MISSIONS_BRIEFING_Y - UI_GAP);
                 };
             };
+        };
+        class LabelReward: KPLIB_ui_sectionRight {
+            idc = 109;
+            colorText[] = UI_COLOR_ACTIVE;
+            x = MISSIONS_DETAIL_X;
+            y = MISSIONS_AT(MISSIONS_REWARD_Y);
+            w = UI_W(MISSIONS_DETAIL_W - UI_GAP);
+            h = UI_H(UI_ROW);
         };
         class LabelCost: KPLIB_ui_sectionRight {
             idc = 108;

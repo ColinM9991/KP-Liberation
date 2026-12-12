@@ -53,7 +53,7 @@ if (!KPLIB_param_highCommand && {KPLIB_param_mapMarkers}) then {
 
 ["KPLIB_player_event_recordRequested", [player]] call CBA_fnc_serverEvent;
 
-[{time > 0}, {[] call KPLIB_fnc_player_startIntro;}] call CBA_fnc_waitUntilAndExecute;
+[{time > 0 && {!isNull findDisplay 46}}, {[] call KPLIB_fnc_player_startIntro;}] call CBA_fnc_waitUntilAndExecute;
 
 if (KPLIB_param_tutorial && {player isEqualTo ([] call KPLIB_fnc_command_getCommander)}) then {
     [] call KPLIB_fnc_player_startTutorial;
