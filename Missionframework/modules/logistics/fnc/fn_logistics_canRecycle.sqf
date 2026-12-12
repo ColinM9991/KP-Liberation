@@ -2,7 +2,7 @@
     File: fn_logistics_canRecycle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -36,6 +36,7 @@ if (isNil "_vehicleClasses") then {
 private _type = toLower typeOf _object;
 
 alive _object
+&& {(getObjectType _object) >= 8}
 && {(player getVariable ["KPLIB_fobDist", 99999]) < KPLIB_range_fob}
 && {
     (
@@ -54,4 +55,3 @@ alive _object
 }
 && {(_object distance2D startbase) > STARTBASE_SAFE_RADIUS}
 && {(_object distance2D ([] call KPLIB_fnc_fob_getNearest)) < KPLIB_range_fob}
-&& {(getObjectType _object) >= 8}

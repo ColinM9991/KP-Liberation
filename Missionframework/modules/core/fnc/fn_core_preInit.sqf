@@ -2,7 +2,7 @@
     File: fn_core_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -30,6 +30,7 @@ SVAR(objectInitsCache, createHashMap);
 SVAR(attackMarkerCounts, createHashMap);
 SVAR(attackSlotOwner, locationNull);
 SVAR(attackSlotFreeTime, 0);
+SVAR(discordState, "");
 
 KPLIB_ace = isClass (configFile >> "CfgPatches" >> "ace_common");
 if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberation.", "CORE"] call KPLIB_fnc_core_log;};

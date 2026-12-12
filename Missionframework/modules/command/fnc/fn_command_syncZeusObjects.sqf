@@ -18,7 +18,9 @@
 
 #include "..\defines.hpp"
 
-if (allCurators isEqualTo []) exitWith {};
+private _curators = allCurators select {!isNull (getAssignedCuratorUnit _x)};
+
+if (_curators isEqualTo []) exitWith {};
 
 private _classes = GVAR(zeusClasses);
 
@@ -61,4 +63,4 @@ _editable append playableUnits;
 
     _x addCuratorEditableObjects [_editable - _current, true];
     _x removeCuratorEditableObjects [_current select {!alive _x || {!isNull (attachedTo _x)}}, true];
-} forEach allCurators;
+} forEach _curators;

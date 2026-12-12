@@ -2,7 +2,7 @@
     File: fn_resources_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -36,6 +36,8 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
 
     ["KPLIB_fob_event_built", KPLIB_fnc_resources_scheduleStartCrates] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_built", KPLIB_fnc_resources_refresh] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_lost", KPLIB_fnc_resources_refresh] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_resources_spawnSectorCrates] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_resources_addProductionSite] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorLost", KPLIB_fnc_resources_removeProductionSite] call CBA_fnc_addEventHandler;

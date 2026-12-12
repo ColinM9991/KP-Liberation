@@ -71,4 +71,5 @@ class Core {
     class core_getMilitaryId {};
     class core_runSteps {};
     class core_getSideUnits {};
+    class core_countUnitsBySide {};
 };

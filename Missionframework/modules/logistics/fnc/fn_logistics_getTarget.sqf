@@ -2,13 +2,14 @@
     File: fn_logistics_getTarget.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Finds the object the local player looks at and the logistics actions that are possible on it.
         A crate that is loaded or stored counts as the truck or storage area it is attached to. The
-        result is worked out once per frame and shared by the action conditions.
+        result is shared by the action conditions and worked out again when the player looks at
+        another object or TARGET_REFRESH_INTERVAL has passed.
 
     Parameter(s):
         None
@@ -19,15 +20,17 @@
 
 #include "..\defines.hpp"
 
-if (diag_frameNo isEqualTo PGVAR(targetFrame, -1)) exitWith {GVAR(target)};
-
 private _cursor = cursorObject;
+
+if (_cursor isEqualTo PGVAR(targetCursor, objNull) && {diag_tickTime < PGVAR(targetExpiry, 0)}) exitWith {GVAR(target)};
+
 private _carrier = attachedTo _cursor;
 private _object = [_carrier, _cursor] select (isNull _carrier);
 private _actions = [];
 private _target = [_object, _actions];
 
-SVAR(targetFrame, diag_frameNo);
+SVAR(targetCursor, _cursor);
+SVAR(targetExpiry, diag_tickTime + TARGET_REFRESH_INTERVAL);
 SVAR(target, _target);
 
 if (!alive player || {!isNull objectParent player}) exitWith {_target};

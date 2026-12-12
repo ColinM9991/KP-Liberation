@@ -12,7 +12,7 @@
     Parameter(s):
         _class     - Classname of the crate to unload [STRING, defaults to ""]
         _storage   - Storage area [OBJECT, defaults to objNull]
-        _update    - Recalculate the resources when it is a sector storage [BOOL, defaults to false]
+        _update    - Recalculate the resources and the production afterwards [BOOL, defaults to false]
 
     Returns:
         Crate was unloaded [BOOL]
@@ -61,7 +61,7 @@ _crate setPos _position;
     _x attachTo [_storage, [_offsetX, _offsetY, [typeOf _x] call KPLIB_fnc_resources_getCrateHeight]];
 } forEach _stored;
 
-if (_update && {(_storage getVariable ["KPLIB_storage_type", -1]) isEqualTo STORAGE_TYPE_SECTOR}) then {
+if (_update) then {
     ["KPLIB_resources_event_storageChanged", []] call CBA_fnc_serverEvent;
 };
 

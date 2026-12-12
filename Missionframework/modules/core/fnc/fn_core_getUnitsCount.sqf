@@ -2,7 +2,7 @@
     File: fn_core_getUnitsCount.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -25,18 +25,4 @@ params [
     ["_side", KPLIB_side_player, [sideEmpty]]
 ];
 
-private _infantry = (_pos nearEntities ["Man", _radius]) select {
-    !(captive _x) && {(getPos _x select 2) < UNIT_COUNT_MAX_ALTITUDE}
-};
-
-private _crewedVehicles = (_pos nearEntities [["Car", "Tank", "Air", "Boat"], _radius]) select {
-    (getPos _x select 2) < UNIT_COUNT_MAX_ALTITUDE && {(crew _x) isNotEqualTo []}
-};
-
-private _count = _side countSide _infantry;
-
-{
-    _count = _count + (_side countSide (crew _x));
-} forEach _crewedVehicles;
-
-_count
+([_pos, _radius, [_side]] call KPLIB_fnc_core_countUnitsBySide) select 0

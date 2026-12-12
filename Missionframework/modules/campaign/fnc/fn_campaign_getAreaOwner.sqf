@@ -23,8 +23,7 @@ params [
     ["_radius", KPLIB_range_sectorCapture, [0]]
 ];
 
-private _players = [_position, _radius, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
-private _enemies = [_position, _radius, KPLIB_side_enemy] call KPLIB_fnc_core_getUnitsCount;
+([_position, _radius, [KPLIB_side_player, KPLIB_side_enemy]] call KPLIB_fnc_core_countUnitsBySide) params ["_players", "_enemies"];
 private _ratio = [0, _players / ((_players + _enemies) max 1)] select (_players + _enemies > 0);
 
 if (_players > 0 && {(_enemies <= CAPTURE_MAX_ENEMIES && {_ratio > CAPTURE_RATIO_MIN}) || {_ratio > CAPTURE_RATIO}}) exitWith {KPLIB_side_player};

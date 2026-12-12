@@ -2,7 +2,7 @@
     File: fn_logistics_recycle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -45,6 +45,6 @@ if (([_storages] call KPLIB_fnc_resources_getStorageSpace) < ([_value] call KPLI
 deleteVehicle _object;
 
 [_storages, _value] call KPLIB_fnc_resources_storeResources;
-[] call KPLIB_fnc_resources_update;
+[] call KPLIB_fnc_resources_refresh;
 
 ["stats_vehicles_recycled"] call KPLIB_fnc_campaign_addStat;

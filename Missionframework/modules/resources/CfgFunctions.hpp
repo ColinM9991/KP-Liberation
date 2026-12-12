@@ -66,4 +66,5 @@ class Resources {
     class resources_getStartCrates {};
     class resources_scheduleStartCrates {};
     class resources_dropStartCrates {};
+    class resources_refresh {};
 };

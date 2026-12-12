@@ -2,7 +2,7 @@
     File: fn_build_confirmBuildServer.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-25
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -139,7 +139,11 @@ private _skipped = 0;
 
 if (_totalSupplies > 0 || {_totalAmmo > 0} || {_totalFuel > 0}) then {
     [_fob, _totalSupplies, _totalAmmo, _totalFuel] call KPLIB_fnc_resources_consume;
+} else {
+    [] call KPLIB_fnc_resources_update;
 };
+
+[] call KPLIB_fnc_resources_updateCounts;
 
 if (_skipped > 0) then {
     [format [localize "STR_BUILD_ITEMS_SKIPPED", _skipped]] remoteExecCall ["CBA_fnc_notify", _player];

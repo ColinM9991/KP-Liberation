@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -19,6 +19,7 @@
 
 #define TARGET (([] call KPLIB_fnc_logistics_getTarget) select 0)
 #define TARGET_MAX_RANGE 15
+#define TARGET_REFRESH_INTERVAL 0.2
 #define ACTION_CRATE "crate"
 #define ACTION_CARRY "carry"
 #define ACTION_DROP "drop"
