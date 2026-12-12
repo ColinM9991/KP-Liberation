@@ -67,6 +67,24 @@ if (isServer) then {
     ["KPLIB_intel_event_missionRequested", KPLIB_fnc_intel_startMission] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_operationPlanned", KPLIB_fnc_intel_warnOperation] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_objectiveSecured", {[OBJECTIVE_INTEL] call KPLIB_fnc_intel_addIntel;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_installationBuilt", {
+        params [["_kind", "", [""]], ["_sector", "", [""]], ["_position", [0, 0, 0], [[]]]];
+
+        if ([] call KPLIB_fnc_intel_canIntercept && {!([_position] call KPLIB_fnc_enemy_isJammed)}) then {
+            [_sector] call KPLIB_fnc_enemy_revealInstallation;
+        };
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_installationRevealed", KPLIB_fnc_intel_reportInstallation] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_installationDestroyed", {
+        (_this + [true]) call KPLIB_fnc_intel_reportInstallation;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_persistence_event_loaded", {
+        {
+            if (_x select 3) then {
+                (_x select [0, 3]) call KPLIB_fnc_intel_markInstallation;
+            };
+        } forEach ([] call KPLIB_fnc_enemy_getInstallations);
+    }] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_fobDiscovered", {
         params [["_position", [0, 0, 0], [[]]]];
 

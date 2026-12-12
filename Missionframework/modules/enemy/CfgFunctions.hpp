@@ -107,4 +107,18 @@ class Enemy {
     class enemy_isFobKnown {};
     class enemy_updateKnowledge {};
     class enemy_getReconOperation {};
+    class enemy_registerInstallation {};
+    class enemy_getInstallations {};
+    class enemy_getInstallationTitle {};
+    class enemy_createInstallation {};
+    class enemy_spawnInstallation {};
+    class enemy_despawnInstallation {};
+    class enemy_isInstallationAlive {};
+    class enemy_destroyInstallation {};
+    class enemy_weakenInstallation {};
+    class enemy_revealInstallation {};
+    class enemy_updateInstallations {};
+    class enemy_fireMortar {};
+    class enemy_isJammed {};
+    class enemy_getInstallationOperation {};
 };

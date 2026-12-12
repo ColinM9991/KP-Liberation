@@ -35,6 +35,9 @@ if (
 ) exitWith {};
 
 private _position = [_target] call KPLIB_fnc_enemy_getTargetPosition;
+
+if ([_position] call KPLIB_fnc_enemy_isJammed) exitWith {};
+
 private _place = markerText ([WARNING_SECTOR_RANGE, _position] call KPLIB_fnc_campaign_getNearestSector);
 
 if (_place isEqualTo "") then {

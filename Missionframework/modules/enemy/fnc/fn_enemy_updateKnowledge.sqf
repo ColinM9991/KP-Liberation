@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Forgets old sightings, lets the enemy find the FOBs its groups pass or see players at, and calls back a recon patrol that is done.
+        Forgets old sightings, lets the enemy find the FOBs its groups pass or see players at, calls back a recon patrol that is done and runs the installations.
 
     Parameter(s):
         None
@@ -46,6 +46,8 @@ SVAR(knownFobs, _known);
         ["KPLIB_enemy_event_fobDiscovered", [_fob]] call CBA_fnc_localEvent;
     };
 } forEach _fobs;
+
+[] call KPLIB_fnc_enemy_updateInstallations;
 
 GVAR(recon) params [["_profile", locationNull, [locationNull]], ["_startedAt", 0, [0]]];
 

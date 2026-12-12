@@ -7201,6 +7201,30 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_INTEL_WARNING_INSTALLATION">
+            <Original>Radio intercept: the enemy is setting up a position outside %1. It will be ready in about %2 minutes.</Original>
+        </Key>
+        <Key ID="STR_INTEL_INSTALLATION_FOUND">
+            <Original>Enemy %1 located near %2. It is marked on the map.</Original>
+        </Key>
+        <Key ID="STR_INTEL_INSTALLATION_DESTROYED">
+            <Original>Enemy %1 near %2 destroyed. Intel +%3.</Original>
+        </Key>
+        <Key ID="STR_JOURNAL_INSTALLATION_DESTROYED">
+            <Original>An enemy %1 near %2 was destroyed.</Original>
+        </Key>
+        <Key ID="STR_INSTALLATION_ANTIAIR">
+            <Original>anti-air site</Original>
+        </Key>
+        <Key ID="STR_INSTALLATION_MORTAR">
+            <Original>mortar position</Original>
+        </Key>
+        <Key ID="STR_INSTALLATION_ROADBLOCK">
+            <Original>roadblock</Original>
+        </Key>
+        <Key ID="STR_INSTALLATION_JAMMER">
+            <Original>radio jammer</Original>
+        </Key>
         <Key ID="STR_INTEL_WARNING_FOB_FOUND">
             <Original>Radio intercept: the enemy has found FOB %1.</Original>
         </Key>

@@ -33,6 +33,9 @@ SVAR(orphanPatrols, []);
 SVAR(sightings, createHashMap);
 SVAR(knownFobs, []);
 SVAR(recon, []);
+SVAR(installationKinds, createHashMap);
+SVAR(installationObjects, createHashMap);
+SVAR(mortarTimes, createHashMap);
 SVAR(reinforcementRequests, []);
 SVAR(reinforcementTarget, "");
 SVAR(reinforcementCall, 0);
@@ -67,11 +70,50 @@ if (isServer) then {
         ["persistent", true]
     ]] call KPLIB_fnc_profile_registerType;
 
+    [INSTALLATION_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_enemy_spawnInstallation],
+        ["despawn", KPLIB_fnc_enemy_despawnInstallation],
+        ["isAlive", KPLIB_fnc_enemy_isInstallationAlive],
+        ["destroyed", KPLIB_fnc_enemy_destroyInstallation],
+        ["getStrength", {
+            params ["_profile"];
+
+            private _data = [_profile, "data", createHashMap] call KPLIB_fnc_profile_get;
+
+            INSTALLATION_CREW_STRENGTH * (_data getOrDefault ["crew", 0]) + (_data getOrDefault ["guards", 0])
+        }],
+        ["takeLosses", KPLIB_fnc_enemy_weakenInstallation],
+        ["persistent", true]
+    ]] call KPLIB_fnc_profile_registerType;
+
+    ["antiAir", createHashMapFromArray [
+        ["title", "STR_INSTALLATION_ANTIAIR"],
+        ["statics", [["KPLIB_o_staticAA", "O_static_AA_F"], ["KPLIB_o_staticAA", "O_static_AA_F"]]]
+    ]] call KPLIB_fnc_enemy_registerInstallation;
+    ["mortar", createHashMapFromArray [
+        ["title", "STR_INSTALLATION_MORTAR"],
+        ["statics", [["KPLIB_o_staticMortar", "O_Mortar_01_F"], ["KPLIB_o_staticMortar", "O_Mortar_01_F"]]],
+        ["update", KPLIB_fnc_enemy_fireMortar]
+    ]] call KPLIB_fnc_enemy_registerInstallation;
+    ["roadblock", createHashMapFromArray [
+        ["title", "STR_INSTALLATION_ROADBLOCK"],
+        ["statics", [["KPLIB_o_staticHMG", "O_HMG_01_high_F"]]],
+        ["props", [["Land_BagFence_Long_F", 7, 60, 0], ["Land_BagFence_Long_F", 7, 300, 0], ["Land_CncBarrier_stripes_F", 5, 180, 0]]],
+        ["onRoad", true]
+    ]] call KPLIB_fnc_enemy_registerInstallation;
+    ["jammer", createHashMapFromArray [
+        ["title", "STR_INSTALLATION_JAMMER"],
+        ["structure", "Land_TTowerSmall_2_F"],
+        ["limit", 1],
+        ["jamRange", JAMMER_RANGE]
+    ]] call KPLIB_fnc_enemy_registerInstallation;
+
     ["raid", [] call KPLIB_fnc_enemy_getRaidOperation] call KPLIB_fnc_enemy_registerOperation;
     ["counterAttack", [] call KPLIB_fnc_enemy_getCounterAttackOperation] call KPLIB_fnc_enemy_registerOperation;
     ["airStrike", [] call KPLIB_fnc_enemy_getAirStrikeOperation] call KPLIB_fnc_enemy_registerOperation;
     ["fortify", [] call KPLIB_fnc_enemy_getFortifyOperation] call KPLIB_fnc_enemy_registerOperation;
     ["recon", [] call KPLIB_fnc_enemy_getReconOperation] call KPLIB_fnc_enemy_registerOperation;
+    ["installation", [] call KPLIB_fnc_enemy_getInstallationOperation] call KPLIB_fnc_enemy_registerOperation;
 
     ["KPLIB_enemy_event_playersSighted", KPLIB_fnc_enemy_addSightings] call CBA_fnc_addEventHandler;
 

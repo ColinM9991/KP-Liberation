@@ -38,6 +38,8 @@ class Intel {
     class intel_applyRewards {};
     class intel_warnOperation {};
     class intel_canIntercept {};
+    class intel_markInstallation {};
+    class intel_reportInstallation {};
     class intel_endWarning {};
     class intel_rewardDefence {};
     class intel_getFobTemplates {};
