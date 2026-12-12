@@ -36,7 +36,7 @@ private _ownsTown = {
 };
 private _lose = {
     deleteMarker INFORMANT_MARKER;
-    ["KPLIB_civilian_event_notification", ["lib_civ_informant_death", []]] call CBA_fnc_globalEvent;
+    ["KPLIB_core_event_notificationRequested", ["lib_civ_informant_death", []]] call CBA_fnc_globalEvent;
 };
 
 [_stateMachine, {}, {}, {}, "dormant"] call CBA_statemachine_fnc_addState;
@@ -76,8 +76,8 @@ private _lose = {
 }, {
     private _unit = _this getVariable "unit";
 
-    [_unit, false] call KPLIB_fnc_civilian_surrenderInformant;
-    ["KPLIB_civilian_event_informantCaptured", [_unit]] call CBA_fnc_globalEvent;
+    [_unit, false] call KPLIB_fnc_core_setSurrendered;
+    ["KPLIB_core_event_captiveReleased", [_unit]] call CBA_fnc_globalEvent;
 }, "captured"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "hiding", "waiting", {
@@ -85,7 +85,7 @@ private _lose = {
 }, {
     deleteVehicle (_this getVariable "unit");
     deleteMarker INFORMANT_MARKER;
-    ["KPLIB_civilian_event_notification", ["lib_civ_informant_fail", []]] call CBA_fnc_globalEvent;
+    ["KPLIB_core_event_notificationRequested", ["lib_civ_informant_fail", []]] call CBA_fnc_globalEvent;
 }, "left"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "escorted", "waiting", {

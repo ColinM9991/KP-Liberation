@@ -42,7 +42,7 @@ private _unit = [selectRandom KPLIB_c_units, _center, createGroup [KPLIB_side_ci
 _unit setPos (selectRandom ((_houses select _index) buildingPos -1));
 _unit setUnitPos "UP";
 
-[KPLIB_fnc_civilian_surrenderInformant, [_unit, true], 1] call CBA_fnc_waitAndExecute;
+[KPLIB_fnc_core_setSurrendered, [_unit, true], 1] call CBA_fnc_waitAndExecute;
 
 _informant setVariable ["unit", _unit];
 _informant setVariable ["remaining", KPLIB_civinfo_duration];
@@ -54,7 +54,7 @@ _marker setMarkerBrush "FDiagonal";
 _marker setMarkerSize [INFORMANT_MARKER_SIZE, INFORMANT_MARKER_SIZE];
 _marker setMarkerColor "ColorCIV";
 
-["KPLIB_civilian_event_notification", ["lib_civ_informant_start", [markerText ([10000, _position] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_civ_informant_start", [markerText ([10000, _position] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 if (KPLIB_civinfo_debug) then {
     [format ["Informant %1 spawned at %2", name _unit, getPos _unit], "CIVINFO"] call KPLIB_fnc_core_log;

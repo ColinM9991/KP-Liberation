@@ -28,7 +28,7 @@ params [
 
 private _position = getPos _road;
 
-["KPLIB_civilian_event_notification", ["lib_asymm_convoy_ambush", [markerText ([10000, _position] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_asymm_convoy_ambush", [markerText ([10000, _position] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 private _marker = createMarker [CONVOY_AMBUSH_MARKER, _position];
 _marker setMarkerType "hd_ambush";

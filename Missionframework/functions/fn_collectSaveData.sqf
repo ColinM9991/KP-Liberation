@@ -146,7 +146,6 @@ private ["_supplyValue", "_ammoValue", "_fuelValue"];
     ["aiGroups", _aiGroups],
     ["vehicleUnlocks", KPLIB_vehicle_to_military_base_links],
     ["clearances", KPLIB_clearances],
-    ["intel", resources_intel],
     ["mines", _allMines],
     ["crates", _allCrates],
     ["sectorTowers", KPLIB_sectorTowers]

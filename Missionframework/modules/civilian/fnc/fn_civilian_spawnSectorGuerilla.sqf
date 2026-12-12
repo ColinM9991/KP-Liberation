@@ -37,7 +37,7 @@ if (_start isEqualTo []) exitWith {};
 
 private _direction = GUERILLA_DIRECTIONS select ((round ((_center getDir _start) / 45)) % 8);
 
-["KPLIB_civilian_event_notification", ["lib_asymm_guerilla_incoming", [markerText _sector, _direction]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_asymm_guerilla_incoming", [markerText _sector, _direction]]] call CBA_fnc_globalEvent;
 
 private _group = [_start] call KPLIB_fnc_civilian_spawnGuerillaGroup;
 private _groups = [_group];

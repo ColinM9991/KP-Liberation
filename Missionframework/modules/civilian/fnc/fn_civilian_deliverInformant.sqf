@@ -22,12 +22,12 @@ params [
     ["_unit", objNull, [objNull]]
 ];
 
-["KPLIB_civilian_event_informantArrived", [_unit]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_captiveSeated", [_unit, KPLIB_side_player]] call CBA_fnc_globalEvent;
 
 [{
     if (!alive _this) exitWith {
         deleteMarker INFORMANT_MARKER;
-        ["KPLIB_civilian_event_notification", ["lib_civ_informant_death", []]] call CBA_fnc_globalEvent;
+        ["KPLIB_core_event_notificationRequested", ["lib_civ_informant_death", []]] call CBA_fnc_globalEvent;
     };
 
     deleteMarker INFORMANT_MARKER;
@@ -35,7 +35,7 @@ params [
     [INFORMANT_REPUTATION_GAIN] call KPLIB_fnc_civilian_changeReputation;
 
     ["KPLIB_civilian_event_informantDelivered", [KPLIB_civinfo_intel]] call CBA_fnc_localEvent;
-    ["KPLIB_civilian_event_notification", ["lib_civ_informant_success", []]] call CBA_fnc_globalEvent;
+    ["KPLIB_core_event_notificationRequested", ["lib_civ_informant_success", []]] call CBA_fnc_globalEvent;
 
     [{
         if ((random 100) <= KPLIB_civinfo_task_chance) then {

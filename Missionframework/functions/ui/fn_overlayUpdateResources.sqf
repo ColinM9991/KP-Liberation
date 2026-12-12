@@ -49,7 +49,7 @@ if (_updateValues) then {
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_PLANE) ctrlSetText ([([] call KPLIB_fnc_resources_getPlaneCount), "/", ([] call KPLIB_fnc_resources_getPlaneSlots)] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_ALERT) ctrlSetText ([round ([] call KPLIB_fnc_enemy_getReadiness), "%"] joinString "");
     (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_CIVREP) ctrlSetText ([([] call KPLIB_fnc_civilian_getReputation),"%"] joinString "");
-    (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_INTEL) ctrlSetText str round resources_intel;
+    (_overlay displayCtrl IDC_OVERLAY_RSC_LABEL_INTEL) ctrlSetText str round ([] call KPLIB_fnc_intel_getIntel);
 
     private _color_readiness = [0.8,0.8,0.8,1];
     if ( ([] call KPLIB_fnc_enemy_getReadiness) >= 25 ) then { _color_readiness = [0.8,0.8,0,1] };

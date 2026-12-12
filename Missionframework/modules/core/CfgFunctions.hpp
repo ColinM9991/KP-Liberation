@@ -50,4 +50,7 @@ class Core {
     class core_isTickDue {};
     class core_addWaypoints {};
     class core_resetWaypoints {};
+    class core_setSurrendered {};
+    class core_releaseCaptive {};
+    class core_seatCaptive {};
 };

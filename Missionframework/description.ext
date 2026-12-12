@@ -253,6 +253,7 @@ class CfgTaskDescriptions {
 #include "modules\player\ui\halo.hpp"
 #include "modules\player\ui\arsenal.hpp"
 #include "modules\player\ui\squad.hpp"
+#include "modules\intel\ui\missions.hpp"
 #include "ui\mission_params.hpp"
 
 #include "GREUH\UI\GREUH_interface.hpp"

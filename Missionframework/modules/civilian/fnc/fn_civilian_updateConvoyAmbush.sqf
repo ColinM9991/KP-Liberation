@@ -38,10 +38,10 @@ deleteMarker CONVOY_AMBUSH_MARKER;
 ["KPLIB_civilian_event_convoyAmbushEnded", []] call CBA_fnc_localEvent;
 
 if (_guerillas isEqualTo []) exitWith {
-    ["KPLIB_civilian_event_notification", ["lib_asymm_convoy_ambush_success", []]] call CBA_fnc_globalEvent;
+    ["KPLIB_core_event_notificationRequested", ["lib_asymm_convoy_ambush_success", []]] call CBA_fnc_globalEvent;
 };
 
-["KPLIB_civilian_event_notification", ["lib_asymm_convoy_ambush_fail", []]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_asymm_convoy_ambush_fail", []]] call CBA_fnc_globalEvent;
 
 private _gain = GUERILLA_SURVIVOR_STRENGTH * (count _guerillas);
 

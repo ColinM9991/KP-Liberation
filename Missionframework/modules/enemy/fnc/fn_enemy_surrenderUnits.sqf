@@ -6,12 +6,13 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Lets the soldiers around a position decide if they surrender to the players.
+        Gives the soldiers around a position the chance to surrender. Each one that does is told
+        so on the machine it is local to.
 
     Parameter(s):
-        _position - Center of the area [ARRAY, defaults to [0, 0, 0]]
-        _radius - Radius of the area in meters [NUMBER, defaults to 0]
-        _enemyOnly - True to only ask soldiers of the enemy side [BOOL, defaults to false]
+        _position - Centre of the area [ARRAY, defaults to [0, 0, 0]]
+        _radius - Radius of the area [NUMBER, defaults to 0]
+        _enemyOnly - Only look at units of the enemy side [BOOL, defaults to false]
 
     Returns:
         Nothing
@@ -26,9 +27,11 @@ params [
 private _soldiers = _position nearEntities ["Man", _radius];
 
 if (_enemyOnly) then {
-    _soldiers = _soldiers select {side group _x isEqualTo KPLIB_side_enemy};
+    _soldiers = _soldiers select {side (group _x) isEqualTo KPLIB_side_enemy};
 };
 
 {
-    [_x] spawn prisonner_ai;
+    if ((random 100) <= KPLIB_surrender_chance) then {
+        ["KPLIB_enemy_event_surrenderRequested", [_x], _x] call CBA_fnc_targetEvent;
+    };
 } forEach _soldiers;

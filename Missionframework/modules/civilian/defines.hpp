@@ -112,15 +112,10 @@
 #define INFORMANT_HOUSE_RADIUS 100
 #define INFORMANT_PLAYER_RANGE 150
 #define INFORMANT_FOB_RANGE 30
-#define INFORMANT_LOCALITY_TIMEOUT 60
 #define INFORMANT_SETTLE_DELAY 10
 #define INFORMANT_TASK_DELAY 6
 #define INFORMANT_CLEANUP_DELAY 600
 #define INFORMANT_REPUTATION_GAIN 2
-#define INFORMANT_SURRENDER_ANIMATION "AmovPercMstpSnonWnonDnon_AmovPercMstpSsurWnonDnon"
-#define INFORMANT_STAND_ANIMATION "AmovPercMstpSsurWnonDnon_AmovPercMstpSnonWnonDnon"
-#define INFORMANT_SIT_ANIMATION "AmovPercMstpSnonWnonDnon_AmovPsitMstpSnonWnonDnon_ground"
-#define INFORMANT_SITTING_ANIMATION "AidlPsitMstpSnonWnonDnon_ground00"
 
 #define HVT_MARKER "KPLIB_civilian_hvt"
 #define HVT_ZONE_MARKER "KPLIB_civilian_hvtZone"

@@ -19,6 +19,8 @@
         Spawn point marker, "" when none fits [STRING]
 */
 
+#include "..\defines.hpp"
+
 params [
     ["_min", 2000, [0]],
     ["_max", 20000, [0]],
@@ -29,7 +31,7 @@ params [
 private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
 private _playerPositions = ([] call KPLIB_fnc_fob_getFobs) + (_playerSectors apply {markerPos _x});
 private _enemyPositions = (KPLIB_sectors_all - _playerSectors) apply {markerPos _x};
-private _objective = missionNamespace getVariable ["secondary_objective_position", []];
+private _objective = GVAR(objectivePosition);
 private _candidates = [];
 
 {
@@ -38,7 +40,7 @@ private _candidates = [];
     _distances sort true;
 
     if (
-        (_objective isEqualTo [] || {_spawn distance2D _objective >= 500})
+        (_objective isEqualTo [] || {_spawn distance2D _objective >= SPAWN_POINT_OBJECTIVE_CLEARANCE})
         && {_distances isNotEqualTo []}
         && {(_distances select 0) >= _min}
         && {(_enemyPositions findIf {_spawn distance2D _x < 2000}) > -1}
@@ -46,7 +48,7 @@ private _candidates = [];
     ) then {
         _candidates pushBack [_distances select 0, _x];
     };
-} forEach (KPLIB_sectors_spawn - (missionNamespace getVariable ["used_positions", []]));
+} forEach (KPLIB_sectors_spawn - GVAR(reservedSpawnPoints));
 
 if (_candidates isEqualTo []) exitWith {
     ["No opfor spawn point found", "WARNING"] call KPLIB_fnc_core_log;

@@ -50,4 +50,5 @@ class Resources {
     class resources_updateProductionDialog {};
     class resources_showProductionSite {};
     class resources_requestProductionChange {};
+    class resources_spawnSectorCrates {};
 };

@@ -79,13 +79,7 @@ if (isServer || !hasInterface) then {
 
 if (hasInterface) then {
     ["KPLIB_civilian_event_message", KPLIB_fnc_civilian_showMessage] call CBA_fnc_addEventHandler;
-    ["KPLIB_civilian_event_notification", {
-        _this call BIS_fnc_showNotification;
-    }] call CBA_fnc_addEventHandler;
     ["KPLIB_civilian_event_woundedSpawned", KPLIB_fnc_civilian_addHealAction] call CBA_fnc_addEventHandler;
 };
-
-["KPLIB_civilian_event_informantCaptured", KPLIB_fnc_civilian_releaseInformant] call CBA_fnc_addEventHandler;
-["KPLIB_civilian_event_informantArrived", KPLIB_fnc_civilian_seatInformant] call CBA_fnc_addEventHandler;
 
 ["Module initialized", "CIVILIAN"] call KPLIB_fnc_core_log;

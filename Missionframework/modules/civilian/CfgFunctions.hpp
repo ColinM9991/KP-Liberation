@@ -64,10 +64,7 @@ class Civilian {
     class civilian_retirePatrol {};
     class civilian_startInformant {};
     class civilian_spawnInformant {};
-    class civilian_surrenderInformant {};
-    class civilian_releaseInformant {};
     class civilian_deliverInformant {};
-    class civilian_seatInformant {};
     class civilian_startHvtTask {};
     class civilian_updateHvtTask {};
 };

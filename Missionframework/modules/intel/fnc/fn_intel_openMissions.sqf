@@ -1,0 +1,42 @@
+/*
+    File: fn_intel_openMissions.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-11
+    Last Update: 2026-12-11
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Opens the secondary missions dialog and keeps it up to date while it is open.
+
+    Parameter(s):
+        None
+
+    Returns:
+        Nothing
+*/
+
+#include "..\defines.hpp"
+
+createDialog "KPLIB_intel_missions";
+
+private _display = findDisplay MISSIONS_IDD;
+private _list = _display displayCtrl MISSIONS_IDC_LIST;
+
+{
+    _list lbAdd (localize _x);
+} forEach MISSION_NAMES;
+
+_list lbSetCurSel 0;
+
+[] call KPLIB_fnc_intel_updateMissionsDialog;
+
+[{
+    params ["", "_handle"];
+
+    if (isNull (findDisplay MISSIONS_IDD) || {!alive player}) exitWith {
+        closeDialog 0;
+        [_handle] call CBA_fnc_removePerFrameHandler;
+    };
+
+    [] call KPLIB_fnc_intel_updateMissionsDialog;
+}, MISSIONS_UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;

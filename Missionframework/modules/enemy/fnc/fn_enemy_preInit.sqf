@@ -30,6 +30,10 @@ SVAR(patrols, []);
 SVAR(reinforcementRequests, []);
 SVAR(reinforcementTarget, "");
 SVAR(reinforcementCall, 0);
+SVAR(reservedSpawnPoints, []);
+SVAR(objectivePosition, []);
+
+["KPLIB_enemy_event_surrenderRequested", KPLIB_fnc_enemy_surrenderUnit] call CBA_fnc_addEventHandler;
 
 if (isServer) then {
     ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;

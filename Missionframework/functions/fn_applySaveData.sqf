@@ -45,7 +45,6 @@ KPLIB_statNames = [
 } forEach (_data getOrDefault ["stats", []]);
 
 KPLIB_clearances = _data getOrDefault ["clearances", []];
-resources_intel = _data getOrDefault ["intel", 0];
 KPLIB_sectorTowers = _data getOrDefault ["sectorTowers", []];
 
 KPLIB_classnamesToSave = [toLower KPLIB_b_fobBuilding, toLower KPLIB_b_potato01] + KPLIB_b_deco_classes + KPLIB_b_allVeh_classes + KPLIB_o_allVeh_classes + KPLIB_c_vehicles;
@@ -80,6 +79,5 @@ if (_newLinks > 0) then {
     "stats_civilian_vehicles_seized",
     "stats_ieds_detonated",
     "KPLIB_clearances",
-    "KPLIB_vehicle_to_military_base_links",
-    "resources_intel"
+    "KPLIB_vehicle_to_military_base_links"
 ];

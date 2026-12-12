@@ -1,4 +1,4 @@
-class liberation_secondary {
+class KPLIB_intel_missions {
     idd = 6842;
     movingEnable = false;
     controlsBackground[] = {
@@ -81,7 +81,7 @@ class liberation_secondary {
         y = 0.45 * safezoneH + safezoneY + BORDERSIZE;
         h = (0.3 * safezoneH) - BORDERSIZE;
         shadow = 2;
-        onLBSelChanged="";
+        onLBSelChanged = "_this call KPLIB_fnc_intel_showMission";
     };
     class ButtonClose: StdButton {
         idc = 105;
@@ -160,7 +160,7 @@ class liberation_secondary {
         h = (0.05 * safezoneH);
         sizeEx = 0.025 * safezoneH;
         text = $STR_SECONDARY_OBJECTIVES_START;
-        action = "dostartsecondary = 1;";
+        action = "[] call KPLIB_fnc_intel_requestMission";
     };
     class CancelButton: StdButton {
         idc = 104;

@@ -40,9 +40,9 @@ if (alive _officer) exitWith {
         deleteVehicle _x;
     } forEach (units _group);
 
-    ["KPLIB_civilian_event_notification", ["lib_civ_hvt_fail", []]] call CBA_fnc_globalEvent;
+    ["KPLIB_core_event_notificationRequested", ["lib_civ_hvt_fail", []]] call CBA_fnc_globalEvent;
 };
 
 [HVT_READINESS_FACTOR] call KPLIB_fnc_enemy_scaleReadiness;
 
-["KPLIB_civilian_event_notification", ["lib_civ_hvt_success", []]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_civ_hvt_success", []]] call CBA_fnc_globalEvent;

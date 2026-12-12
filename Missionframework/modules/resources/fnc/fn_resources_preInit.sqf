@@ -33,6 +33,7 @@ if (isServer) then {
         [] call KPLIB_fnc_resources_update;
     }] call CBA_fnc_addEventHandler;
 
+    ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_resources_spawnSectorCrates] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_resources_addProductionSite] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorLost", KPLIB_fnc_resources_removeProductionSite] call CBA_fnc_addEventHandler;
 

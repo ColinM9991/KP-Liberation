@@ -34,6 +34,14 @@ if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberatio
 
     _unit switchMove _animation;
 }] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_captiveReleased", KPLIB_fnc_core_releaseCaptive] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_captiveSeated", KPLIB_fnc_core_seatCaptive] call CBA_fnc_addEventHandler;
+
+if (hasInterface) then {
+    ["KPLIB_core_event_notificationRequested", {
+        _this call BIS_fnc_showNotification;
+    }] call CBA_fnc_addEventHandler;
+};
 
 if (isServer) then {
     addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_core_handleKill;}];

@@ -136,29 +136,6 @@ _player addAction [
     "
 ];
 
-// Secondary missions
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_SECONDARY_OBJECTIVES", "</t>"] joinString "",
-    "scripts\client\ui\secondary_ui.sqf",
-    nil,
-    -760,
-    false,
-    true,
-    "",
-    "
-        isNull (objectParent _originalTarget)
-        && {alive _originalTarget}
-        && {
-            _originalTarget getVariable ['KPLIB_fobDist', 99999] < 20
-            || {_originalTarget getVariable ['KPLIB_isNearStart', false]}
-        }
-        && {
-            _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[5] call KPLIB_fnc_command_hasPermission}
-        }
-    "
-];
-
 // Build sector storage
 _player addAction [
     ["<t color='#FFFF00'>", localize "STR_SECSTORAGEBUILD_ACTION", "</t>"] joinString "",
