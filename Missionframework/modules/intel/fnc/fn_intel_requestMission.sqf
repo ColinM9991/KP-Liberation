@@ -2,7 +2,7 @@
     File: fn_intel_requestMission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -18,9 +18,10 @@
 #include "..\defines.hpp"
 
 private _index = lbCurSel ((findDisplay MISSIONS_IDD) displayCtrl MISSIONS_IDC_LIST);
+private _name = [GVAR(taskOrder), _index, MISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
 
 closeDialog 0;
 
-if (_index < 0) exitWith {};
+if (_name isEqualTo MISSION_NONE) exitWith {};
 
-["KPLIB_intel_event_missionRequested", [_index, player]] call CBA_fnc_serverEvent;
+["KPLIB_intel_event_missionRequested", [_name, player]] call CBA_fnc_serverEvent;

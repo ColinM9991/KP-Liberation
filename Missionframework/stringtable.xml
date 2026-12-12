@@ -7096,6 +7096,18 @@
         <Key ID="STR_PARAMS_PROFILERANGE">
             <Original>Distance at which patrols and traffic spawn (m)</Original>
         </Key>
+        <Key ID="STR_INTEL_WARNING_RAID">
+            <Original>Radio intercept: the enemy is preparing an attack near %1. Expect it in about %2 minutes.</Original>
+        </Key>
+        <Key ID="STR_INTEL_WARNING_AIRSTRIKE">
+            <Original>Radio intercept: enemy aircraft are being readied against our forces near %1.</Original>
+        </Key>
+        <Key ID="STR_INTEL_WARNING_MARKER">
+            <Original>Expected attack</Original>
+        </Key>
+        <Key ID="STR_INTEL_DEFENDED">
+            <Original>The attack near %1 was beaten off. Intel gained: %2.</Original>
+        </Key>
         <Key ID="STR_PLAYER_RESUME">
             <Original>Resume</Original>
         </Key>

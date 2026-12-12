@@ -24,6 +24,32 @@ SVAR(prisoners, []);
 SVAR(searchedSectors, []);
 SVAR(actionTargets, createHashMap);
 SVAR(missionObjects, []);
+SVAR(tasks, createHashMap);
+SVAR(taskOrder, []);
+SVAR(warnings, []);
+SVAR(warningCount, 0);
+
+[MISSION_FOB_HUNT, createHashMapFromArray [
+    ["title", "STR_SECONDARY_MISSION0"],
+    ["briefing", "STR_SECONDARY_BRIEFING0"],
+    ["image", "res\secondary\fob_hunting.jpg"],
+    ["getCost", {KPLIB_secondary_missions_costs select 0}],
+    ["start", KPLIB_fnc_intel_startFobHunt]
+]] call KPLIB_fnc_intel_registerTask;
+[MISSION_CONVOY, createHashMapFromArray [
+    ["title", "STR_SECONDARY_MISSION1"],
+    ["briefing", "STR_SECONDARY_BRIEFING1"],
+    ["image", "res\secondary\convoy_hijack.jpg"],
+    ["getCost", {KPLIB_secondary_missions_costs select 1}],
+    ["start", KPLIB_fnc_intel_startConvoyHijack]
+]] call KPLIB_fnc_intel_registerTask;
+[MISSION_RESCUE, createHashMapFromArray [
+    ["title", "STR_SECONDARY_MISSION2"],
+    ["briefing", "STR_SECONDARY_BRIEFING2"],
+    ["image", "res\secondary\sar.jpg"],
+    ["getCost", {KPLIB_secondary_missions_costs select 2}],
+    ["start", KPLIB_fnc_intel_startRescue]
+]] call KPLIB_fnc_intel_registerTask;
 
 if (isServer) then {
     ["KPLIB_persistence_event_load", KPLIB_fnc_intel_load] call CBA_fnc_addEventHandler;
@@ -37,12 +63,28 @@ if (isServer) then {
 
     ["KPLIB_intel_event_documentTaken", KPLIB_fnc_intel_takeDocument] call CBA_fnc_addEventHandler;
     ["KPLIB_intel_event_missionRequested", KPLIB_fnc_intel_startMission] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_operationPlanned", KPLIB_fnc_intel_warnOperation] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_operationLaunched", {
+        params [["_type", "", [""]], "_target"];
+
+        [_type, _target, true] call KPLIB_fnc_intel_endWarning;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_operationCancelled", {
+        params [["_type", "", [""]], "_target"];
+
+        [_type, _target, false] call KPLIB_fnc_intel_endWarning;
+    }] call CBA_fnc_addEventHandler;
 };
 
 ["KPLIB_intel_event_prisonerEscaped", KPLIB_fnc_intel_escapePrisoner] call CBA_fnc_addEventHandler;
 
 if (hasInterface) then {
     ["KPLIB_core_event_playerSpawned", KPLIB_fnc_intel_addActions] call CBA_fnc_addEventHandler;
+    ["KPLIB_intel_event_warningIssued", {
+        params [["_key", "", [""]], ["_arguments", [], [[]]]];
+
+        [format ([localize _key] + _arguments)] call CBA_fnc_notify;
+    }] call CBA_fnc_addEventHandler;
     ["KPLIB_intel_event_missionRefused", {
         params [["_reason", "", [""]]];
 

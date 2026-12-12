@@ -23,8 +23,8 @@ private _display = findDisplay MISSIONS_IDD;
 private _list = _display displayCtrl MISSIONS_IDC_LIST;
 
 {
-    _list lbAdd (localize _x);
-} forEach MISSION_NAMES;
+    _list lbAdd (localize (GVAR(tasks) get _x get "title"));
+} forEach GVAR(taskOrder);
 
 _list lbSetCurSel 0;
 

@@ -60,6 +60,5 @@ if (alive _transport && {alive (driver _transport)}) exitWith {};
         deleteMarker _x;
     } forEach _this;
 
-    [CONVOY_READINESS_FACTOR] call KPLIB_fnc_enemy_scaleReadiness;
-    ["lib_secondary_convoy_destroyed"] call KPLIB_fnc_intel_finishMission;
+    ["lib_secondary_convoy_destroyed", [["readinessScale", CONVOY_READINESS_FACTOR]]] call KPLIB_fnc_intel_finishMission;
 }, _markers, CONVOY_END_DELAY] call CBA_fnc_waitAndExecute;

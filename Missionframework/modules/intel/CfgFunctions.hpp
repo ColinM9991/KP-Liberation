@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -34,6 +34,11 @@ class Intel {
     class intel_startMission {};
     class intel_markMission {};
     class intel_finishMission {};
+    class intel_registerTask {};
+    class intel_applyRewards {};
+    class intel_warnOperation {};
+    class intel_endWarning {};
+    class intel_rewardDefence {};
     class intel_getFobTemplates {};
     class intel_startFobHunt {};
     class intel_checkFobHunt {};

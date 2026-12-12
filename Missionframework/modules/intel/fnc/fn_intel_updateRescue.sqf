@@ -49,6 +49,5 @@ if ((_pilots findIf _isMissing) > -1) exitWith {};
         } forEach _this;
     }, _rescued, PRISONER_CLEANUP_DELAY] call CBA_fnc_waitAndExecute;
 
-    [RESCUE_INTEL_PER_PILOT * (count _rescued)] call KPLIB_fnc_intel_addIntel;
-    ["lib_intel_sar_succeeded"] call KPLIB_fnc_intel_finishMission;
+    ["lib_intel_sar_succeeded", [["intel", RESCUE_INTEL_PER_PILOT * (count _rescued)]]] call KPLIB_fnc_intel_finishMission;
 }, _pilots, RESCUE_END_DELAY] call CBA_fnc_waitAndExecute;

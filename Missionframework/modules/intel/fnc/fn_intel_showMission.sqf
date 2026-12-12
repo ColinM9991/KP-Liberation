@@ -2,7 +2,7 @@
     File: fn_intel_showMission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -27,7 +27,9 @@ if (_index < 0) exitWith {};
 
 private _display = ctrlParent _list;
 
-(_display displayCtrl MISSIONS_IDC_IMAGE) ctrlSetText (MISSION_IMAGES select _index);
-(_display displayCtrl MISSIONS_IDC_BRIEFING) ctrlSetStructuredText (parseText (localize (MISSION_BRIEFINGS select _index)));
+private _definition = GVAR(tasks) getOrDefault [[GVAR(taskOrder), _index, MISSION_NONE] call KPLIB_fnc_core_selectOrDefault, createHashMap];
+
+(_display displayCtrl MISSIONS_IDC_IMAGE) ctrlSetText (_definition getOrDefault ["image", ""]);
+(_display displayCtrl MISSIONS_IDC_BRIEFING) ctrlSetStructuredText (parseText (localize (_definition getOrDefault ["briefing", ""])));
 
 [] call KPLIB_fnc_intel_updateMissionsDialog;

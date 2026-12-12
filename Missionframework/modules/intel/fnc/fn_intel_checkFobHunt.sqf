@@ -2,7 +2,7 @@
     File: fn_intel_checkFobHunt.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -18,11 +18,11 @@
 
 #include "..\defines.hpp"
 
-if (PGVAR(mission, MISSION_NONE) != MISSION_FOB_HUNT) exitWith {};
+if (PGVAR(mission, MISSION_NONE) isNotEqualTo MISSION_FOB_HUNT) exitWith {};
 if ((GVAR(missionObjects) findIf {alive _x}) > -1) exitWith {};
 
 SVAR(missionObjects, []);
 
-[1 - KPLIB_secondary_objective_impact] call KPLIB_fnc_enemy_scaleReadiness;
+private _rewards = [["readinessScale", 1 - KPLIB_secondary_objective_impact]];
 
-[KPLIB_fnc_intel_finishMission, ["lib_secondary_fob_destroyed"], FOB_HUNT_END_DELAY] call CBA_fnc_waitAndExecute;
+[KPLIB_fnc_intel_finishMission, ["lib_secondary_fob_destroyed", _rewards], FOB_HUNT_END_DELAY] call CBA_fnc_waitAndExecute;
