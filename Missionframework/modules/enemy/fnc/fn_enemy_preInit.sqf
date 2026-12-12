@@ -132,6 +132,25 @@ if (isServer) then {
         }]
     ]] call KPLIB_fnc_profile_registerType;
 
+    [CONVOY_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_enemy_spawnConvoy],
+        ["despawn", KPLIB_fnc_enemy_despawnConvoy],
+        ["isAlive", {
+            params ["_profile"];
+
+            ((([_profile, "data", createHashMap] call KPLIB_fnc_profile_get) getOrDefault ["objects", []]) findIf {
+                alive _x && {canMove _x} && {alive (driver _x)} && {!(_x getVariable ["KPLIB_captured", false])}
+            }) > -1
+        }],
+        ["destroyed", {
+            params ["_profile"];
+
+            ([_profile, "data", createHashMap] call KPLIB_fnc_profile_get) set ["isAbandoned", true];
+
+            ["KPLIB_enemy_event_convoyDestroyed", [_profile]] call CBA_fnc_localEvent;
+        }]
+    ]] call KPLIB_fnc_profile_registerType;
+
     ["raid", [] call KPLIB_fnc_enemy_getRaidOperation] call KPLIB_fnc_enemy_registerOperation;
     ["counterAttack", [] call KPLIB_fnc_enemy_getCounterAttackOperation] call KPLIB_fnc_enemy_registerOperation;
     ["airStrike", [] call KPLIB_fnc_enemy_getAirStrikeOperation] call KPLIB_fnc_enemy_registerOperation;
@@ -188,6 +207,7 @@ if (isServer) then {
 if (isServer || !hasInterface) then {
     ["KPLIB_enemy_event_garrisonRequested", KPLIB_fnc_enemy_spawnGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_garrisonReleased", KPLIB_fnc_enemy_removeGarrison] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_convoyAlerted", KPLIB_fnc_enemy_dismountConvoy] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_started", {
         [KPLIB_fnc_enemy_scanSightings, KNOWLEDGE_INTERVAL] call CBA_fnc_addPerFrameHandler;
     }] call CBA_fnc_addEventHandler;

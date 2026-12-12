@@ -125,4 +125,9 @@ class Enemy {
     class enemy_createCourier {};
     class enemy_spawnCourier {};
     class enemy_despawnCourier {};
+    class enemy_createConvoy {};
+    class enemy_spawnConvoy {};
+    class enemy_despawnConvoy {};
+    class enemy_alertConvoy {};
+    class enemy_dismountConvoy {};
 };

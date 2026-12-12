@@ -7201,6 +7201,9 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_SECONDARY_CONVOY_ESCAPED">
+            <Original>The enemy supply convoy reached its destination.</Original>
+        </Key>
         <Key ID="STR_SECONDARY_COURIER_TITLE">
             <Original>Courier intercept</Original>
         </Key>

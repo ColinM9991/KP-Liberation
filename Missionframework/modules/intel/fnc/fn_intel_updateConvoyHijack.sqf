@@ -1,15 +1,15 @@
 /*
     File: fn_intel_updateConvoyHijack.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
-    Date: 2026-12-11
+    Date: 2026-12-12
     Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Per frame handler of the convoy hijack mission.
+        Per frame handler of the supply convoy raid. Follows the convoy on the map and ends the mission when it is beaten or gets through.
 
     Parameter(s):
-        _arguments - Vehicles, convoy group, troop group, markers and whether the convoy was attacked [ARRAY]
+        _arguments - Profile of the convoy and its destination [ARRAY]
         _handle - Handle of the per frame handler [NUMBER]
 
     Returns:
@@ -19,46 +19,41 @@
 #include "..\defines.hpp"
 
 params ["_arguments", "_handle"];
-_arguments params ["_vehicles", "_convoy", "_troops", "_markers", "_attacked"];
-_vehicles params ["", "", "_transport", "_troopTruck"];
+_arguments params ["_profile", "_destination"];
 
-(_markers select 0) setMarkerPos (getPosATL _transport);
+GVAR(convoy) params [["_current", locationNull], ["_isBeaten", false]];
 
-if (!_attacked && {(_vehicles findIf {!alive _x || {damage _x > CONVOY_DAMAGE_ALERT} || {!alive (driver _x)}}) > -1}) then {
-    _arguments set [4, true];
-
-    private _driver = driver _troopTruck;
-
-    if (alive _driver) then {
-        private _driverGroup = createGroup [KPLIB_side_enemy, true];
-
-        [_driver] joinSilent _driverGroup;
-        [_driverGroup] call KPLIB_fnc_core_resetWaypoints;
-        [_driverGroup, getPosATL _troopTruck, 0] call KPLIB_fnc_core_addWaypoints;
-    };
-
-    _troops leaveVehicle _troopTruck;
-
-    {
-        unassignVehicle _x;
-        moveOut _x;
-    } forEach (units _troops);
-
-    _troops setBehaviour "COMBAT";
-    _troops setCombatMode "RED";
-
-    _convoy setBehaviour "COMBAT";
-    _convoy setSpeedMode "FULL";
+if (!([MISSION_CONVOY] call KPLIB_fnc_intel_isTaskRunning) || {_current isNotEqualTo _profile}) exitWith {
+    deleteMarker CONVOY_MARKER;
+    [_handle] call CBA_fnc_removePerFrameHandler;
 };
 
-if (alive _transport && {alive (driver _transport)}) exitWith {};
+if (_isBeaten) exitWith {
+    deleteMarker CONVOY_MARKER;
+    [_handle] call CBA_fnc_removePerFrameHandler;
+    SVAR(convoy, []);
 
+    [KPLIB_fnc_intel_finishMission, [
+        MISSION_CONVOY,
+        "lib_secondary_convoy_destroyed",
+        [["readinessScale", CONVOY_READINESS_FACTOR], ["enemyBudget", -CONVOY_BUDGET_DRAIN]]
+    ], CONVOY_END_DELAY] call CBA_fnc_waitAndExecute;
+};
+
+if !([_profile] call KPLIB_fnc_profile_exists) exitWith {};
+
+private _position = [_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get;
+
+CONVOY_MARKER setMarkerPos _position;
+
+if (_position distance2D _destination > ROUTE_ARRIVAL_RANGE) exitWith {};
+
+if !([_profile, "isReal", false] call KPLIB_fnc_profile_get) then {
+    [_profile] call KPLIB_fnc_profile_remove;
+};
+
+deleteMarker CONVOY_MARKER;
 [_handle] call CBA_fnc_removePerFrameHandler;
-
-[{
-    {
-        deleteMarker _x;
-    } forEach _this;
-
-    [MISSION_CONVOY, "lib_secondary_convoy_destroyed", [["readinessScale", CONVOY_READINESS_FACTOR]]] call KPLIB_fnc_intel_finishMission;
-}, _markers, CONVOY_END_DELAY] call CBA_fnc_waitAndExecute;
+SVAR(convoy, []);
+["KPLIB_intel_event_warningIssued", ["STR_SECONDARY_CONVOY_ESCAPED", []]] call CBA_fnc_globalEvent;
+[MISSION_CONVOY] call KPLIB_fnc_intel_finishMission;
