@@ -2,7 +2,7 @@
     File: fn_build_cameraRangeLimiter.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-23
-    Last Update: 2026-01-27
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -29,7 +29,7 @@ params [
 		_handle call CBA_fnc_removePerFrameHandler;
 	};
 
-	private _cameraPosition = getPos _camera;
+	private _cameraPosition = getPosATL _camera;
 
 	private _isInArea = _cameraPosition inArea [_centerPos, _radius, _radius];
 	if (_isInArea) exitWith {};
@@ -39,5 +39,5 @@ params [
 	
 	private _updatedPos = _camera getPos [_distance, _direction];
 	
-	_camera setPos [_updatedPos select 0, _updatedPos select 1, _cameraPosition select 2];
+	_camera setPosATL [_updatedPos select 0, _updatedPos select 1, _cameraPosition select 2];
 }, 0, [_camera, _centerPos, _radius]] call CBA_fnc_addPerFrameHandler;

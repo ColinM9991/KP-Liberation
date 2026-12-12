@@ -2,7 +2,7 @@
     File: fn_isSectorLocked.sqf
     Author: ColinM https://github.com/ColinM9991/KP-Liberation
     Date: 2022-07-28
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,4 +28,4 @@ if(!(_className in BUILD_cache_vehicleBaseLinks)) exitWith{["", false]};
 private _sector = BUILD_cache_vehicleBaseLinks get _className;
 
 // Sector marker, and is the sector unlocked by BLUFOR
-[_sector, !(_sector in ([] call KPLIB_fnc_campaign_getPlayerSectors))]
+[_sector, !([_sector] call KPLIB_fnc_campaign_isPlayerSector)]

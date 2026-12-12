@@ -151,5 +151,5 @@ if (_totalSupplies > 0 || {_totalAmmo > 0} || {_totalFuel > 0}) then {
 [] call KPLIB_fnc_resources_updateCounts;
 
 if (_skipped > 0) then {
-    [format [localize "STR_BUILD_ITEMS_SKIPPED", _skipped]] remoteExecCall ["CBA_fnc_notify", _player];
+    ["KPLIB_build_event_itemsSkipped", [_skipped], _player] call CBA_fnc_targetEvent;
 };

@@ -2,7 +2,7 @@
     File: fn_buildBegin.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -32,7 +32,7 @@ private _draw3DHandle = addMissionEventHandler["Draw3D",
     
     // If rotating an object then draw rotation point
     // Doing this per frame prevents the line from disappearing when mouse is idle
-    if (!(isNull _cursorObject) && GVAR(shiftDown)) then {
+    if (!(isNull _cursorObject) && {GVAR(shiftDown)}) then {
         drawLine3D [
             _cursorObject modelToWorldVisual [0, 0, 0],
             GVAR(mousePos),

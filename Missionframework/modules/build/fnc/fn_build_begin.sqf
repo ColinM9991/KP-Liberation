@@ -19,7 +19,7 @@
 #include "..\defines.hpp"
 
 params [
-	["_pos", player getVariable ["KPLIB_fobPos", position player], [[]]],
+	["_pos", player getVariable ["KPLIB_fobPos", getPosATL player], [[]]],
 	["_radius", KPLIB_range_fob, [0]]
 ];
 

@@ -46,7 +46,7 @@ switch (_key) do {
     };
     case BUILD_KEY_REMOVE: { // Cancel build for currently selected build item, or delete existing item
         if (GVAR(isSingleBuild)) exitWith {false};
-        if (_ctrl && GVAR(isBuilding)) exitWith {false};
+        if (_ctrl && {GVAR(isBuilding)}) exitWith {false};
 
         private _cursorObject = GVAR(cursorObject);
         if (isNull _cursorObject) then {

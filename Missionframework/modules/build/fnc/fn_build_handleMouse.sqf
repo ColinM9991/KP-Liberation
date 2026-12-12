@@ -22,7 +22,7 @@ switch _eventType do {
         private _isBuilding = GVAR(isBuilding);
 
         // Capture original coordinates for elevation adjustment
-        if (_alt && !_isBuilding && !isNull (_cursorObject)) then {
+        if (_alt && {!_isBuilding} && {!isNull (_cursorObject)}) then {
             SVAR(originalMouseYPosition, _yPos);
             SVAR(originalObjectPosition, getPosWorld _cursorObject);
         };
@@ -66,7 +66,7 @@ switch _eventType do {
         private _mousePos = screenToWorld [_xPos, _yPos];
         SVAR(mousePos, _mousePos);
 
-        if (!GVAR(mouseDown) && !GVAR(isBuilding)) exitWith {
+        if (!GVAR(mouseDown) && {!GVAR(isBuilding)}) exitWith {
             private _target = vehicle ([] call KPLIB_fnc_build_getCursorObject);
             SVAR(cursorObject, _target);
         };
@@ -77,7 +77,7 @@ switch _eventType do {
         switch (true) do {
             case GVAR(shiftDown): {
                 // Rotating
-                private _objectPos = getPos _object;
+                private _objectPos = getPosATL _object;
                 private _vector = [_objectPos] call KPLIB_fnc_build_getSurfaceVector;
 
                 _object setDir (_object getDir _mousePos); 

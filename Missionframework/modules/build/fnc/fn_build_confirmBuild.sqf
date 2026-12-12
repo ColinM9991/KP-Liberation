@@ -2,7 +2,7 @@
     File: fn_build_confirmBuild.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-24
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -51,7 +51,7 @@ private _buildItems = _validItems apply {
         _this params ["_buildItems", "_singleBuildEvent"];
 
         if (_buildItems isNotEqualTo []) then {
-            [_buildItems, player, _singleBuildEvent] remoteExecCall ["KPLIB_fnc_build_confirmBuildServer", 2];
+            ["KPLIB_build_event_buildConfirmed", [_buildItems, player, _singleBuildEvent]] call CBA_fnc_serverEvent;
         };
 
         [_buildItems isNotEqualTo []] call KPLIB_fnc_build_end;

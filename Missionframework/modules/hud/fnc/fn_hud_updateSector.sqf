@@ -34,7 +34,8 @@ if (!_hasSector) exitWith {
 };
 
 private _position = markerPos _sector;
-private _radius = KPLIB_range_sectorCapture * ([1, CAPITAL_CAPTURE_RADIUS_FACTOR] select (_sector in KPLIB_sectors_capital));
+private _sectorType = [_sector] call KPLIB_fnc_campaign_getSectorType;
+private _radius = KPLIB_range_sectorCapture * ([1, CAPITAL_CAPTURE_RADIUS_FACTOR] select (_sectorType isEqualTo "capital"));
 private _color = switch ([_position, _radius] call KPLIB_fnc_campaign_getAreaOwner) do {
     case KPLIB_side_player: {KPLIB_color_player};
     case KPLIB_side_enemy: {KPLIB_color_enemy};
@@ -47,12 +48,12 @@ CAPTURE_MARKER setMarkerColorLocal _color;
 CAPTURE_MARKER setMarkerSizeLocal [_radius, _radius];
 
 private _ratio = [_sector] call KPLIB_fnc_campaign_getPlayerRatio;
-private _isPlayerSector = _sector in ([] call KPLIB_fnc_campaign_getPlayerSectors);
-private _type = switch (true) do {
-    case (_sector in KPLIB_sectors_capital): {"STR_HUD_CAPITAL"};
-    case (_sector in KPLIB_sectors_factory): {"STR_HUD_FACTORY"};
-    case (_sector in KPLIB_sectors_military): {"STR_HUD_MILITARY"};
-    case (_sector in KPLIB_sectors_tower): {"STR_HUD_TOWER"};
+private _isPlayerSector = [_sector] call KPLIB_fnc_campaign_isPlayerSector;
+private _type = switch (_sectorType) do {
+    case "capital": {"STR_HUD_CAPITAL"};
+    case "factory": {"STR_HUD_FACTORY"};
+    case "military": {"STR_HUD_MILITARY"};
+    case "tower": {"STR_HUD_TOWER"};
     default {"STR_HUD_CITY"};
 };
 private _state = switch (true) do {

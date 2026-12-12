@@ -25,14 +25,14 @@ params[
 ];
 
 // If it's not an aircraft, return true
-if (!(_className in KPLIB_airSlots) && !(_className in KPLIB_b_air_classes)) exitWith { true };
+if (!(_className in KPLIB_airSlots) && {!(_className in KPLIB_b_air_classes)}) exitWith { true };
 
 // It's a UAV, return true
 if ([_className] call KPLIB_fnc_core_isClassUAV) exitWith { true };
 
 // If it's a plane or helicopter and doesn't have the relevant resource requirements, return false
-if (((_className isKindOf "Plane") && ((([] call KPLIB_fnc_resources_getPlaneCount) + _pendingPlanes) >= ([] call KPLIB_fnc_resources_getPlaneSlots)))
-    || ((_className isKindOf "Helicopter") && ((([] call KPLIB_fnc_resources_getHeliCount) + _pendingHelis) >= ([] call KPLIB_fnc_resources_getHeliSlots)))) exitWith { false };
+if (((_className isKindOf "Plane") && {(([] call KPLIB_fnc_resources_getPlaneCount) + _pendingPlanes) >= ([] call KPLIB_fnc_resources_getPlaneSlots)})
+    || {(_className isKindOf "Helicopter") && {(([] call KPLIB_fnc_resources_getHeliCount) + _pendingHelis) >= ([] call KPLIB_fnc_resources_getHeliSlots)}}) exitWith { false };
 
 // Is there an air vehicle building nearby
 ([player getVariable ["KPLIB_fobPos", [0, 0, 0]]] call KPLIB_fnc_resources_getFobResources) params ["", "", "", "", ["_hasAirControl", false]];

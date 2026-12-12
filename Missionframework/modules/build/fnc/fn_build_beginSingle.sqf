@@ -19,7 +19,7 @@
 
 params [
 	["_className", "", [""]],
-	["_pos", getPos player, [[]]],
+	["_pos", getPosATL player, [[]]],
 	["_radius", KPLIB_range_fob, [0]],
     ["_eventName", "", [""]],
     ["_eventArgs", []]

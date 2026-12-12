@@ -19,6 +19,8 @@
 #include "..\defines.hpp"
 
 if (isServer) then {
+	["KPLIB_build_event_buildConfirmed", KPLIB_fnc_build_confirmBuildServer] call CBA_fnc_addEventHandler;
+
 	["KPLIB_build_event_itemBuilt", {
 		private _vehicle = _this;
 		if (_vehicle isKindOf "Man") then {
@@ -34,9 +36,9 @@ if (isServer) then {
 	["KPLIB_build_event_sectorStorageCreated", {
 		params ["_vehicle", "", "_player"];
 
-		if (([KPLIB_range_fob, getPos _vehicle] call KPLIB_fnc_campaign_getNearestSector) isEqualTo "") exitWith {
+		if (([KPLIB_range_fob, getPosATL _vehicle] call KPLIB_fnc_campaign_getNearestSector) isEqualTo "") exitWith {
 			deleteVehicle _vehicle;
-			[format ["Rejected sector storage from %1 at %2", name _player, getPos _vehicle], "BUILD"] call KPLIB_fnc_core_log;
+			[format ["Rejected sector storage from %1 at %2", name _player, getPosATL _vehicle], "BUILD"] call KPLIB_fnc_core_log;
 		};
 
 		_vehicle setVariable ["KPLIB_storage_type", 1, true];
@@ -46,17 +48,17 @@ if (isServer) then {
 	["KPLIB_build_event_fobCreated", {
 		params ["_vehicle", "_fobBox", "_player"];
 
-		private _fobPos = getPos _vehicle;
+		private _fobPos = getPosATL _vehicle;
 		private _minFobDist = 1000;
 		private _minSectorDist = KPLIB_range_sectorCapture + KPLIB_range_fob;
 		private _nearestFobDist = if (([] call KPLIB_fnc_fob_getFobs) isEqualTo []) then [{99999}, {selectMin (([] call KPLIB_fnc_fob_getFobs) apply {_fobPos distance2D _x})}];
 		private _nearestSectorDist = if (KPLIB_sectors_all isEqualTo []) then [{99999}, {selectMin (KPLIB_sectors_all apply {_fobPos distance2D (markerPos _x)})}];
 
 		private _error = switch (true) do {
-			case (isNull _fobBox): {""};
-			case (count ([] call KPLIB_fnc_fob_getFobs) >= KPLIB_param_maxFobs): {format [localize "STR_HINT_FOBS_EXCEEDED", KPLIB_param_maxFobs]};
-			case (_nearestFobDist < _minFobDist): {format [localize "STR_FOB_BUILDING_IMPOSSIBLE", floor _minFobDist, floor _nearestFobDist]};
-			case (_nearestSectorDist < _minSectorDist): {format [localize "STR_FOB_BUILDING_IMPOSSIBLE_SECTOR", floor _minSectorDist, floor _nearestSectorDist]};
+			case (isNull _fobBox): {[]};
+			case (count ([] call KPLIB_fnc_fob_getFobs) >= KPLIB_param_maxFobs): {["STR_HINT_FOBS_EXCEEDED", [KPLIB_param_maxFobs]]};
+			case (_nearestFobDist < _minFobDist): {["STR_FOB_BUILDING_IMPOSSIBLE", [floor _minFobDist, floor _nearestFobDist]]};
+			case (_nearestSectorDist < _minSectorDist): {["STR_FOB_BUILDING_IMPOSSIBLE_SECTOR", [floor _minSectorDist, floor _nearestSectorDist]]};
 			default {nil};
 		};
 
@@ -65,8 +67,8 @@ if (isServer) then {
 			FOB_build_in_progress = false;
 			publicVariable "FOB_build_in_progress";
 
-			if (_error isNotEqualTo "") then {
-				_error remoteExecCall ["hint", _player];
+			if (_error isNotEqualTo []) then {
+				["KPLIB_core_event_hintRequested", _error, _player] call CBA_fnc_targetEvent;
 			};
 		};
 
@@ -79,6 +81,12 @@ if (isServer) then {
 };
 
 if (hasInterface) then {
+	["KPLIB_build_event_itemsSkipped", {
+		params [["_skipped", 0, [0]]];
+
+		[format [localize "STR_BUILD_ITEMS_SKIPPED", _skipped]] call CBA_fnc_notify;
+	}] call CBA_fnc_addEventHandler;
+
 	["KPLIB_build_event_objectPlaced", {
 		GVAR(buildCart) pushBack (_this);
 
@@ -130,7 +138,7 @@ if (hasInterface) then {
 
 		[
 			KPLIB_b_fobBuilding,
-			getPos player,
+			getPosATL player,
 			KPLIB_range_fob,
 			"KPLIB_build_event_fobCreated",
 			_this

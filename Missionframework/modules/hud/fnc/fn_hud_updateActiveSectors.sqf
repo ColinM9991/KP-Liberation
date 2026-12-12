@@ -26,9 +26,8 @@ private _isOverloaded = ([] call KPLIB_fnc_core_getEnemyCount) >= KPLIB_cap_enem
 private _text = " ";
 
 if (_isOverloaded) then {
-    private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
     private _lines = ([] call KPLIB_fnc_campaign_getActiveSectors) apply {
-        private _isPlayer = _x in _playerSectors;
+        private _isPlayer = [_x] call KPLIB_fnc_campaign_isPlayerSector;
 
         format [
             "<t align='left'><img image='%1'/> %2</t><t align='right' color='#99ffffff'>%3</t>",
