@@ -33,7 +33,7 @@ if (hasInterface) then {
     addMissionEventHandler ["HandleDisconnect", {
         params ["_unit"];
 
-        if (allPlayers isNotEqualTo []) exitWith {false};
+        if ((allPlayers - (entities "HeadlessClient_F") - [_unit]) isNotEqualTo []) exitWith {false};
 
         deleteVehicle _unit;
         ["Last player disconnected. Saving mission data.", "SAVE"] call KPLIB_fnc_core_log;
