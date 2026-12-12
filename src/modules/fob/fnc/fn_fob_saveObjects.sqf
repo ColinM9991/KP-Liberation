@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds the buildings and vehicles, the AI groups and the mines around every FOB to the save data.
+        Adds the buildings and vehicles with their state, the AI groups and the mines around every FOB to the save data.
 
     Parameter(s):
         _data - Save data to fill [HASHMAP, defaults to empty hashmap]
@@ -45,7 +45,7 @@ private _footGroups = allGroups select {
         private _class = typeOf _x;
         private _hasCrew = ((crew _x) findIf {!isPlayer _x}) isNotEqualTo -1 && {_class in KPLIB_b_allVeh_classes};
 
-        _objects pushBack [_class, getPosWorld _x, vectorDirVisual _x, vectorUpVisual _x, _hasCrew];
+        _objects pushBack [_class, getPosWorld _x, vectorDirVisual _x, vectorUpVisual _x, _hasCrew, [_x] call KPLIB_fnc_fob_getVehicleState];
     } forEach ((_candidates inAreaArray [_fob, _range, _range]) select {[_x] call KPLIB_fnc_fob_isSavedObject});
 
     {

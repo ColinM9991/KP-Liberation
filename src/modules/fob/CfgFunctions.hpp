@@ -17,6 +17,8 @@ class Fob {
     };
     class fob_load {};
     class fob_save {};
+    class fob_getVehicleState {};
+    class fob_applyVehicleState {};
     class fob_start {};
     class fob_addSite {};
     class fob_createAttackMachine {};

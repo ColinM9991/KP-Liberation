@@ -38,6 +38,8 @@ class Core {
     class core_createManagedUnit {};
     class core_protectObject {};
     class core_clearCargo {};
+    class core_getCargo {};
+    class core_setCargo {};
     class core_setDiscordState {};
     class core_spawnDefenders {};
     class core_removeDefenders {};

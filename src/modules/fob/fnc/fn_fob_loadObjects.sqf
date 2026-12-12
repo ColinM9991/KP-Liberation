@@ -31,7 +31,7 @@ SVAR(savedClasses, _classes);
 
 private _objects = [];
 {
-    _x params ["_class", "_position", "_vectorDir", "_vectorUp", ["_hasCrew", false]];
+    _x params ["_class", "_position", "_vectorDir", "_vectorUp", ["_hasCrew", false], ["_state", []]];
 
     if (_class in _classes) then {
         private _object = createVehicle [_class, _position, [], 0, "CAN_COLLIDE"];
@@ -39,7 +39,7 @@ private _objects = [];
         _object enableSimulation false;
         _object setPosWorld _position;
         _object setVectorDirAndUp [_vectorDir, _vectorUp];
-        _objects pushBack _object;
+        _objects pushBack [_object, _state];
         [_object] call KPLIB_fnc_fob_trackObject;
 
         [_object] call KPLIB_fnc_core_addObjectInit;
@@ -61,9 +61,12 @@ private _objects = [];
 } forEach (_data getOrDefault ["objects", []]);
 
 {
-    _x enableSimulation true;
-    _x setDamage 0;
-    _x allowDamage true;
+    _x params ["_object", "_state"];
+
+    _object enableSimulation true;
+    _object setDamage 0;
+    _object allowDamage true;
+    [_object, _state] call KPLIB_fnc_fob_applyVehicleState;
 } forEach _objects;
 
 ["Saved buildings and vehicles placed", "SAVE"] call KPLIB_fnc_core_log;
