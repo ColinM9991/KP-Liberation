@@ -66,10 +66,7 @@ if (_type in KPLIB_o_allVeh_classes) then {
         default {[0, 0, 0]};
     };
 } else {
-    private _buildables = KPLIB_b_vehLight + KPLIB_b_vehHeavy + KPLIB_b_vehAir + KPLIB_b_vehStatic + KPLIB_b_vehSupport + KPLIB_b_objectsDeco;
-
-    ([_buildables, _buildables findIf {(_x select 0) == _type}, []] call KPLIB_fnc_core_selectOrDefault) params ["", ["_supplies", 0], ["_ammo", 0], ["_fuel", 0]];
-    _value = [_supplies, _ammo, _fuel] apply {_x * KPLIB_recycling_percentage};
+    _value = ([_type] call KPLIB_fnc_core_getBuildCost) apply {_x * KPLIB_recycling_percentage};
 };
 
 [0, 1, 2] apply {round ((_value select _x) * (_ratios select _x))}

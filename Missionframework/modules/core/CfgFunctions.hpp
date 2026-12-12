@@ -29,6 +29,7 @@ class Core {
     class core_isRadio {};
     class core_checkClass {};
     class core_getConfigCase {};
+    class core_getBuildCost {};
     class core_getLessLoadedHC {};
     class core_initFpsMarker {};
     class core_initGroupCleanup {};

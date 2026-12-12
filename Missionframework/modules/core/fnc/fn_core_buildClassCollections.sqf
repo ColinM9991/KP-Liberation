@@ -49,6 +49,7 @@ KPLIB_b_support_classes = _supportClasses call _toSet;
 KPLIB_b_deco_classes = (KPLIB_b_objectsDeco apply {_x select 0}) call _toSet;
 KPLIB_b_allVeh_classes = (_lightClasses + _heavyClasses + _airClasses + _staticClasses + _supportClasses) call _toSet;
 KPLIB_transport_classes = KPLIB_transportConfigs apply {_x select 0};
+KPLIB_transportConfigMap = createHashMapFromArray (KPLIB_transportConfigs apply {[_x select 0, _x]});
 
 KPLIB_o_squadStd = [KPLIB_o_squadLeader, KPLIB_o_medic, KPLIB_o_machinegunner, KPLIB_o_heavyGunner, KPLIB_o_medic, KPLIB_o_marksman, KPLIB_o_grenadier, KPLIB_o_riflemanLAT];
 KPLIB_o_squadInf = [KPLIB_o_squadLeader, KPLIB_o_medic, KPLIB_o_machinegunner, KPLIB_o_heavyGunner, KPLIB_o_heavyGunner, KPLIB_o_marksman, KPLIB_o_sharpshooter, KPLIB_o_sniper];

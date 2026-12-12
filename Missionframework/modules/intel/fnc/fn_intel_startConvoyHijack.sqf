@@ -27,7 +27,7 @@ for "_stop" from 1 to 2 do {
     _stops pushBack ([MISSION_SPAWN_MIN_DISTANCE, MISSION_SPAWN_MAX_DISTANCE, false] call KPLIB_fnc_enemy_getSpawnPoint);
 };
 
-private _transportConfig = [KPLIB_transportConfigs, KPLIB_transportConfigs findIf {(_x select 0) == KPLIB_o_transportTruckAmmo}, []] call KPLIB_fnc_core_selectOrDefault;
+private _transportConfig = KPLIB_transportConfigMap getOrDefault [KPLIB_o_transportTruckAmmo, []];
 private _crateCount = (count _transportConfig) - 2;
 
 if ("" in _stops || {_crateCount <= 0}) exitWith {
