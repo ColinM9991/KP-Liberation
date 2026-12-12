@@ -18,6 +18,8 @@
 
 #include "..\defines.hpp"
 
+["barracks", "KPLIB_b_barracks", "STR_FOB_UPGRADE_BARRACKS", "Land_Cargo_HQ_V2_F", [400, 0, 0]] call KPLIB_fnc_fob_registerUpgrade;
+
 if (isServer) then {
     KPLIB_resourcesLogic = [true] call CBA_fnc_createNamespace;
     publicVariable "KPLIB_resourcesLogic";

@@ -31,7 +31,10 @@ private _keys = createHashMapFromArray WARNING_OPERATIONS;
 if (
     !(_type in _keys)
     || {isNil "_target"}
-    || {(KPLIB_sectors_tower arrayIntersect ([] call KPLIB_fnc_campaign_getPlayerSectors)) isEqualTo []}
+    || {
+        (KPLIB_sectors_tower arrayIntersect ([] call KPLIB_fnc_campaign_getPlayerSectors)) isEqualTo []
+        && {!(["signals"] call KPLIB_fnc_fob_hasUpgrade)}
+    }
 ) exitWith {};
 
 private _position = [_target] call KPLIB_fnc_enemy_getTargetPosition;

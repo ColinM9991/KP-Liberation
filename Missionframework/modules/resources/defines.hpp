@@ -89,3 +89,5 @@
 #define START_CRATE_SMOKE "SmokeShellGreen"
 #define TUTORIAL_FOB_TASK "KPLIB_Tasks_Tutorial_Fob"
 #define TUTORIAL_FOB_BUILT_TASK "KPLIB_Tasks_Tutorial_Fob_02"
+
+#define INFANTRY_CAP_PER_BARRACKS 10

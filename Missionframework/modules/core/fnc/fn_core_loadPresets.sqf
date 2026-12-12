@@ -45,6 +45,8 @@ private _presets = [
     [] call compile preprocessFileLineNumbers _file;
 } forEach _presets;
 
+["KPLIB_core_event_presetsLoaded", []] call CBA_fnc_localEvent;
+
 {
     private _variable = _x;
     missionNamespace setVariable [_variable, (missionNamespace getVariable _variable) select {[_x select 0] call KPLIB_fnc_core_checkClass}];

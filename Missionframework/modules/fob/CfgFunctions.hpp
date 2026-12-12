@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -46,4 +46,9 @@ class Fob {
     class fob_saveObjects {};
     class fob_loadObjects {};
     class fob_updateMarkers {};
+    class fob_registerUpgrade {};
+    class fob_initUpgrades {};
+    class fob_updateUpgrades {};
+    class fob_hasUpgrade {};
+    class fob_getUpgradeTitle {};
 };

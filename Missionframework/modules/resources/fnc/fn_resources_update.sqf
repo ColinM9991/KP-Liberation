@@ -17,7 +17,9 @@
 
 #include "..\defines.hpp"
 
-private _buildingTypes = [KPLIB_b_smallStorage, KPLIB_b_largeStorage, KPLIB_b_slotHeli, KPLIB_b_slotPlane, KPLIB_b_airControl, KPLIB_b_logiStation];
+[] call KPLIB_fnc_fob_updateUpgrades;
+
+private _buildingTypes = [KPLIB_b_smallStorage, KPLIB_b_largeStorage, KPLIB_b_slotHeli, KPLIB_b_slotPlane];
 private _totals = [0, 0, 0];
 private _heliSlots = 0;
 private _planeSlots = 0;
@@ -35,14 +37,15 @@ private _fobResources = ([] call KPLIB_fnc_fob_getFobs) apply {
     _planeSlots = _planeSlots + ({typeOf _x == KPLIB_b_slotPlane} count _buildings);
 
     [_x] + _values + [
-        (_buildings findIf {typeOf _x == KPLIB_b_airControl}) != -1,
-        (_buildings findIf {typeOf _x == KPLIB_b_logiStation}) != -1
+        ["airControl", _x] call KPLIB_fnc_fob_hasUpgrade,
+        ["recycling", _x] call KPLIB_fnc_fob_hasUpgrade
     ]
 };
 
 private _aircraftSlots = [_heliSlots, _planeSlots];
 private _cities = {_x in KPLIB_sectors_city} count ([] call KPLIB_fnc_campaign_getPlayerSectors);
-private _infantryCap = (INFANTRY_CAP_BASE + INFANTRY_CAP_PER_CITY * _cities) * KPLIB_param_resourcesMulti;
+private _barracks = {["barracks", _x] call KPLIB_fnc_fob_hasUpgrade} count ([] call KPLIB_fnc_fob_getFobs);
+private _infantryCap = (INFANTRY_CAP_BASE + INFANTRY_CAP_PER_CITY * _cities + INFANTRY_CAP_PER_BARRACKS * _barracks) * KPLIB_param_resourcesMulti;
 
 PUBLISH(fobResources, _fobResources);
 PUBLISH(totals, _totals);

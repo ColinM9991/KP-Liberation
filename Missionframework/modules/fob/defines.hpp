@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -51,3 +51,6 @@
 
 #define LOCATION_SECTOR_RADIUS 50
 #define FOB_MARKER_PREFIX "fobmarker"
+
+#define UPGRADE_TYPES KPLIB_fob_upgradeTypes
+#define UPGRADE_CLASSES KPLIB_fob_upgradeClasses

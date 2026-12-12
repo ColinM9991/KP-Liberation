@@ -29,11 +29,13 @@ private _getItemDisplayName = {
         case "Flag_White_F": {localize "STR_INDIV_FLAG";};
         case KPLIB_b_smallStorage: {localize "STR_SMALL_STORAGE";};
         case KPLIB_b_largeStorage: {localize "STR_LARGE_STORAGE";};
-        case KPLIB_b_logiStation: {localize "STR_RECYCLE_BUILDING";};
-        case KPLIB_b_airControl: {localize "STR_HELI_BUILDING";};
         case KPLIB_b_slotHeli: {localize "STR_HELI_SLOT";};
         case KPLIB_b_slotPlane: {localize "STR_PLANE_SLOT";};
-        default {getText (configFile >> "cfgVehicles" >> _className >> "displayName");};
+        default {
+            private _upgradeTitle = [_className] call KPLIB_fnc_fob_getUpgradeTitle;
+
+            [_upgradeTitle, getText (configFile >> "cfgVehicles" >> _className >> "displayName")] select (_upgradeTitle isEqualTo "")
+        };
     };
 };
 

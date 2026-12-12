@@ -18,12 +18,24 @@
 
 #include "..\defines.hpp"
 
+UPGRADE_TYPES = createHashMap;
+UPGRADE_CLASSES = createHashMap;
+
+["recycling", "KPLIB_b_logiStation", "STR_RECYCLE_BUILDING"] call KPLIB_fnc_fob_registerUpgrade;
+["airControl", "KPLIB_b_airControl", "STR_HELI_BUILDING"] call KPLIB_fnc_fob_registerUpgrade;
+
+["KPLIB_core_event_presetsLoaded", {[] call KPLIB_fnc_fob_initUpgrades;}] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_started", {
+    KPLIB_upgradeBuildings = KPLIB_upgradeBuildings + ((keys UPGRADE_CLASSES) - KPLIB_upgradeBuildings);
+}] call CBA_fnc_addEventHandler;
+
 if (isServer) then {
     KPLIB_fobLogic = [true] call CBA_fnc_createNamespace;
     publicVariable "KPLIB_fobLogic";
 
     PSVAR(fobs, []);
     PSVAR(attacks, []);
+    PSVAR(upgrades, []);
     SVAR(sites, []);
     SVAR(clearances, []);
     SVAR(savedClasses, createHashMap);

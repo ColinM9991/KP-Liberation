@@ -51,6 +51,8 @@ SVAR(warningCount, 0);
     ["start", KPLIB_fnc_intel_startRescue]
 ]] call KPLIB_fnc_intel_registerTask;
 
+["signals", "KPLIB_b_signals", "STR_FOB_UPGRADE_SIGNALS", "Land_TTowerSmall_1_F", [300, 0, 100]] call KPLIB_fnc_fob_registerUpgrade;
+
 if (isServer) then {
     ["KPLIB_persistence_event_load", KPLIB_fnc_intel_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_intel_save] call CBA_fnc_addEventHandler;
