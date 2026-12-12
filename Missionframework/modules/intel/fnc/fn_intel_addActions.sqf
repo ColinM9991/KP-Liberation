@@ -19,42 +19,47 @@ params [
     ["_player", objNull, [objNull]]
 ];
 
-_player addAction [
-    format ["<t color='#FFFF00'>%1</t>", localize "STR_SECONDARY_CAPTURE"],
+[
+    _player,
+    "capturePrisoner",
+    localize "STR_SECONDARY_CAPTURE",
     {
         [["captive"] call KPLIB_fnc_intel_getActionTarget] join (group player);
     },
-    nil,
+    "!isNull (['captive'] call KPLIB_fnc_intel_getActionTarget)",
     -850,
-    true,
-    true,
+    "field",
+    "#FFFF00",
     "",
-    "!isNull (['captive'] call KPLIB_fnc_intel_getActionTarget)"
-];
+    [],
+    false,
+    true
+] call KPLIB_fnc_core_addPlayerAction;
 
-_player addAction [
-    format ["<t color='#FFFF00'>%1</t>", localize "STR_INTEL"],
+[
+    _player,
+    "takeIntel",
+    localize "STR_INTEL",
     {
         ["KPLIB_intel_event_documentTaken", [["document"] call KPLIB_fnc_intel_getActionTarget]] call CBA_fnc_serverEvent;
     },
-    nil,
+    "!isNull (['document'] call KPLIB_fnc_intel_getActionTarget)",
     -849,
-    true,
-    true,
+    "field",
+    "#FFFF00",
     "",
-    "!isNull (['document'] call KPLIB_fnc_intel_getActionTarget)"
-];
+    [],
+    false,
+    true
+] call KPLIB_fnc_core_addPlayerAction;
 
-_player addAction [
-    format ["<t color='#FFFF00'>%1</t>", localize "STR_SECONDARY_OBJECTIVES"],
+[
+    _player,
+    "secondaryMissions",
+    localize "STR_SECONDARY_OBJECTIVES",
     {
         [] call KPLIB_fnc_intel_openMissions;
     },
-    nil,
-    -760,
-    false,
-    true,
-    "",
     "
         isNull (objectParent _originalTarget)
         && {alive _originalTarget}
@@ -66,5 +71,11 @@ _player addAction [
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
             || {[5] call KPLIB_fnc_command_hasPermission}
         }
-    "
-];
+    ",
+    -760,
+    "command",
+    "#FFFF00",
+    "",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;

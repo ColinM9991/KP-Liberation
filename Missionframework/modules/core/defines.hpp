@@ -55,3 +55,6 @@
 #define RESTART_WARNINGS [[60, "lib_restart_60_s", "60 seconds"], [300, "lib_restart_5_min", "5 minutes"], [900, "lib_restart_15_min", "15 minutes"], [1800, "lib_restart_30_min", "30 minutes"]]
 
 #define DIARY_SUBJECT "KPLIB_diary"
+
+#define ACTION_COLOR "#FFFF00"
+#define ACTION_ACE_ROOT "KPLIB_actions"

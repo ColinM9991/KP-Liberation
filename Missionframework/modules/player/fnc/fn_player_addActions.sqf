@@ -2,7 +2,7 @@
     File: fn_player_addActions.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2020-04-13
-    Last Update: 2026-01-26
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -12,41 +12,39 @@
         _player - Player to add the actions to [OBJECT, defaults to player]
 
     Returns:
-        Function reached the end [BOOL]
+        Nothing
 */
 
 params [
     ["_player", player, [objNull]]
 ];
 
-if !(isPlayer _player) exitWith {["No player given"] call BIS_fnc_error; false};
+if !(isPlayer _player) exitWith {};
 
 if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
 
-// Tutorial
-_player addAction [
-    ["<t color='#80FF80'>", localize "STR_TUTO_ACTION", "</t>"] joinString "",
+[
+    _player,
+    "howToPlay",
+    localize "STR_TUTO_ACTION",
     {[] call KPLIB_fnc_player_openHowToPlay;},
-    nil,
-    -700,
-    false,
-    true,
-    "",
     "
         alive _originalTarget
         && {_originalTarget getVariable ['KPLIB_isNearStart', false]}
-    "
-];
-
-// HALO
-_player addAction [
-    ["<t color='#80FF80'>", localize "STR_HALO_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\land_ca.paa'/>"] joinString "",
-    {[] call KPLIB_fnc_player_openHalo;},
-    nil,
-    -710,
-    false,
-    true,
+    ",
+    -700,
+    "deploy",
+    "#80FF80",
     "",
+    [],
+    false
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "halo",
+    localize "STR_HALO_ACTION",
+    {[] call KPLIB_fnc_player_openHalo;},
     "
         KPLIB_param_halo > 0
         && {isNull (objectParent _originalTarget)}
@@ -55,18 +53,20 @@ _player addAction [
             _originalTarget getVariable ['KPLIB_fobDist', 99999] < 20
             || {_originalTarget getVariable ['KPLIB_isNearStart', false]}
         }
-    "
-];
+    ",
+    -710,
+    "deploy",
+    "#80FF80",
+    "\a3\ui_f\data\igui\cfg\simpletasks\types\land_ca.paa",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
 
-// Redeploy
-_player addAction [
-    ["<t color='#80FF80'>", localize "STR_DEPLOY_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\run_ca.paa'/>"] joinString "",
+[
+    _player,
+    "redeploy",
+    localize "STR_DEPLOY_ACTION",
     {[] call KPLIB_fnc_player_requestRedeploy;},
-    nil,
-    -720,
-    false,
-    true,
-    "",
     "
         isNull (objectParent _originalTarget)
         && {alive _originalTarget}
@@ -75,35 +75,39 @@ _player addAction [
             || {_originalTarget getVariable ['KPLIB_isNearMobRespawn', false]}
             || {_originalTarget getVariable ['KPLIB_isNearStart', false]}
         }
-    "
-];
+    ",
+    -720,
+    "deploy",
+    "#80FF80",
+    "\a3\ui_f\data\igui\cfg\simpletasks\types\run_ca.paa",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
 
-// Squad management
-_player addAction [
-    ["<t color='#80FF80'>", localize "STR_SQUAD_MANAGEMENT_ACTION", "</t><img size='2' image='\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa'/>"] joinString "",
+[
+    _player,
+    "squad",
+    localize "STR_SQUAD_MANAGEMENT_ACTION",
     {[] call KPLIB_fnc_player_openSquad;},
-    nil,
-    -730,
-    false,
-    true,
-    "",
     "
         isNull (objectParent _originalTarget)
         && {alive _originalTarget}
         && {!((units group _originalTarget) isEqualTo [_originalTarget])}
         && {(leader group _originalTarget) isEqualTo _originalTarget}
-    "
-];
+    ",
+    -730,
+    "deploy",
+    "#80FF80",
+    "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
 
-// Arsenal
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_ARSENAL_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\actions\gear_ca.paa'/>"] joinString "",
+[
+    _player,
+    "arsenal",
+    localize "STR_ARSENAL_ACTION",
     {[] call KPLIB_fnc_player_openArsenal;},
-    nil,
-    -740,
-    false,
-    true,
-    "",
     "
         isNull (objectParent _originalTarget)
         && {alive _originalTarget}
@@ -113,18 +117,20 @@ _player addAction [
             || {_originalTarget getVariable ['KPLIB_isNearMobRespawn', false]}
             || {_originalTarget getVariable ['KPLIB_isNearStart', false]}
         }
-    "
-];
+    ",
+    -740,
+    "deploy",
+    "#FFFF00",
+    "\a3\ui_f\data\igui\cfg\actions\gear_ca.paa",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
 
-// Build
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_BUILD_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\repair_ca.paa'/>"] joinString "",
+[
+    _player,
+    "build",
+    localize "STR_BUILD_ACTION",
     {[] call KPLIB_fnc_build_begin},
-    nil,
-    -750,
-    false,
-    true,
-    "",
     "
         isNull (objectParent _originalTarget)
         && {alive _originalTarget}
@@ -133,18 +139,20 @@ _player addAction [
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
             || {[3] call KPLIB_fnc_command_hasPermission}
         }
-    "
-];
+    ",
+    -750,
+    "base",
+    "#FFFF00",
+    "\a3\ui_f\data\igui\cfg\simpletasks\types\repair_ca.paa",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
 
-// Build sector storage
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_SECSTORAGEBUILD_ACTION", "</t>"] joinString "",
+[
+    _player,
+    "buildSectorStorage",
+    localize "STR_SECSTORAGEBUILD_ACTION",
     {_this call KPLIB_fnc_build_requestSectorBuild;},
-    [KPLIB_b_smallStorage],
-    -770,
-    false,
-    true,
-    "",
     "
         !(_originalTarget getVariable ['KPLIB_nearProd', []] isEqualTo [])
         && {isNull (objectParent _originalTarget)}
@@ -154,18 +162,20 @@ _player addAction [
             || {[3] call KPLIB_fnc_command_hasPermission}
         }
         && {(_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo []}
-    "
-];
-
-// Build supply facility
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_SECSUPPLYBUILD_ACTION", "</t>"] joinString "",
-    {_this call KPLIB_fnc_build_requestSectorBuild;},
-    ["supply"],
-    -780,
-    false,
-    true,
+    ",
+    -770,
+    "base",
+    "#FFFF00",
     "",
+    [KPLIB_b_smallStorage],
+    false
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "buildSupplyFacility",
+    localize "STR_SECSUPPLYBUILD_ACTION",
+    {_this call KPLIB_fnc_build_requestSectorBuild;},
     "
         !(_originalTarget getVariable ['KPLIB_nearProd', []] isEqualTo [])
         && {isNull (objectParent _originalTarget)}
@@ -176,18 +186,20 @@ _player addAction [
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 4)}
-    "
-];
-
-// Build ammo facility
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_SECAMMOBUILD_ACTION", "</t>"] joinString "",
-    {_this call KPLIB_fnc_build_requestSectorBuild;},
-    ["ammo"],
-    -790,
-    false,
-    true,
+    ",
+    -780,
+    "base",
+    "#FFFF00",
     "",
+    ["supply"],
+    false
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "buildAmmoFacility",
+    localize "STR_SECAMMOBUILD_ACTION",
+    {_this call KPLIB_fnc_build_requestSectorBuild;},
     "
         !(_originalTarget getVariable ['KPLIB_nearProd', []] isEqualTo [])
         && {isNull (objectParent _originalTarget)}
@@ -198,18 +210,20 @@ _player addAction [
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 5)}
-    "
-];
-
-// Build fuel facility
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_SECFUELBUILD_ACTION", "</t>"] joinString "",
-    {_this call KPLIB_fnc_build_requestSectorBuild;},
-    ["fuel"],
-    -800,
-    false,
-    true,
+    ",
+    -790,
+    "base",
+    "#FFFF00",
     "",
+    ["ammo"],
+    false
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "buildFuelFacility",
+    localize "STR_SECFUELBUILD_ACTION",
+    {_this call KPLIB_fnc_build_requestSectorBuild;},
     "
         !(_originalTarget getVariable ['KPLIB_nearProd', []] isEqualTo [])
         && {isNull (objectParent _originalTarget)}
@@ -220,33 +234,37 @@ _player addAction [
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 6)}
-    "
-];
-
-// Switch global/local resources
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_RESOURCE_GLOBAL_ACTION", "</t>"] joinString "",
-    {KPLIB_resources_global = !KPLIB_resources_global},
-    nil,
-    -810,
-    false,
-    true,
+    ",
+    -800,
+    "base",
+    "#FFFF00",
     "",
+    ["fuel"],
+    false
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "toggleGlobalResources",
+    localize "STR_RESOURCE_GLOBAL_ACTION",
+    {KPLIB_resources_global = !KPLIB_resources_global},
     "
         alive _originalTarget
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
-    "
-];
-
-// Production
-_player addAction [
-    ["<t color='#FF8000'>", localize "STR_PRODUCTION_ACTION", "</t>"] joinString "",
-    {[] call KPLIB_fnc_resources_openProduction;},
-    nil,
-    -820,
-    false,
-    true,
+    ",
+    -810,
+    "base",
+    "#FFFF00",
     "",
+    [],
+    false
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "production",
+    localize "STR_PRODUCTION_ACTION",
+    {[] call KPLIB_fnc_resources_openProduction;},
     "
         _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
         && {isNull (objectParent _originalTarget)}
@@ -256,18 +274,20 @@ _player addAction [
             _originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)
             || {!(_originalTarget getVariable ['KPLIB_nearProd', []] isEqualTo [])}
         }
-    "
-];
-
-// Logistic
-_player addAction [
-    ["<t color='#FF8000'>", localize "STR_LOGISTIC_ACTION", "</t>"] joinString "",
-    {[] call KPLIB_fnc_logistics_openConvoys;},
-    nil,
-    -830,
-    false,
-    true,
+    ",
+    -820,
+    "command",
+    "#FF8000",
     "",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "convoys",
+    localize "STR_LOGISTIC_ACTION",
+    {[] call KPLIB_fnc_logistics_openConvoys;},
     "
         KPLIB_param_logistic
         && {_originalTarget getVariable ['KPLIB_hasDirectAccess', false]}
@@ -278,57 +298,66 @@ _player addAction [
             ([] call KPLIB_fnc_fob_getFobs) isEqualTo []
             || ([] call KPLIB_fnc_resources_getProduction) isEqualTo []
         )}
-    "
-];
-
-// Permissions
-_player addAction [
-    ["<t color='#FF8000'>", localize "STR_COMMANDER_ACTION", "</t><img size='2' image='\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa'/>"] joinString "",
-    {[] call KPLIB_fnc_command_openPermissions;},
-    nil,
-    -840,
-    false,
-    true,
+    ",
+    -830,
+    "command",
+    "#FF8000",
     "",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "permissions",
+    localize "STR_COMMANDER_ACTION",
+    {[] call KPLIB_fnc_command_openPermissions;},
     "
         KPLIB_param_permissions
         && {_originalTarget getVariable ['KPLIB_hasDirectAccess', false]}
         && {alive _originalTarget}
+    ",
+    -840,
+    "command",
+    "#FF8000",
+    "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa",
+    [],
+    true
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "reassignZeus",
+    localize "STR_REASSIGN_ZEUS",
+    {[] call KPLIB_fnc_command_requestZeus},
     "
-];
-
-// Reassign Zeus
-if (player == ([] call KPLIB_fnc_command_getCommander)) then {
-    _player addAction [
-        ["<t color='#FF0000'>", localize "STR_REASSIGN_ZEUS", "</t>"] joinString "",
-        {[] call KPLIB_fnc_command_requestZeus},
-        nil,
-        -870,
-        false,
-        true,
-        "",
-        "
-            alive _originalTarget
-            && {isNull (_originalTarget getVariable ['KPLIB_ownedZeusModule', objNull])}
-        "
-    ];
-};
-
-// Create FOB clearance
-_player addAction [
-    ["<t color='#FFFF00'>", localize "STR_CLEARANCE_ACTION", "</t>"] joinString "",
-    {[player getVariable ["KPLIB_fobPos", [0, 0, 0]], KPLIB_range_fob * 0.9] call KPLIB_fnc_fob_confirmClearance;},
-    nil,
-    -850,
-    false,
-    true,
+        alive _originalTarget
+        && {_originalTarget isEqualTo ([] call KPLIB_fnc_command_getCommander)}
+        && {isNull (_originalTarget getVariable ['KPLIB_ownedZeusModule', objNull])}
+    ",
+    -870,
+    "command",
+    "#FF0000",
     "",
+    [],
+    false
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
+    "clearance",
+    localize "STR_CLEARANCE_ACTION",
+    {[player getVariable ["KPLIB_fobPos", [0, 0, 0]], KPLIB_range_fob * 0.9] call KPLIB_fnc_fob_confirmClearance;},
     "
         _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
         && {isNull (objectParent _originalTarget)}
         && {alive _originalTarget}
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
-    "
-];
-
-true
+    ",
+    -850,
+    "base",
+    "#FFFF00",
+    "",
+    [],
+    false
+] call KPLIB_fnc_core_addPlayerAction;

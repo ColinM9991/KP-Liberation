@@ -24,16 +24,21 @@ params [
 {
     _x params ["_title", "_action", "_code", "_priority", ["_hideOnUse", true], ["_icon", ""]];
 
-    _player addAction [
-        format ["<t color='#FFFF00'>%1</t>%2", localize _title, _icon],
+    [
+        _player,
+        _title,
+        localize _title,
         _code,
-        nil,
+        format ["'%1' in (([] call KPLIB_fnc_logistics_getTarget) select 1)", _action],
         _priority,
+        "logistics",
+        "#FFFF00",
+        _icon,
+        [],
+        false,
         true,
-        _hideOnUse,
-        "",
-        format ["'%1' in (([] call KPLIB_fnc_logistics_getTarget) select 1)", _action]
-    ];
+        _hideOnUse
+    ] call KPLIB_fnc_core_addPlayerAction;
 } forEach [
     ["STR_ACTION_UNLOAD_BOX", ACTION_TRUCK, {
         [TARGET] call KPLIB_fnc_logistics_unloadTruck;
@@ -77,10 +82,10 @@ params [
     }, -507],
     ["STR_RECYCLE", ACTION_RECYCLE, {
         [TARGET] call KPLIB_fnc_logistics_openRecycle;
-    }, -900, true, " <img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa'/>"],
+    }, -900, true, "\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa"],
     ["STR_UNFLIP", ACTION_UNFLIP, {
         private _vehicle = TARGET;
 
         ["KPLIB_logistics_event_unflipRequested", [_vehicle], _vehicle] call CBA_fnc_targetEvent;
-    }, -950, true, " <img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa'/>"]
+    }, -950, true, "\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa"]
 ];

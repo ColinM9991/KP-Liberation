@@ -7222,6 +7222,24 @@
         <Key ID="STR_OBJECTIVE_SECURED">
             <Original>%3 secured an objective at %1. Objectives left: %2.</Original>
         </Key>
+        <Key ID="STR_PARAMS_ACEINTERACTION">
+            <Original>Show Liberation actions in the ACE self interaction menu instead of the scroll menu</Original>
+        </Key>
+        <Key ID="STR_ACTION_CATEGORY_DEPLOY">
+            <Original>Deploy</Original>
+        </Key>
+        <Key ID="STR_ACTION_CATEGORY_BASE">
+            <Original>Base</Original>
+        </Key>
+        <Key ID="STR_ACTION_CATEGORY_COMMAND">
+            <Original>Command</Original>
+        </Key>
+        <Key ID="STR_ACTION_CATEGORY_LOGISTICS">
+            <Original>Logistics</Original>
+        </Key>
+        <Key ID="STR_ACTION_CATEGORY_FIELD">
+            <Original>Field</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">

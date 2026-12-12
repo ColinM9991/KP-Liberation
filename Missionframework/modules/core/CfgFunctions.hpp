@@ -75,4 +75,6 @@ class Core {
     class core_processWork {};
     class core_setDiaryRecord {};
     class core_restoreDiary {};
+    class core_addPlayerAction {};
+    class core_runPlayerAction {};
 };

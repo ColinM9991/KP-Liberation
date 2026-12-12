@@ -22,18 +22,22 @@ params [
     ["_player", objNull, [objNull]]
 ];
 
-_player addAction [
-    format ["<t color='#FFFF00'>%1</t>", localize "STR_CIV_QUESTION"],
+[
+    _player,
+    "questionCivilian",
+    localize "STR_CIV_QUESTION",
     {
         ["KPLIB_civilian_event_questioned", [cursorObject, player]] call CBA_fnc_serverEvent;
     },
-    nil,
-    QUESTION_ACTION_PRIORITY,
-    true,
-    true,
-    "",
     format [
         "alive cursorObject && {cursorObject isKindOf 'CAManBase'} && {!isPlayer cursorObject} && {(side (group cursorObject)) isEqualTo KPLIB_side_civilian} && {(_originalTarget distance cursorObject) < %1} && {!(cursorObject getVariable ['KPLIB_civilian_questioned', false])}",
         QUESTION_RANGE
-    ]
-];
+    ],
+    QUESTION_ACTION_PRIORITY,
+    "field",
+    "#FFFF00",
+    "",
+    [],
+    false,
+    true
+] call KPLIB_fnc_core_addPlayerAction;
