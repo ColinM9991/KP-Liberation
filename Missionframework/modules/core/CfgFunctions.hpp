@@ -73,4 +73,6 @@ class Core {
     class core_getSideUnits {};
     class core_countUnitsBySide {};
     class core_processWork {};
+    class core_setDiaryRecord {};
+    class core_restoreDiary {};
 };

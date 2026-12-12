@@ -117,4 +117,10 @@ class Player {
     class player_sendRecord {};
     class player_receiveRecord {};
     class player_resume {};
+    class player_getRadioMod {};
+    class player_assignChannel {};
+    class player_getNetText {};
+    class player_getCommsText {};
+    class player_updateComms {};
+    class player_applyRadioPlan {};
 };

@@ -7129,6 +7129,42 @@
         <Key ID="STR_SETTINGS_DEBUG">
             <Original>Debug messages</Original>
         </Key>
+        <Key ID="STR_DIARY_SUBJECT">
+            <Original>Liberation</Original>
+        </Key>
+        <Key ID="STR_COMMS_TITLE">
+            <Original>Comms card</Original>
+        </Key>
+        <Key ID="STR_COMMS_INTRO">
+            <Original>Squads and their radio nets. Your own squad is highlighted.</Original>
+        </Key>
+        <Key ID="STR_COMMS_VANILLA">
+            <Original>No radio mod is loaded. Squads talk on the group channel, squad leaders on the side channel.</Original>
+        </Key>
+        <Key ID="STR_COMMS_COMMAND_NET">
+            <Original>Command net on the long range radio: %1</Original>
+        </Key>
+        <Key ID="STR_COMMS_FREQUENCY">
+            <Original>%1 MHz</Original>
+        </Key>
+        <Key ID="STR_COMMS_CHANNEL">
+            <Original>channel %1</Original>
+        </Key>
+        <Key ID="STR_COMMS_LINE">
+            <Original>%1 - %2 - players: %3</Original>
+        </Key>
+        <Key ID="STR_COMMS_APPLY">
+            <Original>Set my radio to the net of my squad</Original>
+        </Key>
+        <Key ID="STR_COMMS_APPLIED">
+            <Original>Radio set to the net of your squad.</Original>
+        </Key>
+        <Key ID="STR_COMMS_NO_RADIO">
+            <Original>You carry no radio to set.</Original>
+        </Key>
+        <Key ID="STR_COMMS_NO_PLAN">
+            <Original>Your squad has no radio net yet.</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">

@@ -60,6 +60,7 @@ if (isServer) then {
 
         GVAR(respawnLoadouts) set [_key, _loadout];
     }] call CBA_fnc_addEventHandler;
+    ["KPLIB_player_event_channelRequested", KPLIB_fnc_player_assignChannel] call CBA_fnc_addEventHandler;
 };
 
 ["KPLIB_player_event_leaderSelected", {
@@ -77,6 +78,7 @@ if (isServer) then {
 if (!hasInterface) exitWith {};
 
 private _teamColors = createHashMapFromArray NAME_TAG_TEAM_COLORS;
+private _radioMod = [] call KPLIB_fnc_player_getRadioMod;
 
 SVAR(introDone, false);
 SVAR(showHowToPlay, false);
@@ -128,6 +130,8 @@ SVAR(overlayDrawHandler, -1);
 SVAR(overlayGroups, []);
 SVAR(overlayUnits, []);
 SVAR(nameTagColors, _teamColors);
+SVAR(radioMod, _radioMod);
+SVAR(commsText, "");
 
 ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_player_init;}] call CBA_fnc_addEventHandler;
 ["KPLIB_core_event_playerSpawned", KPLIB_fnc_player_handleSpawn] call CBA_fnc_addEventHandler;

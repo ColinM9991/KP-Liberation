@@ -53,3 +53,5 @@
 #define RESTART_CHECK_INTERVAL 15
 #define RESTART_PASSWORD_FILE "\userconfig\restart\myPass.hpp"
 #define RESTART_WARNINGS [[60, "lib_restart_60_s", "60 seconds"], [300, "lib_restart_5_min", "5 minutes"], [900, "lib_restart_15_min", "15 minutes"], [1800, "lib_restart_30_min", "30 minutes"]]
+
+#define DIARY_SUBJECT "KPLIB_diary"

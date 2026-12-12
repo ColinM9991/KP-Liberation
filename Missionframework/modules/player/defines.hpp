@@ -267,3 +267,14 @@
 #define NAME_TAG_ICON_LEADER "\A3\Ui_f\data\GUI\Cfg\Ranks\sergeant_gs.paa"
 #define NAME_TAG_ICON_COMMANDER "\A3\Ui_f\data\GUI\Cfg\Ranks\general_gs.paa"
 #define NAME_TAG_ICON_WOUNDED "\A3\ui_f\data\map\vehicleicons\pictureHeal_ca.paa"
+
+#define COMMS_INTERVAL 10
+#define COMMS_RECORD "comms"
+#define COMMS_GROUP_VARIABLE "KPLIB_player_channel"
+#define COMMS_BASE_FREQUENCY 50
+#define COMMS_COMMAND_FREQUENCY 40
+#define COMMS_ACRE_CHANNELS 16
+#define COMMS_OWN_COLOR "#ffe64d"
+#define RADIO_NONE ""
+#define RADIO_TFAR "tfar"
+#define RADIO_ACRE "acre"

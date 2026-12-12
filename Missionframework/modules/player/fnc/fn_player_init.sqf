@@ -48,6 +48,9 @@ if (!KPLIB_param_highCommand && {KPLIB_param_mapMarkers}) then {
 
 [] call KPLIB_fnc_player_initOptions;
 
+[] call KPLIB_fnc_player_updateComms;
+[KPLIB_fnc_player_updateComms, COMMS_INTERVAL] call CBA_fnc_addPerFrameHandler;
+
 ["KPLIB_player_event_recordRequested", [player]] call CBA_fnc_serverEvent;
 
 [{time > 0}, {[] call KPLIB_fnc_player_startIntro;}] call CBA_fnc_waitUntilAndExecute;

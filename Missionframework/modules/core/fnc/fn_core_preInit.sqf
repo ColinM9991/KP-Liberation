@@ -33,6 +33,8 @@ SVAR(attackSlotFreeTime, 0);
 SVAR(discordState, "");
 SVAR(workLists, []);
 SVAR(workHandler, -1);
+SVAR(diaryRecords, createHashMap);
+SVAR(diaryTexts, createHashMap);
 
 KPLIB_ace = isClass (configFile >> "CfgPatches" >> "ace_common");
 if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberation.", "CORE"] call KPLIB_fnc_core_log;};
@@ -51,6 +53,7 @@ if (hasInterface) then {
     ["KPLIB_core_event_notificationRequested", {
         _this call BIS_fnc_showNotification;
     }] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerSpawned", {[] call KPLIB_fnc_core_restoreDiary;}] call CBA_fnc_addEventHandler;
 };
 
 if (isServer) then {
