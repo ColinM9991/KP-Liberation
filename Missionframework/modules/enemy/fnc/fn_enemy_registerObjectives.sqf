@@ -72,6 +72,7 @@
         private _gunner = [KPLIB_o_rifleman, _spot, _group] call KPLIB_fnc_core_createManagedUnit;
 
         _gunner moveInGunner _gun;
+        [_group] call KPLIB_fnc_core_offloadGroup;
 
         _gun
     }],

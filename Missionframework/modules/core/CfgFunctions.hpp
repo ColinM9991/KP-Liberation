@@ -31,6 +31,7 @@ class Core {
     class core_getConfigCase {};
     class core_getBuildCost {};
     class core_getLessLoadedHC {};
+    class core_offloadGroup {};
     class core_initFpsMarker {};
     class core_initGroupCleanup {};
     class core_addObjectInit {};

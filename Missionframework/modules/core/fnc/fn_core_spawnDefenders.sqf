@@ -27,8 +27,13 @@ if !(KPLIB_param_bluforDefenders) exitWith {grpNull};
 
 private _group = createGroup [KPLIB_side_player, true];
 
-[_group, _classes apply {[_x, _position]}] call KPLIB_fnc_core_spawnUnits;
+[_group, _classes apply {[_x, _position]}, {}, {
+    params ["_group"];
 
-[{_this setBehaviour "COMBAT";}, _group, DEFENDER_COMBAT_DELAY] call CBA_fnc_waitAndExecute;
+    [{
+        _this setBehaviour "COMBAT";
+        [_this] call KPLIB_fnc_core_offloadGroup;
+    }, _group, DEFENDER_COMBAT_DELAY] call CBA_fnc_waitAndExecute;
+}] call KPLIB_fnc_core_spawnUnits;
 
 _group

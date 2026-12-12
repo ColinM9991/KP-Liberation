@@ -50,4 +50,7 @@ private _jumpers = units _paratroopers;
     _pilots setCurrentWaypoint [_pilots, 1];
 
     [_paratroopers, _position, 100, ["SAD", "SAD", "SAD", "SAD", "SAD"]] call KPLIB_fnc_core_addWaypoints;
+
+    [_pilots] call KPLIB_fnc_core_offloadGroup;
+    [_paratroopers] call KPLIB_fnc_core_offloadGroup;
 }, _this, (count _jumpers) * PARATROOPER_JUMP_INTERVAL + 1] call CBA_fnc_waitAndExecute;

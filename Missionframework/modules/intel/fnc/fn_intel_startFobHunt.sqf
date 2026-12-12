@@ -100,6 +100,7 @@ _sentryUnits resize [ceil ((FOB_HUNT_SENTRIES_MIN + floor (random FOB_HUNT_SENTR
     } forEach _route;
 
     [_sentries, _route select 0, -1, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+    [_sentries] call KPLIB_fnc_core_offloadGroup;
 }, _route] call KPLIB_fnc_core_spawnUnits;
 
 [MISSION_FOB_HUNT, _center, "lib_intel_fob"] call KPLIB_fnc_intel_markMission;

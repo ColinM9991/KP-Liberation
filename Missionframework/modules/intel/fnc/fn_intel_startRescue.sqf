@@ -67,6 +67,7 @@ private _patrol = createGroup [KPLIB_side_enemy, true];
     } forEach _corners;
 
     [_patrol, _corners select 0, 0, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+    [_patrol] call KPLIB_fnc_core_offloadGroup;
 }, _corners] call KPLIB_fnc_core_spawnUnits;
 
 private _sentries = createGroup [KPLIB_side_enemy, true];
@@ -80,6 +81,7 @@ for "_sentry" from 1 to (2 + floor (random 3)) do {
     params ["_sentries"];
 
     (leader _sentries) setDir (random 360);
+    [_sentries] call KPLIB_fnc_core_offloadGroup;
 }] call KPLIB_fnc_core_spawnUnits;
 
 (createVehicle [KPLIB_o_transportTruck, _crashSite getPos [25, random 360], [], 0, "NONE"]) setDir (random 360);
@@ -88,7 +90,11 @@ private _pool = [KPLIB_o_armyVehicles, KPLIB_o_armyVehiclesLight] select (([] ca
 
 {
     if ((random 100) < _x) then {
-        [_crashSite getPos [30 + random 30, random 360], selectRandom _pool, true] call KPLIB_fnc_enemy_spawnVehicle;
+        [_crashSite getPos [30 + random 30, random 360], selectRandom _pool, true, true, {
+            params ["_group"];
+
+            [_group] call KPLIB_fnc_core_offloadGroup;
+        }] call KPLIB_fnc_enemy_spawnVehicle;
     };
 } forEach RESCUE_VEHICLE_CHANCES;
 
