@@ -2,7 +2,7 @@
     File: fn_player_initArsenal.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2020-05-11
-    Last Update: 2020-09-26
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -45,21 +45,26 @@ if (KPLIB_param_useArsenalPreset) then {
     };
     [] call compile preprocessFileLineNumbers "presets\arsenal\allowedExtension.sqf";
 
-    private _crawled = [] call KPLIB_fnc_player_crawlItems;
+    private _blacklist = createHashMapFromArray (KPLIB_arsenalBlacklist apply {[_x, true]});
+    private _crawled = [[], [], [], []];
 
-    if (KPLIB_arsenalWeapons isEqualTo []) then {KPLIB_arsenalWeapons = (_crawled select 0) select {!(_x in KPLIB_arsenalBlacklist)};};
+    if (([KPLIB_arsenalWeapons, KPLIB_arsenalMagazines, KPLIB_arsenalItems, KPLIB_arsenalBackpacks] findIf {_x isEqualTo []}) isNotEqualTo -1) then {
+        _crawled = [] call KPLIB_fnc_player_crawlItems;
+    };
+
+    if (KPLIB_arsenalWeapons isEqualTo []) then {KPLIB_arsenalWeapons = (_crawled select 0) select {!(_x in _blacklist)};};
     [missionNamespace, KPLIB_arsenalWeapons] call BIS_fnc_addVirtualWeaponCargo;
     KPLIB_arsenalAllowed append KPLIB_arsenalWeapons;
 
-    if (KPLIB_arsenalMagazines isEqualTo []) then {KPLIB_arsenalMagazines = (_crawled select 1) select {!(_x in KPLIB_arsenalBlacklist)};};
+    if (KPLIB_arsenalMagazines isEqualTo []) then {KPLIB_arsenalMagazines = (_crawled select 1) select {!(_x in _blacklist)};};
     [missionNamespace, KPLIB_arsenalMagazines] call BIS_fnc_addVirtualMagazineCargo;
     KPLIB_arsenalAllowed append KPLIB_arsenalMagazines;
 
-    if (KPLIB_arsenalItems isEqualTo []) then {KPLIB_arsenalItems = (_crawled select 2) select {!(_x in KPLIB_arsenalBlacklist)};};
+    if (KPLIB_arsenalItems isEqualTo []) then {KPLIB_arsenalItems = (_crawled select 2) select {!(_x in _blacklist)};};
     [missionNamespace, KPLIB_arsenalItems] call BIS_fnc_addVirtualItemCargo;
     KPLIB_arsenalAllowed append KPLIB_arsenalItems;
 
-    if (KPLIB_arsenalBackpacks isEqualTo []) then {KPLIB_arsenalBackpacks = (_crawled select 3) select {!(_x in KPLIB_arsenalBlacklist)};};
+    if (KPLIB_arsenalBackpacks isEqualTo []) then {KPLIB_arsenalBackpacks = (_crawled select 3) select {!(_x in _blacklist)};};
     [missionNamespace, KPLIB_arsenalBackpacks] call BIS_fnc_addVirtualBackpackCargo;
     KPLIB_arsenalAllowed append KPLIB_arsenalBackpacks;
 
@@ -122,7 +127,7 @@ if (KPLIB_param_useArsenalPreset) then {
     };
 
     // Lowering to avoid issues with incorrect capitalized classnames in KPLIB_fnc_player_checkGear
-    KPLIB_arsenalAllowed = KPLIB_arsenalAllowed apply {toLower _x};
+    KPLIB_arsenalAllowed = createHashMapFromArray (KPLIB_arsenalAllowed apply {[toLowerANSI _x, true]});
 } else {
     [missionNamespace, true] call BIS_fnc_addVirtualWeaponCargo;
     [missionNamespace, true] call BIS_fnc_addVirtualMagazineCargo;

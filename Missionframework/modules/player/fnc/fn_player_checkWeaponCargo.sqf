@@ -30,7 +30,7 @@ clearWeaponCargoGlobal _container;
 {
     _x params ["_weapon", "_muzzle", "_pointer", "_optic", "_magazine", "_secondaryMagazine", "_bipod"];
 
-    if (toLower ([_weapon] call BIS_fnc_baseWeapon) in _allowed) then {
+    if (toLowerANSI ([_weapon] call BIS_fnc_baseWeapon) in _allowed) then {
         private _components = [_weapon] call CBA_fnc_weaponComponents;
         private _base = _components select 0;
 
@@ -43,8 +43,8 @@ clearWeaponCargoGlobal _container;
         _container addWeaponCargoGlobal [_base, 1];
 
         {
-            if !(toLower _x in _preset) then {
-                if (toLower _x in _allowed) then {
+            if !(toLowerANSI _x in _preset) then {
+                if (toLowerANSI _x in _allowed) then {
                     _container addItemCargoGlobal [_x, 1];
                 } else {
                     _removed pushBack _x;
@@ -56,7 +56,7 @@ clearWeaponCargoGlobal _container;
             _x params [["_class", ""], ["_ammo", 0]];
 
             if (_class isNotEqualTo "") then {
-                if (toLower _class in _allowed) then {
+                if (toLowerANSI _class in _allowed) then {
                     _container addMagazineAmmoCargo [_class, 1, _ammo];
                 } else {
                     _removed pushBack _class;

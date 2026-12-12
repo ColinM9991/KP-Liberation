@@ -16,6 +16,10 @@
         Weapons, magazines, items and backpacks [ARRAY]
 */
 
+private _cached = uiNamespace getVariable "KPLIB_player_crawledItems";
+
+if (!isNil "_cached") exitWith {_cached};
+
 private _weapons = [];
 private _magazines = [];
 private _items = [];
@@ -53,4 +57,8 @@ private _backpacks = [];
     configFile >> "CfgGlasses"
 ];
 
-[_weapons, _magazines, _items, _backpacks]
+private _crawled = [_weapons, _magazines, _items, _backpacks];
+
+uiNamespace setVariable ["KPLIB_player_crawledItems", _crawled];
+
+_crawled

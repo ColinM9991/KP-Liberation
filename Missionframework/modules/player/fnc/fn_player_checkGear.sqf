@@ -2,7 +2,7 @@
     File: fn_player_checkGear.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,7 +28,7 @@ private _removed = [];
 {
     _x params ["_item", "_remove"];
 
-    if !(toLower _item in _allowed) then {
+    if !(toLowerANSI _item in _allowed) then {
         _removed pushBack _item;
         call _remove;
     };
@@ -39,7 +39,7 @@ private _removed = [];
     [vest player, {removeVest player}]
 ];
 
-if (backpack player != _backpack && {!(toLower (backpack player) in _allowed)}) then {
+if (backpack player != _backpack && {!(toLowerANSI (backpack player) in _allowed)}) then {
     _removed pushBack (backpack player);
     removeBackpack player;
 };
@@ -50,22 +50,22 @@ private _items = assignedItems player;
 {
     _items append ((getItemCargo _x) select 0);
 } forEach _containers;
-_items = _items apply {toLower _x};
+_items = _items apply {toLowerANSI _x};
 {
     _removed pushBack _x;
     player unassignItem _x;
     player removeItems _x;
-} forEach (((_items arrayIntersect _items) - _allowed) select {!([_x] call KPLIB_fnc_core_isRadio)});
+} forEach ((_items arrayIntersect _items) select {!(_x in _allowed) && {!([_x] call KPLIB_fnc_core_isRadio)}});
 
 private _magazines = [];
 {
     _magazines append ((getMagazineCargo _x) select 0);
 } forEach _containers;
-_magazines = _magazines apply {toLower _x};
+_magazines = _magazines apply {toLowerANSI _x};
 {
     _removed pushBack _x;
     player removeMagazines _x;
-} forEach ((_magazines arrayIntersect _magazines) - _allowed);
+} forEach ((_magazines arrayIntersect _magazines) select {!(_x in _allowed)});
 
 {
     if (!isNull _x) then {
@@ -76,7 +76,7 @@ _magazines = _magazines apply {toLower _x};
 {
     _removed pushBack _x;
     player removeWeapon _x;
-} forEach (((weapons player) apply {toLower ([_x] call BIS_fnc_baseWeapon)}) - _allowed);
+} forEach (((weapons player) apply {toLowerANSI ([_x] call BIS_fnc_baseWeapon)}) select {!(_x in _allowed)});
 
 {
     _x params ["_attachments", "_remove"];
@@ -84,7 +84,7 @@ _magazines = _magazines apply {toLower _x};
     {
         _removed pushBack _x;
         _x call _remove;
-    } forEach ((_attachments apply {toLower _x}) - _allowed);
+    } forEach ((_attachments apply {toLowerANSI _x}) select {!(_x in _allowed)});
 } forEach [
     [primaryWeaponItems player + primaryWeaponMagazine player, {player removePrimaryWeaponItem _this}],
     [secondaryWeaponItems player + secondaryWeaponMagazine player, {player removeSecondaryWeaponItem _this}],
