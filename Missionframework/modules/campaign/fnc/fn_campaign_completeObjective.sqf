@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Marks a sector objective as dealt with and tells every module.
+        Marks a sector objective and its task as done and tells every module.
 
     Parameter(s):
         _object - Objective [OBJECT, defaults to objNull]
@@ -33,6 +33,13 @@ private _sector = GVAR(sectorsByMarker) getOrDefault [_marker, locationNull];
 _object setVariable ["KPLIB_campaign_objectiveDone", true];
 _object setVariable ["KPLIB_campaign_objective", false, true];
 deleteMarker _area;
+
+private _task = _object getVariable ["KPLIB_campaign_objectiveTask", ""];
+
+if (_task isNotEqualTo "") then {
+    [_task, "SUCCEEDED", false] call BIS_fnc_taskSetState;
+    [{[_this] call BIS_fnc_deleteTask;}, _task, OBJECTIVE_TASK_CLEANUP] call CBA_fnc_waitAndExecute;
+};
 
 [
     "KPLIB_campaign_event_objectiveSecured",

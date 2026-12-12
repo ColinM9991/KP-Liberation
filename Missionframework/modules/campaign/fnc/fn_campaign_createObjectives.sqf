@@ -87,6 +87,21 @@ for "_index" from 1 to _count do {
         _area setMarkerAlphaLocal OBJECTIVE_MARKER_ALPHA;
         _area setMarkerColor KPLIB_color_enemyActive;
 
+        private _task = format ["%1%2_%3", OBJECTIVE_TASK_PREFIX, _marker, _index];
+
+        [
+            true,
+            _task,
+            [_definition get "description", _definition get "title", ""],
+            markerPos _area,
+            "CREATED",
+            -1,
+            false,
+            _definition getOrDefault ["taskType", "search"],
+            false
+        ] call BIS_fnc_taskCreate;
+
+        _object setVariable ["KPLIB_campaign_objectiveTask", _task];
         _objects pushBack _object;
     };
 };

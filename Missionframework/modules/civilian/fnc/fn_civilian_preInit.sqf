@@ -68,6 +68,8 @@ if (isServer) then {
 
     ["hostages", createHashMapFromArray [
         ["title", "STR_OBJECTIVE_HOSTAGES"],
+        ["description", "STR_OBJECTIVE_HOSTAGES_TASK"],
+        ["taskType", "help"],
         ["sectorTypes", ["city", "capital"]],
         ["canHold", true],
         ["create", KPLIB_fnc_civilian_createHostages]

@@ -19,6 +19,8 @@
 
 ["terminal", createHashMapFromArray [
     ["title", "STR_OBJECTIVE_TERMINAL"],
+    ["description", "STR_OBJECTIVE_TERMINAL_TASK"],
+    ["taskType", "download"],
     ["canHold", true],
     ["weight", 2],
     ["create", {

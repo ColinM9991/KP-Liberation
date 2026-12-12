@@ -19,6 +19,8 @@
 
 ["comms", createHashMapFromArray [
     ["title", "STR_OBJECTIVE_COMMS"],
+    ["description", "STR_OBJECTIVE_COMMS_TASK"],
+    ["taskType", "radio"],
     ["sectorTypes", ["military", "tower", "capital"]],
     ["canHold", true],
     ["create", {
@@ -35,6 +37,8 @@
 
 ["officer", createHashMapFromArray [
     ["title", "STR_OBJECTIVE_OFFICER"],
+    ["description", "STR_OBJECTIVE_OFFICER_TASK"],
+    ["taskType", "kill"],
     ["sectorTypes", ["city", "military", "capital"]],
     ["create", {
         params ["", "_spot"];
@@ -56,6 +60,8 @@
 
 ["artillery", createHashMapFromArray [
     ["title", "STR_OBJECTIVE_ARTILLERY"],
+    ["description", "STR_OBJECTIVE_ARTILLERY_TASK"],
+    ["taskType", "destroy"],
     ["sectorTypes", ["capital"]],
     ["outdoors", true],
     ["create", {

@@ -78,6 +78,8 @@
 
 #define OBJECTIVE_CLASSES ["Land_DataTerminal_01_F", "Land_SatellitePhone_F"]
 #define OBJECTIVE_DEFAULT_WEIGHT 1
+#define OBJECTIVE_TASK_PREFIX "KPLIB_objective_"
+#define OBJECTIVE_TASK_CLEANUP 300
 #define OBJECTIVE_COUNTS [["capital", 3], ["military", 2]]
 #define OBJECTIVE_RADIUS_FACTOR 0.6
 #define OBJECTIVE_SEARCH_RADIUS 30

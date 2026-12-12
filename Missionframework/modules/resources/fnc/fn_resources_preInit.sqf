@@ -23,6 +23,8 @@
 if (isServer) then {
     ["cache", createHashMapFromArray [
         ["title", "STR_OBJECTIVE_CACHE"],
+        ["description", "STR_OBJECTIVE_CACHE_TASK"],
+        ["taskType", "destroy"],
         ["sectorTypes", ["military", "factory", "capital"]],
         ["canHold", true],
         ["create", KPLIB_fnc_resources_createCache]

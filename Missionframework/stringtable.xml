@@ -7201,6 +7201,27 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_OBJECTIVE_TERMINAL_TASK">
+            <Original>Hack the data terminal.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_CACHE_TASK">
+            <Original>Seize or destroy the weapons cache.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_COMMS_TASK">
+            <Original>Disable or destroy the radio set. The sector can no longer call reinforcements.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_OFFICER_TASK">
+            <Original>Kill or capture the officer.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_DEPOT_TASK">
+            <Original>Take the vehicle. It is yours to keep.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_HOSTAGES_TASK">
+            <Original>Free the hostages.</Original>
+        </Key>
+        <Key ID="STR_OBJECTIVE_ARTILLERY_TASK">
+            <Original>Destroy the gun or kill its crew.</Original>
+        </Key>
         <Key ID="STR_SECONDARY_CONVOY_ESCAPED">
             <Original>The enemy supply convoy reached its destination.</Original>
         </Key>

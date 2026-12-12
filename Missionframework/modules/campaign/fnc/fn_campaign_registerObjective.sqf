@@ -10,8 +10,8 @@
 
     Parameter(s):
         _kind - Name of the kind [STRING, defaults to ""]
-        _definition - Values and code by name: "title" and "create", and when wanted "sectorTypes", "weight", "outdoors",
-                      "canHold" and "isOpen" [HASHMAP, defaults to an empty hashmap]
+        _definition - Values and code by name: "title", "description" and "create", and when wanted "taskType", "sectorTypes",
+                      "weight", "outdoors", "canHold" and "isOpen" [HASHMAP, defaults to an empty hashmap]
 
     Returns:
         Nothing
@@ -26,8 +26,8 @@ params [
 
 if (!isServer) exitWith {};
 
-if (_kind isEqualTo "" || {!("title" in _definition)} || {!("create" in _definition)}) exitWith {
-    [format ["Objective %1 needs a name, a title and create code", _kind], "CAMPAIGN"] call KPLIB_fnc_core_log;
+if (_kind isEqualTo "" || {!("title" in _definition)} || {!("description" in _definition)} || {!("create" in _definition)}) exitWith {
+    [format ["Objective %1 needs a name, a title, a description and create code", _kind], "CAMPAIGN"] call KPLIB_fnc_core_log;
 };
 
 GVAR(objectiveKinds) set [_kind, _definition];

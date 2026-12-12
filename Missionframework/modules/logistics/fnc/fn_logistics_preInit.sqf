@@ -21,6 +21,8 @@
 if (isServer) then {
     ["depot", createHashMapFromArray [
         ["title", "STR_OBJECTIVE_DEPOT"],
+        ["description", "STR_OBJECTIVE_DEPOT_TASK"],
+        ["taskType", "car"],
         ["sectorTypes", ["military", "factory", "capital"]],
         ["outdoors", true],
         ["create", {
