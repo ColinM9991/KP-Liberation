@@ -20,7 +20,7 @@ from graphify.export import to_html, to_json
 from graphify.report import generate
 
 REPO = Path(__file__).resolve().parents[2]
-MISSION = REPO / "Missionframework"
+MISSION = REPO / "src"
 SUFFIXES = {".sqf", ".hpp", ".ext"}
 
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|"(?:[^"]|"")*"|'(?:[^']|'')*'""", re.S)

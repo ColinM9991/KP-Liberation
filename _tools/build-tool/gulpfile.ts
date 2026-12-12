@@ -18,7 +18,7 @@ const presets: Preset[] = require('../_presets.json');
  * Mission folders configuration
 */
 const paths: FolderStructureInfo = {
-    frameworkFolder: resolve(repoRoot, 'Missionframework'),
+    frameworkFolder: resolve(repoRoot, 'src'),
     missionsFolder: resolve(repoRoot, 'Missionbasefiles'),
     workDir: resolve(repoRoot, "build")
 };

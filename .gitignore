@@ -1,5 +1,5 @@
 # dev mission.sqm
-/Missionframework/mission.sqm
+/src/mission.sqm
 
 # Tools local configs
 /_tools/config.ps1

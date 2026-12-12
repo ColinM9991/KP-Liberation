@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'Missionframework'))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 DEFINE = re.compile(r'^[ \t]*#define[ \t]+(\w+)(\(([^)]*)\))?', re.M)
 INCLUDE = re.compile(r'^[ \t]*#include[ \t]+"([^"]+)"', re.M)
 PREFIXES = ('CBA_', 'BIS_', 'KPLIB_', 'STR_', 'ACE_', 'TFAR_', 'IDC_', 'IDD_', 'UI_', 'DIK_', 'GRAD_', 'KP_', 'LAMBS_', 'ACRE_')

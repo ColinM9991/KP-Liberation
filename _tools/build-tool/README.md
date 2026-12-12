@@ -77,7 +77,7 @@ Every `Preset` entry should have following structure:
 */
 const paths: FolderStructureInfo = {
     // Folder with mission scripts
-    frameworkFolder: resolve('..', 'Missionframework'),
+    frameworkFolder: resolve('..', 'src'),
 
     // Folder with base mission.sqm folders
     missionsFolder: resolve('..', 'Missionbasefiles'),
