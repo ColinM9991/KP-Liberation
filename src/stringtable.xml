@@ -202,7 +202,7 @@
             <Chinese>將於 %1 秒後失血致死</Chinese>
             <Turkish>Kanamadan ölmeye %1 saniye</Turkish>
             <Portuguese>Morte por hemorragia em %1 segundos</Portuguese>
-            <Korean>%1 초 후 의식을 잃거나 과다출혈로 사망합니다. </Korean>
+            <Korean>%1 초 후 의식을 잃거나 과다출혈로 사망합니다.</Korean>
             <Czech>Vykrvácíš za %1 vteřin</Czech>
         </Key>
         <Key ID="STR_BLEEDOUT_STABILIZED">
@@ -512,7 +512,7 @@
             <Chinese>無法在距離前線基地 %1 公尺外的區域建造</Chinese>
             <Turkish>FOB'den %1 metre uzakta inşaat yapılamaz.</Turkish>
             <Portuguese>Não é possível construir com mais de %1 metros de distância da FOB.</Portuguese>
-            <Korean>전초기지에서 %1 미터 이상 떨어지면 건설(설치)할 수 없습니다. </Korean>
+            <Korean>전초기지에서 %1 미터 이상 떨어지면 건설(설치)할 수 없습니다.</Korean>
             <Czech>Nemůžeš stavět dál než %1 metrů od FOB.</Czech>
         </Key>
         <Key ID="STR_FOBBOX">
@@ -778,7 +778,7 @@
             <Chinese>！！警告，存檔將被刪除，且無法復原！！</Chinese>
             <Turkish>!! KAYITLI OYUN SİLİNECEKTİR, GERİ GETİRELEMEZ !!</Turkish>
             <Portuguese>!! O JOGO SALVO SERÁ APAGADO, NÃO SERÁ POSSÍVEL RECUPERÁ-LO !!</Portuguese>
-            <Korean>주의! 저장된 내용이 복구할 수 없게 삭제됩니다. </Korean>
+            <Korean>주의! 저장된 내용이 복구할 수 없게 삭제됩니다.</Korean>
             <Czech>!! ULOŽENÁ POZICE BUDE SMAZÁNA BEZ MOŽNOSTI NÁVRATU !!</Czech>
         </Key>
         <Key ID="STR_UNFLIP">
@@ -2020,7 +2020,7 @@
             <Chinesesimp>附身</Chinesesimp>
             <Chinese>取代</Chinese>
             <Turkish>Değiştir</Turkish>
-            <Portuguese>Substituir</Portuguese>.
+            <Portuguese>Substituir</Portuguese>
             <Korean>분대원 교체</Korean>
             <Czech>Nahradit</Czech>
         </Key>
@@ -2283,7 +2283,7 @@
             <Chinese>所選的班級成員距離前線基地或機動重生點太遠。</Chinese>
             <Turkish>Seçilen tim üyesi bir FOB veya mobil spawn noktasına yakın değil.</Turkish>
             <Portuguese>O membro selecionado do grupo não está próximo o suficiente de uma FOB ou respawn móvel.</Portuguese>
-            <Korean>선택된 분대원이 전초기지 또는 재투입차량에 가까이 있지 않습니다. </Korean>
+            <Korean>선택된 분대원이 전초기지 또는 재투입차량에 가까이 있지 않습니다.</Korean>
             <Czech>Vybraný člen družstva není dostatečně blízko k FOB nebo mobilnímu spawnu.</Czech>
         </Key>
         <Key ID="STR_PERMISSIONS_TITLE">
@@ -4387,7 +4387,7 @@
             <German>Nicht genug Ressourcen.\n\nDu benötigst:\n%1 Nachschub\n%2 Munition\n%3 Kraftstoff</German>
             <Spanish>No tienes suficientes recursos.\n\nNecesitas:\n%1 Suministros\n%2 Munición\n%3 Combustible</Spanish>
             <Russian>Недостаточно ресурсов.\n\nВам нужно:\n%1 Припасы\n%2 Боеприпасы\n%3 Топливо</Russian>
-            <Italian>Risorse insufficenti.\n\nHai bisogno di:\n%1 approvvigionamenti\n%2 Munizioni\n%3 Carburante </Italian>
+            <Italian>Risorse insufficenti.\n\nHai bisogno di:\n%1 approvvigionamenti\n%2 Munizioni\n%3 Carburante</Italian>
             <Chinesesimp>资源不足。\n\n你需要\n%1补给\n%2弹药\n%3燃料</Chinesesimp>
             <Chinese>資源不足。\n\n你需要\n%1補給\n%2彈藥\n%3油料</Chinese>
             <Turkish>Yetersiz kaynak.\n\nLazım olan: \n%1 İkmal \n%2 Mermi\n%3 Benzin</Turkish>
@@ -4983,7 +4983,7 @@
             <Chinese>7. 建造</Chinese>
             <Turkish>7. İnşa etmek</Turkish>
             <Portuguese>7. Construção</Portuguese>
-            <Korean>7. 건설(배치) </Korean>
+            <Korean>7. 건설(배치)</Korean>
             <Czech>7. Stavění</Czech>
         </Key>
         <Key ID="STR_TUTO_TEXT7">
@@ -5652,7 +5652,7 @@
             <Chinese>平民們對 %1 的建築物戰損有所怨言。</Chinese>
             <Turkish>Siviller %1 kadar yıkılan binaları hakkında konuşuyorlar.</Turkish>
             <Portuguese>Civis estão reclamando sobre %1 construções destruídas</Portuguese>
-            <Korean>민간인들이 %1 건물이 파괴된 것에 대해 불평하고 있다. </Korean>
+            <Korean>민간인들이 %1 건물이 파괴된 것에 대해 불평하고 있다.</Korean>
             <Czech>Civilisté si stěžují na %1 zničené budovy.</Czech>
         </Key>
         <Key ID="STR_CR_HEALMSG">
@@ -5663,7 +5663,7 @@
             <Italian>Il civile di nome %1 ti ringrazia per l'aiuto.</Italian>
             <Portuguese>Um civil chamado %1 agradeceu sua ajuda.</Portuguese>
             <Chinese>平民 %1 感謝你的幫助。</Chinese>
-            <Korean>시민 %1 가 도와줘서 고맙다고 인사한다. </Korean>
+            <Korean>시민 %1 가 도와줘서 고맙다고 인사한다.</Korean>
             <Czech>Civilista jménem %1 ti děkuje za pomoc.</Czech>
         </Key>
         <Key ID="STR_PARAM_CR_BUILDING">
@@ -6230,7 +6230,6 @@
             <German>Spielzeit: %1 Tage, %2 Stunden, %3 Minuten und %4 Sekunden</German>
             <Spanish>Tiempo de juego: %1 días, %2 horas, %3 minutos y %4 segundos</Spanish>
             <Russian>Игровое время: %1 дней, %2 часов, %3 минут и %4 секунд</Russian>
-            <Italian></Italian>
             <Korean>걸린 시간: %1 일, %2 시간, %3 분 and %4 초</Korean>
             <Czech>Doba hraní: % 1 dny, % 2 hodiny, % 3 minuty a % 4 sekund</Czech>
         </Key>
@@ -6692,7 +6691,7 @@
             <Chinesesimp>损失的斯巴达01号： %1</Chinesesimp>
             <Turkish>Potato 01 kayıpları: %1</Turkish>
             <Portuguese>Número de baixas de Potato 01: %1</Portuguese>
-            <Korean> 파괴된 재투입차량 : %1</Korean>
+            <Korean>파괴된 재투입차량 : %1</Korean>
             <Czech>Počet ztracených Potato 01: %1</Czech>
         </Key>
         <Key ID="STR_STATS_RABBITS">

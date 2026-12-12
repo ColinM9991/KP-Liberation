@@ -47,7 +47,7 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 			SVAR(isBuilding, false);
 		};
 
-		private _controlsGroup = ctrlParentControlsGRoup _control;
+		private _controlsGroup = ctrlParentControlsGroup _control;
 		private _className = _rowData select 0;
 		private _info = switch (true) do {
 			case (_className isEqualType []): {format [localize "STR_BUILD_UNITS", count _className]};

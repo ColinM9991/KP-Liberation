@@ -8,7 +8,7 @@ class Params {
     class ReviveMode {
         title = $STR_A3_ReviveMode;
         values[] = {0, 1};
-        texts[] = {$STR_A3_Disabled, $STR_A3_EnabledForAllPlayers};
+        texts[] = {"$STR_A3_Disabled", "$STR_A3_EnabledForAllPlayers"};
         default = 1;
     };
     class ReviveDuration {
@@ -20,7 +20,7 @@ class Params {
     class ReviveRequiredTrait {
         title = $STR_A3_RequiredTrait;
         values[] = {0, 1};
-        texts[] = {$STR_A3_None, $STR_A3_Medic};
+        texts[] = {"$STR_A3_None", "$STR_A3_Medic"};
         default = 1;
     };
     class ReviveMedicSpeedMultiplier {
@@ -32,13 +32,13 @@ class Params {
     class ReviveRequiredItems {
         title = $STR_A3_RequiredItems;
         values[] = {0, 1, 2};
-        texts[] = {$STR_A3_None, $STR_A3_Medikit, $STR_A3_FirstAidKitOrMedikit};
+        texts[] = {"$STR_A3_None", "$STR_A3_Medikit", "$STR_A3_FirstAidKitOrMedikit"};
         default = 1;
     };
     class UnconsciousStateMode {
         title = $STR_A3_IncapacitationMode;
         values[] = {0, 1, 2};
-        texts[] = {$STR_A3_Basic, $STR_A3_Advanced, $STR_A3_Realistic};
+        texts[] = {"$STR_A3_Basic", "$STR_A3_Advanced", "$STR_A3_Realistic"};
         default = 0;
     };
     class ReviveBleedOutDuration {
@@ -62,13 +62,13 @@ class Params {
     class WipeSave1 {
         title = $STR_WIPE_TITLE;
         values[] = {0, 1};
-        texts[] =  {$STR_WIPE_NO, $STR_WIPE_YES};
+        texts[] =  {"$STR_WIPE_NO", "$STR_WIPE_YES"};
         default = 0;
     };
     class WipeSave2 {
         title = $STR_WIPE_TITLE_2;
         values[] = {0, 1};
-        texts[] = {$STR_WIPE_NO, $STR_WIPE_YES};
+        texts[] = {"$STR_WIPE_NO", "$STR_WIPE_YES"};
         default = 0;
     };
 };

@@ -26,7 +26,7 @@ private _range = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL
 ([_position, _range, [KPLIB_side_player, KPLIB_side_enemy]] call KPLIB_fnc_core_countUnitsBySide) params ["_players", "_enemies"];
 
 if (_players + _enemies == 0) exitWith {
-    [0, 1] select IS_PLAYER_SECTOR(_sector)
+    parseNumber (IS_PLAYER_SECTOR(_sector))
 };
 
 _players / (_players + _enemies)

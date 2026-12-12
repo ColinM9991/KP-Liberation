@@ -283,7 +283,7 @@ class RscBuildDialog
 					h = DETAIL_HEIGHT - ROW_HEIGHT - 3 * GRID_H;
 					size = UI_TEXT_S;
 				};
-			}
+			};
 		};
 
 		class RightPanel : RscControlsGroupNoScrollbars
@@ -418,7 +418,7 @@ class RscBuildDialog
 					text = "$STR_BUILD_CONFIRM";
 					onButtonClick = "[] call KPLIB_fnc_build_confirmBuild;";
 				};
-			}
+			};
 		};
 	};
 };

@@ -23,7 +23,7 @@ params [
 
 private _data = [_profile, "data", createHashMap] call KPLIB_fnc_profile_get;
 private _infantry = count (_data getOrDefault ["units", []]);
-private _vehicles = count (_data getOrDefault ["vehicles", []]) + ([0, 1] select ("vehicle" in _data));
+private _vehicles = count (_data getOrDefault ["vehicles", []]) + (parseNumber ("vehicle" in _data));
 
 {
     _infantry = _infantry + count _x;

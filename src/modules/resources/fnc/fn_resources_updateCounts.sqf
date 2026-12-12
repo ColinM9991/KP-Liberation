@@ -32,8 +32,8 @@ private _aircraft = vehicles select {
 
 private _counts = [
     _unitCount,
-    {_x isKindOf "Helicopter"} count _aircraft,
-    {_x isKindOf "Plane"} count _aircraft
+    "Helicopter" countType _aircraft,
+    "Plane" countType _aircraft
 ];
 
 PUBLISH(counts, _counts);

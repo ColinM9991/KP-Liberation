@@ -2,7 +2,7 @@
     File: KPLIB_config.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2017-10-16
-    Last Update: 2020-08-06
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -134,16 +134,16 @@ KPLIB_presetArsenal = 0;
 */
 
 // Player side.
-KPLIB_side_player = WEST;
+KPLIB_side_player = west;
 
 // Enemy side.
-KPLIB_side_enemy = EAST;
+KPLIB_side_enemy = east;
 
 // Resistance side.
-KPLIB_side_resistance = RESISTANCE;
+KPLIB_side_resistance = resistance;
 
 // Civilian side.
-KPLIB_side_civilian = CIVILIAN;
+KPLIB_side_civilian = civilian;
 
 // Player owned sector marker color.
 KPLIB_color_player = "ColorBLUFOR";

@@ -33,7 +33,7 @@ createHashMapFromArray [
 
         private _roll = random (150 / (KPLIB_param_difficulty * KPLIB_param_aggressivity));
 
-        [0, 1] select (_roll < ([] call KPLIB_fnc_enemy_getReadiness) - 15)
+        parseNumber (_roll < ([] call KPLIB_fnc_enemy_getReadiness) - 15)
     }],
     ["launch", {
         params [["_marker", "", [""]]];

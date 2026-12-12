@@ -61,7 +61,7 @@ KPLIB_crates = [KPLIB_b_crateSupply, KPLIB_b_crateAmmo, KPLIB_b_crateFuel];
 KPLIB_airSlots = [KPLIB_b_slotHeli, KPLIB_b_slotPlane];
 KPLIB_storageBuildings = [KPLIB_b_smallStorage, KPLIB_b_largeStorage];
 KPLIB_upgradeBuildings = [KPLIB_b_logiStation, KPLIB_b_airControl, KPLIB_b_slotHeli, KPLIB_b_slotPlane];
-KPLIB_aiResupplySources = KPLIB_aiResupplySources + [KPLIB_b_mobileRespawn, KPLIB_b_potato01, KPLIB_b_arsenal];
+KPLIB_aiResupplySources append [KPLIB_b_mobileRespawn, KPLIB_b_potato01, KPLIB_b_arsenal];
 
 private _potatoIsAir = KPLIB_b_potato01 isKindOf "Air";
 private _opforLandVehicles = KPLIB_o_militiaVehicles

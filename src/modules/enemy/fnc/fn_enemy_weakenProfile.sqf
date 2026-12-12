@@ -28,7 +28,7 @@ private _units = _data getOrDefault ["units", []];
 private _squads = _data getOrDefault ["squads", []];
 private _vehicles = _data getOrDefault ["vehicles", []];
 
-for "_loss" from 1 to (floor _losses + ([0, 1] select ((random 1) < _losses % 1))) do {
+for "_loss" from 1 to (floor _losses + (parseNumber ((random 1) < _losses % 1))) do {
     switch (true) do {
         case (_units isNotEqualTo []): {
             _units deleteAt 0;

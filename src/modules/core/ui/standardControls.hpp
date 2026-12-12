@@ -9,14 +9,8 @@
         Base controls for every mission dialog, built on the engine's Eden controls.
 */
 
-import RscText;
 import RscStructuredText;
-import RscButton;
-import RscCombo;
-import RscListNBox;
 import RscControlsGroupNoScrollbars;
-import RscButtonMenuOK;
-import RscButtonMenuCancel;
 
 import ctrlStatic;
 import ctrlStaticTitle;

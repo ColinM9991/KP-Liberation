@@ -4,7 +4,7 @@
 		* KP Liberation Dev Team - https://github.com/KillahPotatoes
 		* Veteran29
     Date: 2026-01-21
-    Last Update: 2026-01-24
+    Last Update: 2026-12-12
     License: GNU General Public License v3.0 - https://www.gnu.org/licenses/gpl-3.0.html
     Public: No
 
@@ -24,7 +24,7 @@ private _queue = GVAR(buildCart);
 private _mousePos = GVAR(mousePos);
 
 private _target = objNull;
-private _cursorWorldPosASL = AGLtoASL _mousePos;
+private _cursorWorldPosASL = AGLToASL _mousePos;
 private _camPos = getPosASLVisual _camera;
 
 private _objects = lineIntersectsSurfaces [

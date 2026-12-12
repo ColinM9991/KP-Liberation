@@ -53,5 +53,5 @@ private _offers = PGVAR(offers, createHashMap);
 _offers deleteAt _name;
 PSVAR(offers, _offers);
 
-_running = _running + [_name];
+_running pushBack _name;
 PSVAR(running, _running);

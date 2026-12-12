@@ -57,7 +57,7 @@ if (KPLIB_param_useArsenalPreset) then {
     KPLIB_arsenalAllowed append KPLIB_arsenalBackpacks;
 
     // Support for CBA disposable launchers, https://github.com/CBATeam/CBA_A3/wiki/Disposable-Launchers
-    if !(configProperties [configFile >> "CBA_DisposableLaunchers"] isEqualTo []) then {
+    if (configProperties [configFile >> "CBA_DisposableLaunchers"] isNotEqualTo []) then {
         private _disposableLaunchers = ["CBA_FakeLauncherMagazine"];
         {
             private _loadedLauncher = cba_disposable_LoadedLaunchers get _x;
