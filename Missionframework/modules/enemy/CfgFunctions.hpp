@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -46,6 +46,7 @@ class Enemy {
     class enemy_redirectBattlegroups {};
     class enemy_spawnBattlegroup {};
     class enemy_spawnBattlegroupVehicle {};
+    class enemy_spawnBattlegroupSquad {};
     class enemy_spawnAirWing {};
     class enemy_getAttackInterval {};
     class enemy_scheduleBattlegroup {};

@@ -2,12 +2,12 @@
     File: fn_enemy_spawnBattlegroup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Spawns a battlegroup at a spawn point near a position and sends it against the players:
-        infantry squads, or vehicles that arrive one after the other.
+        infantry squads or vehicles, which arrive one after the other.
 
     Parameter(s):
         _marker - Marker to spawn near, "" for anywhere [STRING, defaults to ""]
@@ -49,18 +49,7 @@ if (worldName in KPLIB_battlegroup_clearance) then {
 if (_infantryOnly) exitWith {
     private _classes = [KPLIB_o_inf_classes, KPLIB_o_militiaInfantry] select (_readiness < 50);
 
-    for "_squad" from 1 to round ((12 max (_size * 4)) / BATTLEGROUP_SQUAD_SIZE) do {
-        private _group = createGroup [KPLIB_side_enemy, true];
-
-        for "_member" from 1 to BATTLEGROUP_SQUAD_SIZE do {
-            [selectRandom _classes, _position, _group] call KPLIB_fnc_core_createManagedUnit;
-        };
-
-        [_group] call KPLIB_fnc_enemy_enableLambsReinforcements;
-        [_group] call KPLIB_fnc_enemy_directBattlegroup;
-    };
-
-    ["stats_hostile_battlegroups"] call KPLIB_fnc_campaign_addStat;
+    [_position, _classes, round ((12 max (_size * 4)) / BATTLEGROUP_SQUAD_SIZE)] call KPLIB_fnc_enemy_spawnBattlegroupSquad;
 };
 
 private _pool = [KPLIB_o_battleGrpVehicles, KPLIB_o_battleGrpVehiclesLight] select (_readiness < 50);
