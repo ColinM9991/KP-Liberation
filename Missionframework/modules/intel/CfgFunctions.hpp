@@ -52,4 +52,10 @@ class Intel {
     class intel_updateConvoyHijack {};
     class intel_startRescue {};
     class intel_updateRescue {};
+    class intel_getRoute {};
+    class intel_markRoute {};
+    class intel_startCourier {};
+    class intel_updateCourier {};
+    class intel_dropCourierDocuments {};
+    class intel_rewardCourier {};
 };

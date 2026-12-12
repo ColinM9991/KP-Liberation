@@ -109,6 +109,29 @@ if (isServer) then {
         ["jamRange", JAMMER_RANGE]
     ]] call KPLIB_fnc_enemy_registerInstallation;
 
+    [COURIER_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_enemy_spawnCourier],
+        ["despawn", KPLIB_fnc_enemy_despawnCourier],
+        ["isAlive", {
+            params ["_profile"];
+
+            private _officer = ([_profile, "data", createHashMap] call KPLIB_fnc_profile_get) getOrDefault ["officer", objNull];
+
+            alive _officer && {!captive _officer}
+        }],
+        ["destroyed", {
+            params ["_profile"];
+
+            private _data = [_profile, "data", createHashMap] call KPLIB_fnc_profile_get;
+            private _officer = _data getOrDefault ["officer", objNull];
+            private _position = [getPosATL _officer, [_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get] select (isNull _officer);
+
+            _data set ["isAbandoned", true];
+
+            ["KPLIB_enemy_event_courierKilled", [_profile, _position]] call CBA_fnc_localEvent;
+        }]
+    ]] call KPLIB_fnc_profile_registerType;
+
     ["raid", [] call KPLIB_fnc_enemy_getRaidOperation] call KPLIB_fnc_enemy_registerOperation;
     ["counterAttack", [] call KPLIB_fnc_enemy_getCounterAttackOperation] call KPLIB_fnc_enemy_registerOperation;
     ["airStrike", [] call KPLIB_fnc_enemy_getAirStrikeOperation] call KPLIB_fnc_enemy_registerOperation;

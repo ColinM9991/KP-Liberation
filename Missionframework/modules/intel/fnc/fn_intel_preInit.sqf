@@ -28,6 +28,7 @@ SVAR(tasks, createHashMap);
 SVAR(taskOrder, []);
 SVAR(warnings, []);
 SVAR(warningCount, 0);
+SVAR(courier, []);
 
 [MISSION_FOB_HUNT, createHashMapFromArray [
     ["title", "STR_SECONDARY_MISSION0"],
@@ -51,6 +52,15 @@ SVAR(warningCount, 0);
     ["start", KPLIB_fnc_intel_startRescue]
 ]] call KPLIB_fnc_intel_registerTask;
 
+[MISSION_COURIER, createHashMapFromArray [
+    ["title", "STR_SECONDARY_COURIER_TITLE"],
+    ["briefing", "STR_SECONDARY_COURIER_BRIEFING"],
+    ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\documents_ca.paa"],
+    ["getCost", {COURIER_COST}],
+    ["needsSpawn", false],
+    ["start", KPLIB_fnc_intel_startCourier]
+]] call KPLIB_fnc_intel_registerTask;
+
 ["signals", "KPLIB_b_signals", "STR_FOB_UPGRADE_SIGNALS", "Land_TTowerSmall_1_F", [300, 0, 100]] call KPLIB_fnc_fob_registerUpgrade;
 
 if (isServer) then {
@@ -67,6 +77,7 @@ if (isServer) then {
     ["KPLIB_intel_event_missionRequested", KPLIB_fnc_intel_startMission] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_operationPlanned", KPLIB_fnc_intel_warnOperation] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_objectiveSecured", {[OBJECTIVE_INTEL] call KPLIB_fnc_intel_addIntel;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_courierKilled", KPLIB_fnc_intel_dropCourierDocuments] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_installationBuilt", {
         params [["_kind", "", [""]], ["_sector", "", [""]], ["_position", [0, 0, 0], [[]]]];
 

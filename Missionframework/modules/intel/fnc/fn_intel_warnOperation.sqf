@@ -45,6 +45,7 @@ if (_place isEqualTo "") then {
 };
 
 ["KPLIB_intel_event_warningIssued", [_keys get _type, [_place, ceil ((_launchAt - CBA_missionTime) / 60)]]] call CBA_fnc_globalEvent;
+[MISSION_COURIER] call KPLIB_fnc_intel_offerTask;
 
 if (_type isNotEqualTo "raid") exitWith {};
 

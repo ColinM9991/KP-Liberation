@@ -122,4 +122,7 @@ class Enemy {
     class enemy_isJammed {};
     class enemy_getInstallationOperation {};
     class enemy_registerObjectives {};
+    class enemy_createCourier {};
+    class enemy_spawnCourier {};
+    class enemy_despawnCourier {};
 };

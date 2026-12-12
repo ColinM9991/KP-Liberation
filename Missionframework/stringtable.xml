@@ -7201,6 +7201,30 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_SECONDARY_COURIER_TITLE">
+            <Original>Courier intercept</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COURIER_BRIEFING">
+            <Original>An enemy officer is carrying orders between two sectors by car. Stop the courier on the road, kill or capture the officer and recover his documents. They show where every enemy installation stands.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COURIER_MARKER">
+            <Original>Courier route</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COURIER_START">
+            <Original>An enemy courier is leaving %1 for %2. Intercept it on the way.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COURIER_DOWN">
+            <Original>The courier is down. Recover the documents from the body.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COURIER_DONE">
+            <Original>Courier documents recovered. Every enemy installation is now marked. Intel +%1.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COURIER_LOST">
+            <Original>The courier documents were not recovered in time.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_COURIER_ESCAPED">
+            <Original>The courier reached its destination.</Original>
+        </Key>
         <Key ID="STR_OBJECTIVE_DONE">
             <Original>%4 at %1 dealt with. Objectives left: %2.</Original>
         </Key>

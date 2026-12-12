@@ -23,6 +23,11 @@ params [
 
 if (isNull _document) exitWith {};
 
+if (_document getVariable ["KPLIB_intel_courierDocument", false]) exitWith {
+    deleteVehicle _document;
+    [] call KPLIB_fnc_intel_rewardCourier;
+};
+
 deleteVehicle _document;
 
 [floor (DOCUMENT_YIELD + random DOCUMENT_YIELD)] call KPLIB_fnc_intel_addIntel;
