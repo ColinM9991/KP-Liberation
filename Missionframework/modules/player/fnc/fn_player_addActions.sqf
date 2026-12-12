@@ -33,7 +33,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {_originalTarget getVariable ['KPLIB_isNearStart', false]}
     ",
     -700,
-    "deploy",
     "#80FF80",
     "",
     [],
@@ -55,7 +54,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         }
     ",
     -710,
-    "deploy",
     "#80FF80",
     "\a3\ui_f\data\igui\cfg\simpletasks\types\land_ca.paa",
     [],
@@ -77,7 +75,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         }
     ",
     -720,
-    "deploy",
     "#80FF80",
     "\a3\ui_f\data\igui\cfg\simpletasks\types\run_ca.paa",
     [],
@@ -96,7 +93,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {(leader group _originalTarget) isEqualTo _originalTarget}
     ",
     -730,
-    "deploy",
     "#80FF80",
     "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa",
     [],
@@ -119,7 +115,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         }
     ",
     -740,
-    "deploy",
     "#FFFF00",
     "\a3\ui_f\data\igui\cfg\actions\gear_ca.paa",
     [],
@@ -141,7 +136,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         }
     ",
     -750,
-    "base",
     "#FFFF00",
     "\a3\ui_f\data\igui\cfg\simpletasks\types\repair_ca.paa",
     [],
@@ -164,7 +158,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {(_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo []}
     ",
     -770,
-    "base",
     "#FFFF00",
     "",
     [KPLIB_b_smallStorage],
@@ -188,7 +181,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 4)}
     ",
     -780,
-    "base",
     "#FFFF00",
     "",
     ["supply"],
@@ -212,7 +204,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 5)}
     ",
     -790,
-    "base",
     "#FFFF00",
     "",
     ["ammo"],
@@ -236,7 +227,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 6)}
     ",
     -800,
-    "base",
     "#FFFF00",
     "",
     ["fuel"],
@@ -253,7 +243,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
     ",
     -810,
-    "base",
     "#FFFF00",
     "",
     [],
@@ -276,7 +265,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         }
     ",
     -820,
-    "command",
     "#FF8000",
     "",
     [],
@@ -300,7 +288,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         )}
     ",
     -830,
-    "command",
     "#FF8000",
     "",
     [],
@@ -318,7 +305,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {alive _originalTarget}
     ",
     -840,
-    "command",
     "#FF8000",
     "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa",
     [],
@@ -336,7 +322,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {isNull (_originalTarget getVariable ['KPLIB_ownedZeusModule', objNull])}
     ",
     -870,
-    "command",
     "#FF0000",
     "",
     [],
@@ -355,7 +340,6 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
     ",
     -850,
-    "base",
     "#FFFF00",
     "",
     [],

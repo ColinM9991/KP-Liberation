@@ -57,4 +57,3 @@
 #define DIARY_SUBJECT "KPLIB_diary"
 
 #define ACTION_COLOR "#FFFF00"
-#define ACTION_ACE_ROOT "KPLIB_actions"

@@ -28,7 +28,6 @@ params [
     },
     "!isNull (['captive'] call KPLIB_fnc_intel_getActionTarget)",
     -850,
-    "field",
     "#FFFF00",
     "",
     [],
@@ -45,7 +44,6 @@ params [
     },
     "!isNull (['document'] call KPLIB_fnc_intel_getActionTarget)",
     -849,
-    "field",
     "#FFFF00",
     "",
     [],
@@ -73,7 +71,6 @@ params [
         }
     ",
     -760,
-    "command",
     "#FFFF00",
     "",
     [],

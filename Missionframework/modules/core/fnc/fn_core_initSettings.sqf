@@ -168,10 +168,6 @@ private _addList = {
 ] call _addList;
 ["KPLIB_param_tutorial", "STR_PARAM_TUTORIAL", _gameplay, false] call _addCheckbox;
 
-if (KPLIB_ace) then {
-    ["KPLIB_param_aceInteraction", "CHECKBOX", localize "STR_PARAMS_ACEINTERACTION", _gameplay, true, 0] call CBA_fnc_addSetting;
-};
-
 ["KPLIB_param_permissions", "STR_PERMISSIONS_PARAM", _technical, true] call _addCheckbox;
 ["KPLIB_param_vehicleCleanup", "STR_CLEANUP_PARAM", _technical,
     [0, 1, 2, 4],

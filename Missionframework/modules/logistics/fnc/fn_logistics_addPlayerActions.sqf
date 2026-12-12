@@ -31,7 +31,6 @@ params [
         _code,
         format ["'%1' in (([] call KPLIB_fnc_logistics_getTarget) select 1)", _action],
         _priority,
-        "logistics",
         "#FFFF00",
         _icon,
         [],

@@ -34,7 +34,6 @@ params [
         QUESTION_RANGE
     ],
     QUESTION_ACTION_PRIORITY,
-    "field",
     "#FFFF00",
     "",
     [],
