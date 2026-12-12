@@ -44,7 +44,7 @@ if ((([] call KPLIB_fnc_fob_getFobs) findIf {_x isEqualTo _position}) < 0) exitW
         _spawnPosition = _origin;
     };
 
-    private _carrier = ([KPLIB_b_fobBox, KPLIB_b_fobTruck] select _asTruck) createVehicle _spawnPosition;
+    private _carrier = createVehicle [[KPLIB_b_fobBox, KPLIB_b_fobTruck] select _asTruck, _spawnPosition, [], 0, "NONE"];
 
     [_carrier] call KPLIB_fnc_core_addObjectInit;
     ["KPLIB_fob_event_repackaged", [], _player] call CBA_fnc_targetEvent;

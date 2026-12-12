@@ -37,7 +37,7 @@ if (count _positions < _amount * SECTOR_INTEL_POSITIONS_PER_ITEM) exitWith {};
 
 for "_item" from 1 to _amount do {
     private _position = _positions deleteAt (floor (random (count _positions)));
-    private _document = (selectRandom KPLIB_intelObjectClasses) createVehicle _position;
+    private _document = createVehicle [selectRandom KPLIB_intelObjectClasses, _position, [], 0, "CAN_COLLIDE"];
 
     _document setDir (random 360);
     _document setPosATL _position;

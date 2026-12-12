@@ -50,7 +50,7 @@ private _stateMachine = [{
     private _mine = _this getVariable "mine";
 
     if (_this getVariable "strong") then {
-        IED_STRONG_CLASS createVehicle (getPosATL _mine);
+        createVehicle [IED_STRONG_CLASS, getPosATL _mine, [], 0, "CAN_COLLIDE"];
         deleteVehicle _mine;
     } else {
         _mine setDamage 1;

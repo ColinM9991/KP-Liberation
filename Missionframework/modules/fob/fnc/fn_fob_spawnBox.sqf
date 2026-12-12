@@ -19,7 +19,7 @@
 
 if (PGVAR(fobs, []) isNotEqualTo []) exitWith {};
 
-private _box = ([KPLIB_b_fobBox, KPLIB_b_fobTruck] select KPLIB_param_fobVehicle) createVehicle (getPosATL base_boxspawn);
+private _box = createVehicle [[KPLIB_b_fobBox, KPLIB_b_fobTruck] select KPLIB_param_fobVehicle, getPosATL base_boxspawn, [], 0, "CAN_COLLIDE"];
 _box setDir (getDir base_boxspawn);
 _box setPosATL (getPosATL base_boxspawn);
 [_box, true] call KPLIB_fnc_core_clearCargo;

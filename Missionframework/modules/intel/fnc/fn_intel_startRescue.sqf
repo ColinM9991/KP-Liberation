@@ -2,7 +2,7 @@
     File: fn_intel_startRescue.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,12 +26,12 @@ private _crashSite = (markerPos _spawn) getPos [random 200, random 360];
 
 [_spawn, _crashSite] call KPLIB_fnc_enemy_reserveSpawnPoint;
 
-private _wreck = KPLIB_sarWreck createVehicle _crashSite;
+private _wreck = createVehicle [KPLIB_sarWreck, _crashSite, [], 0, "CAN_COLLIDE"];
 _wreck allowDamage false;
 _wreck setPos _crashSite;
 _wreck setDir (random 360);
 
-(KPLIB_sarFire createVehicle _crashSite) setPos _crashSite;
+(createVehicle [KPLIB_sarFire, _crashSite, [], 0, "CAN_COLLIDE"]) setPos _crashSite;
 
 private _pilotGroup = createGroup [KPLIB_side_enemy, true];
 private _pilotPosition = _crashSite getPos [25, random 360];
@@ -71,7 +71,7 @@ for "_sentry" from 1 to (2 + floor (random 3)) do {
 
 (leader _sentries) setDir (random 360);
 
-(KPLIB_o_transportTruck createVehicle (_crashSite getPos [25, random 360])) setDir (random 360);
+(createVehicle [KPLIB_o_transportTruck, _crashSite getPos [25, random 360], [], 0, "NONE"]) setDir (random 360);
 
 private _pool = [KPLIB_o_armyVehicles, KPLIB_o_armyVehiclesLight] select (([] call KPLIB_fnc_enemy_getReadiness) < RESCUE_LIGHT_VEHICLE_READINESS);
 

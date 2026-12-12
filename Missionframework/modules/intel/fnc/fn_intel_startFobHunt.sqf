@@ -35,7 +35,7 @@ private _place = {
     params ["_class", "_offset", "_direction"];
 
     private _position = [(_center select 0) + (_offset select 0), (_center select 1) + (_offset select 1), 0];
-    private _object = _class createVehicle _position;
+    private _object = createVehicle [_class, _position, [], 0, "CAN_COLLIDE"];
 
     _object allowDamage false;
     _object setDir _direction;

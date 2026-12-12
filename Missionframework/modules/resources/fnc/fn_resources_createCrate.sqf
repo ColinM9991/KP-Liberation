@@ -27,7 +27,7 @@ params [
 
 if !(_class in KPLIB_crates) exitWith {objNull};
 
-private _crate = _class createVehicle _position;
+private _crate = createVehicle [_class, _position, [], 0, "NONE"];
 _crate setMass CRATE_MASS;
 _crate setVariable ["KPLIB_crate_value", _amount, true];
 [_crate, true] call KPLIB_fnc_core_clearCargo;

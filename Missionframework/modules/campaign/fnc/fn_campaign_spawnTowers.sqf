@@ -29,7 +29,7 @@ private _towers = GVAR(towers);
     };
 
     private _position = markerPos _sector;
-    private _tower = ((_towers select _index) select 1) createVehicle _position;
+    private _tower = createVehicle [(_towers select _index) select 1, _position, [], 0, "CAN_COLLIDE"];
     _tower setPos _position;
     _tower setVectorUp [0, 0, 1];
     _tower addEventHandler ["HandleDamage", {0}];

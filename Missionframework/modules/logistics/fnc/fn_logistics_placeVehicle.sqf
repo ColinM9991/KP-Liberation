@@ -25,7 +25,7 @@ params [
 ];
 
 private _position = getPosATL _placeholder;
-private _vehicle = _class createVehicle (_position vectorAdd [0, 0, PLACEMENT_HEIGHT]);
+private _vehicle = createVehicle [_class, _position vectorAdd [0, 0, PLACEMENT_HEIGHT], [], 0, "CAN_COLLIDE"];
 _vehicle enableSimulationGlobal false;
 _vehicle allowDamage false;
 _vehicle setDir (getDir _placeholder);

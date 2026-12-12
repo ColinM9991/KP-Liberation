@@ -54,7 +54,7 @@ if (_class in KPLIB_o_helicopters) then {
     _vehicle flyInHeight (80 + random 120);
     _vehicle allowDamage false;
 } else {
-    _vehicle = _class createVehicle _spawnPosition;
+    _vehicle = createVehicle [_class, _spawnPosition, [], 0, "NONE"];
     _vehicle allowDamage false;
     _vehicle allowCrewInImmobile (random 100 < KPLIB_param_allowEnemiesInImmobile);
 

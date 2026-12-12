@@ -28,7 +28,7 @@ createDialog "liberation_deploy";
 private _display = findDisplay DEPLOY_IDD;
 private _list = _display displayCtrl DEPLOY_IDC_LIST;
 private _loadouts = _display displayCtrl DEPLOY_IDC_LOADOUTS;
-private _target = "Sign_Arrow_Blue_F" createVehicleLocal getPosATL startbase;
+private _target = createVehicleLocal ["Sign_Arrow_Blue_F", getPosATL startbase, [], 0, "CAN_COLLIDE"];
 private _camera = "camera" camCreate getPosATL startbase;
 
 showCinemaBorder false;

@@ -2,7 +2,7 @@
     File: fn_civilian_spawnGuerillaVehicle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
 ];
 
 private _center = markerPos _sector;
-private _vehicle = (selectRandom KPLIB_r_vehicles) createVehicle _position;
+private _vehicle = createVehicle [selectRandom KPLIB_r_vehicles, _position, [], 0, "NONE"];
 
 _vehicle allowCrewInImmobile (random 100 < KPLIB_param_allowEnemiesInImmobile);
 

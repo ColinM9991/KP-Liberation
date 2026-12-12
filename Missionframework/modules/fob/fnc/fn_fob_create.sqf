@@ -34,7 +34,7 @@ if (_createBuilding) then {
 
     [_buildingPosition, BUILDING_CLEARANCE_RADIUS] call KPLIB_fnc_fob_addClearance;
 
-    private _building = KPLIB_b_fobBuilding createVehicle _buildingPosition;
+    private _building = createVehicle [KPLIB_b_fobBuilding, _buildingPosition, [], 0, "CAN_COLLIDE"];
     _building setPos _buildingPosition;
     _building setVectorUp [0, 0, 1];
     [_building] call KPLIB_fnc_core_addObjectInit;
