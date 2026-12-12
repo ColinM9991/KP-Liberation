@@ -4,7 +4,11 @@ These rules apply to every change in this repository. The coding standards come 
 
 ## Static check
 
-Run `python _tools/sqf-check/check.py` (or pass the changed files) before every commit and fix everything it reports. It catches unbalanced brackets, unregistered or undefined functions, undefined macros and macro calls whose arguments the preprocessor splits.
+Run `hemtt check` and `python _tools/sqf-check/check.py` (or pass the changed files) before every commit and fix everything they report.
+
+`hemtt check` lints the SQF, the dialogs and the stringtable. It reports files as `addons/kp_liberation_altis/<path>`, which is `src/<path>` in the repository. The addon folders are filled in memory, so never put mission code in `addons/`. Unused stringtable keys are only a notice. Lint settings are in `.hemtt/lints.toml`.
+
+`check.py` catches unbalanced brackets, unregistered or undefined functions, undefined macros and macro calls whose arguments the preprocessor splits.
 
 **A macro argument must never contain a comma.** Arma's preprocessor has no variadic macros and splits arguments on every comma, even inside `()`, `[]` or `{}`, so `SVAR(courier, [_profile, objNull])` or `PGVAR(list, createHashMapFromArray [["a", 1]])` fails to compile. Assign the value to a local variable and pass that: `private _courier = [_profile, objNull]; SVAR(courier, _courier);`. This has broken the mission more than once.
 

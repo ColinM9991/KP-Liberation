@@ -7,6 +7,11 @@
 # Build directory
 /build/
 
+# HEMTT
+/.hemttout/
+*.hemttprivatekey
+*.biprivatekey
+
 # KP-Steam
 steam_appid.txt
 kp_steam*.log

@@ -1,0 +1,8 @@
+name = "KP Liberation"
+prefix = "kp_liberation"
+
+[version]
+major = 0
+minor = 96
+patch = 8
+git_hash = 0

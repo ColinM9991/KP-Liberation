@@ -1,0 +1,8 @@
+[stringtables]
+sorted = false
+
+[stringtables.usage]
+options.ignore_duplicate = true
+
+[sqf.var_all_caps]
+options.ignore = ["BIS_*"]

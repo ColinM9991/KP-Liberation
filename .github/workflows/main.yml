@@ -12,16 +12,21 @@ jobs:
     steps:
       - uses: actions/checkout@master
 
-      - uses: docker://node:20-alpine
-        name: Setup Node
+      - name: Setup HEMTT
+        uses: arma-actions/hemtt@v1
 
-      - name: Install dependencies
-        working-directory: _tools/build-tool
-        run: npm install
+      - name: Mark pull request builds with the commit
+        if: github.event_name == 'pull_request'
+        run: |
+          sed -i '/<Key ID="STR_MISSION_VERSION">/{n;s|</Original>|-'"$GITHUB_SHA"'</Original>|}' src/stringtable.xml
+
+      - name: Lint
+        run: hemtt check
 
       - name: Assemble and pack
-        working-directory: _tools/build-tool
-        run: npx gulp
+        run: |
+          mkdir -p build
+          hemtt build 2> build/lints.txt || { tail -n 200 build/lints.txt; exit 1; }
 
       - uses: actions/upload-artifact@master
         with:

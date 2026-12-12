@@ -1,0 +1,8 @@
+[rapify]
+exclude = ["description.ext", "mission.sqm"]
+
+[sqfc]
+exclude = ["**/*.sqf", "*.sqf"]
+
+[files]
+exclude = ["$PBOPREFIX$"]
