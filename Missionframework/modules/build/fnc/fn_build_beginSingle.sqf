@@ -2,7 +2,7 @@
     File: fn_build_beginSingle.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-24
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -34,6 +34,10 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
         BUILD_PANEL_RIGHT,
         BUILD_PANEL_LEFT_HEADER,
         BUILD_PANEL_RIGHT_HEADER,
+        BUILD_PANEL_LEFT_HEADER_BACKGROUND,
+        BUILD_PANEL_RIGHT_HEADER_BACKGROUND,
+        BUILD_PANEL_LEFT_CONTEXT,
+        BUILD_PANEL_RIGHT_CONTEXT,
         BUILD_HEADER_RESOURCES];
 }] call CBA_fnc_addEventHandler;
 

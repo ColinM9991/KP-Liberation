@@ -2,7 +2,7 @@
     File: fn_build_Begin.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-31
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -48,22 +48,40 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 		};
 
 		private _controlsGroup = ctrlParentControlsGRoup _control;
-		private _buildSectorInformation = _controlsGroup controlsGroupCtrl BUILD_PANEL_LEFT_SECTOR_INFORMATION;
-		_buildSectorInformation ctrlSetStructuredText parseText "";
-
-		// If item is linked to a sector, set the text based on whether it's locked or unlocked.
-		([_rowData select 0] call KPLIB_fnc_build_isSectorLocked) params ["_sector", "_isSectorLocked"];
-		private _isLinkedToSector = (_sector isNotEqualTo "");
-		if (_isLinkedToSector) then {
-			private _linkColour = if(!_isSectorLocked) then [{"#0040e0"}, {"#e00000"}];
-			private _linkText = localize (if(!_isSectorLocked) then [{"STR_VEHICLE_UNLOCKED"}, {"STR_VEHICLE_LOCKED"}]);
-			
-			_buildSectorInformation ctrlSetStructuredText parseText (format["<t color='%1' align='center'>%2<br/>%3</t>", _linkColour, _linkText, markerText _sector]);
+		private _className = _rowData select 0;
+		private _info = switch (true) do {
+			case (_className isEqualType []): {format [localize "STR_BUILD_UNITS", count _className]};
+			case (_className isKindOf "Man"): {""};
+			default {
+				private _seats = [_className, true] call BIS_fnc_crewCount;
+				["", format [localize "STR_BUILD_SEATS", _seats]] select (_seats > 0)
+			};
 		};
 
-		private _canBuild = _rowData call KPLIB_fnc_build_canBuildItem;
-		if (!_canBuild) exitWith {};
-		
+		(_controlsGroup controlsGroupCtrl BUILD_PANEL_LEFT_DETAIL_NAME) ctrlSetText (_control lnbText [_selectedIndex, 0]);
+		(_controlsGroup controlsGroupCtrl BUILD_PANEL_LEFT_DETAIL_INFO) ctrlSetText _info;
+
+		private _lines = [localize format ["STR_BUILD%1", lbCurSel (_controlsGroup controlsGroupCtrl BUILD_CATEGORY_IDC)]];
+
+		([_className] call KPLIB_fnc_build_isSectorLocked) params ["_sector", "_isSectorLocked"];
+		if (_sector isNotEqualTo "") then {
+			_lines pushBack format [
+				"<t color='%1'>%2 %3</t>",
+				["#4f9eff", "#eb5c4d"] select _isSectorLocked,
+				localize (["STR_VEHICLE_UNLOCKED", "STR_VEHICLE_LOCKED"] select _isSectorLocked),
+				markerText _sector
+			];
+		};
+
+		private _blockReason = _rowData call KPLIB_fnc_build_getBlockReason;
+		if (_blockReason isNotEqualTo "" && {_blockReason isNotEqualTo "STR_VEHICLE_LOCKED"}) then {
+			_lines pushBack format ["<t color='#eb5c4d'>%1</t>", localize _blockReason];
+		};
+
+		(_controlsGroup controlsGroupCtrl BUILD_PANEL_LEFT_SECTOR_INFORMATION) ctrlSetStructuredText parseText format ["<t color='#99ffffff'>%1</t>", _lines joinString "<br/>"];
+
+		if (_blockReason isNotEqualTo "") exitWith {};
+
 		private _object = _rowData call KPLIB_fnc_build_createObject;
 		SVAR(cursorObject, vehicle _object);
 		SVAR(isBuilding, true);

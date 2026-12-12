@@ -2,7 +2,7 @@
     File: fn_build_refreshControls.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -52,9 +52,14 @@ _controls append [
     [BUILD_KEY_CANCEL call _getKeyName, "STR_BUILD_CONTROL_CANCEL"]
 ];
 
+private _width = selectMax (_controls apply {count (_x select 0)});
 private _text = (_controls apply {
     _x params ["_keys", "_label"];
-    format ["<t color='#ffd966'>%1</t>  %2", _keys, localize _label]
+    private _padding = "";
+    for "_i" from (count _keys) to _width do {
+        _padding = _padding + "&#160;";
+    };
+    format ["<t font='EtelkaMonospacePro' color='#ffd966'>%1%2</t> %3", _keys, _padding, localize _label]
 }) joinString "<br/>";
 
 (_display displayCtrl BUILD_CONTROLS_INFORMATION) ctrlSetStructuredText parseText _text;

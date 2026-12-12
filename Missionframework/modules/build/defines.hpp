@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -11,6 +11,7 @@
 #ifndef DIK_ESCAPE
 #include "\a3\ui_f\hpp\definedikcodes.inc"
 #endif
+#include "..\core\ui\style.hpp"
 
 #define SVAR(var, val) (KPLIB_buildLogic setVariable [#var, val])
 #define GVAR(var) (KPLIB_buildLogic getVariable #var)

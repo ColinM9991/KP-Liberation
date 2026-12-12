@@ -7423,6 +7423,33 @@
         <Key ID="STR_FOB_REPACKAGE_TRUCK">
             <Original>As truck</Original>
         </Key>
+        <Key ID="STR_BUILD_NAME">
+            <Original>Name</Original>
+        </Key>
+        <Key ID="STR_BUILD_TOTAL">
+            <Original>Total</Original>
+        </Key>
+        <Key ID="STR_BUILD_ITEMS">
+            <Original>%1 items</Original>
+        </Key>
+        <Key ID="STR_BUILD_SEATS">
+            <Original>%1 seats</Original>
+        </Key>
+        <Key ID="STR_BUILD_UNITS">
+            <Original>%1 units</Original>
+        </Key>
+        <Key ID="STR_BUILD_BLOCKED_RESOURCES">
+            <Original>Not enough resources at this FOB</Original>
+        </Key>
+        <Key ID="STR_BUILD_BLOCKED_UNITCAP">
+            <Original>Unit cap reached</Original>
+        </Key>
+        <Key ID="STR_BUILD_BLOCKED_SQUAD">
+            <Original>Your squad is full</Original>
+        </Key>
+        <Key ID="STR_BUILD_BLOCKED_VEHICLE">
+            <Original>No permission or free slot for this vehicle</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">

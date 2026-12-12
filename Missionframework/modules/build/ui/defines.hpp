@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -26,9 +26,18 @@
 #define BUILD_PANEL_LEFT_BACKGROUND 3002
 #define BUILD_PANEL_LEFT_INFORMATION 3003
 #define BUILD_PANEL_LEFT_SECTOR_INFORMATION 3004
+#define BUILD_PANEL_LEFT_HEADER_BACKGROUND 3005
+#define BUILD_PANEL_LEFT_CONTEXT 3006
+#define BUILD_PANEL_LEFT_DETAIL_NAME 3007
+#define BUILD_PANEL_LEFT_DETAIL_INFO 3008
 
 #define BUILD_PANEL_RIGHT 4000
 #define BUILD_PANEL_RIGHT_HEADER 4001
 #define BUILD_PANEL_RIGHT_BACKGROUND 4002
+#define BUILD_PANEL_RIGHT_HEADER_BACKGROUND 4005
+#define BUILD_PANEL_RIGHT_CONTEXT 4006
+#define BUILD_CART_TOTAL_SUPPLIES 4007
+#define BUILD_CART_TOTAL_AMMO 4008
+#define BUILD_CART_TOTAL_FUEL 4009
 
 #endif

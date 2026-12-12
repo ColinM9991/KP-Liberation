@@ -24,6 +24,7 @@ class Build {
     class build_getCursorObject     {};
     class build_canAffordBuildItem  {};
     class build_canBuildItem        {};
+    class build_getBlockReason      {};
     class build_getCartTotals       {};
     class build_isSectorLocked      {};
     class build_refreshBuildList    {};
