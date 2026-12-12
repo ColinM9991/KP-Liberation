@@ -253,13 +253,6 @@ class KPLIB_overlay {
             w = UI_W(HUD_CARD_INNER_W);
             h = UI_H(UI_ROW);
         };
-        class LabelEnemies: KPLIB_ui_textSmallRight {
-            idc = 208;
-            x = HUD_CARD_X + UI_W(UI_PAD);
-            y = HUD_SECTOR_Y + UI_H(14);
-            w = UI_W(HUD_CARD_INNER_W);
-            h = UI_H(UI_ROW);
-        };
         class AlertBGPicture: ctrlStatic {
             idc = 401;
             colorBackground[] = UI_COLOR_HUD_CARD;

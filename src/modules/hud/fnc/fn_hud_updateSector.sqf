@@ -55,9 +55,6 @@ private _subtitle = switch (_sectorType) do {
     case "city": {localize "STR_HUD_CITY"};
     default {""};
 };
-private _enemyGroups = {
-    side _x isEqualTo KPLIB_side_enemy && {alive leader _x} && {(leader _x) distance2D _position < _radius}
-} count allGroups;
 
 private _bar = _overlay displayCtrl IDC_CAPTURE_BAR;
 (ctrlPosition _bar) params ["_barX", "_barY", "", "_barHeight"];
@@ -84,4 +81,3 @@ if (_hasSubtitle isNotEqualTo (_overlay getVariable ["KPLIB_hud_sectorSubtitle",
 };
 
 (_overlay displayCtrl IDC_SECTOR_SHARE) ctrlSetText format [localize "STR_HUD_SHARE", round (_ratio * 100), "%", [KPLIB_side_player] call BIS_fnc_sideName];
-(_overlay displayCtrl IDC_SECTOR_ENEMIES) ctrlSetText format [localize "STR_HUD_GROUPS", _enemyGroups];

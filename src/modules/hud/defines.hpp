@@ -28,10 +28,9 @@
 #define CAPTURE_BAR_WIDTH (60 * pixelW * pixelGrid * 0.5)
 #define CAPTURE_BAR_COMMIT_TIME 2
 
-#define IDCS_SECTOR [201, 202, 203, 205, 206, 207, 208, 244]
+#define IDCS_SECTOR [201, 202, 203, 205, 206, 207, 244]
 #define IDC_SECTOR_STATE 206
 #define IDC_SECTOR_SHARE 207
-#define IDC_SECTOR_ENEMIES 208
 #define IDC_SECTOR_NAME 205
 #define IDC_SECTOR_BACKGROUND 201
 #define SECTOR_GRID_H (pixelH * pixelGrid * 0.5)
