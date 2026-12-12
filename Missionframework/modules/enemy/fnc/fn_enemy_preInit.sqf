@@ -2,7 +2,7 @@
     File: fn_enemy_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -39,7 +39,6 @@ if (isServer) then {
     ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_enemy_start;}] call CBA_fnc_addEventHandler;
-    ["KPLIB_enemy_event_readinessScaleRequested", KPLIB_fnc_enemy_scaleReadiness] call CBA_fnc_addEventHandler;
 
     addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_enemy_handleKill;}];
 

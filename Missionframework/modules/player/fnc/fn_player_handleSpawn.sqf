@@ -2,12 +2,13 @@
     File: fn_player_handleSpawn.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Prepares the player unit after the first spawn and after every respawn: the respawn loadout or
-        a bare kit, the player actions, and the fatigue and weapon sway settings.
+        a bare kit, the player actions, and the fatigue and weapon sway settings. The actions are taken
+        off the previous unit, so that a corpse does not keep evaluating them.
 
     Parameter(s):
         _unit - New player unit [OBJECT, defaults to player]
@@ -46,6 +47,7 @@ if (_loadout isEqualTo []) then {
     }, [_unit, _loadout], RESPAWN_LOADOUT_DELAY] call CBA_fnc_waitAndExecute;
 };
 
+removeAllActions _corpse;
 [_unit] call KPLIB_fnc_player_addActions;
 
 if (!KPLIB_param_fatigue) then {

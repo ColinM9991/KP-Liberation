@@ -39,7 +39,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 [_stateMachine, {}, {
     [_this] call KPLIB_fnc_campaign_enterState;
     _this setVariable ["KPLIB_campaign_garrisoned", false];
-    ["KPLIB_campaign_event_sectorActivated", [SECTOR_MARKER(_this), _this getVariable "KPLIB_campaign_opforCount"]] call CBA_fnc_localEvent;
+    ["KPLIB_campaign_event_sectorActivated", [SECTOR_MARKER(_this)]] call CBA_fnc_localEvent;
 }, {}, "spawning"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, KPLIB_fnc_campaign_scanActiveSector, {

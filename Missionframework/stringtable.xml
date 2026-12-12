@@ -3409,6 +3409,9 @@
             <Korean>정보 포인트가 부족합니다.</Korean>
             <Czech>Nedostatek zpravodajských bodů</Czech>
         </Key>
+        <Key ID="STR_SECONDARY_NOT_ENOUGH_TERRITORY">
+            <Original>There is not enough enemy territory left for secondary missions.</Original>
+        </Key>
         <Key ID="STR_SECONDARY_IN_PROGRESS">
             <Original>Secondary mission already in progress</Original>
             <French>Mission secondaire déjà en cours</French>

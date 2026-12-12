@@ -2,7 +2,7 @@
     File: fn_intel_startMission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -32,7 +32,7 @@ if (_cost < 0 || {PGVAR(mission, MISSION_NONE) != MISSION_NONE} || {_cost > ([] 
 private _spawn = [MISSION_SPAWN_MIN_DISTANCE, MISSION_SPAWN_MAX_DISTANCE, false] call KPLIB_fnc_enemy_getSpawnPoint;
 
 if (_spawn isEqualTo "") exitWith {
-    ["KPLIB_intel_event_missionRefused", ["There is not enough enemy territory left for secondary missions."], _player] call CBA_fnc_targetEvent;
+    ["KPLIB_intel_event_missionRefused", ["STR_SECONDARY_NOT_ENOUGH_TERRITORY"], _player] call CBA_fnc_targetEvent;
 };
 
 private _started = [_spawn] call ([

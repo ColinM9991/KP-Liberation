@@ -46,7 +46,7 @@ if (hasInterface) then {
     ["KPLIB_intel_event_missionRefused", {
         params [["_reason", "", [""]]];
 
-        [_reason] call KPLIB_fnc_core_showHint;
+        [localize _reason] call KPLIB_fnc_core_showHint;
     }] call CBA_fnc_addEventHandler;
 };
 
