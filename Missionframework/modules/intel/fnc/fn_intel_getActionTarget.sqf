@@ -6,10 +6,10 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Finds the surrendered unit or intel document the actions of the player would act on.
+        Finds the surrendered unit, intel document or checkpoint car the actions of the player would act on.
 
     Parameter(s):
-        _kind - "captive" or "document" [STRING, defaults to "captive"]
+        _kind - "captive", "document" or "car" [STRING, defaults to "captive"]
 
     Returns:
         Target, objNull without one [OBJECT]
@@ -30,6 +30,10 @@ private _target = objNull;
 if (alive player && {isNull (objectParent player)} && {[PERMISSION_MISC] call KPLIB_fnc_command_hasPermission}) then {
     private _candidates = [];
 
+    if (_kind isEqualTo "car") then {
+        _candidates = (player nearEntities ["Car", ROADBLOCK_SEARCH_RANGE]) select {_x getVariable ["KPLIB_intel_roadblockWaiting", false]};
+    };
+
     if (_kind == "captive") then {
         _candidates = (player nearEntities ["Man", ACTION_RANGE]) select {
             alive _x
@@ -37,7 +41,9 @@ if (alive player && {isNull (objectParent player)} && {[PERMISSION_MISC] call KP
             && {side (group _x) isNotEqualTo KPLIB_side_player}
             && {!(_x getVariable ["ACE_isUnconscious", false])}
         };
-    } else {
+    };
+
+    if (_kind isEqualTo "document") then {
         _candidates = nearestObjects [player, KPLIB_intelObjectClasses, ACTION_RANGE];
     };
 

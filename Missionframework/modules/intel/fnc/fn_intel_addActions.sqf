@@ -53,6 +53,22 @@ params [
 
 [
     _player,
+    "searchCar",
+    localize "STR_SECONDARY_ROADBLOCK_SEARCH",
+    {
+        ["KPLIB_intel_event_carSearchRequested", [["car"] call KPLIB_fnc_intel_getActionTarget, player]] call CBA_fnc_serverEvent;
+    },
+    "!isNull (['car'] call KPLIB_fnc_intel_getActionTarget)",
+    -848,
+    "#FFFF00",
+    "",
+    [],
+    false,
+    true
+] call KPLIB_fnc_core_addPlayerAction;
+
+[
+    _player,
     "secondaryMissions",
     localize "STR_SECONDARY_OBJECTIVES",
     {

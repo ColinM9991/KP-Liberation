@@ -7201,6 +7201,39 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_TITLE">
+            <Original>Roadblock duty</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_BRIEFING">
+            <Original>Man a checkpoint on a road near the front and search the cars that pass. Most are harmless. Some carry contraband or wanted men, and the enemy may test the checkpoint.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_MARKER">
+            <Original>Checkpoint</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_START">
+            <Original>Set up the checkpoint near %1. Cars start coming once you are there.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_SEARCH">
+            <Original>Search vehicle</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_CLEAN">
+            <Original>Nothing found. The car may go.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_CONTRABAND">
+            <Original>Contraband seized. Intel +%1.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_SUSPECT">
+            <Original>The driver is wanted and gives up. Intel +%1.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_BOMBER">
+            <Original>The car is rigged with explosives. The driver gives up. Intel +%1.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_ATTACK">
+            <Original>Enemy infantry is moving on the checkpoint.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_DONE">
+            <Original>Roadblock duty is over. Intel +%1.</Original>
+        </Key>
         <Key ID="STR_OBJECTIVE_TERMINAL_TASK">
             <Original>Hack the data terminal.</Original>
         </Key>

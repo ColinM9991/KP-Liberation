@@ -58,4 +58,10 @@ class Intel {
     class intel_updateCourier {};
     class intel_dropCourierDocuments {};
     class intel_rewardCourier {};
+    class intel_startRoadblock {};
+    class intel_updateRoadblock {};
+    class intel_spawnRoadblockCar {};
+    class intel_releaseRoadblockCar {};
+    class intel_searchRoadblockCar {};
+    class intel_attackRoadblock {};
 };

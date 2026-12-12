@@ -30,6 +30,7 @@ SVAR(warnings, []);
 SVAR(warningCount, 0);
 SVAR(courier, []);
 SVAR(convoy, []);
+SVAR(roadblock, createHashMap);
 
 [MISSION_FOB_HUNT, createHashMapFromArray [
     ["title", "STR_SECONDARY_MISSION0"],
@@ -63,6 +64,15 @@ SVAR(convoy, []);
     ["start", KPLIB_fnc_intel_startCourier]
 ]] call KPLIB_fnc_intel_registerTask;
 
+[MISSION_ROADBLOCK, createHashMapFromArray [
+    ["title", "STR_SECONDARY_ROADBLOCK_TITLE"],
+    ["briefing", "STR_SECONDARY_ROADBLOCK_BRIEFING"],
+    ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa"],
+    ["getCost", {ROADBLOCK_COST}],
+    ["needsSpawn", false],
+    ["start", KPLIB_fnc_intel_startRoadblock]
+]] call KPLIB_fnc_intel_registerTask;
+
 ["signals", "KPLIB_b_signals", "STR_FOB_UPGRADE_SIGNALS", "Land_TTowerSmall_1_F", [300, 0, 100]] call KPLIB_fnc_fob_registerUpgrade;
 
 if (isServer) then {
@@ -79,6 +89,7 @@ if (isServer) then {
     ["KPLIB_intel_event_missionRequested", KPLIB_fnc_intel_startMission] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_operationPlanned", KPLIB_fnc_intel_warnOperation] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_objectiveSecured", {[OBJECTIVE_INTEL] call KPLIB_fnc_intel_addIntel;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_intel_event_carSearchRequested", KPLIB_fnc_intel_searchRoadblockCar] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_convoyDestroyed", {
         params [["_profile", locationNull, [locationNull]]];
 
