@@ -37,6 +37,8 @@ SVAR(objectivePosition, []);
 
 ["KPLIB_enemy_event_surrenderRequested", KPLIB_fnc_enemy_surrenderUnit] call CBA_fnc_addEventHandler;
 
+["observation", "KPLIB_b_observationPost", "STR_FOB_UPGRADE_OBSERVATION", "Land_Cargo_Patrol_V2_F", [200, 0, 0]] call KPLIB_fnc_fob_registerUpgrade;
+
 if (isServer) then {
     [PATROL_PROFILE_TYPE, createHashMapFromArray [
         ["spawn", KPLIB_fnc_enemy_spawnPatrol],

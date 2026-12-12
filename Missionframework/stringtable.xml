@@ -7246,6 +7246,9 @@
         <Key ID="STR_JOURNAL_CIVIL_AFFAIRS">
             <Original>Civil affairs work has won over %1.</Original>
         </Key>
+        <Key ID="STR_FOB_UPGRADE_OBSERVATION">
+            <Original>Observation post (marks enemy movement around the FOB)</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">

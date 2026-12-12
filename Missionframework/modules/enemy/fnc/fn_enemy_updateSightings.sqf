@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Marks the map grids in which enemy groups move near a player held radio tower.
+        Marks the map grids in which enemy groups move near a player held radio tower or a FOB with an observation post.
 
     Parameter(s):
         None
@@ -24,9 +24,17 @@
 private _offset = [SIGHTING_OFFSETS, SIGHTING_OFFSET_WORLDS find (toLower worldName), 0] call KPLIB_fnc_core_selectOrDefault;
 private _halfGrid = SIGHTING_GRID / 2;
 private _markers = [];
+private _posts = ([] call KPLIB_fnc_fob_getFobs) select {["observation", _x] call KPLIB_fnc_fob_hasUpgrade};
+
+private _groups = allGroups select {
+    side _x isEqualTo KPLIB_side_enemy
+    && {((units _x) findIf {!captive _x}) isNotEqualTo -1}
+};
+private _sightings = (_groups apply {[getPosATL (leader _x), side _x]}) + (PGVAR(virtualPatrols, []) apply {[_x, KPLIB_side_enemy]});
 
 {
-    (getPosATL (leader _x)) params ["_posX", "_posY"];
+    _x params ["_position", "_side"];
+    _position params ["_posX", "_posY"];
 
     private _gridX = (floor _posX) - ((floor _posX) mod SIGHTING_GRID);
     private _gridY = (floor _posY) - ((floor _posY) mod SIGHTING_GRID);
@@ -47,14 +55,15 @@ private _markers = [];
         createMarkerLocal [_marker, [_gridX + _halfGrid, _gridY + _halfGrid, 0]];
         _marker setMarkerShapeLocal "RECTANGLE";
         _marker setMarkerSizeLocal [_halfGrid, _halfGrid];
-        _marker setMarkerColorLocal format ["Color%1", side _x];
+        _marker setMarkerColorLocal format ["Color%1", _side];
         _marker setMarkerAlphaLocal SIGHTING_ALPHA_START;
         _markers pushBack _marker;
     };
-} forEach (allGroups select {
-    side _x isEqualTo KPLIB_side_enemy
-    && {((units _x) findIf {!captive _x}) isNotEqualTo -1}
-    && {([getPos (leader _x), KPLIB_side_player, KPLIB_range_radioTowerScan] call KPLIB_fnc_campaign_getNearestTower) isNotEqualTo ""}
+} forEach (_sightings select {
+    private _position = _x select 0;
+
+    ([_position, KPLIB_side_player, KPLIB_range_radioTowerScan] call KPLIB_fnc_campaign_getNearestTower) isNotEqualTo ""
+    || {(_posts findIf {(_x distance2D _position) < OBSERVATION_RANGE}) > -1}
 });
 
 SVAR(sightingMarkers, _markers);

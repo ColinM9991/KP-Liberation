@@ -95,4 +95,5 @@ class Enemy {
     class enemy_getTargetPosition {};
     class enemy_getFortification {};
     class enemy_getFortifyOperation {};
+    class enemy_publishPatrols {};
 };

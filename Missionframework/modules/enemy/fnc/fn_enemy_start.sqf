@@ -20,6 +20,7 @@
 
 [] call KPLIB_fnc_enemy_updateReadiness;
 [] call KPLIB_fnc_enemy_startPatrols;
+[KPLIB_fnc_enemy_publishPatrols, SIGHTING_PUBLISH_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
 if (KPLIB_param_aggressivity >= ATTACK_MIN_AGGRESSIVITY) then {
     [KPLIB_fnc_enemy_updateCommander, COMMANDER_INTERVAL] call CBA_fnc_addPerFrameHandler;
