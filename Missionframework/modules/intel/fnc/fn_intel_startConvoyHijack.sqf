@@ -98,7 +98,7 @@ private _mark = {
     _markers pushBack _marker;
 };
 
-["", getPos _transport, "STR_SECONDARY_CSAT_CONVOY", 1] call _mark;
+["", getPosATL _transport, "STR_SECONDARY_CSAT_CONVOY", 1] call _mark;
 
 {
     [str _forEachIndex, _x, "STR_SECONDARY_CSAT_CONVOY_WP", 0.6] call _mark;

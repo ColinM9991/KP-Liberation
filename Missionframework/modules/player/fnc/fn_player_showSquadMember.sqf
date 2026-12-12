@@ -42,9 +42,9 @@ if (isNull _member) exitWith {
 };
 
 private _map = _display displayCtrl SQUAD_IDC_MAP;
-"spawn_marker" setMarkerPosLocal (getPos _member);
+"spawn_marker" setMarkerPosLocal (getPosATL _member);
 ctrlMapAnimClear _map;
-_map ctrlMapAnimAdd [0, SQUAD_MAP_ZOOM, getPos _member];
+_map ctrlMapAnimAdd [0, SQUAD_MAP_ZOOM, getPosATL _member];
 ctrlMapAnimCommit _map;
 
 private _vehicle = objectParent _member;

@@ -24,7 +24,7 @@ private _vehicles = vehicles select {
     && {_x distance2D startbase > STARTBASE_RADIUS}
     && {abs (speed _x) < MOBILE_RESPAWN_MAX_SPEED}
     && {isTouchingGround _x || {(getPos _x) select 2 < MOBILE_RESPAWN_MAX_HEIGHT}}
-    && {!surfaceIsWater (getPos _x)}
+    && {!surfaceIsWater (getPosATL _x)}
 };
 
-[_vehicles, [], {(getPos _x) select 0}, "ASCEND"] call BIS_fnc_sortBy
+[_vehicles, [], {(getPosATL _x) select 0}, "ASCEND"] call BIS_fnc_sortBy

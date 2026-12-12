@@ -20,7 +20,7 @@
 if (KPLIB_param_mapMarkers) then {
     private _potato = PGVAR(potato, objNull);
 
-    POTATO_MARKER setMarkerPosLocal ([markers_reset, getPos _potato] select (alive _potato));
+    POTATO_MARKER setMarkerPosLocal ([markers_reset, getPosATL _potato] select (alive _potato));
     [] call KPLIB_fnc_logistics_updateVehicleMarkers;
 };
 

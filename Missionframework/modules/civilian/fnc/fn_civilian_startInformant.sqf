@@ -92,7 +92,7 @@ private _lose = {
 
 [_stateMachine, "escorted", "waiting", {
     private _unit = _this getVariable "unit";
-    private _fob = [getPos _unit] call KPLIB_fnc_fob_getNearest;
+    private _fob = [getPosATL _unit] call KPLIB_fnc_fob_getNearest;
 
     isNull (objectParent _unit) && {_fob isNotEqualTo []} && {_unit distance _fob < INFORMANT_FOB_RANGE}
 }, {

@@ -32,7 +32,7 @@ if (side _group isNotEqualTo KPLIB_side_player) then {
     _group = createGroup [KPLIB_side_player, true];
 
     for "_i" from 1 to CREW_SIZE do {
-        [KPLIB_b_crewUnit, getPos _vehicle, _group] call KPLIB_fnc_core_createManagedUnit;
+        [KPLIB_b_crewUnit, getPosATL _vehicle, _group] call KPLIB_fnc_core_createManagedUnit;
     };
 
     (units _group) params [["_driver", objNull], ["_gunner", objNull], ["_commander", objNull]];

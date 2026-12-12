@@ -27,4 +27,4 @@ if (damage _unit > DEFENDER_MAX_DAMAGE || {[_sector] call KPLIB_fnc_campaign_isP
 
 private _range = [_sector] call KPLIB_fnc_enemy_getDefenderRange;
 
-(((getPos _unit) nearEntities ["Man", _range]) findIf {side _x == KPLIB_side_player}) > -1
+(((getPosATL _unit) nearEntities ["Man", _range]) findIf {side _x == KPLIB_side_player}) > -1

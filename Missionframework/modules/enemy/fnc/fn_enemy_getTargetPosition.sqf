@@ -21,6 +21,6 @@ if (isNil "_target") exitWith {[0, 0, 0]};
 
 if (_target isEqualType "") exitWith {markerPos _target};
 
-if (_target isEqualType objNull) exitWith {getPos _target};
+if (_target isEqualType objNull) exitWith {getPosATL _target};
 
 _target param [0, [0, 0, 0]]

@@ -22,7 +22,7 @@ if (!GVAR(cinematicActive)) exitWith {};
 private _camera = GVAR(cinematicCamera);
 private _pointer = GVAR(cinematicPointer);
 private _isFirstShot = GVAR(cinematicFirstShot);
-private _position = getPos startbase;
+private _position = getPosATL startbase;
 private _target = startbase;
 private _shot = CINEMATIC_FIRST_SHOT;
 
@@ -73,7 +73,7 @@ if (_direction < 0) then {
     SVAR(cinematicCamera, _camera);
 };
 
-private _targetPosition = getPos _target;
+private _targetPosition = getPosATL _target;
 private _toWorld = {
     [(_targetPosition select 0) + (_this select 0), (_targetPosition select 1) + (_this select 1), _this select 2]
 };

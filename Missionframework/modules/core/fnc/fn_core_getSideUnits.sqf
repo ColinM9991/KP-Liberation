@@ -24,5 +24,5 @@ params [
 (units _side) select {
     alive _x
     && {side _x isEqualTo _side}
-    && {((getPos (vehicle _x)) select 2) < UNIT_COUNT_MAX_ALTITUDE}
+    && {ALTITUDE(vehicle _x) < UNIT_COUNT_MAX_ALTITUDE}
 }

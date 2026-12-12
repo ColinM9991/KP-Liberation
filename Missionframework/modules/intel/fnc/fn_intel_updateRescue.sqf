@@ -22,7 +22,7 @@ params ["_arguments", "_handle"];
 _arguments params ["_pilots"];
 
 private _isMissing = {
-    private _fob = [getPos _x] call KPLIB_fnc_fob_getNearest;
+    private _fob = [getPosATL _x] call KPLIB_fnc_fob_getNearest;
 
     alive _x && {_fob isEqualTo [] || {_x distance _fob > RESCUE_FOB_RANGE}}
 };

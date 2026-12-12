@@ -2,7 +2,7 @@
     File: fn_fob_repackage.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -37,7 +37,7 @@ if ((([] call KPLIB_fnc_fob_getFobs) findIf {_x isEqualTo _position}) < 0) exitW
 [{
     params ["_asTruck", "_player"];
 
-    private _origin = getPos _player;
+    private _origin = getPosATL _player;
     private _spawnPosition = _origin findEmptyPosition REPACKAGE_SPAWN_SEARCH;
 
     if (_spawnPosition isEqualTo []) then {

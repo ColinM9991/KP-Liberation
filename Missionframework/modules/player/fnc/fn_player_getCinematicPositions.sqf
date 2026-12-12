@@ -2,7 +2,7 @@
     File: fn_player_getCinematicPositions.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -18,7 +18,7 @@
 
 #include "..\defines.hpp"
 
-private _positions = [getPos startbase];
+private _positions = [getPosATL startbase];
 private _fobs = [] call KPLIB_fnc_fob_getFobs;
 private _sectors = [] call KPLIB_fnc_campaign_getActiveSectors;
 
@@ -43,7 +43,7 @@ if (KPLIB_endgame == 0) then {
 
     if (_players isNotEqualTo []) then {
         for "_i" from 1 to CINEMATIC_PLAYER_SHOTS do {
-            _positions pushBack getPos selectRandom _players;
+            _positions pushBack getPosATL selectRandom _players;
         };
     };
 };

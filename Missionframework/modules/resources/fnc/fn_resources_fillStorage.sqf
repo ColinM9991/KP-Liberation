@@ -27,7 +27,7 @@ params [
     ["_storage", objNull, [objNull]]
 ];
 
-private _position = getPos _storage;
+private _position = getPosATL _storage;
 
 {
     private _class = CRATE_CLASSES select _forEachIndex;

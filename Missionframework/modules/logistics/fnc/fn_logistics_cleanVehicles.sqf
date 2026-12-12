@@ -24,7 +24,7 @@ private _limit = CLEANUP_TICKS_PER_SETTING * KPLIB_param_vehicleCleanup;
 
 {
     private _class = typeOf _x;
-    private _fob = [getPos _x] call KPLIB_fnc_fob_getNearest;
+    private _fob = [getPosATL _x] call KPLIB_fnc_fob_getNearest;
     private _isAbandoned = _fob isNotEqualTo []
         && {_x distance _fob > _range}
         && {_x distance startbase > _range}

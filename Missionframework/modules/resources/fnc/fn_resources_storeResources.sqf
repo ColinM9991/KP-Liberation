@@ -32,7 +32,7 @@ private _remaining = +_resources;
     {
         while {_space > 0 && {(_remaining select _forEachIndex) > 0}} do {
             private _amount = CRATE_CAPACITY min (_remaining select _forEachIndex);
-            private _crate = [_x, _amount, getPos _storage] call KPLIB_fnc_resources_createCrate;
+            private _crate = [_x, _amount, getPosATL _storage] call KPLIB_fnc_resources_createCrate;
 
             [_crate, _storage] call KPLIB_fnc_resources_storeCrate;
             _remaining set [_forEachIndex, (_remaining select _forEachIndex) - _amount];

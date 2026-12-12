@@ -35,7 +35,7 @@ if (_target isNotEqualTo "") exitWith {
     [_group, _position, REINFORCEMENT_WAYPOINT_PLACEMENT, ["SAD", "SAD", "CYCLE"], ["LIMITED"]] call KPLIB_fnc_core_addWaypoints;
 };
 
-private _origin = getPos (leader _group);
+private _origin = getPosATL (leader _group);
 private _sectors = ([] call KPLIB_fnc_campaign_getEnemySectors) select {
     _origin distance (markerPos _x) < PATROL_SECTOR_RANGE
 };

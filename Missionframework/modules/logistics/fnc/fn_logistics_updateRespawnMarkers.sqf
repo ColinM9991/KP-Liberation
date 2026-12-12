@@ -38,6 +38,6 @@ if (count _vehicles isNotEqualTo count _markers) then {
 
 {
     private _marker = _markers select _forEachIndex;
-    _marker setMarkerPosLocal (getPos _x);
+    _marker setMarkerPosLocal (getPosATL _x);
     _marker setMarkerTextLocal format ["%1 %2", localize "STR_RESPAWN_TRUCK", mapGridPosition _x];
 } forEach _vehicles;

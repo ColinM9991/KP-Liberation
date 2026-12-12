@@ -2,7 +2,7 @@
     File: fn_logistics_unflip.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,7 +24,7 @@ params [
 
 if (isNull _vehicle) exitWith {};
 
-private _position = getPos _vehicle;
+private _position = getPosATL _vehicle;
 
 _vehicle setPos [_position select 0, _position select 1, UNFLIP_HEIGHT];
 _vehicle setVectorUp surfaceNormal _position;

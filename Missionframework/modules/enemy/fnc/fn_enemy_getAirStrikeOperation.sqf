@@ -45,7 +45,7 @@ createHashMapFromArray [
 
         if (!alive _player) exitWith {false};
 
-        [getPos _player] call KPLIB_fnc_enemy_spawnAirWing;
+        [getPosATL _player] call KPLIB_fnc_enemy_spawnAirWing;
 
         true
     }]

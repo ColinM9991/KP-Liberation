@@ -2,7 +2,7 @@
     File: fn_civilian_spawnConvoyAmbush.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,7 +26,7 @@ params [
     ["_road", objNull, [objNull]]
 ];
 
-private _position = getPos _road;
+private _position = getPosATL _road;
 
 ["KPLIB_core_event_notificationRequested", ["lib_asymm_convoy_ambush", [markerText ([10000, _position] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
@@ -43,7 +43,7 @@ for "_index" from 1 to _trucks do {
         _truck setHitPointDamage [_x, ((random 0.6) + ([0.3, 0.6] select ("Wheel" in _x))) min 1];
     } forEach ((getAllHitPointsDamage _truck) select 0);
 
-    (createVehicle [KPLIB_b_crewUnit, getPos _truck, [], 12, "NONE"]) setDamage 1;
+    (createVehicle [KPLIB_b_crewUnit, getPosATL _truck, [], 12, "NONE"]) setDamage 1;
 };
 
 private _crates = [];

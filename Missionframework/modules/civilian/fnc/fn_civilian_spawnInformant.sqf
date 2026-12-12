@@ -47,7 +47,7 @@ _unit setUnitPos "UP";
 _informant setVariable ["unit", _unit];
 _informant setVariable ["remaining", KPLIB_civinfo_duration];
 
-private _position = (getPos _unit) vectorAdd [INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), 0];
+private _position = (getPosATL _unit) vectorAdd [INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), 0];
 private _marker = createMarker [INFORMANT_MARKER, _position];
 _marker setMarkerShape "ELLIPSE";
 _marker setMarkerBrush "FDiagonal";
@@ -57,5 +57,5 @@ _marker setMarkerColor "ColorCIV";
 ["KPLIB_core_event_notificationRequested", ["lib_civ_informant_start", [markerText ([10000, _position] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 if (KPLIB_civinfo_debug) then {
-    [format ["Informant %1 spawned at %2", name _unit, getPos _unit], "CIVINFO"] call KPLIB_fnc_core_log;
+    [format ["Informant %1 spawned at %2", name _unit, getPosATL _unit], "CIVINFO"] call KPLIB_fnc_core_log;
 };

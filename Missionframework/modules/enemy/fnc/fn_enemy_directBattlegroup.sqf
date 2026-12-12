@@ -2,7 +2,7 @@
     File: fn_enemy_directBattlegroup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
 
 if (isNull _group) exitWith {};
 
-private _objective = [getPos (leader _group)] call KPLIB_fnc_enemy_getNearestObjective;
+private _objective = [getPosATL (leader _group)] call KPLIB_fnc_enemy_getNearestObjective;
 
 if (_objective isEqualTo []) exitWith {};
 

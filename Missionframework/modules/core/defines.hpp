@@ -13,6 +13,7 @@
 #define GVAR(var) (KPLIB_coreLogic get #var)
 
 #define UNIT_COUNT_MAX_ALTITUDE 500
+#define ALTITUDE(object) (((getPosATL object) select 2) min ((getPosASL object) select 2))
 
 #define SETTINGS_CATEGORY "KP Liberation"
 

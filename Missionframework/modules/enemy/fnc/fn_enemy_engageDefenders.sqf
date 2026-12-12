@@ -2,7 +2,7 @@
     File: fn_enemy_engageDefenders.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,7 +23,7 @@ params [
 
 if (((units _group) findIf {alive _x}) == -1) exitWith {};
 
-private _home = _group getVariable ["KPLIB_enemy_defenceHome", getPos (leader _group)];
+private _home = _group getVariable ["KPLIB_enemy_defenceHome", getPosATL (leader _group)];
 private _speed = ["LIMITED", "NORMAL"] select (isNull (objectParent (leader _group)));
 
 [_group] call KPLIB_fnc_core_resetWaypoints;

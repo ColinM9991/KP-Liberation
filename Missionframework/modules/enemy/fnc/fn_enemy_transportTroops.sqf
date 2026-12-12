@@ -2,7 +2,7 @@
     File: fn_enemy_transportTroops.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,7 +24,7 @@ params [
 
 if (isNull _vehicle) exitWith {};
 
-private _objective = [getPos _vehicle] call KPLIB_fnc_enemy_getNearestObjective;
+private _objective = [getPosATL _vehicle] call KPLIB_fnc_enemy_getNearestObjective;
 
 if (_objective isEqualTo []) exitWith {};
 
@@ -33,5 +33,5 @@ if (_objective isEqualTo []) exitWith {};
 
     !alive _vehicle
     || {!alive (driver _vehicle)}
-    || {_vehicle distance _objective < TRANSPORT_UNLOAD_DISTANCE && {!surfaceIsWater (getPos _vehicle)}}
-}, KPLIB_fnc_enemy_unloadTroops, [_vehicle, _objective, getPos _vehicle]] call CBA_fnc_waitUntilAndExecute;
+    || {_vehicle distance _objective < TRANSPORT_UNLOAD_DISTANCE && {!surfaceIsWater (getPosATL _vehicle)}}
+}, KPLIB_fnc_enemy_unloadTroops, [_vehicle, _objective, getPosATL _vehicle]] call CBA_fnc_waitUntilAndExecute;

@@ -2,7 +2,7 @@
     File: fn_civilian_addWanderWaypoints.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,7 +21,7 @@ params [
     ["_group", grpNull, [grpNull]]
 ];
 
-private _home = getPos (leader _group);
+private _home = getPosATL (leader _group);
 
 [_group] call KPLIB_fnc_core_resetWaypoints;
 

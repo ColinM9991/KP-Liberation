@@ -31,7 +31,7 @@ _target setPosATL (_entry select DEPLOY_ENTRY_POSITION);
 
 [] call KPLIB_fnc_player_updateDeployButton;
 
-private _position = getPos _target;
+private _position = getPosATL _target;
 private _nearby = count ([_position, DEPLOY_NEARBY_RADIUS] call KPLIB_fnc_core_getNearbyPlayers);
 
 "spawn_marker" setMarkerPosLocal _position;

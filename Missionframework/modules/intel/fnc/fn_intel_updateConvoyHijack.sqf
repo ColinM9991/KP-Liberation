@@ -22,7 +22,7 @@ params ["_arguments", "_handle"];
 _arguments params ["_vehicles", "_convoy", "_troops", "_markers", "_attacked"];
 _vehicles params ["", "", "_transport", "_troopTruck"];
 
-(_markers select 0) setMarkerPos (getPos _transport);
+(_markers select 0) setMarkerPos (getPosATL _transport);
 
 if (!_attacked && {(_vehicles findIf {!alive _x || {damage _x > CONVOY_DAMAGE_ALERT} || {!alive (driver _x)}}) > -1}) then {
     _arguments set [4, true];
@@ -34,7 +34,7 @@ if (!_attacked && {(_vehicles findIf {!alive _x || {damage _x > CONVOY_DAMAGE_AL
 
         [_driver] joinSilent _driverGroup;
         [_driverGroup] call KPLIB_fnc_core_resetWaypoints;
-        [_driverGroup, getPos _troopTruck, 0] call KPLIB_fnc_core_addWaypoints;
+        [_driverGroup, getPosATL _troopTruck, 0] call KPLIB_fnc_core_addWaypoints;
     };
 
     _troops leaveVehicle _troopTruck;

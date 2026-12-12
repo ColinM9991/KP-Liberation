@@ -16,7 +16,7 @@
 */
 
 params [
-    ["_position", getPos player, [[]], [2, 3]]
+    ["_position", getPosATL player, [[]], [2, 3]]
 ];
 
 private _fobs = [] call KPLIB_fnc_fob_getFobs;

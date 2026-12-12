@@ -2,7 +2,7 @@
     File: fn_civilian_spawnIeds.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -33,7 +33,7 @@ for "_index" from 1 to (round _count) do {
 
     if (isNull _road) then {continue};
 
-    private _mine = createMine [selectRandom IED_CLASSES, (getPos _road) getPos [IED_ROAD_OFFSET, random 360], [], 0];
+    private _mine = createMine [selectRandom IED_CLASSES, (getPosATL _road) getPos [IED_ROAD_OFFSET, random 360], [], 0];
     _mine setDir (random 360);
 
     private _ied = [] call CBA_fnc_createNamespace;

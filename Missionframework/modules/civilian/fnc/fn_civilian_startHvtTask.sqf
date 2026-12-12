@@ -25,7 +25,7 @@ private _road = [markerPos _spawn, HVT_ROAD_RADIUS, []] call BIS_fnc_nearestRoad
 
 if (isNull _road) exitWith {};
 
-private _position = getPos _road;
+private _position = getPosATL _road;
 private _vehicle = createVehicle [KPLIB_o_mrap, _position, [], 0, "NONE"];
 _vehicle setDir (getDir _road);
 

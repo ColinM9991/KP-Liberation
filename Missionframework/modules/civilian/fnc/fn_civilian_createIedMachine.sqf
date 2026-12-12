@@ -2,7 +2,7 @@
     File: fn_civilian_createIedMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -42,7 +42,7 @@ private _stateMachine = [{
 }, "givenUp"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "armed", "spent", {
-    private _position = getPos (_this getVariable "mine");
+    private _position = getPosATL (_this getVariable "mine");
 
     ({side _x == KPLIB_side_player} count (_position nearEntities ["Man", IED_RADIUS_INFANTRY])) >= (_this getVariable "infantry")
     || {((_position nearEntities [["Car", "Tank", "Air"], IED_RADIUS_VEHICLE]) findIf {side _x == KPLIB_side_player}) > -1}
@@ -50,7 +50,7 @@ private _stateMachine = [{
     private _mine = _this getVariable "mine";
 
     if (_this getVariable "strong") then {
-        IED_STRONG_CLASS createVehicle (getPos _mine);
+        IED_STRONG_CLASS createVehicle (getPosATL _mine);
         deleteVehicle _mine;
     } else {
         _mine setDamage 1;

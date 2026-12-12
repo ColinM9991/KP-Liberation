@@ -2,7 +2,7 @@
     File: fn_enemy_unloadTroops.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -47,7 +47,7 @@ private _squad = createGroup [KPLIB_side_enemy, true];
 [{
     params ["_vehicle", "_objective", "_crew", "_crewCount", "_squad"];
 
-    private _position = getPos _vehicle;
+    private _position = getPosATL _vehicle;
     private _unload = _crew addWaypoint [_position, 0, 0];
     _unload setWaypointType "TR UNLOAD";
     _unload setWaypointCompletionRadius 200;

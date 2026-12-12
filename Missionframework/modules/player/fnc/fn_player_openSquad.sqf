@@ -2,7 +2,7 @@
     File: fn_player_openSquad.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,7 +23,7 @@ private _display = findDisplay SQUAD_IDD;
 private _target = "Sign_Sphere100cm_F" createVehicleLocal [0, 0, 0];
 hideObject _target;
 
-private _camera = "camera" camCreate (getPos player);
+private _camera = "camera" camCreate (ASLToAGL (getPosASL player));
 _camera cameraEffect ["internal", "back", "rtt"];
 _camera camSetTarget _target;
 _camera camCommit 0;

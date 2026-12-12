@@ -38,7 +38,7 @@ private _getRoadPosition = {
 
     private _road = [_center getPos [random 100, random 360], PATROL_ROAD_RADIUS, []] call BIS_fnc_nearestRoad;
 
-    [getPos _road, _center] select (isNull _road)
+    [getPosATL _road, _center] select (isNull _road)
 };
 
 private _position = markerPos (selectRandom _origins);

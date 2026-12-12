@@ -26,13 +26,13 @@ params [
 ];
 
 private _units = (_pos nearEntities ["Man", _radius]) select {
-    !(captive _x) && {(getPos _x select 2) < UNIT_COUNT_MAX_ALTITUDE}
+    !(captive _x) && {ALTITUDE(_x) < UNIT_COUNT_MAX_ALTITUDE}
 };
 
 {
     _units append (crew _x);
 } forEach ((_pos nearEntities [["Car", "Tank", "Air", "Boat"], _radius]) select {
-    (getPos _x select 2) < UNIT_COUNT_MAX_ALTITUDE
+    ALTITUDE(_x) < UNIT_COUNT_MAX_ALTITUDE
 });
 
 _sides apply {_x countSide _units}

@@ -18,7 +18,7 @@
 
 params [
     ["_radius", 1000, [0]],
-    ["_position", getPos player, [[]], [2, 3]]
+    ["_position", getPosATL player, [[]], [2, 3]]
 ];
 
 ([_position, _radius] call KPLIB_fnc_campaign_getSectorsInRange) param [0, ""]

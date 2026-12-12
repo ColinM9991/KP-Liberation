@@ -2,7 +2,7 @@
     File: fn_enemy_spawnMilitiaCrew.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -25,7 +25,7 @@ private _group = createGroup [KPLIB_side_enemy, true];
 private _crew = [];
 
 for "_member" from 1 to 3 do {
-    _crew pushBack ([selectRandom KPLIB_o_militiaInfantry, getPos _vehicle, _group] call KPLIB_fnc_core_createManagedUnit);
+    _crew pushBack ([selectRandom KPLIB_o_militiaInfantry, getPosATL _vehicle, _group] call KPLIB_fnc_core_createManagedUnit);
 };
 
 (_crew select 0) moveInDriver _vehicle;

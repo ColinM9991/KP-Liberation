@@ -2,7 +2,7 @@
     File: fn_enemy_spawnVehicle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -63,7 +63,7 @@ if (_class in KPLIB_o_helicopters) then {
     };
 
     _vehicle setPos _spawnPosition;
-    _vehicle setVectorUp (surfaceNormal (position _vehicle));
+    _vehicle setVectorUp (surfaceNormal (getPosATL _vehicle));
 };
 
 [_vehicle] call KPLIB_fnc_core_clearCargo;

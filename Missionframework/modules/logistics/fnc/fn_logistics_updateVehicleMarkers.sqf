@@ -45,6 +45,6 @@ if (count _vehicles isNotEqualTo count _markers) then {
 
 {
     private _marker = _markers select _forEachIndex;
-    _marker setMarkerPosLocal (getPos _x);
+    _marker setMarkerPosLocal (getPosATL _x);
     _marker setMarkerTextLocal getText (configOf _x >> "displayName");
 } forEach _vehicles;

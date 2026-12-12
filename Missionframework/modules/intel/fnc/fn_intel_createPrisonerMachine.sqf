@@ -55,7 +55,7 @@ private _isDead = {
 }, {}, "notInterrogated"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "captured", "released", {
-    private _fob = [getPos _this] call KPLIB_fnc_fob_getNearest;
+    private _fob = [getPosATL _this] call KPLIB_fnc_fob_getNearest;
 
     isNull (objectParent _this) && {_fob isNotEqualTo []} && {_this distance _fob < PRISONER_FOB_RANGE}
 }, {

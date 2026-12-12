@@ -2,7 +2,7 @@
     File: fn_enemy_addDefenceWaypoints.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,7 +26,7 @@ params [
 
 if (isNull _group) exitWith {};
 
-private _home = getPos (leader _group);
+private _home = getPosATL (leader _group);
 
 _group setVariable ["KPLIB_enemy_defenceHome", _home];
 

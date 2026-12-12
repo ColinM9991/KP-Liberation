@@ -34,11 +34,11 @@ if (_side isEqualTo KPLIB_side_resistance) exitWith {
 
     if (_byPlayer && {(KPLIB_side_player getFriend KPLIB_side_resistance) >= RESISTANCE_FRIENDLY}) then {
         ["KPLIB_civilian_event_message", ["STR_CR_RESISTANCE_KILLMSG", [name _unit]]] call CBA_fnc_globalEvent;
-        [-KPLIB_cr_resistance_penalty, [getPos _unit] call KPLIB_fnc_civilian_getTown] call KPLIB_fnc_civilian_changeReputation;
+        [-KPLIB_cr_resistance_penalty, [getPosATL _unit] call KPLIB_fnc_civilian_getTown] call KPLIB_fnc_civilian_changeReputation;
     };
 };
 
 if (_side isEqualTo KPLIB_side_civilian && {_byPlayer}) then {
     ["KPLIB_civilian_event_message", ["STR_CR_KILLMSG", [name _unit]]] call CBA_fnc_globalEvent;
-    [-KPLIB_cr_kill_penalty, [getPos _unit] call KPLIB_fnc_civilian_getTown] call KPLIB_fnc_civilian_changeReputation;
+    [-KPLIB_cr_kill_penalty, [getPosATL _unit] call KPLIB_fnc_civilian_getTown] call KPLIB_fnc_civilian_changeReputation;
 };

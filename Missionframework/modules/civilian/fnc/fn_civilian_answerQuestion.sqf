@@ -33,7 +33,7 @@ if (
 
 _civilian setVariable ["KPLIB_civilian_questioned", true, true];
 
-private _position = getPos _civilian;
+private _position = getPosATL _civilian;
 private _town = [_position] call KPLIB_fnc_civilian_getTown;
 private _reputation = [_town] call KPLIB_fnc_civilian_getReputation;
 private _area = [_town, mapGridPosition _position] select (_town isEqualTo "");
@@ -60,7 +60,7 @@ private _enemies = (allGroups select {
     (side _x) isEqualTo KPLIB_side_enemy
     && {alive (leader _x)}
     && {((leader _x) distance2D _position) < QUESTION_ENEMY_RANGE}
-}) apply {[(leader _x) distance2D _position, getPos (leader _x)]};
+}) apply {[(leader _x) distance2D _position, getPosATL (leader _x)]};
 
 if (_enemies isEqualTo [] || {(random 100) >= _chance}) exitWith {
     "STR_CIV_ANSWER_NOTHING" call _answer;

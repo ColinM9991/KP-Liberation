@@ -36,7 +36,7 @@ private _group = createGroup [KPLIB_side_civilian, true];
 
 if ("vehicle" in _data) then {
     private _road = [_position, PATROL_ROAD_RADIUS, []] call BIS_fnc_nearestRoad;
-    private _vehiclePosition = [getPos _road, _position] select (isNull _road);
+    private _vehiclePosition = [getPosATL _road, _position] select (isNull _road);
     private _vehicle = createVehicle [_data get "vehicle", _vehiclePosition, [], 0, "NONE"];
     private _driver = leader _group;
 

@@ -41,7 +41,7 @@ PSVAR(startCrates, _crates);
 
 [{
     {
-        private _smoke = START_CRATE_SMOKE createVehicle (getPos _x);
+        private _smoke = START_CRATE_SMOKE createVehicle (getPosATL _x);
         _smoke attachTo [_x];
     } forEach _this;
 }, _crates, START_CRATE_SMOKE_DELAY] call CBA_fnc_waitAndExecute;
