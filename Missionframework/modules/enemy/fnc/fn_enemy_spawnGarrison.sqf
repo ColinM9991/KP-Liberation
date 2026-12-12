@@ -53,7 +53,7 @@ if (_buildingUnits > 0) then {
 
     {
         _buildingPositions append (_x buildingPos -1);
-    } forEach ((nearestObjects [_position, ["House"], _buildingRange]) select {alive _x});
+    } forEach ((_position nearObjects ["House", _buildingRange]) select {alive _x});
 
     if (count _buildingPositions > GARRISON_MIN_BUILDING_POSITIONS) then {
         private _amount = _buildingUnits min (floor ((count _buildingPositions) * KPLIB_defended_buildingpos_part));

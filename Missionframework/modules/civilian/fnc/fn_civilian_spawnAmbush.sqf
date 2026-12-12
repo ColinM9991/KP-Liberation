@@ -2,7 +2,7 @@
     File: fn_civilian_spawnAmbush.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -32,7 +32,7 @@ private _positions = [];
 
 {
     _positions append (_x buildingPos -1);
-} forEach ((nearestObjects [_center, ["House"], AMBUSH_BUILDING_RADIUS]) select {alive _x && {!((typeOf _x) in _ignored)}});
+} forEach ((_center nearObjects ["House", AMBUSH_BUILDING_RADIUS]) select {alive _x && {!((typeOf _x) in _ignored)}});
 
 if (count _positions < AMBUSH_MIN_POSITIONS) exitWith {};
 

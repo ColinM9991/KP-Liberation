@@ -43,7 +43,7 @@ private _spots = [];
     if (_buildingSpots isNotEqualTo []) then {
         _spots pushBack (selectRandom _buildingSpots);
     };
-} forEach ((nearestObjects [_position, ["House"], _radius]) select {alive _x});
+} forEach ((_position nearObjects ["House", _radius]) select {alive _x});
 
 private _objects = [];
 

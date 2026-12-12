@@ -2,7 +2,7 @@
     File: fn_civilian_countBuildings.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
 ];
 
 private _ignored = GVAR(ignoredBuildings);
-private _buildings = (nearestObjects [markerPos _sector, ["House"], KPLIB_range_sectorCapture * BUILDING_COUNT_RADIUS_FACTOR]) select {
+private _buildings = ((markerPos _sector) nearObjects ["House", KPLIB_range_sectorCapture * BUILDING_COUNT_RADIUS_FACTOR]) select {
     !((typeOf _x) in _ignored)
 };
 

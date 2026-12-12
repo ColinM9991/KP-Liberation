@@ -28,11 +28,8 @@ if ((random 100) > KPLIB_civinfo_chance || {KPLIB_endgame != 0}) exitWith {};
 
 private _towns = ([] call KPLIB_fnc_campaign_getPlayerSectors) select {([_x] call KPLIB_fnc_campaign_getSectorType) in ["city", "capital"]};
 private _center = markerPos (selectRandom _towns);
-private _houses = nearestObjects [
-    _center vectorAdd [(random (2 * INFORMANT_HOUSE_RADIUS)) - INFORMANT_HOUSE_RADIUS, (random (2 * INFORMANT_HOUSE_RADIUS)) - INFORMANT_HOUSE_RADIUS, 0],
-    ["House", "Building"],
-    INFORMANT_HOUSE_RADIUS
-];
+private _searchCenter = _center vectorAdd [(random (2 * INFORMANT_HOUSE_RADIUS)) - INFORMANT_HOUSE_RADIUS, (random (2 * INFORMANT_HOUSE_RADIUS)) - INFORMANT_HOUSE_RADIUS, 0];
+private _houses = _searchCenter nearObjects ["Building", INFORMANT_HOUSE_RADIUS];
 private _index = _houses findIf {(_x buildingPos -1) isNotEqualTo []};
 
 if (_index == -1) exitWith {};
