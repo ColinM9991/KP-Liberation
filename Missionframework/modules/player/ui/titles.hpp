@@ -18,7 +18,7 @@ class intro1 {
         w = 0.4 * safezoneW;
         y = 0.65 * safezoneH + safezoneY;
         h = 0.1 * safezoneH;
-        text = "[GREUH] and the Killah Potatoes present";
+        text = "[GREUH], the Killah Potatoes and ColinM9991 present";
         shadow = 1;
     };
     class GenericLabelShadow: GenericLabel2 {
