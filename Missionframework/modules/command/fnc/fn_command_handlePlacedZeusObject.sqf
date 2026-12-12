@@ -39,10 +39,7 @@ if (_isCrate) then {
     _object setMass 500;
     _object setVariable ["KPLIB_crate_value", 100, true];
     [_object, true] call KPLIB_fnc_core_clearCargo;
-
-    if (KPLIB_ace) then {
-        [_object, true, [0, 1.5, 0], 0] remoteExec ["ace_dragging_fnc_setCarryable"];
-    };
+    ["KPLIB_resources_event_crateLooseChanged", [_object, true]] call CBA_fnc_globalEvent;
 };
 
 [_object] call KPLIB_fnc_core_addObjectInit;

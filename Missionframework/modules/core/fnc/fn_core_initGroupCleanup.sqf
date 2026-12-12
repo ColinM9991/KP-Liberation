@@ -21,10 +21,6 @@ if (!isServer) exitWith {};
 
 [{
     {
-        if (local _x) then {
-            _x deleteGroupWhenEmpty true;
-        } else {
-            [_x, true] remoteExec ["deleteGroupWhenEmpty", groupOwner _x];
-        };
+        ["KPLIB_core_event_groupCleanupRequested", [_x], _x] call CBA_fnc_targetEvent;
     } forEach (allGroups select {!isGroupDeletedWhenEmpty _x});
 }, GROUP_CLEANUP_INTERVAL] call CBA_fnc_addPerFrameHandler;

@@ -24,8 +24,4 @@ params [
 private _liftable = getNumber (configFile >> "CfgVehicles" >> KPLIB_b_potato01 >> "slingLoadMaxCargoMass") - BOX_MASS_MARGIN;
 private _mass = BOX_MASS_MIN max (_liftable min BOX_MASS_MAX);
 
-if (local _box) then {
-    _box setMass _mass;
-} else {
-    [_box, _mass] remoteExec ["setMass", _box];
-};
+["KPLIB_core_event_massChangeRequested", [_box, _mass], _box] call CBA_fnc_targetEvent;

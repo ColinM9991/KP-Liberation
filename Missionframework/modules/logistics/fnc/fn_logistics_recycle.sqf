@@ -32,13 +32,13 @@ if (_fob isEqualTo []) exitWith {};
 private _value = [_object] call KPLIB_fnc_logistics_getRecycleValue;
 
 if (_value isNotEqualTo [0, 0, 0] && {!(([_fob] call KPLIB_fnc_resources_getFobResources) select 5)}) exitWith {
-    [localize "STR_NORECBUILDING_ERROR"] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_NORECBUILDING_ERROR", []], _player] call CBA_fnc_targetEvent;
 };
 
 private _storages = [_fob, KPLIB_range_fob * RECYCLE_STORAGE_RANGE_FACTOR] call KPLIB_fnc_logistics_getFobStorages;
 
 if (([_storages] call KPLIB_fnc_resources_getStorageSpace) < ([_value] call KPLIB_fnc_logistics_getCrateCount)) exitWith {
-    [localize "STR_CANCEL_ERROR"] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_CANCEL_ERROR", []], _player] call CBA_fnc_targetEvent;
 };
 
 deleteVehicle _object;

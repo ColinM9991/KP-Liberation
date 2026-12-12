@@ -2,7 +2,7 @@
     File: fn_logistics_buyTruck.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -36,7 +36,7 @@ private _available = [0, 0, 0];
 } forEach _storages;
 
 if (_storages isEqualTo [] || {((TRUCK_PRICE vectorDiff _available) findIf {_x > 0}) != -1}) exitWith {
-    [localize "STR_LOGISTIC_CANTAFFORD"] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_LOGISTIC_CANTAFFORD", []], _player] call CBA_fnc_targetEvent;
 };
 
 [_storages, TRUCK_PRICE] call KPLIB_fnc_resources_takeResources;

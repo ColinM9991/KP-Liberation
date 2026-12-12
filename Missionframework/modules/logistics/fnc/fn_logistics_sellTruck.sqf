@@ -2,7 +2,7 @@
     File: fn_logistics_sellTruck.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -36,7 +36,7 @@ if (
 private _storages = [getPosATL _player] call KPLIB_fnc_logistics_getFobStorages;
 
 if (([_storages] call KPLIB_fnc_resources_getStorageSpace) < ([TRUCK_REFUND] call KPLIB_fnc_logistics_getCrateCount)) exitWith {
-    [localize "STR_LOGISTIC_NOSPACE"] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_LOGISTIC_NOSPACE", []], _player] call CBA_fnc_targetEvent;
 };
 
 [_storages, TRUCK_REFUND] call KPLIB_fnc_resources_storeResources;

@@ -50,10 +50,41 @@ if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberatio
 }] call CBA_fnc_addEventHandler;
 ["KPLIB_core_event_captiveReleased", KPLIB_fnc_core_releaseCaptive] call CBA_fnc_addEventHandler;
 ["KPLIB_core_event_captiveSeated", KPLIB_fnc_core_seatCaptive] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_protectionChanged", KPLIB_fnc_core_protectObject] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_ropeAttachChanged", {
+    params [["_object", objNull, [objNull]], ["_enabled", true, [true]]];
+
+    _object enableRopeAttach _enabled;
+}] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_massChangeRequested", {
+    params [["_object", objNull, [objNull]], ["_mass", 0, [0]]];
+
+    _object setMass _mass;
+}] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_fuelChangeRequested", {
+    params [["_vehicle", objNull, [objNull]], ["_fuel", 0, [0]]];
+
+    _vehicle setFuel _fuel;
+}] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_ammoChangeRequested", {
+    params [["_vehicle", objNull, [objNull]], ["_ammo", 0, [0]]];
+
+    _vehicle setVehicleAmmo _ammo;
+}] call CBA_fnc_addEventHandler;
+["KPLIB_core_event_groupCleanupRequested", {
+    params [["_group", grpNull, [grpNull]]];
+
+    _group deleteGroupWhenEmpty true;
+}] call CBA_fnc_addEventHandler;
 
 if (hasInterface) then {
     ["KPLIB_core_event_notificationRequested", {
         _this call BIS_fnc_showNotification;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_hintRequested", {
+        params [["_key", "", [""]], ["_arguments", [], [[]]]];
+
+        hint format ([localize _key] + _arguments);
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_playerSpawned", {[] call KPLIB_fnc_core_restoreDiary;}] call CBA_fnc_addEventHandler;
 };

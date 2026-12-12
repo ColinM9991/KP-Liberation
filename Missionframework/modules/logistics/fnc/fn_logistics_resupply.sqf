@@ -2,7 +2,7 @@
     File: fn_logistics_resupply.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -42,14 +42,14 @@ if (
         SVAR(rearmTicker, _ticker);
 
         if (_ticker >= RESUPPLY_REARM_TIME) then {
-            [_vehicle, 1] remoteExecCall ["setVehicleAmmo", _vehicle];
+            ["KPLIB_core_event_ammoChangeRequested", [_vehicle, 1], _vehicle] call CBA_fnc_targetEvent;
         };
 
         _messages pushBack format [localize "STR_REARMING", RESUPPLY_REARM_TIME - _ticker];
     };
 
     if (fuel _vehicle < 1 - RESUPPLY_REFUEL_STEP && {vehicle_refuel_sources call _isNear}) then {
-        [_vehicle, fuel _vehicle + RESUPPLY_REFUEL_STEP] remoteExecCall ["setFuel", _vehicle];
+        ["KPLIB_core_event_fuelChangeRequested", [_vehicle, fuel _vehicle + RESUPPLY_REFUEL_STEP], _vehicle] call CBA_fnc_targetEvent;
         _messages pushBack format ["%1 : %2%3", localize "STR_REFUELING", round (fuel _vehicle * 100), "%"];
     };
 } else {

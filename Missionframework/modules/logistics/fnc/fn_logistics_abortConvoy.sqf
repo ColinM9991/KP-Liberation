@@ -2,7 +2,7 @@
     File: fn_logistics_abortConvoy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -32,7 +32,7 @@ if (_convoy isEqualTo []) exitWith {};
 private _status = _convoy select CONVOY_STATUS;
 
 if (_status in [STATUS_STANDBY, STATUS_ABORT_A, STATUS_ABORT_B]) exitWith {
-    [localize "STR_LOGISTIC_STANDBY_ERROR"] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_LOGISTIC_STANDBY_ERROR", []], _player] call CBA_fnc_targetEvent;
 };
 
 private _time = ([_convoy select CONVOY_LOADED] call KPLIB_fnc_logistics_getLoadingTime) + 1;

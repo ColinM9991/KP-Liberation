@@ -35,13 +35,13 @@ GVAR(garrisonQueues) set [_marker, _queue];
 ];
 
 if (KPLIB_sectorspawn_debug) then {
-    [
+    ["KPLIB_core_event_logRequested", [
         format [
             "Sector %1 (%2) garrison on %3 - Squad type: %4 - Squads: %5 - Vehicles: %6 - Building units: %7",
             markerText _marker, _marker, [] call KPLIB_fnc_core_getMachineName, _squadType, _squadCount, count _vehicles, _buildingUnits
         ],
         "SECTORSPAWN"
-    ] remoteExecCall ["KPLIB_fnc_core_log", 2];
+    ]] call CBA_fnc_serverEvent;
 };
 
 {

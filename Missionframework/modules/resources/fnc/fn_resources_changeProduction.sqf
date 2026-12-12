@@ -35,7 +35,7 @@ if (_index == -1) exitWith {};
 private _site = _production select _index;
 
 if !(_site select (PRODUCTION_FACILITIES + _resource)) exitWith {
-    [localize "STR_PRODUCTION_FACFALSE"] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_PRODUCTION_FACFALSE", []], _player] call CBA_fnc_targetEvent;
 };
 
 _site set [PRODUCTION_RESOURCE, _resource];

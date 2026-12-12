@@ -28,7 +28,7 @@ private _offset = [_config, TRUCK_CONFIG_UNLOAD_OFFSET, 0] call KPLIB_fnc_core_s
 private _crates = attachedObjects _truck;
 
 _truck setVariable ["KPLIB_ammo_truck_load", 0, true];
-[_truck, false] remoteExec ["KPLIB_fnc_core_protectObject"];
+["KPLIB_core_event_protectionChanged", [_truck, false]] call CBA_fnc_globalEvent;
 
 {
     [
@@ -41,6 +41,6 @@ _truck setVariable ["KPLIB_ammo_truck_load", 0, true];
 [{
     params ["_truck"];
 
-    [_truck] remoteExec ["KPLIB_fnc_core_protectObject"];
+    ["KPLIB_core_event_protectionChanged", [_truck, true]] call CBA_fnc_globalEvent;
     [localize "STR_BOX_UNLOADED"] call KPLIB_fnc_core_showHint;
 }, [_truck], (count _crates) * CRATE_UNLOAD_INTERVAL + CRATE_UNLOAD_SETTLE_DELAY] call CBA_fnc_waitAndExecute;

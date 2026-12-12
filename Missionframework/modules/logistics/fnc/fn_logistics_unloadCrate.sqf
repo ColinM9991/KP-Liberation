@@ -2,7 +2,7 @@
     File: fn_logistics_unloadCrate.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,7 +28,7 @@ params [
 
 if (isNull _crate || {isNull _truck}) exitWith {};
 
-[_crate, false] remoteExec ["KPLIB_fnc_core_protectObject"];
+["KPLIB_core_event_protectionChanged", [_crate, false]] call CBA_fnc_globalEvent;
 
 [{
     params ["_crate", "_truck", "_distance"];
@@ -43,6 +43,6 @@ if (isNull _crate || {isNull _truck}) exitWith {};
 [{
     params ["_crate"];
 
-    [_crate] remoteExec ["KPLIB_fnc_core_protectObject"];
-    [_crate, true] remoteExec ["enableRopeAttach"];
+    ["KPLIB_core_event_protectionChanged", [_crate, true]] call CBA_fnc_globalEvent;
+    ["KPLIB_core_event_ropeAttachChanged", [_crate, true]] call CBA_fnc_globalEvent;
 }, _this, 2 * CRATE_UNLOAD_SETTLE_DELAY] call CBA_fnc_waitAndExecute;

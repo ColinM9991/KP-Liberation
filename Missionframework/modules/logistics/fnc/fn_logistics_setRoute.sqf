@@ -51,7 +51,7 @@ if (
     || {_positionA isEqualTo _positionB}
     || {(_convoys findIf {(_x select CONVOY_POSITION_A) in _ends && {(_x select CONVOY_POSITION_B) in _ends}}) != -1}
 ) exitWith {
-    [localize "STR_LOGISTIC_SAVE_ERROR"] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_LOGISTIC_SAVE_ERROR", []], _player] call CBA_fnc_targetEvent;
 };
 
 _convoy set [CONVOY_POSITION_A, _positionA];

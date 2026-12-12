@@ -41,7 +41,7 @@ private _storage = [_sector] call KPLIB_fnc_resources_getSectorStorage;
 private _missing = (([_storage] call KPLIB_fnc_resources_getStorageValues) vectorDiff _cost) findIf {_x < 0};
 
 if (isNull _storage || {_missing != -1}) exitWith {
-    [format ([localize "STR_PRODUCTION_FACBUILD_ERROR"] + _cost)] remoteExec ["hint", _player];
+    ["KPLIB_core_event_hintRequested", ["STR_PRODUCTION_FACBUILD_ERROR", _cost], _player] call CBA_fnc_targetEvent;
 };
 
 ["stats_supplies_spent", (_cost select 0)] call KPLIB_fnc_campaign_addStat;
@@ -81,4 +81,4 @@ reverse _crates;
 [_production] call KPLIB_fnc_resources_setProduction;
 [] call KPLIB_fnc_resources_updateProduction;
 
-[localize "STR_PRODUCTION_FACBUILD_SUCCESS"] remoteExec ["hint", _player];
+["KPLIB_core_event_hintRequested", ["STR_PRODUCTION_FACBUILD_SUCCESS", []], _player] call CBA_fnc_targetEvent;

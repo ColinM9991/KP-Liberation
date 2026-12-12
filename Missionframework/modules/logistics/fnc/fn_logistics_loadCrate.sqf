@@ -37,7 +37,7 @@ private _loaded = false;
 
     if (_load < (count _config - TRUCK_CONFIG_FIRST_SLOT)) exitWith {
         _crate attachTo [_truck, _config select (TRUCK_CONFIG_FIRST_SLOT + _load)];
-        [_crate, false] remoteExec ["enableRopeAttach"];
+        ["KPLIB_core_event_ropeAttachChanged", [_crate, false]] call CBA_fnc_globalEvent;
         _truck setVariable ["KPLIB_ammo_truck_load", _load + 1, true];
         _loaded = true;
     };
