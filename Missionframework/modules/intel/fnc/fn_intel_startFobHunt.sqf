@@ -30,7 +30,7 @@ private _center = markerPos _spawn;
     "_objectSpecs", "_objectiveSpecs", "_defenderSpecs", "_corners"
 ];
 
-[_center, FOB_HUNT_CLEARANCE] call KPLIB_fnc_createClearance;
+[_center, FOB_HUNT_CLEARANCE] call KPLIB_fnc_core_clearTerrain;
 
 private _place = {
     params ["_class", "_offset", "_direction"];

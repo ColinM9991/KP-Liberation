@@ -40,6 +40,15 @@ player addEventHandler ["HandleRating", {
 
 [player] joinSilent (createGroup [KPLIB_side_player, true]);
 
+[KPLIB_fnc_player_broadcastTeamColors, TEAM_COLOR_INTERVAL] call CBA_fnc_addPerFrameHandler;
+
+if (!KPLIB_param_highCommand && {KPLIB_param_mapMarkers}) then {
+    setGroupIconsVisible [true, false];
+    [KPLIB_fnc_player_updateGroupIcons, GROUP_ICON_INTERVAL] call CBA_fnc_addPerFrameHandler;
+};
+
+[] call KPLIB_fnc_player_initOptions;
+
 [{time > 0}, {[] call KPLIB_fnc_player_startIntro;}] call CBA_fnc_waitUntilAndExecute;
 
 if (KPLIB_param_tutorial && {player isEqualTo ([] call KPLIB_fnc_command_getCommander)}) then {

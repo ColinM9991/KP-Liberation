@@ -51,3 +51,21 @@
 #define MARKER_UPDATE_INTERVAL 1
 #define ATTACK_MARKER_PREFIX "KPLIB_campaign_attack"
 #define UNLOCK_MARKER_OFFSET 125
+#define CAPTURE_MAX_ENEMIES 3
+#define CAPTURE_RATIO 0.85
+#define CAPTURE_RATIO_MIN 0.51
+#define ACTIVATION_RANGE_MIN_FACTOR 0.75
+
+#define STAT_PLAYTIME "stats_playtime"
+#define STAT_RABBITS "stats_rabbits_killed"
+#define STAT_NAMES [\
+    "stats_ammo_produced", "stats_ammo_spent", "stats_blufor_soldiers_killed", "stats_blufor_soldiers_recruited", "stats_blufor_teamkills",\
+    "stats_blufor_vehicles_built", "stats_blufor_vehicles_killed", "stats_civilian_buildings_destroyed", "stats_civilian_vehicles_killed",\
+    "stats_civilian_vehicles_killed_by_players", "stats_civilian_vehicles_seized", "stats_civilians_healed", "stats_civilians_killed",\
+    "stats_civilians_killed_by_players", "stats_fobs_built", "stats_fobs_lost", "stats_fuel_produced", "stats_fuel_spent", "stats_hostile_battlegroups",\
+    "stats_ieds_detonated", "stats_opfor_killed_by_players", "stats_opfor_soldiers_killed", "stats_opfor_vehicles_killed",\
+    "stats_opfor_vehicles_killed_by_players", "stats_player_deaths", "stats_playtime", "stats_prisoners_captured", "stats_readiness_earned",\
+    "stats_reinforcements_called", "stats_resistance_killed", "stats_resistance_teamkills", "stats_resistance_teamkills_by_players",\
+    "stats_secondary_objectives", "stats_sectors_liberated", "stats_sectors_lost", "stats_potato_respawns", "stats_supplies_produced",\
+    "stats_supplies_spent", "stats_vehicles_recycled"\
+]

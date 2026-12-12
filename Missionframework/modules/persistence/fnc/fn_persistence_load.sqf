@@ -43,6 +43,14 @@ switch (true) do {
     };
 };
 
+{
+    _x setVariable ["KPLIB_edenObject", true];
+} forEach (allMissionObjects "");
+
+if ("dateTime" in _data) then {
+    setDate (_data get "dateTime");
+};
+
 ["KPLIB_persistence_event_load", [_data]] call CBA_fnc_localEvent;
 
 KPLIB_saveLoaded = true;

@@ -138,7 +138,7 @@ private _skipped = 0;
 } forEach _buildParams;
 
 if (_totalSupplies > 0 || {_totalAmmo > 0} || {_totalFuel > 0}) then {
-    [_fob, _totalSupplies, _totalAmmo, _totalFuel] call KPLIB_fnc_consumeFobResources;
+    [_fob, _totalSupplies, _totalAmmo, _totalFuel] call KPLIB_fnc_resources_consume;
 };
 
 if (_skipped > 0) then {

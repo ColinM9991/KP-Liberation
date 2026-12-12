@@ -26,7 +26,7 @@ if !(SECTOR_SCAN_DUE(_sector)) exitWith {};
 
 SECTOR_SCHEDULE_SCAN(_sector);
 
-private _range = [[] call KPLIB_fnc_core_getEnemyCount] call KPLIB_fnc_getSectorRange;
+private _range = [[] call KPLIB_fnc_core_getEnemyCount] call KPLIB_fnc_campaign_getActivationRange;
 private _bluforNear = [markerPos SECTOR_MARKER(_sector), _range, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
 
 _sector setVariable ["KPLIB_campaign_bluforNear", _bluforNear];

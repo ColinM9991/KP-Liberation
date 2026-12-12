@@ -28,7 +28,7 @@ params [
 
 private _position = getPos _road;
 
-["KPLIB_core_event_notificationRequested", ["lib_asymm_convoy_ambush", [markerText ([10000, _position] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_asymm_convoy_ambush", [markerText ([10000, _position] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 private _marker = createMarker [CONVOY_AMBUSH_MARKER, _position];
 _marker setMarkerType "hd_ambush";
@@ -52,7 +52,7 @@ private _crates = [];
     _x params ["_class", "_amount"];
 
     for "_remaining" from _amount to 1 step -CONVOY_AMBUSH_CRATE_SIZE do {
-        private _crate = [_class, _remaining min CONVOY_AMBUSH_CRATE_SIZE, _position] call KPLIB_fnc_createCrate;
+        private _crate = [_class, _remaining min CONVOY_AMBUSH_CRATE_SIZE, _position] call KPLIB_fnc_resources_createCrate;
 
         _crate setPos (_crate getPos [random CONVOY_AMBUSH_CRATE_SPREAD, random 360]);
         _crates pushBack _crate;

@@ -35,7 +35,7 @@ if (_classes isEqualTo []) exitWith {
     };
 
     [-(round ((count _groups) + random (count _groups)))] call KPLIB_fnc_enemy_addReadiness;
-    stats_hostile_battlegroups = stats_hostile_battlegroups + 1;
+    ["stats_hostile_battlegroups"] call KPLIB_fnc_campaign_addStat;
 
     {
         private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;

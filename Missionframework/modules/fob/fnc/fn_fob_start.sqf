@@ -18,3 +18,5 @@
 #include "..\defines.hpp"
 
 SVAR(attackMachine, [] call KPLIB_fnc_fob_createAttackMachine);
+
+[] call KPLIB_fnc_fob_startFirstFob;

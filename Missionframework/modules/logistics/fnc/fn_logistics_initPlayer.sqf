@@ -21,6 +21,20 @@
 SVAR(fuelVehicles, []);
 SVAR(rearmTicker, 0);
 SVAR(resupplyShown, false);
+SVAR(vehicleMarkers, []);
+SVAR(respawnMarkers, []);
+
+private _markedClasses = (KPLIB_b_light_classes + KPLIB_b_heavy_classes + KPLIB_b_air_classes + KPLIB_b_support_classes) - (EMPTY_VEHICLE_MARKER_SKIP apply {toLower _x});
+
+SVAR(markedVehicleClasses, _markedClasses);
+
+if (KPLIB_param_mapMarkers) then {
+    POTATO_MARKER setMarkerTextLocal "Potato 01";
+} else {
+    deleteMarkerLocal POTATO_MARKER;
+};
+
+[KPLIB_fnc_logistics_updateMarkers, MARKER_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
 player addEventHandler ["GetInMan", {
     params ["_player", "", "_vehicle"];

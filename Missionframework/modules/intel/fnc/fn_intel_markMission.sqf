@@ -35,4 +35,4 @@ _zone setMarkerBrush "FDiagonal";
 _zone setMarkerSize [MISSION_ZONE_SIZE, MISSION_ZONE_SIZE];
 _zone setMarkerColor KPLIB_color_enemyActive;
 
-["KPLIB_core_event_notificationRequested", [_notification, [markerText ([10000, _markerPosition] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", [_notification, [markerText ([10000, _markerPosition] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;

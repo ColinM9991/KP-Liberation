@@ -23,7 +23,7 @@ params [
 
 date params ["_year", "_month", "_day", "_hour", "_minute"];
 
-private _sector = [DEPLOY_INFO_SECTOR_RADIUS] call KPLIB_fnc_getNearestSector;
+private _sector = [DEPLOY_INFO_SECTOR_RADIUS] call KPLIB_fnc_campaign_getNearestSector;
 
 if (_sector != "") then {
     _sector = format ["%1 %2", localize "STR_SPAWN_NEAR", markerText _sector];

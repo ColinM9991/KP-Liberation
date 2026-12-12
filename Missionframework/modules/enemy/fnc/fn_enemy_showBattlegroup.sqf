@@ -22,10 +22,10 @@ params [
     ["_marker", "", [""]]
 ];
 
-"opfor_bg_marker" setMarkerPosLocal (markerPos _marker);
+BATTLEGROUP_MARKER setMarkerPosLocal (markerPos _marker);
 
-["lib_battlegroup", [markerText ([10000, markerPos _marker] call KPLIB_fnc_getNearestSector)]] call BIS_fnc_showNotification;
+["lib_battlegroup", [markerText ([10000, markerPos _marker] call KPLIB_fnc_campaign_getNearestSector)]] call BIS_fnc_showNotification;
 
 [{
-    "opfor_bg_marker" setMarkerPosLocal markers_reset;
+    BATTLEGROUP_MARKER setMarkerPosLocal markers_reset;
 }, [], BATTLEGROUP_MARKER_TIME] call CBA_fnc_waitAndExecute;

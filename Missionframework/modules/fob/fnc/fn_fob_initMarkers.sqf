@@ -17,6 +17,15 @@
 
 #include "..\defines.hpp"
 
+SVAR(fobMarkers, []);
+SVAR(markedFobs, []);
+
 [{
+    private _fobs = PGVAR(fobs, []);
+
+    if (_fobs isNotEqualTo GVAR(markedFobs)) then {
+        [_fobs] call KPLIB_fnc_fob_updateMarkers;
+    };
+
     [ATTACK_MARKER_PREFIX, PGVAR(attacks, [])] call KPLIB_fnc_core_updateAttackMarkers;
 }, MARKER_UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;

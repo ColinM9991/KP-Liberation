@@ -75,6 +75,7 @@ if (isServer || !hasInterface) then {
 };
 
 if (hasInterface) then {
+    ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_enemy_initMarkers;}] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_battlegroupSpawned", KPLIB_fnc_enemy_showBattlegroup] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_attackIncoming", KPLIB_fnc_enemy_showIncoming] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_reinforcementsCalled", {

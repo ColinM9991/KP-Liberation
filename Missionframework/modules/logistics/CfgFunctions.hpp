@@ -68,4 +68,15 @@ class Logistics {
     class logistics_canBeAmbushed {};
     class logistics_getConvoyPosition {};
     class logistics_ambushConvoy {};
+    class logistics_placeVehicle {};
+    class logistics_spawnStartVehicles {};
+    class logistics_getPotato {};
+    class logistics_registerPotato {};
+    class logistics_spawnPotato {};
+    class logistics_checkPotato {};
+    class logistics_cleanVehicles {};
+    class logistics_getMobileRespawns {};
+    class logistics_updateVehicleMarkers {};
+    class logistics_updateRespawnMarkers {};
+    class logistics_updateMarkers {};
 };

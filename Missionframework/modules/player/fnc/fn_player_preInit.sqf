@@ -40,7 +40,21 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
 };
 
+["KPLIB_player_event_leaderSelected", {
+    params [["_group", grpNull, [grpNull]], ["_unit", objNull, [objNull]]];
+
+    if (local _group) then {
+        _group selectLeader _unit;
+    };
+
+    if (hasInterface && {player in units _group}) then {
+        [format [localize "STR_PLAYER_NEW_LEADER", name _unit]] call CBA_fnc_notify;
+    };
+}] call CBA_fnc_addEventHandler;
+
 if (!hasInterface) exitWith {};
+
+private _teamColors = createHashMapFromArray NAME_TAG_TEAM_COLORS;
 
 SVAR(introDone, false);
 SVAR(showHowToPlay, false);
@@ -70,8 +84,39 @@ SVAR(squadAction, "");
 SVAR(tutorial, locationNull);
 SVAR(tutorialMachine, locationNull);
 SVAR(tutorialNextTick, 0);
+SVAR(iconedGroups, []);
+SVAR(groupIconTicks, 0);
+SVAR(options, createHashMap);
+SVAR(optionsHandler, -1);
+SVAR(optionsGroups, []);
+SVAR(optionsMembers, []);
+SVAR(optionsSignature, []);
+SVAR(optionsGroup, grpNull);
+SVAR(viewFactor, 1);
+SVAR(viewFactorHandler, -1);
+SVAR(viewFactorLow, 0);
+SVAR(viewFactorHigh, 0);
+SVAR(unitMarkers, []);
+SVAR(unitMarkerHandler, -1);
+SVAR(unitMarkerTicks, 0);
+SVAR(unitMarkerCount, 0);
+SVAR(overlayHandler, -1);
+SVAR(overlayDrawHandler, -1);
+SVAR(overlayGroups, []);
+SVAR(overlayUnits, []);
+SVAR(overlayCommander, objNull);
+SVAR(nameTagColors, _teamColors);
 
 ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_player_init;}] call CBA_fnc_addEventHandler;
 ["KPLIB_core_event_playerSpawned", KPLIB_fnc_player_handleSpawn] call CBA_fnc_addEventHandler;
+["KPLIB_campaign_event_ended", {
+    params [["_stats", [], [[]]]];
+
+    player allowDamage false;
+    (vehicle player) allowDamage false;
+    KPLIB_endgame = 1;
+
+    [KPLIB_fnc_player_showEndScreen, [_stats], END_SCREEN_START_DELAY] call CBA_fnc_waitAndExecute;
+}] call CBA_fnc_addEventHandler;
 
 ["Module initialized", "PLAYER"] call KPLIB_fnc_core_log;

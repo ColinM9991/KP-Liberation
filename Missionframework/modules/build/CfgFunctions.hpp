@@ -37,4 +37,5 @@ class Build {
         preInit = 1;
     };
     class build_addFobDeployAction {};
+    class build_isBuilding {};
 };

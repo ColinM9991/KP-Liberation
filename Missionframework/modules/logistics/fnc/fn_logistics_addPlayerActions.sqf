@@ -47,10 +47,10 @@ params [
     ["STR_ACTION_STORE_CRATE", ACTION_CRATE, {
         private _storage = (nearestObjects [player, KPLIB_storageBuildings, CRATE_STORE_RADIUS]) param [0, objNull];
 
-        [TARGET, _storage, true] call KPLIB_fnc_crateToStorage;
+        [TARGET, _storage, true] call KPLIB_fnc_resources_storeCrate;
     }, -502],
     ["STR_ACTION_CRATE_VALUE", ACTION_CRATE, {
-        [TARGET] call KPLIB_fnc_checkCrateValue;
+        [TARGET] call KPLIB_fnc_resources_showCrateValue;
         [{hintSilent "";}, [], CRATE_VALUE_HINT_DURATION] call CBA_fnc_waitAndExecute;
     }, -503],
     ["STR_ACTION_CRATE_PUSH", ACTION_CRATE, {
@@ -65,16 +65,16 @@ params [
         [player] call KPLIB_fnc_logistics_dropCrate;
     }, -504, false],
     ["STR_ACTION_UNSTORE_SUPPLY", ACTION_STORAGE, {
-        [KPLIB_b_crateSupply, TARGET, true] call KPLIB_fnc_crateFromStorage;
+        [KPLIB_b_crateSupply, TARGET, true] call KPLIB_fnc_resources_unloadCrate;
     }, -504],
     ["STR_ACTION_UNSTORE_AMMO", ACTION_STORAGE, {
-        [KPLIB_b_crateAmmo, TARGET, true] call KPLIB_fnc_crateFromStorage;
+        [KPLIB_b_crateAmmo, TARGET, true] call KPLIB_fnc_resources_unloadCrate;
     }, -505],
     ["STR_ACTION_UNSTORE_FUEL", ACTION_STORAGE, {
-        [KPLIB_b_crateFuel, TARGET, true] call KPLIB_fnc_crateFromStorage;
+        [KPLIB_b_crateFuel, TARGET, true] call KPLIB_fnc_resources_unloadCrate;
     }, -506],
     ["STR_ACTION_SORT_STORAGE", ACTION_STORAGE, {
-        [TARGET] call KPLIB_fnc_sortStorage;
+        [TARGET] call KPLIB_fnc_resources_sortStorage;
     }, -507],
     ["STR_RECYCLE", ACTION_RECYCLE, {
         [TARGET] call KPLIB_fnc_logistics_openRecycle;

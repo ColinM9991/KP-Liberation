@@ -29,7 +29,7 @@ if (!KPLIB_init) exitWith {
     ["Framework is not initialized, skipping save", "SAVE"] call KPLIB_fnc_core_log;
 };
 
-private _data = createHashMap;
+private _data = createHashMapFromArray [["dateTime", date]];
 ["KPLIB_persistence_event_save", [_data]] call CBA_fnc_localEvent;
 
 private _entries = [];

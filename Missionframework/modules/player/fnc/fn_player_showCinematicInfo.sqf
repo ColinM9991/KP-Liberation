@@ -29,7 +29,7 @@ private _place = "";
 if ((_position distance startbase) < CINEMATIC_PLACE_RADIUS) then {
     _place = "BEGIN OF OPERATION";
 } else {
-    private _sector = [CINEMATIC_PLACE_RADIUS, _position] call KPLIB_fnc_getNearestSector;
+    private _sector = [CINEMATIC_PLACE_RADIUS, _position] call KPLIB_fnc_campaign_getNearestSector;
 
     if (_sector != "") then {
         _place = markerText _sector;

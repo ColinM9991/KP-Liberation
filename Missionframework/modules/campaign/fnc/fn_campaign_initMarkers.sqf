@@ -18,7 +18,7 @@
 
 #include "..\defines.hpp"
 
-private _unlockMarkers = KPLIB_vehicle_to_military_base_links apply {
+private _unlockMarkers = ([] call KPLIB_fnc_campaign_getVehicleUnlocks) apply {
     _x params ["_vehicle", "_base"];
 
     private _marker = createMarkerLocal [format ["vehicleunlockmarker%1", _base], (markerPos _base) vectorAdd [0, UNLOCK_MARKER_OFFSET, 0]];

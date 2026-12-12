@@ -40,7 +40,7 @@ if ("" in _stops || {_crateCount <= 0}) exitWith {
 private _route = _stops apply {markerPos _x};
 private _start = _route select 0;
 
-["KPLIB_core_event_notificationRequested", ["lib_intel_convoy", [markerText ([10000, _start] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_intel_convoy", [markerText ([10000, _start] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 private _scout = [_start getPos [30, 0], KPLIB_o_mrap, true, false] call KPLIB_fnc_enemy_spawnVehicle;
 private _escort = [_start getPos [10, 0], selectRandom KPLIB_o_armyVehiclesLight, true, false] call KPLIB_fnc_enemy_spawnVehicle;
@@ -49,7 +49,7 @@ private _troopTruck = [_start getPos [30, 180], KPLIB_o_transportTruck, true, tr
 private _vehicles = [_scout, _escort, _transport, _troopTruck];
 
 for "_crate" from 1 to _crateCount do {
-    [[KPLIB_b_crateAmmo, 100, _start getPos [15, 135]] call KPLIB_fnc_createCrate, CONVOY_CRATE_LOAD_RADIUS] call KPLIB_fnc_logistics_loadCrate;
+    [[KPLIB_b_crateAmmo, 100, _start getPos [15, 135]] call KPLIB_fnc_resources_createCrate, CONVOY_CRATE_LOAD_RADIUS] call KPLIB_fnc_logistics_loadCrate;
 };
 
 private _convoy = group (driver _scout);

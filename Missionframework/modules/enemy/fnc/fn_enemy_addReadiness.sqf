@@ -31,5 +31,5 @@ if (_readiness > READINESS_SOFT_CAP && {KPLIB_param_difficulty <= READINESS_SOFT
 PSVAR(readiness, _readiness);
 
 if (_amount > 0) then {
-    stats_readiness_earned = stats_readiness_earned + _amount;
+    ["stats_readiness_earned", _amount] call KPLIB_fnc_campaign_addStat;
 };

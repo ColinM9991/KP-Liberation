@@ -32,6 +32,7 @@ addMissionEventHandler ["HandleDisconnect", {
 }];
 
 [] call KPLIB_fnc_command_addConnectedPlayers;
+[] call KPLIB_fnc_command_createSupportModules;
 
 [KPLIB_fnc_command_syncZeusObjects, ZEUS_SYNC_INTERVAL] call CBA_fnc_addPerFrameHandler;
 

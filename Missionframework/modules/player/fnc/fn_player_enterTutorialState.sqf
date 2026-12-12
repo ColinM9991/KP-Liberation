@@ -64,7 +64,7 @@ switch (_state) do {
 
             [_task, "KPLIB_Tasks_Tutorial_Fob_03", "default", [_x, true], false, localize "STR_TUTORIAL_CRATE"] call KPLIB_fnc_player_createTutorialTask;
             _pending pushBack [_task, _x, "crate"];
-        } forEach (KPLIB_startCrates select {!isNull _x});
+        } forEach (([] call KPLIB_fnc_resources_getStartCrates) select {!isNull _x});
 
         _tutorial setVariable ["pending", _pending];
     };

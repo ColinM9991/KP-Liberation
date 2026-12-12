@@ -51,13 +51,13 @@ private _remaining = +_resources;
         };
     } forEach _crates;
 
-    ([_storage] call KPLIB_fnc_getStoragePositions) params ["_positions"];
+    ([_storage] call KPLIB_fnc_resources_getStoragePositions) params ["_positions"];
 
     {
         (_positions select _forEachIndex) params ["_posX", "_posY"];
 
         detach _x;
-        _x attachTo [_storage, [_posX, _posY, [typeOf _x] call KPLIB_fnc_getCrateHeight]];
+        _x attachTo [_storage, [_posX, _posY, [typeOf _x] call KPLIB_fnc_resources_getCrateHeight]];
     } forEach attachedObjects _storage;
 
     if (_remaining isEqualTo [0, 0, 0]) then {break};

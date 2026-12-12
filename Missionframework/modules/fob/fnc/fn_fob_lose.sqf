@@ -26,7 +26,7 @@ private _name = [_position] call KPLIB_fnc_fob_getName;
 
 [_position] call KPLIB_fnc_fob_destroy;
 [_position] call KPLIB_fnc_fob_remove;
-stats_fobs_lost = stats_fobs_lost + 1;
+["stats_fobs_lost"] call KPLIB_fnc_campaign_addStat;
 
 ["KPLIB_fob_event_lost", [_position, _name]] call CBA_fnc_globalEvent;
 

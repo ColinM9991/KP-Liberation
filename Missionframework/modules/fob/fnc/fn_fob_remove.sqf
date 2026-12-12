@@ -34,9 +34,9 @@ if (_siteIndex isNotEqualTo -1) then {
     (_sites deleteAt _siteIndex) call CBA_fnc_deleteNamespace;
 };
 
-private _clearanceIndex = KPLIB_clearances findIf {(_x select 0) isEqualTo _position};
+private _clearances = GVAR(clearances);
+private _clearanceIndex = _clearances findIf {(_x select 0) isEqualTo _position};
 
 if (_clearanceIndex isNotEqualTo -1) then {
-    KPLIB_clearances deleteAt _clearanceIndex;
-    publicVariable "KPLIB_clearances";
+    _clearances deleteAt _clearanceIndex;
 };

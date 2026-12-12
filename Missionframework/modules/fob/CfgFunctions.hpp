@@ -36,4 +36,14 @@ class Fob {
     class fob_addRepackageAction {};
     class fob_requestRepackage {};
     class fob_repackage {};
+    class fob_startFirstFob {};
+    class fob_spawnBox {};
+    class fob_setBoxMass {};
+    class fob_getLocationName {};
+    class fob_addClearance {};
+    class fob_confirmClearance {};
+    class fob_isSavedObject {};
+    class fob_saveObjects {};
+    class fob_loadObjects {};
+    class fob_updateMarkers {};
 };

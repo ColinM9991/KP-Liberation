@@ -25,12 +25,21 @@ if (isServer) then {
     PSVAR(fobs, []);
     PSVAR(attacks, []);
     SVAR(sites, []);
+    SVAR(clearances, []);
+    SVAR(savedClasses, []);
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_fob_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_fob_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_fob_start] call CBA_fnc_addEventHandler;
 
     ["KPLIB_fob_event_repackageRequested", KPLIB_fnc_fob_repackage] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_clearanceRequested", {
+        params [["_position", [0, 0, 0], [[]], [2, 3]], ["_radius", 0, [0]]];
+
+        if (_position in PGVAR(fobs, []) && {_radius <= KPLIB_range_fob}) then {
+            [_position, _radius] call KPLIB_fnc_fob_addClearance;
+        };
+    }] call CBA_fnc_addEventHandler;
 };
 
 if (hasInterface) then {

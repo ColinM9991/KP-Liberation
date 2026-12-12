@@ -32,7 +32,7 @@ clearWeaponCargoGlobal _container;
     _x params ["_weapon", "_muzzle", "_pointer", "_optic", "_magazine", "_secondaryMagazine", "_bipod"];
 
     if (toLower ([_weapon] call BIS_fnc_baseWeapon) in _allowed) then {
-        private _components = _weapon call KPLIB_fnc_getWeaponComponents;
+        private _components = [_weapon] call CBA_fnc_weaponComponents;
         private _base = _components select 0;
 
         if (_base isEqualTo "") then {

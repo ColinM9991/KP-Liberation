@@ -25,7 +25,7 @@ private _marker = SECTOR_MARKER(_sector);
 private _playerSectors = (PGVAR(playerSectors, []) - [_marker]) + [_marker];
 
 PSVAR(playerSectors, _playerSectors);
-stats_sectors_liberated = stats_sectors_liberated + 1;
+["stats_sectors_liberated"] call KPLIB_fnc_campaign_addStat;
 
 ["KPLIB_campaign_event_sectorCaptured", [_marker]] call CBA_fnc_globalEvent;
 

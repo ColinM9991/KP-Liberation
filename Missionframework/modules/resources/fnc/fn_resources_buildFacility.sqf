@@ -46,9 +46,9 @@ if (isNull _storage || {_missing != -1}) exitWith {
     [format ([localize "STR_PRODUCTION_FACBUILD_ERROR"] + _cost)] remoteExec ["hint", _player];
 };
 
-stats_supplies_spent = stats_supplies_spent + (_cost select 0);
-stats_ammo_spent = stats_ammo_spent + (_cost select 1);
-stats_fuel_spent = stats_fuel_spent + (_cost select 2);
+["stats_supplies_spent", (_cost select 0)] call KPLIB_fnc_campaign_addStat;
+["stats_ammo_spent", (_cost select 1)] call KPLIB_fnc_campaign_addStat;
+["stats_fuel_spent", (_cost select 2)] call KPLIB_fnc_campaign_addStat;
 
 private _crates = attachedObjects _storage;
 reverse _crates;
@@ -75,7 +75,7 @@ reverse _crates;
     (KPLIB_small_storage_positions select _forEachIndex) params ["_posX", "_posY"];
 
     detach _x;
-    _x attachTo [_storage, [_posX, _posY, [typeOf _x] call KPLIB_fnc_getCrateHeight]];
+    _x attachTo [_storage, [_posX, _posY, [typeOf _x] call KPLIB_fnc_resources_getCrateHeight]];
 } forEach attachedObjects _storage;
 
 (_production select _index) set [PRODUCTION_FACILITIES + _resource, true];

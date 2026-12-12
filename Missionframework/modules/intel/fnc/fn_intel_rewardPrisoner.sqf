@@ -25,7 +25,7 @@ private _yield = [PRISONER_YIELD, PRISONER_MILITIA_YIELD] select ((typeOf _unit)
 
 [_yield + round (random _yield)] call KPLIB_fnc_intel_addIntel;
 
-stats_prisoners_captured = stats_prisoners_captured + 1;
+["stats_prisoners_captured"] call KPLIB_fnc_campaign_addStat;
 
 ["KPLIB_core_event_notificationRequested", ["lib_intel_prisoner", []]] call CBA_fnc_globalEvent;
 

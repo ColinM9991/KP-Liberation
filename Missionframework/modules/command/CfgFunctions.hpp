@@ -41,4 +41,5 @@ class Command {
     class command_startHighCommand {};
     class command_updateHighCommand {};
     class command_linkSupportModule {};
+    class command_createSupportModules {};
 };

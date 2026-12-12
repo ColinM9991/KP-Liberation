@@ -24,4 +24,4 @@ params [
 if (time < (_site getVariable ["KPLIB_fob_nextScan", 0])) exitWith {};
 
 _site setVariable ["KPLIB_fob_nextScan", time + SITE_SCAN_INTERVAL];
-_site setVariable ["KPLIB_fob_owner", [SITE_POSITION(_site)] call KPLIB_fnc_getSectorOwnership];
+_site setVariable ["KPLIB_fob_owner", [SITE_POSITION(_site)] call KPLIB_fnc_campaign_getAreaOwner];

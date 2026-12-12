@@ -24,7 +24,7 @@ params [
 deleteMarker MISSION_MARKER;
 deleteMarker MISSION_ZONE_MARKER;
 
-stats_secondary_objectives = stats_secondary_objectives + 1;
+["stats_secondary_objectives"] call KPLIB_fnc_campaign_addStat;
 
 PSVAR(mission, MISSION_NONE);
 

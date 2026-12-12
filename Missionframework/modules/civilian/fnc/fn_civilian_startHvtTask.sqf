@@ -56,7 +56,7 @@ _zone setMarkerBrush "FDiagonal";
 _zone setMarkerSize [INFORMANT_MARKER_SIZE, INFORMANT_MARKER_SIZE];
 _zone setMarkerColor KPLIB_color_enemyActive;
 
-["KPLIB_core_event_notificationRequested", ["lib_civ_hvt_start", [markerText ([10000, _markerPosition] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_civ_hvt_start", [markerText ([10000, _markerPosition] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
 

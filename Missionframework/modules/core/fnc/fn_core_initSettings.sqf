@@ -104,11 +104,6 @@ private _addList = {
     false
 ] call _addList;
 ["KPLIB_param_directArsenal", "STR_PARAMS_DIRECTARSENAL", _mission, false] call _addCheckbox;
-["KPLIB_param_playerMenu", "STR_PARAMS_PLAYERMENU", _mission,
-    [false, true],
-    ["STR_PARAMS_PLAYERMENU_GREUH", "STR_PARAMS_PLAYERMENU_KP"] apply {localize _x},
-    true
-] call _addList;
 ["KPLIB_param_victoryCondition", "STR_PARAMS_VICTORYCONDITION", _mission,
     [0, 1, 2, 3, 4],
     ["STR_PARAMS_VICTORYCONDITION_0", "STR_PARAMS_VICTORYCONDITION_1", "STR_PARAMS_VICTORYCONDITION_2", "STR_PARAMS_VICTORYCONDITION_3", "STR_PARAMS_VICTORYCONDITION_4"] apply {localize _x},

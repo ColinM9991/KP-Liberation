@@ -25,7 +25,7 @@ private _marker = SECTOR_MARKER(_sector);
 private _playerSectors = PGVAR(playerSectors, []) - [_marker];
 
 PSVAR(playerSectors, _playerSectors);
-stats_sectors_lost = stats_sectors_lost + 1;
+["stats_sectors_lost"] call KPLIB_fnc_campaign_addStat;
 
 ["KPLIB_campaign_event_sectorLost", [_marker]] call CBA_fnc_globalEvent;
 

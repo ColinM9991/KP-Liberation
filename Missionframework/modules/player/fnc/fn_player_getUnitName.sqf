@@ -29,7 +29,7 @@ if (isPlayer _unit && {_squad isNotEqualTo []}) exitWith {
 };
 
 if (_numbered) exitWith {
-    format ["%1. %2", [_unit] call KPLIB_fnc_getUnitPositionId, name _unit]
+    format ["%1. %2", [_unit] call KPLIB_fnc_player_getUnitPositionId, name _unit]
 };
 
 name _unit

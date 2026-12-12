@@ -45,7 +45,7 @@ if (KPLIB_param_useArsenalPreset) then {
     };
     [] call compile preprocessFileLineNumbers "presets\arsenal\allowedExtension.sqf";
 
-    private _crawled = [] call KPLIB_fnc_crawlAllItems;
+    private _crawled = [] call KPLIB_fnc_player_crawlItems;
 
     if (KPLIB_arsenalWeapons isEqualTo []) then {KPLIB_arsenalWeapons = (_crawled select 0) select {!(_x in KPLIB_arsenalBlacklist)};};
     [missionNamespace, KPLIB_arsenalWeapons] call BIS_fnc_addVirtualWeaponCargo;

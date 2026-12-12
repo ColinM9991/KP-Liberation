@@ -18,9 +18,15 @@
 
 #include "..\defines.hpp"
 
+["KPLIB_core_event_starting", {[] call KPLIB_fnc_campaign_initSectors;}] call CBA_fnc_addEventHandler;
+
 if (isServer) then {
     KPLIB_campaignLogic = [true] call CBA_fnc_createNamespace;
     publicVariable "KPLIB_campaignLogic";
+
+    SVAR(stats, createHashMap);
+    SVAR(playtimeStart, 0);
+    SVAR(towers, []);
 
     PSVAR(playerSectors, []);
     PSVAR(activeSectors, []);
@@ -31,6 +37,12 @@ if (isServer) then {
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_campaign_start] call CBA_fnc_addEventHandler;
 
     addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_campaign_recordKill;}];
+
+    ["KPLIB_core_event_diagnosticsCollected", {
+        params ["_entries"];
+
+        _entries pushBack format ["Active Sectors: %1", count PGVAR(activeSectors, [])];
+    }] call CBA_fnc_addEventHandler;
 
     ["KPLIB_campaign_event_garrisonSpawned", {
         params [["_marker", "", [""]]];

@@ -22,3 +22,6 @@ params [
 ];
 
 _data set ["fobs", PGVAR(fobs, [])];
+_data set ["clearances", GVAR(clearances)];
+
+[_data] call KPLIB_fnc_fob_saveObjects;

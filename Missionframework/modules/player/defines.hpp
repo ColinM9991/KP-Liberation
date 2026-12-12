@@ -136,3 +136,130 @@
 #define TUTORIAL_WOUNDED_RADIUS 25
 #define TUTORIAL_WOUNDED_DAMAGE 0.4
 #define TUTORIAL_DELIVERY_TASK (["KPLIB_Tasks_Tutorial_Fob_01a", "KPLIB_Tasks_Tutorial_Fob_01b"] select KPLIB_param_fobVehicle)
+#define GROUP_ICON_INTERVAL 5
+#define GROUP_ICON_RESPAWN_RADIUS 100
+#define GROUP_ICON_STARTBASE_RADIUS 500
+#define GROUP_ICON_REFRESH_TICKS 15
+#define GROUP_ICON_SIZES ["group_0", "group_1", "group_2", "group_3"]
+#define GROUP_ICON_SIZE_STEPS [2, 6, 10]
+#define GROUP_ICON_COLOR_PLAYER [0.8, 0.8, 0, 1]
+#define GROUP_ICON_COLOR_AI [0, 0.3, 0.8, 1]
+#define TEAM_COLOR_INTERVAL 5
+
+#define END_SCREEN_START_DELAY 20
+#define END_SCREEN_TYPE_INTERVAL 0.04
+#define END_SCREEN_INTRO_DELAY 3
+#define END_SCREEN_LINE_DELAY 0.75
+#define END_SCREEN_PAGE_DELAY 5
+#define END_SCREEN_CLEAR_DELAY 2
+#define END_SCREEN_IDC_PLAYTIME 690
+#define END_SCREEN_IDCS_LINES [691, 692, 693, 694, 695, 696]
+#define END_SCREEN_CLOSING [[693, "STR_STATS_END1"], [694, "STR_STATS_END2"], [696, "STR_STATS_END3"]]
+#define END_SCREEN_PAGES [\
+    [["STR_STATS_OPFOR_K_INF", "stats_opfor_soldiers_killed"], ["STR_STATS_OPFOR_K_INF_PL", "stats_opfor_killed_by_players"],\
+     ["STR_STATS_OPFOR_K_VEH", "stats_opfor_vehicles_killed"], ["STR_STATS_OPFOR_K_VEH_PL", "stats_opfor_vehicles_killed_by_players"]],\
+    [["STR_STATS_BLUFOR_B_INF", "stats_blufor_soldiers_recruited"], ["STR_STATS_BLUFOR_K_INF", "stats_blufor_soldiers_killed"],\
+     ["STR_STATS_BLUFOR_B_VEH", "stats_blufor_vehicles_built"], ["STR_STATS_BLUFOR_K_VEH", "stats_blufor_vehicles_killed"],\
+     ["STR_STATS_BLUFOR_K_PL", "stats_player_deaths"], ["STR_STATS_BLUFOR_TK", "stats_blufor_teamkills"]],\
+    [["STR_STATS_GUE_K_INF", "stats_resistance_killed"], ["STR_STATS_GUE_TK_INF", "stats_resistance_teamkills"],\
+     ["STR_STATS_GUE_TK_INF_PL", "stats_resistance_teamkills_by_players"], ["STR_STATS_CIV_K_INF", "stats_civilians_killed"],\
+     ["STR_STATS_CIV_K_INF_PL", "stats_civilians_killed_by_players"], ["STR_STATS_CIV_B_INF", "stats_civilians_healed"]],\
+    [["STR_STATS_CIV_K_VEH", "stats_civilian_vehicles_killed"], ["STR_STATS_CIV_K_VEH_PL", "stats_civilian_vehicles_killed_by_players"],\
+     ["STR_STATS_CIV_S_VEH", "stats_civilian_vehicles_seized"], ["STR_STATS_CIV_K_BUILDINGS", "stats_civilian_buildings_destroyed"],\
+     ["STR_STATS_VEH_RECYCLED", "stats_vehicles_recycled"]],\
+    [["STR_STATS_PROD_AMMO", "stats_ammo_produced"], ["STR_STATS_SPENT_AMMO", "stats_ammo_spent"],\
+     ["STR_STATS_PROD_FUEL", "stats_fuel_produced"], ["STR_STATS_SPENT_FUEL", "stats_fuel_spent"],\
+     ["STR_STATS_PROD_SUPPLY", "stats_supplies_produced"], ["STR_STATS_SPENT_SUPPLY", "stats_supplies_spent"]],\
+    [["STR_STATS_SECTORS_CAPTURED", "stats_sectors_liberated"], ["STR_STATS_SECTORS_LOST", "stats_sectors_lost"],\
+     ["STR_STATS_FOBS_BUILT", "stats_fobs_built"], ["STR_STATS_FOBS_LOST", "stats_fobs_lost"],\
+     ["STR_STATS_SIDEMISSIONS", "stats_secondary_objectives"], ["STR_STATS_PRISONERS", "stats_prisoners_captured"]],\
+    [["STR_STATS_BATTLEGROUPS", "stats_hostile_battlegroups"], ["STR_STATS_REINFORCEMENTS", "stats_reinforcements_called"],\
+     ["STR_STATS_COMBATREADINESS", "stats_readiness_earned"], ["STR_STATS_IEDS", "stats_ieds_detonated"],\
+     ["STR_STATS_POTATO", "stats_potato_respawns"], ["STR_STATS_RABBITS", "stats_rabbits_killed"]]\
+]
+#include "ui\optionsDefines.hpp"
+
+#define OPTIONS_PROFILE_KEY "KPLIB_player_options"
+#define OPTIONS_LEGACY_KEY_KP "KPPLM_Settings"
+#define OPTIONS_LEGACY_KEY_GREUH "GREUH_OPTIONS_PROFILE"
+#define OPTIONS_ACTION_PRIORITY -1000
+#define OPTIONS_REFRESH_INTERVAL 0.5
+#define OPTIONS_VIEW_MIN 300
+#define OPTIONS_VIEW_MAX 40000
+#define OPTIONS_FPS_MAX 240
+#define OPTIONS_OBJECT_VIEW_MIN 30
+#define OPTIONS_OBJECT_VIEW_MAX 100
+#define OPTIONS_OBJECT_VIEW_STEP 5
+#define OPTIONS_TERRAIN_GRIDS [50, 25, 12.5, 6.25, 3.125]
+#define OPTIONS_TERRAIN_DEFAULT 2
+#define OPTIONS_RADIO_MODES [[true, 1], [true, 0], [false, 0]]
+#define OPTIONS_THIRD_PERSON_LAND [2, 3]
+#define OPTIONS_THIRD_PERSON_AIR [1, 3]
+#define OPTIONS_FADE_TIME 1
+#define OPTIONS_IDCS_RANK [OPTIONS_IDC_RANK_LABEL, OPTIONS_IDC_RANK, OPTIONS_IDC_SCORE_LABEL, OPTIONS_IDC_SCORE, OPTIONS_IDC_PLAYTIME_LABEL, OPTIONS_IDC_PLAYTIME]
+#define OPTIONS_IDCS_LEADER [OPTIONS_IDC_GROUP_NAME, OPTIONS_IDC_RENAME, OPTIONS_IDC_MEMBERS, OPTIONS_IDC_LEADER]
+#define OPTIONS_EDITS [\
+    [OPTIONS_IDC_VIEW_FOOT, "viewFoot", OPTIONS_VIEW_MIN, OPTIONS_VIEW_MAX],\
+    [OPTIONS_IDC_VIEW_VEHICLE, "viewVehicle", OPTIONS_VIEW_MIN, OPTIONS_VIEW_MAX],\
+    [OPTIONS_IDC_VIEW_AIR, "viewAir", OPTIONS_VIEW_MIN, OPTIONS_VIEW_MAX],\
+    [OPTIONS_IDC_TARGET_FPS, "targetFps", 0, OPTIONS_FPS_MAX]\
+]
+#define OPTIONS_COMBOS [\
+    [OPTIONS_IDC_TERRAIN, "terrain", ["STR_KPPLM_TERRAINLOW", "STR_KPPLM_TERRAINSTANDARD", "STR_KPPLM_TERRAINHIGH", "STR_KPPLM_TERRAINVHIGH", "STR_KPPLM_TERRAINULTRA"]],\
+    [OPTIONS_IDC_THIRD_PERSON, "thirdPerson", ["STR_KPPLM_TPDISABLED", "STR_KPPLM_TPVAIR", "STR_KPPLM_TPVLAND", "STR_KPPLM_TPVALL"]],\
+    [OPTIONS_IDC_RADIO, "radio", ["STR_KPPLM_RADIONO", "STR_KPPLM_RADIOVOICE", "STR_KPPLM_RADIOALL"]]\
+]
+#define OPTIONS_SLIDERS [\
+    [OPTIONS_IDC_OBJECT_VIEW, OPTIONS_IDC_OBJECT_VIEW_VALUE, "objectView", OPTIONS_OBJECT_VIEW_MIN, OPTIONS_OBJECT_VIEW_MAX, OPTIONS_OBJECT_VIEW_STEP, 1],\
+    [OPTIONS_IDC_VOLUME, OPTIONS_IDC_VOLUME_VALUE, "vehicleVolume", 0, 100, 1, 0.01]\
+]
+#define OPTIONS_CHECKBOXES [\
+    [OPTIONS_IDC_MAP_MARKERS, "mapMarkers"],\
+    [OPTIONS_IDC_GROUP_OVERLAY, "groupOverlay"],\
+    [OPTIONS_IDC_NAME_TAGS, "nameTags"]\
+]
+
+#define VIEW_FACTOR_INTERVAL 0.75
+#define VIEW_FACTOR_MIN 0.25
+#define VIEW_FACTOR_STEP 0.075
+#define VIEW_FACTOR_SAMPLES 3
+#define VIEW_FACTOR_MARGIN 0.1
+
+#define INCAPACITATED "INCAPACITATED"
+#define UNIT_MARKER_INTERVAL 0.2
+#define UNIT_MARKER_REFRESH_TICKS 5
+#define UNIT_MARKER_PREFIX "KPLIB_player_unit_"
+#define UNIT_MARKER_TYPE_PLAYER "mil_start"
+#define UNIT_MARKER_TYPE_WOUNDED "MinefieldAP"
+#define UNIT_MARKER_TYPE_AI "mil_triangle"
+#define UNIT_MARKER_TYPE_VEHICLE "mil_arrow2"
+#define UNIT_MARKER_SIZE [0.75, 0.75]
+#define UNIT_MARKER_SIZE_AI [0.6, 0.6]
+
+#define OVERLAY_CACHE_INTERVAL 1
+#define OVERLAY_FONT "PuristaMedium"
+#define GROUP_OVERLAY_SPREAD 300
+#define GROUP_OVERLAY_HEIGHT 2.1
+#define GROUP_OVERLAY_LIFT 10
+#define GROUP_OVERLAY_FOCUS_X 0.06
+#define GROUP_OVERLAY_FOCUS_Y 0.08
+#define GROUP_OVERLAY_RANGE_MIN 200
+#define GROUP_OVERLAY_TEXT_SIZE 0.03
+#define GROUP_OVERLAY_COLOR [0.8, 1, 0.2]
+#define GROUP_OVERLAY_COLOR_OWN [1, 0.9, 0.3]
+#define GROUP_OVERLAY_ICON_RANK "\A3\Ui_f\data\GUI\Cfg\Ranks\sergeant_gs.paa"
+#define GROUP_OVERLAY_ICON_FRAME "\A3\ui_f\data\igui\cfg\cursors\board_ca.paa"
+#define NAME_TAG_DISTANCE 32
+#define NAME_TAG_LEADER_FACTOR 3
+#define NAME_TAG_HEIGHT 2
+#define NAME_TAG_HEIGHT_FACTOR 0.75
+#define NAME_TAG_ICON_SIZE 0.75
+#define NAME_TAG_TEXT_SIZE 0.032
+#define NAME_TAG_COLOR_MAIN [0.9, 0.9, 0.9]
+#define NAME_TAG_COLOR_OTHER [0.92, 0.7, 0.25]
+#define NAME_TAG_TEAM_COLORS [["BLUE", [0.15, 0.35, 1]], ["RED", [0.8, 0, 0]], ["YELLOW", [0.85, 0.85, 0]], ["GREEN", [0, 0.75, 0]]]
+#define NAME_TAG_ICON_SOLDIER "\A3\Ui_f\data\GUI\Cfg\Ranks\private_gs.paa"
+#define NAME_TAG_ICON_FORMATION_LEADER "\A3\Ui_f\data\GUI\Cfg\Ranks\corporal_gs.paa"
+#define NAME_TAG_ICON_LEADER "\A3\Ui_f\data\GUI\Cfg\Ranks\sergeant_gs.paa"
+#define NAME_TAG_ICON_COMMANDER "\A3\Ui_f\data\GUI\Cfg\Ranks\general_gs.paa"
+#define NAME_TAG_ICON_WOUNDED "\A3\ui_f\data\map\vehicleicons\pictureHeal_ca.paa"

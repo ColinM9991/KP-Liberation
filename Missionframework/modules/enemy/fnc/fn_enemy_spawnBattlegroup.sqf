@@ -43,7 +43,7 @@ SVAR(lastBattlegroupTime, CBA_missionTime);
 ["KPLIB_enemy_event_battlegroupSpawned", [_spawnMarker]] call CBA_fnc_globalEvent;
 
 if (worldName in KPLIB_battlegroup_clearance) then {
-    [_position, 15] call KPLIB_fnc_createClearance;
+    [_position, 15] call KPLIB_fnc_core_clearTerrain;
 };
 
 if (_infantryOnly) exitWith {
@@ -60,7 +60,7 @@ if (_infantryOnly) exitWith {
         [_group] call KPLIB_fnc_enemy_directBattlegroup;
     };
 
-    stats_hostile_battlegroups = stats_hostile_battlegroups + 1;
+    ["stats_hostile_battlegroups"] call KPLIB_fnc_campaign_addStat;
 };
 
 private _pool = [KPLIB_o_battleGrpVehicles, KPLIB_o_battleGrpVehiclesLight] select (_readiness < 50);

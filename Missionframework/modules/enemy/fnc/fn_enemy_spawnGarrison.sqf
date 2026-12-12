@@ -37,7 +37,7 @@ if (KPLIB_sectorspawn_debug) then {
     [
         format [
             "Sector %1 (%2) garrison on %3 - Squad type: %4 - Squads: %5 - Vehicles: %6 - Building units: %7",
-            markerText _marker, _marker, debug_source, _squadType, _squadCount, count _vehicles, _buildingUnits
+            markerText _marker, _marker, [] call KPLIB_fnc_core_getMachineName, _squadType, _squadCount, count _vehicles, _buildingUnits
         ],
         "SECTORSPAWN"
     ] remoteExecCall ["KPLIB_fnc_core_log", 2];

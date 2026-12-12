@@ -30,9 +30,9 @@ private _marker = SECTOR_MARKER(_sector);
 private _position = markerPos _marker;
 private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select (_marker in KPLIB_sectors_capital);
 
-_sector setVariable ["KPLIB_campaign_owner", [_position, _captureRadius] call KPLIB_fnc_getSectorOwnership];
+_sector setVariable ["KPLIB_campaign_owner", [_position, _captureRadius] call KPLIB_fnc_campaign_getAreaOwner];
 
-private _presenceRange = ([_sector getVariable ["KPLIB_campaign_opforCount", 0]] call KPLIB_fnc_getSectorRange) + DESPAWN_RANGE_MARGIN;
+private _presenceRange = ([_sector getVariable ["KPLIB_campaign_opforCount", 0]] call KPLIB_fnc_campaign_getActivationRange) + DESPAWN_RANGE_MARGIN;
 
 if (([_position, _presenceRange, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount) isEqualTo 0) exitWith {};
 

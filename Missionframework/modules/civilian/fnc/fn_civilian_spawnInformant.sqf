@@ -54,7 +54,7 @@ _marker setMarkerBrush "FDiagonal";
 _marker setMarkerSize [INFORMANT_MARKER_SIZE, INFORMANT_MARKER_SIZE];
 _marker setMarkerColor "ColorCIV";
 
-["KPLIB_core_event_notificationRequested", ["lib_civ_informant_start", [markerText ([10000, _position] call KPLIB_fnc_getNearestSector)]]] call CBA_fnc_globalEvent;
+["KPLIB_core_event_notificationRequested", ["lib_civ_informant_start", [markerText ([10000, _position] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
 if (KPLIB_civinfo_debug) then {
     [format ["Informant %1 spawned at %2", name _unit, getPos _unit], "CIVINFO"] call KPLIB_fnc_core_log;

@@ -22,3 +22,6 @@ params [
 ];
 
 _data set ["sectorsPlayer", PGVAR(playerSectors, [])];
+_data set ["stats", [] call KPLIB_fnc_campaign_getStats];
+_data set ["sectorTowers", GVAR(towers)];
+_data set ["vehicleUnlocks", PGVAR(vehicleUnlocks, [])];

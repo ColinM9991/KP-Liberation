@@ -47,4 +47,4 @@ deleteVehicle _object;
 [_storages, _value] call KPLIB_fnc_resources_storeResources;
 [] call KPLIB_fnc_resources_update;
 
-stats_vehicles_recycled = stats_vehicles_recycled + 1;
+["stats_vehicles_recycled"] call KPLIB_fnc_campaign_addStat;

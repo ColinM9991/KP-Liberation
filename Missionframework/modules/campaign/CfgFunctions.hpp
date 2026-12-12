@@ -42,4 +42,12 @@ class Campaign {
     class campaign_isCapitalActive {};
     class campaign_getNearestTower {};
     class campaign_getPlayerRatio {};
+    class campaign_addStat {};
+    class campaign_getStats {};
+    class campaign_getVehicleUnlocks {};
+    class campaign_assignVehicleUnlocks {};
+    class campaign_spawnTowers {};
+    class campaign_getNearestSector {};
+    class campaign_getAreaOwner {};
+    class campaign_getActivationRange {};
 };

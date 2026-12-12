@@ -45,5 +45,5 @@ for "_crate" from 1 to ((ceil (random 3)) * KPLIB_param_resourcesMulti) do {
         continue;
     };
 
-    [selectRandom KPLIB_crates, 100, _position] call KPLIB_fnc_createCrate;
+    [selectRandom KPLIB_crates, 100, _position] call KPLIB_fnc_resources_createCrate;
 };

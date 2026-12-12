@@ -20,7 +20,7 @@ params[
 
 if (_className isEqualType []) exitWith {["", false]};
 
-if(isNil "BUILD_cache_vehicleBaseLinks") then {BUILD_cache_vehicleBaseLinks = createHashMapFromArray KPLIB_vehicle_to_military_base_links};
+if(isNil "BUILD_cache_vehicleBaseLinks") then {BUILD_cache_vehicleBaseLinks = createHashMapFromArray ([] call KPLIB_fnc_campaign_getVehicleUnlocks)};
 
 // Check if the vehicle is sector locked
 if(!(_className in BUILD_cache_vehicleBaseLinks)) exitWith{["", false]};

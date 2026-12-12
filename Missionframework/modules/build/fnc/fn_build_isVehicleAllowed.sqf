@@ -37,6 +37,7 @@ if (((_className isKindOf "Plane") && ((([] call KPLIB_fnc_resources_getPlaneCou
     || ((_className isKindOf "Helicopter") && ((([] call KPLIB_fnc_resources_getHeliCount) + _pendingHelis) >= ([] call KPLIB_fnc_resources_getHeliSlots)))) exitWith { false };
 
 // Is there an air vehicle building nearby
-if (!KPLIB_b_airControl_near) exitWith { false };
+([player getVariable ["KPLIB_fobPos", [0, 0, 0]]] call KPLIB_fnc_resources_getFobResources) params ["", "", "", "", ["_hasAirControl", false]];
+if (!_hasAirControl || {(player getVariable ["KPLIB_fobName", ""]) isEqualTo ""}) exitWith { false };
 
 true

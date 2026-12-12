@@ -34,7 +34,7 @@ if (([] call KPLIB_fnc_fob_getFobs) isNotEqualTo []) then {
 
 private _startDistance = player distance2D startbase;
 private _production = [] call KPLIB_fnc_resources_getProduction;
-private _productionSector = [STATE_PRODUCTION_RADIUS] call KPLIB_fnc_getNearestSector;
+private _productionSector = [STATE_PRODUCTION_RADIUS] call KPLIB_fnc_campaign_getNearestSector;
 
 player setVariable ["KPLIB_fobDist", _fobDistance];
 player setVariable ["KPLIB_fobName", _fobName];
@@ -60,7 +60,7 @@ if (KPLIB_param_mobileRespawn) then {
 };
 
 player setVariable ["KPLIB_nearProd", [_production, _production findIf {(_x select 1) isEqualTo _productionSector}, []] call KPLIB_fnc_core_selectOrDefault];
-player setVariable ["KPLIB_nearSector", [KPLIB_range_sectorActivation] call KPLIB_fnc_getNearestSector];
+player setVariable ["KPLIB_nearSector", [KPLIB_range_sectorActivation] call KPLIB_fnc_campaign_getNearestSector];
 player setVariable ["KPLIB_ownedZeusModule", getAssignedCuratorLogic player];
 
 [] call KPLIB_fnc_core_setDiscordState;

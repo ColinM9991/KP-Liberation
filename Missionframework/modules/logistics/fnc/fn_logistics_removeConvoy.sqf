@@ -34,7 +34,7 @@ if (
 _convoys deleteAt _index;
 
 {
-    _x set [CONVOY_NAME, [_forEachIndex] call KPLIB_fnc_getMilitaryId];
+    _x set [CONVOY_NAME, [_forEachIndex] call KPLIB_fnc_core_getMilitaryId];
 } forEach _convoys;
 
 [_convoys] call KPLIB_fnc_logistics_setConvoys;

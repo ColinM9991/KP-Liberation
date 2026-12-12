@@ -63,3 +63,29 @@
 #define PRODUCTION_RESOURCE_COLORS [[0, 0.75, 0, 1], [0.75, 0, 0, 1], [0.75, 0.75, 0, 1], [1, 1, 1, 1]]
 #define PRODUCTION_RESOURCE_NAMES ["STR_MANPOWER", "STR_AMMO", "STR_FUEL"]
 #define SECTOR_CRATE_ATTEMPTS 10
+#define SVAR(var, val) (KPLIB_resourcesLogic setVariable [#var, val])
+#define GVAR(var) (KPLIB_resourcesLogic getVariable #var)
+
+#define CRATE_CLASSES [KPLIB_b_crateSupply, KPLIB_b_crateAmmo, KPLIB_b_crateFuel]
+#define CRATE_HEIGHTS [0.6, 0.4, 0.6, 0.3]
+#define CRATE_MASS 500
+#define CRATE_ACE_CARRY_OFFSET [0, 1.5, 0]
+#define CRATE_SPEND_STATS ["stats_supplies_spent", "stats_ammo_spent", "stats_fuel_spent"]
+
+#define STORAGE_UNLOAD_DISTANCE_SMALL 4
+#define STORAGE_UNLOAD_DISTANCE_LARGE 6.5
+#define STORAGE_UNLOAD_SPACING 1.8
+#define STORAGE_UNLOAD_MAX_SLOTS 30
+#define STORAGE_FULL_HINT_DURATION 2
+#define SAVE_RANGE_FACTOR 1.2
+
+#define START_CRATE_COUNT 6
+#define START_CRATE_VALUE 100
+#define START_CRATE_HEIGHT 150
+#define START_CRATE_SPREAD 80
+#define START_CRATE_DELAY 10
+#define START_CRATE_TUTORIAL_DELAY 3
+#define START_CRATE_SMOKE_DELAY 25
+#define START_CRATE_SMOKE "SmokeShellGreen"
+#define TUTORIAL_FOB_TASK "KPLIB_Tasks_Tutorial_Fob"
+#define TUTORIAL_FOB_BUILT_TASK "KPLIB_Tasks_Tutorial_Fob_02"

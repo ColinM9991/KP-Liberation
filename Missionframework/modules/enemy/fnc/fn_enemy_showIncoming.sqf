@@ -26,7 +26,7 @@ if (time <= GVAR(lastIncomingTime) + INCOMING_NOTIFICATION_INTERVAL) exitWith {}
 
 SVAR(lastIncomingTime, time);
 
-["lib_incoming", [[_destination] call KPLIB_fnc_getLocationName]] call BIS_fnc_showNotification;
+["lib_incoming", [[_destination] call KPLIB_fnc_fob_getLocationName]] call BIS_fnc_showNotification;
 
 private _marker = createMarkerLocal ["opfor_incoming_marker", _destination];
 _marker setMarkerTypeLocal "selector_selectedMission";

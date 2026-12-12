@@ -58,14 +58,13 @@ if (isServer) then {
     ["KPLIB_logistics_event_vehicleSeized", {
         ["KPLIB_civilian_event_message", ["STR_CR_VEHICLEMSG", []]] call CBA_fnc_globalEvent;
         [-KPLIB_cr_vehicle_penalty] call KPLIB_fnc_civilian_changeReputation;
-        stats_civilian_vehicles_seized = stats_civilian_vehicles_seized + 1;
+        ["stats_civilian_vehicles_seized"] call KPLIB_fnc_campaign_addStat;
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_logistics_event_convoyAdvanced", KPLIB_fnc_civilian_tryConvoyAmbush] call CBA_fnc_addEventHandler;
 
     ["KPLIB_civilian_event_guerillaStrengthChangeRequested", KPLIB_fnc_civilian_addGuerillaStrength] call CBA_fnc_addEventHandler;
     ["KPLIB_civilian_event_iedDetonated", {
-        stats_ieds_detonated = stats_ieds_detonated + 1;
-        publicVariable "stats_ieds_detonated";
+        ["stats_ieds_detonated"] call KPLIB_fnc_campaign_addStat;
     }] call CBA_fnc_addEventHandler;
 };
 

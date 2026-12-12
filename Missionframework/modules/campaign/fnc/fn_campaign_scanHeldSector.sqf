@@ -25,4 +25,4 @@ if !(SECTOR_SCAN_DUE(_sector)) exitWith {};
 
 SECTOR_SCHEDULE_SCAN(_sector);
 
-_sector setVariable ["KPLIB_campaign_owner", [markerPos SECTOR_MARKER(_sector)] call KPLIB_fnc_getSectorOwnership];
+_sector setVariable ["KPLIB_campaign_owner", [markerPos SECTOR_MARKER(_sector)] call KPLIB_fnc_campaign_getAreaOwner];

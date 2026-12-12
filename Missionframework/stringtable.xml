@@ -7407,6 +7407,9 @@
             <Portuguese>Você não é o lider desse grupo.</Portuguese>
             <Czech>Nejste vůdce této skupiny.</Czech>
         </Key>
+        <Key ID="STR_PLAYER_NEW_LEADER">
+            <English>%1 is your new squad leader.</English>
+        </Key>
         <Key ID="STR_KPPLM_NOLVLSYSTEM">
             <English>Leveling system disabled</English>
             <Chinese>陞階系統關閉</Chinese>

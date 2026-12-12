@@ -46,7 +46,7 @@ if ((random ([] call KPLIB_fnc_enemy_getReadiness)) > REINFORCEMENT_PARATROOPER_
     [_marker] call KPLIB_fnc_enemy_sendParatroopers;
 };
 
-stats_reinforcements_called = stats_reinforcements_called + 1;
+["stats_reinforcements_called"] call KPLIB_fnc_campaign_addStat;
 
 [{
     params ["_call"];

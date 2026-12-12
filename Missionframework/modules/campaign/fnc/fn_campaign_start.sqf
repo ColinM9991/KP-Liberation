@@ -31,4 +31,6 @@ SVAR(sectors, _sectors);
 SVAR(sectorsByMarker, _sectorsByMarker);
 SVAR(sectorMachine, [] call KPLIB_fnc_campaign_createSectorMachine);
 
+[] call KPLIB_fnc_campaign_spawnTowers;
+
 [format ["Sector state machine started for %1 sectors", count _sectors], "CAMPAIGN"] call KPLIB_fnc_core_log;

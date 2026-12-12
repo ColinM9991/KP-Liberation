@@ -37,9 +37,8 @@ private _resource = _site select PRODUCTION_RESOURCE;
 if !(_resource in [0, 1, 2]) exitWith {};
 if (count attachedObjects _storage >= PRODUCTION_STORAGE_CAPACITY) exitWith {};
 
-private _statName = ["stats_supplies_produced", "stats_ammo_produced", "stats_fuel_produced"] select _resource;
-missionNamespace setVariable [_statName, (missionNamespace getVariable [_statName, 0]) + PRODUCTION_CRATE_VALUE];
+[["stats_supplies_produced", "stats_ammo_produced", "stats_fuel_produced"] select _resource, PRODUCTION_CRATE_VALUE] call KPLIB_fnc_campaign_addStat;
 
 private _crateClass = [KPLIB_b_crateSupply, KPLIB_b_crateAmmo, KPLIB_b_crateFuel] select _resource;
-private _crate = [_crateClass, PRODUCTION_CRATE_VALUE, getPosATL _storage] call KPLIB_fnc_createCrate;
-[_crate, _storage] call KPLIB_fnc_crateToStorage;
+private _crate = [_crateClass, PRODUCTION_CRATE_VALUE, getPosATL _storage] call KPLIB_fnc_resources_createCrate;
+[_crate, _storage] call KPLIB_fnc_resources_storeCrate;

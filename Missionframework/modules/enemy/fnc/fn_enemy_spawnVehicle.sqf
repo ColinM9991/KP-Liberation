@@ -56,7 +56,7 @@ if (_class in KPLIB_o_helicopters) then {
 } else {
     _vehicle = _class createVehicle _spawnPosition;
     _vehicle allowDamage false;
-    [_vehicle] call KPLIB_fnc_allowCrewInImmobile;
+    _vehicle allowCrewInImmobile (random 100 < KPLIB_param_allowEnemiesInImmobile);
 
     if (_randomDirection) then {
         _vehicle setDir (random 360);

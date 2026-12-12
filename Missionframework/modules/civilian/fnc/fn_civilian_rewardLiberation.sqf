@@ -31,7 +31,7 @@ if (_sector in GVAR(sectorBuildings)) then {
     _destroyed = (GVAR(sectorBuildings) get _sector) - ([_sector] call KPLIB_fnc_civilian_countBuildings);
 };
 
-stats_civilian_buildings_destroyed = stats_civilian_buildings_destroyed + _destroyed;
+["stats_civilian_buildings_destroyed", _destroyed] call KPLIB_fnc_campaign_addStat;
 
 if (_destroyed > 0) then {
     ["KPLIB_civilian_event_message", ["STR_CR_BUILDINGMSG", [_destroyed]]] call CBA_fnc_globalEvent;

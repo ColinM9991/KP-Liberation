@@ -45,7 +45,7 @@ KPLIB_objectInits = [
                 params ["_fobBox"];
                 waitUntil {sleep 0.1; time > 0};
                 if ((typeOf _fobBox) isEqualTo KPLIB_b_fobBox) then {
-                    [_fobBox] call KPLIB_fnc_setFobMass;
+                    [_fobBox] call KPLIB_fnc_fob_setBoxMass;
                     [_fobBox] remoteExecCall ["KPLIB_fnc_logistics_addViVActions", 0, _fobBox];
                 };
                 [_fobBox] remoteExecCall ["KPLIB_fnc_build_addFobDeployAction", 0, _fobBox];

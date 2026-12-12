@@ -51,4 +51,18 @@ class Resources {
     class resources_showProductionSite {};
     class resources_requestProductionChange {};
     class resources_spawnSectorCrates {};
+    class resources_applyCrateLoose {};
+    class resources_createCrate {};
+    class resources_getCrateHeight {};
+    class resources_getStoragePositions {};
+    class resources_getStoredAmounts {};
+    class resources_storeCrate {};
+    class resources_unloadCrate {};
+    class resources_fillStorage {};
+    class resources_sortStorage {};
+    class resources_showCrateValue {};
+    class resources_consume {};
+    class resources_getStartCrates {};
+    class resources_scheduleStartCrates {};
+    class resources_dropStartCrates {};
 };

@@ -24,3 +24,19 @@ params [
 private _playerSectors = (_data getOrDefault ["sectorsPlayer", []]) arrayIntersect KPLIB_sectors_all;
 
 PSVAR(playerSectors, _playerSectors);
+
+private _stats = GVAR(stats);
+{
+    _x params ["_name", "_value"];
+
+    if (_name in STAT_NAMES) then {
+        _stats set [_name, _value];
+    };
+} forEach (_data getOrDefault ["stats", []]);
+
+private _towers = _data getOrDefault ["sectorTowers", []];
+
+SVAR(playtimeStart, CBA_missionTime);
+SVAR(towers, _towers);
+
+[_data getOrDefault ["vehicleUnlocks", []]] call KPLIB_fnc_campaign_assignVehicleUnlocks;

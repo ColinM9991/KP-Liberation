@@ -34,7 +34,7 @@ if (KPLIB_param_mobileRespawn && {GVAR(mobileRespawnTime) <= time}) then {
         private _position = getPosATL _x;
 
         _positions pushBack [format ["%1 - %2", localize "STR_RESPAWN_TRUCK", mapGridPosition _position], _position, _x];
-    } forEach ([] call KPLIB_fnc_getMobileRespawns);
+    } forEach ([] call KPLIB_fnc_logistics_getMobileRespawns);
 };
 
 private _names = _positions apply {_x select DEPLOY_ENTRY_NAME};

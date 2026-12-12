@@ -18,7 +18,7 @@
 #include "..\defines.hpp"
 
 private _convoys = +PGVAR(convoys, []);
-private _convoy = [[count _convoys] call KPLIB_fnc_getMilitaryId, 0];
+private _convoy = [[count _convoys] call KPLIB_fnc_core_getMilitaryId, 0];
 
 _convoy resize (CONVOY_FLAG + 1);
 [_convoy] call KPLIB_fnc_logistics_resetConvoy;

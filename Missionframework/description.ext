@@ -229,19 +229,32 @@ class CfgDiscordRichPresence {
 
 class CfgFunctions {
     #include "CfgFunctions.hpp"
-    #include "KP\KPPLM\KPPLM_functions.hpp"
 };
 
 class CfgRespawnTemplates {
 
 };
 
+class CfgSounds {
+    sounds[] = {};
+
+    #include "modules\player\ui\sounds.hpp"
+};
+
 class CfgTaskDescriptions {
     #include "modules\player\CfgTaskDescriptions.hpp"
 };
 
-#include "ui\liberation_interface.hpp"
-#include "ui\liberation_notifications.hpp"
+#include "modules\core\ui\defines.hpp"
+#include "modules\core\ui\standardControls.hpp"
+#include "modules\core\ui\notifications.hpp"
+#include "modules\core\ui\params.hpp"
+
+class RscTitles {
+    #include "modules\player\ui\titles.hpp"
+    #include "modules\hud\ui\overlay.hpp"
+};
+
 #include "modules\command\ui\permissions.hpp"
 #include "modules\fob\ui\repackage.hpp"
 #include "modules\resources\ui\production.hpp"
@@ -253,10 +266,7 @@ class CfgTaskDescriptions {
 #include "modules\player\ui\halo.hpp"
 #include "modules\player\ui\arsenal.hpp"
 #include "modules\player\ui\squad.hpp"
+#include "modules\player\ui\endScreen.hpp"
+#include "modules\player\ui\options.hpp"
 #include "modules\intel\ui\missions.hpp"
-#include "ui\mission_params.hpp"
-
-#include "GREUH\UI\GREUH_interface.hpp"
-#include "modules\core\ui\KPGUI_defines.hpp"
-#include "KP\KPPLM\ui\KPPLM_dialog.hpp"
 #include "modules\build\ui\menu.hpp"

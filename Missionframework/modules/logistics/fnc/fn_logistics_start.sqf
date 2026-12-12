@@ -18,6 +18,19 @@
 
 #include "..\defines.hpp"
 
+private _savedPotatoes = vehicles select {toLower (typeOf _x) isEqualTo toLower KPLIB_b_potato01};
+
+if (_savedPotatoes isEqualTo []) then {
+    [] call KPLIB_fnc_logistics_spawnPotato;
+} else {
+    [_savedPotatoes select 0] call KPLIB_fnc_logistics_registerPotato;
+};
+
+[] call KPLIB_fnc_logistics_spawnStartVehicles;
+
+[KPLIB_fnc_logistics_checkPotato, POTATO_CHECK_INTERVAL] call CBA_fnc_addPerFrameHandler;
+[KPLIB_fnc_logistics_cleanVehicles, CLEANUP_INTERVAL] call CBA_fnc_addPerFrameHandler;
+
 if (!KPLIB_param_logistic) exitWith {};
 
 [KPLIB_fnc_logistics_updateConvoys, CONVOY_TICK_INTERVAL] call CBA_fnc_addPerFrameHandler;

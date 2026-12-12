@@ -28,4 +28,4 @@ if (_structure isNotEqualTo KPLIB_b_smallStorage) exitWith {
     ["KPLIB_resources_event_facilityRequested", [_sector, _structure, player]] call CBA_fnc_serverEvent;
 };
 
-["KPLIB_build_event_sectorStorageRequested", markerPos ([100] call KPLIB_fnc_getNearestSector)] call CBA_fnc_localEvent;
+["KPLIB_build_event_sectorStorageRequested", markerPos ([100] call KPLIB_fnc_campaign_getNearestSector)] call CBA_fnc_localEvent;

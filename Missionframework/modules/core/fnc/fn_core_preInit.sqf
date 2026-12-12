@@ -19,6 +19,13 @@
 
 KPLIB_coreLogic = createHashMap;
 
+KPLIB_init = false;
+KPLIB_endgame = 0;
+KPLIB_respawn_marker = "respawn";
+KPLIB_version = [0, 96, 8];
+
+enableSaving [false, false];
+
 SVAR(objectInitsCache, createHashMap);
 SVAR(attackMarkerCounts, createHashMap);
 SVAR(attackSlotOwner, locationNull);
@@ -45,6 +52,11 @@ if (hasInterface) then {
 
 if (isServer) then {
     addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_core_handleKill;}];
+
+    ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_core_startServer;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_logRequested", KPLIB_fnc_core_log] call CBA_fnc_addEventHandler;
 };
+
+["CBA_settingsInitialized", {[] call KPLIB_fnc_core_start;}] call CBA_fnc_addEventHandler;
 
 ["Module initialized", "CORE"] call KPLIB_fnc_core_log;

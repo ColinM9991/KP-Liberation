@@ -22,7 +22,7 @@ params [
 private _space = 0;
 
 {
-    _space = _space + count (([_x] call KPLIB_fnc_getStoragePositions) select 0) - count attachedObjects _x;
+    _space = _space + count (([_x] call KPLIB_fnc_resources_getStoragePositions) select 0) - count attachedObjects _x;
 } forEach _storages;
 
 _space

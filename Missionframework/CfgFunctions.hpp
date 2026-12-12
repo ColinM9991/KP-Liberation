@@ -11,43 +11,5 @@ class KPLIB {
     #include "modules\enemy\CfgFunctions.hpp"
     #include "modules\civilian\CfgFunctions.hpp"
     #include "modules\intel\CfgFunctions.hpp"
-
-    class functions {
-        file = "functions";
-
-        class applySaveData             {};
-        class allowCrewInImmobile       {};
-        class checkCrateValue           {};
-        class consumeFobResources       {};
-        class crateFromStorage          {};
-        class crateToStorage            {};
-        class collectSaveData           {};
-        class crawlAllItems             {};
-        class createClearance           {};
-        class createClearanceConfirm    {};
-        class createCrate               {};
-        class fillStorage               {};
-        class forceBluforCrew           {};
-        class getCrateHeight            {};
-        class getGroupType              {};
-        class getLocationName           {};
-        class getMilitaryId             {};
-        class getMobileRespawns         {};
-        class getNearestSector          {};
-        class getSectorOwnership        {};
-        class getSectorRange            {};
-        class getStoragePositions       {};
-        class getUnitPositionId         {};
-        class getWeaponComponents       {};
-        class potatoScan                {};
-        class setFobMass                {};
-        class sortStorage               {};
-        class spawnSavedObjects         {};
-    };
-    class functions_ui {
-        file = "functions\ui";
-
-        class overlayUpdateResources    {};
-    };
-    #include "scripts\server\CfgFunctions.hpp"
+    #include "modules\hud\CfgFunctions.hpp"
 };

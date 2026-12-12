@@ -34,9 +34,6 @@ if (isClass (configFile >> "CfgPatches" >> "ace_medical")) then {
     bis_reviveParam_forceRespawnDuration = ["ReviveForceRespawnDuration", 10] call BIS_fnc_getParamValue;
 };
 
-GREUH_allow_mapmarkers = KPLIB_param_mapMarkers;
-GREUH_allow_platoonview = KPLIB_param_mapMarkers;
-
 KPLIB_production_interval = ceil (KPLIB_production_interval / KPLIB_param_resourcesMulti);
 KPLIB_battlegroup_size = KPLIB_battlegroup_size * (sqrt KPLIB_param_unitcap) * (sqrt KPLIB_param_aggressivity);
 KPLIB_civilians_amount = KPLIB_civilians_amount * KPLIB_param_civActivity;

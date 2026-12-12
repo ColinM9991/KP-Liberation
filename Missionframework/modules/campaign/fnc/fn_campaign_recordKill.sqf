@@ -26,7 +26,7 @@ if !(missionNamespace getVariable ["KPLIB_saveLoaded", false]) exitWith {};
 private _byPlayerSide = side _killer isEqualTo KPLIB_side_player;
 private _byPlayer = isPlayer _killer;
 private _count = {
-    missionNamespace setVariable [_this, (missionNamespace getVariable [_this, 0]) + 1];
+    [_this] call KPLIB_fnc_campaign_addStat;
 };
 
 if (isPlayer _unit) then {

@@ -21,18 +21,21 @@
 KPLIB_endgame = 1;
 publicVariable "KPLIB_endgame";
 
-private _rabbits = round (random 75) + round (random 80);
-private _stats = KPLIB_statNames apply {missionNamespace getVariable [_x, 0]};
-_stats pushBack _rabbits;
+private _stats = [] call KPLIB_fnc_campaign_getStats;
+_stats pushBack [STAT_RABBITS, round (random 75) + round (random 80)];
 
 ["KPLIB_campaign_event_ended", [_stats]] call CBA_fnc_globalEvent;
 
 ["------------------------------------", "MISSION END"] call KPLIB_fnc_core_log;
-[format ["Playtime: %1", [stats_playtime] call KPLIB_fnc_core_secondsToTimer], "MISSION END"] call KPLIB_fnc_core_log;
 {
-    [format ["%1: %2", _x, _stats select _forEachIndex], "MISSION END"] call KPLIB_fnc_core_log;
-} forEach KPLIB_statNames;
-[format ["Rabbits killed: %1", _rabbits], "MISSION END"] call KPLIB_fnc_core_log;
+    _x params ["_name", "_value"];
+
+    if (_name isEqualTo STAT_PLAYTIME) then {
+        [format ["Playtime: %1", [_value] call KPLIB_fnc_core_secondsToTimer], "MISSION END"] call KPLIB_fnc_core_log;
+    };
+
+    [format ["%1: %2", _name, _value], "MISSION END"] call KPLIB_fnc_core_log;
+} forEach _stats;
 ["------------------------------------", "MISSION END"] call KPLIB_fnc_core_log;
 
 [{

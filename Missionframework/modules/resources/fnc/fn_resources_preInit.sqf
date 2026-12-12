@@ -22,6 +22,8 @@ if (isServer) then {
     KPLIB_resourcesLogic = [true] call CBA_fnc_createNamespace;
     publicVariable "KPLIB_resourcesLogic";
 
+    SVAR(startCratesPending, false);
+
     ["KPLIB_persistence_event_load", KPLIB_fnc_resources_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_resources_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_resources_start] call CBA_fnc_addEventHandler;
@@ -33,6 +35,7 @@ if (isServer) then {
         [] call KPLIB_fnc_resources_update;
     }] call CBA_fnc_addEventHandler;
 
+    ["KPLIB_fob_event_built", KPLIB_fnc_resources_scheduleStartCrates] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_resources_spawnSectorCrates] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_resources_addProductionSite] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorLost", KPLIB_fnc_resources_removeProductionSite] call CBA_fnc_addEventHandler;
@@ -40,6 +43,8 @@ if (isServer) then {
     ["KPLIB_resources_event_productionChangeRequested", KPLIB_fnc_resources_changeProduction] call CBA_fnc_addEventHandler;
     ["KPLIB_resources_event_facilityRequested", KPLIB_fnc_resources_buildFacility] call CBA_fnc_addEventHandler;
 };
+
+["KPLIB_resources_event_crateLooseChanged", KPLIB_fnc_resources_applyCrateLoose] call CBA_fnc_addEventHandler;
 
 if (hasInterface) then {
     ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_resources_updateSiteMarkers;}] call CBA_fnc_addEventHandler;

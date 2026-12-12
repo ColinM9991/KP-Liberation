@@ -92,7 +92,7 @@ private _enter = {
 }, "fobStorageBuilt"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "awaitCrates", "storeCrates", {
-    count (missionNamespace getVariable ["KPLIB_startCrates", []]) >= TUTORIAL_START_CRATES
+    count ([] call KPLIB_fnc_resources_getStartCrates) >= TUTORIAL_START_CRATES
 }, {}, "cratesDropped"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "storeCrates", "hub", {

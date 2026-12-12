@@ -24,7 +24,7 @@ params [
 private _center = markerPos _sector;
 private _vehicle = (selectRandom KPLIB_r_vehicles) createVehicle _position;
 
-[_vehicle] call KPLIB_fnc_allowCrewInImmobile;
+_vehicle allowCrewInImmobile (random 100 < KPLIB_param_allowEnemiesInImmobile);
 
 private _group = [_position, 2] call KPLIB_fnc_civilian_spawnGuerillaGroup;
 

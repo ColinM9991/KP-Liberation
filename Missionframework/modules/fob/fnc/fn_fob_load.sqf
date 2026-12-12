@@ -28,3 +28,13 @@ PSVAR(fobs, _fobs);
 {
     [_x] call KPLIB_fnc_fob_addSite;
 } forEach _fobs;
+
+private _clearances = _data getOrDefault ["clearances", []];
+
+SVAR(clearances, _clearances);
+
+{
+    _x call KPLIB_fnc_core_clearTerrain;
+} forEach _clearances;
+
+[_data] call KPLIB_fnc_fob_loadObjects;

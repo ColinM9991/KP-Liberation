@@ -33,7 +33,7 @@ if (_createBuilding) then {
     private _buildingPosition = _position vectorAdd BUILDING_OFFSET;
     _buildingPosition set [2, 0];
 
-    [_buildingPosition, BUILDING_CLEARANCE_RADIUS, true] call KPLIB_fnc_createClearance;
+    [_buildingPosition, BUILDING_CLEARANCE_RADIUS] call KPLIB_fnc_fob_addClearance;
 
     private _building = KPLIB_b_fobBuilding createVehicle _buildingPosition;
     _building setPos _buildingPosition;
@@ -41,7 +41,7 @@ if (_createBuilding) then {
     [_building] call KPLIB_fnc_core_addObjectInit;
 };
 
-stats_fobs_built = stats_fobs_built + 1;
+["stats_fobs_built"] call KPLIB_fnc_campaign_addStat;
 
 ["KPLIB_fob_event_built", [_position, [_position] call KPLIB_fnc_fob_getName]] call CBA_fnc_globalEvent;
 

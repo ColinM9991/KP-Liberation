@@ -24,6 +24,7 @@ if (isServer) then {
 
     PSVAR(convoys, []);
     SVAR(ambushActive, false);
+    SVAR(potatoRespawning, false);
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_logistics_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_logistics_save] call CBA_fnc_addEventHandler;

@@ -77,4 +77,6 @@ class Enemy {
     class enemy_sendReinforcements {};
     class enemy_surrenderUnit {};
     class enemy_reserveSpawnPoint {};
+    class enemy_initMarkers {};
+    class enemy_updateSightings {};
 };

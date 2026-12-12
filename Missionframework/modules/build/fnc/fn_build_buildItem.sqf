@@ -31,7 +31,7 @@ isNil {
 [_vehicle] call KPLIB_fnc_core_clearCargo;
 
 if(unitIsUAV _vehicle) then {
-    [_vehicle] call KPLIB_fnc_forceBluforCrew;
+    [_vehicle] call KPLIB_fnc_core_createPlayerCrew;
 };
 
 ["KPLIB_build_event_itemBuilt", _vehicle] call CBA_fnc_localEvent;

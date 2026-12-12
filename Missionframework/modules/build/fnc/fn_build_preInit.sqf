@@ -22,10 +22,10 @@ if (isServer) then {
 	["KPLIB_build_event_itemBuilt", {
 		private _vehicle = _this;
 		if (_vehicle isKindOf "Man") then {
-            stats_blufor_soldiers_recruited = stats_blufor_soldiers_recruited + 1;
+            ["stats_blufor_soldiers_recruited"] call KPLIB_fnc_campaign_addStat;
         } else {
             if (!( _vehicle isKindOf "Building" )) then {
-                stats_blufor_vehicles_built = stats_blufor_vehicles_built + 1;
+                ["stats_blufor_vehicles_built"] call KPLIB_fnc_campaign_addStat;
             };
         };
 
@@ -34,7 +34,7 @@ if (isServer) then {
 	["KPLIB_build_event_sectorStorageCreated", {
 		params ["_vehicle", "", "_player"];
 
-		if (([KPLIB_range_fob, getPos _vehicle] call KPLIB_fnc_getNearestSector) isEqualTo "") exitWith {
+		if (([KPLIB_range_fob, getPos _vehicle] call KPLIB_fnc_campaign_getNearestSector) isEqualTo "") exitWith {
 			deleteVehicle _vehicle;
 			[format ["Rejected sector storage from %1 at %2", name _player, getPos _vehicle], "BUILD"] call KPLIB_fnc_core_log;
 		};
