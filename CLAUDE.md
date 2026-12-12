@@ -138,6 +138,7 @@ Each module lives in `Missionframework/modules/<module>/`:
 - `postInit` starts the module's work, after the save is loaded on the server and after the player is ready on clients.
 - Only add the files a module needs. No README, no empty `postInit`, no empty save handlers.
 - A module calls functions only from modules below it. Everything else goes through CBA events.
+- Modules in the same layer do not call each other, with one exception: in the top layer the order is enemy, civilian, intel, and a module may call the ones before it.
 - A module owns its state. Other modules read it through the owner's getter functions and never write it.
 - The server validates every request a client sends, even when the client already checked it.
 
