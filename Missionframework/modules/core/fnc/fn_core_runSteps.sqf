@@ -6,33 +6,31 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Runs a list of steps one after the other with a pause between them, so that heavy work such as
-        spawning is spread over frames instead of landing in one. Emptying the list cancels the steps
-        that have not run yet.
+        Queues a list of steps on the work queue of this machine. The queue runs the steps of every list in
+        turn, at least one a frame and more while the frame budget lasts, so that heavy work such as spawning
+        is spread over frames instead of landing in one. Emptying the list cancels the steps that have not
+        run yet, and a step may add more steps to its own list.
 
     Parameter(s):
         _steps - Steps as [code, arguments], run in order [ARRAY, defaults to []]
-        _interval - Seconds between two steps [NUMBER, defaults to 0.25]
-        _delay - Seconds before the first step [NUMBER, defaults to 0]
 
     Returns:
         Nothing
 */
 
+#include "..\defines.hpp"
+
+
 params [
-    ["_steps", [], [[]]],
-    ["_interval", 0.25, [0]],
-    ["_delay", 0, [0]]
+    ["_steps", [], [[]]]
 ];
 
-[{
-    params ["_steps", "_interval"];
+if (_steps isEqualTo []) exitWith {};
 
-    if (_steps isEqualTo []) exitWith {};
+GVAR(workLists) pushBack _steps;
 
-    (_steps deleteAt 0) params ["_code", ["_arguments", []]];
+if (GVAR(workHandler) isEqualTo -1) then {
+    private _handler = [KPLIB_fnc_core_processWork, 0] call CBA_fnc_addPerFrameHandler;
 
-    _arguments call _code;
-
-    [_steps, _interval, _interval] call KPLIB_fnc_core_runSteps;
-}, [_steps, _interval], _delay] call CBA_fnc_waitAndExecute;
+    SVAR(workHandler, _handler);
+};

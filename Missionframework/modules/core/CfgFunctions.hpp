@@ -72,4 +72,5 @@ class Core {
     class core_runSteps {};
     class core_getSideUnits {};
     class core_countUnitsBySide {};
+    class core_processWork {};
 };

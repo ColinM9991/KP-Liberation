@@ -41,12 +41,10 @@ class Enemy {
     class enemy_enableLambsReinforcements {};
     class enemy_spawnMilitiaCrew {};
     class enemy_spawnVehicle {};
-    class enemy_spawnSquad {};
     class enemy_directBattlegroup {};
     class enemy_redirectBattlegroups {};
     class enemy_spawnBattlegroup {};
     class enemy_spawnBattlegroupVehicle {};
-    class enemy_spawnBattlegroupSquad {};
     class enemy_spawnAirWing {};
     class enemy_getAttackInterval {};
     class enemy_scheduleBattlegroup {};
@@ -63,9 +61,6 @@ class Enemy {
     class enemy_createDefenderMachine {};
     class enemy_isDefenderThreatened {};
     class enemy_getDefenderRange {};
-    class enemy_spawnBuildingSquad {};
-    class enemy_spawnPostSquad {};
-    class enemy_processGarrisonQueue {};
     class enemy_startPatrols {};
     class enemy_createPatrolMachine {};
     class enemy_spawnPatrol {};
@@ -80,4 +75,11 @@ class Enemy {
     class enemy_reserveSpawnPoint {};
     class enemy_initMarkers {};
     class enemy_updateSightings {};
+    class enemy_spawnGroupUnit {};
+    class enemy_findSquadPosition {};
+    class enemy_startGarrisonSquad {};
+    class enemy_startBattlegroupSquad {};
+    class enemy_spawnBuildingUnit {};
+    class enemy_spawnPostUnit {};
+    class enemy_spawnGarrisonVehicle {};
 };

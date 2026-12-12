@@ -37,4 +37,4 @@ for "_crate" from 1 to ((ceil (random 3)) * KPLIB_param_resourcesMulti) do {
     _steps pushBack [KPLIB_fnc_resources_spawnSectorCrate, [_sector]];
 };
 
-[_steps, SECTOR_CRATE_STEP_INTERVAL, SECTOR_CRATE_START_DELAY] call KPLIB_fnc_core_runSteps;
+[_steps] call KPLIB_fnc_core_runSteps;

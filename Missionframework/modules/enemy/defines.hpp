@@ -78,7 +78,6 @@
 #define PARATROOPER_DROP_DAMAGE 0.2
 #define PARATROOPER_JUMP_INTERVAL 0.5
 #define PARATROOPER_FLIGHT_HEIGHT 100
-#define GARRISON_STEP_DELAY 0.25
 #define GARRISON_GROUP_SIZE 10
 #define POST_CLASSES ["Land_Cargo_Patrol_V1_F", "Land_Cargo_Patrol_V2_F", "Land_Cargo_Patrol_V3_F", "Land_Cargo_Patrol_V4_F"]
 

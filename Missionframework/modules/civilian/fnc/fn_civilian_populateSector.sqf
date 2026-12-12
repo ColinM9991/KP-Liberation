@@ -47,4 +47,4 @@ if (_sector in (KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_facto
     };
 };
 
-[_steps, POPULATION_STEP_INTERVAL, POPULATION_START_DELAY] call KPLIB_fnc_core_runSteps;
+[_steps] call KPLIB_fnc_core_runSteps;

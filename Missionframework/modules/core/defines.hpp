@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -17,6 +17,7 @@
 #define SETTINGS_CATEGORY "KP Liberation"
 
 #define FPS_MARKER_INTERVAL 15
+#define WORK_FRAME_BUDGET 0.002
 #define GROUP_CLEANUP_INTERVAL 600
 #define DEFENDER_COMBAT_DELAY 3
 #define ATTACK_MARKER_TYPE "mil_objective"

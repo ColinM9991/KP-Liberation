@@ -6,8 +6,8 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Writes save data to the mission profile of the server. The mission profile is a file of its own, shared by the missions with the
-        same missionGroup in description.ext, so a save does not rewrite the player profile.
+        Writes save data to the mission profile of the server. The mission profile is a file of its own that belongs to this mission,
+        so a save does not rewrite the player profile.
 
     Parameter(s):
         _data - Save data, key to data [HASHMAP, defaults to an empty hashmap]

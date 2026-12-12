@@ -162,7 +162,7 @@ KPLIB_color_enemyActive = "ColorRED";
 ------------------------------------------------------------
 */
 
-// Name of the save data variable inside the mission profile file of the server (missionGroup in description.ext).
+// Name of the save data variable inside the mission profile file of the server.
 KPLIB_save_key = "KP_LIBERATION_" + (toUpper worldName) + "_SAVEGAME";
 
 // Interval in seconds for automatic save.

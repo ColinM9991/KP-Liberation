@@ -2,12 +2,13 @@
     File: fn_civilian_spawnSectorGuerilla.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Sends a guerilla group, sometimes followed by a vehicle, from outside into the fight for an
-        activated sector. Whose side they are on depends on the civilian reputation.
+        activated sector. Whose side they are on depends on the civilian reputation. The first fighter
+        is created here, the others are added as steps to the population steps of the sector.
 
     Parameter(s):
         _sector - Sector marker [STRING, defaults to ""]
@@ -39,21 +40,17 @@ private _direction = GUERILLA_DIRECTIONS select ((round ((_center getDir _start)
 
 ["KPLIB_core_event_notificationRequested", ["lib_asymm_guerilla_incoming", [markerText _sector, _direction]]] call CBA_fnc_globalEvent;
 
-private _group = [_start] call KPLIB_fnc_civilian_spawnGuerillaGroup;
+private _tier = [] call KPLIB_fnc_civilian_getResistanceTier;
+private _group = createGroup [KPLIB_side_resistance, true];
 private _groups = [_group];
+private _steps = GVAR(populationSteps) getOrDefault [_sector, []];
 
 GVAR(sectorGuerilla) set [_sector, _groups];
 
-[_group] call KPLIB_fnc_core_resetWaypoints;
-[_group, _center, 100, ["MOVE"], ["FULL", "AWARE", "YELLOW", 30]] call KPLIB_fnc_core_addWaypoints;
-[_group, _center, 200, ["SAD", "SAD", "SAD", "CYCLE"], ["NORMAL"]] call KPLIB_fnc_core_addWaypoints;
+[_group, _start, _tier] call KPLIB_fnc_civilian_spawnGuerillaUnit;
 
-if ((random 100) <= GUERILLA_VEHICLE_CHANCE && {KPLIB_r_vehicles isNotEqualTo []}) then {
-    [{
-        params ["_sector", "_start", "_groups"];
-
-        if !(_sector in GVAR(sectorGuerilla)) exitWith {};
-
-        _groups pushBack ([_sector, _start] call KPLIB_fnc_civilian_spawnGuerillaVehicle);
-    }, [_sector, _start, _groups], GUERILLA_VEHICLE_DELAY] call CBA_fnc_waitAndExecute;
+for "_member" from 2 to ([] call KPLIB_fnc_civilian_getGuerillaGroupSize) do {
+    _steps pushBack [KPLIB_fnc_civilian_spawnGuerillaUnit, [_group, _start, _tier]];
 };
+
+_steps pushBack [KPLIB_fnc_civilian_startSectorGuerilla, [_sector, _group, _start, _groups]];

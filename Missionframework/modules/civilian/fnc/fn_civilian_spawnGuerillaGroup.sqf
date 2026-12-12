@@ -2,7 +2,7 @@
     File: fn_civilian_spawnGuerillaGroup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,15 +26,13 @@ params [
 private _tier = [] call KPLIB_fnc_civilian_getResistanceTier;
 
 if (_amount == 0) then {
-    _amount = GUERILLA_BASE_SIZE + (round (random ([] call KPLIB_fnc_civilian_getReputationTier))) + (round (random _tier));
+    _amount = [] call KPLIB_fnc_civilian_getGuerillaGroupSize;
 };
 
 private _group = createGroup [KPLIB_side_resistance, true];
 
 for "_member" from 1 to _amount do {
-    private _unit = [selectRandom KPLIB_r_units, _position, _group, "PRIVATE", 5] call KPLIB_fnc_core_createManagedUnit;
-
-    [_unit, _tier] call KPLIB_fnc_civilian_equipGuerilla;
+    [_group, _position, _tier] call KPLIB_fnc_civilian_spawnGuerillaUnit;
 };
 
 _group

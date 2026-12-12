@@ -68,4 +68,7 @@ class Civilian {
     class civilian_deliverInformant {};
     class civilian_startHvtTask {};
     class civilian_updateHvtTask {};
+    class civilian_getGuerillaGroupSize {};
+    class civilian_spawnGuerillaUnit {};
+    class civilian_startSectorGuerilla {};
 };

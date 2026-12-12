@@ -7,7 +7,8 @@
 
     Description:
         Reads the save from the mission profile of the server and raises KPLIB_persistence_event_load with a key to data hashmap, which is empty when there is no save.
-        When the mission profile holds no save, the save is read from the player profile, where 0.96.8 and earlier kept it, and written to the mission profile.
+        When the mission profile holds no save, the save is moved over from the player profile, where 0.96.8 and earlier kept it: it is written to the
+        mission profile and then deleted from the player profile, which is not used again.
         Saves from 0.96.8 and earlier are converted with KPLIB_fnc_persistence_migrateLegacySave.
         Sets KPLIB_saveLoaded and raises KPLIB_persistence_event_loaded once every module has restored its state.
 
@@ -49,9 +50,10 @@ switch (true) do {
     };
 };
 
-if (_isImported && {_saveData isNotEqualTo []}) then {
-    [_data] call KPLIB_fnc_persistence_write;
-    ["Save data imported from the player profile into the mission profile", "SAVE"] call KPLIB_fnc_core_log;
+if (_isImported && {_saveData isNotEqualTo []} && {[_data] call KPLIB_fnc_persistence_write}) then {
+    profileNamespace setVariable [KPLIB_save_key, nil];
+    saveProfileNamespace;
+    ["Save data moved from the player profile to the mission profile", "SAVE"] call KPLIB_fnc_core_log;
 };
 
 {

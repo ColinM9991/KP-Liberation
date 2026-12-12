@@ -7,7 +7,8 @@
 
     Description:
         Starts spawning the garrison of an activated sector on this machine. The garrison is split
-        into steps that run one after the other, so a large sector does not freeze a frame.
+        into steps of one unit or one vehicle on the work queue, so a large sector does not freeze a
+        frame.
 
     Parameter(s):
         _marker - Sector marker [STRING, defaults to ""]
@@ -44,7 +45,7 @@ if (KPLIB_sectorspawn_debug) then {
 };
 
 {
-    _queue pushBack ["vehicle", [_x]];
+    _queue pushBack [KPLIB_fnc_enemy_spawnGarrisonVehicle, [_marker, _x, _units]];
 } forEach _vehicles;
 
 if (_buildingUnits > 0) then {
@@ -56,19 +57,45 @@ if (_buildingUnits > 0) then {
 
     if (count _buildingPositions > GARRISON_MIN_BUILDING_POSITIONS) then {
         private _amount = _buildingUnits min (floor ((count _buildingPositions) * KPLIB_defended_buildingpos_part));
+        private _holder = [];
+        private _classes = [];
 
-        for "_spawned" from 0 to (_amount - 1) step GARRISON_GROUP_SIZE do {
-            _queue pushBack ["buildings", [_squadType, (_amount - _spawned) min GARRISON_GROUP_SIZE, _buildingPositions]];
+        for "_spawned" from 0 to (_amount - 1) do {
+            if (_spawned % GARRISON_GROUP_SIZE == 0) then {
+                _holder = [grpNull, _position];
+                _classes = [[] call KPLIB_fnc_enemy_getSquadComposition, KPLIB_o_militiaInfantry] select (_squadType == "militia");
+            };
+
+            _queue pushBack [KPLIB_fnc_enemy_spawnBuildingUnit, [_holder, _classes, _buildingPositions, _marker, _units]];
         };
     };
 };
 
-_queue pushBack ["posts", []];
+private _postHolder = [grpNull, _position];
+
+{
+    _queue pushBack [KPLIB_fnc_enemy_spawnPostUnit, [_postHolder, _x, _units]];
+} forEach ((nearestObjects [_position, POST_CLASSES, KPLIB_range_sectorCapture, true]) select {alive _x});
+
+private _strength = [] call KPLIB_fnc_enemy_getStrengthFactor;
 
 for "_squad" from 1 to _squadCount do {
-    _queue pushBack ["squad", [_squadType]];
+    private _holder = [grpNull, []];
+    private _classes = [_squadType] call KPLIB_fnc_enemy_getSquadComposition;
+
+    _queue pushBack [KPLIB_fnc_enemy_findSquadPosition, [_holder, _marker]];
+
+    {
+        _queue pushBack [KPLIB_fnc_enemy_spawnGroupUnit, [_holder, _x, _units]];
+    } forEach (_classes select [0, round ((count _classes) * _strength)]);
+
+    _queue pushBack [KPLIB_fnc_enemy_startGarrisonSquad, [_holder, _position]];
 };
 
-_queue pushBack ["done", []];
+_queue pushBack [{
+    [{
+        ["KPLIB_campaign_event_garrisonSpawned", _this] call CBA_fnc_serverEvent;
+    }, _this, GARRISON_SETTLE_DELAY] call CBA_fnc_waitAndExecute;
+}, [_marker]];
 
-[KPLIB_fnc_enemy_processGarrisonQueue, [_marker, _units, _queue], GARRISON_STEP_DELAY] call CBA_fnc_waitAndExecute;
+[_queue] call KPLIB_fnc_core_runSteps;

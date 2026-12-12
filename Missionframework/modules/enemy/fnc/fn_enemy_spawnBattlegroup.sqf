@@ -49,7 +49,23 @@ if (worldName in KPLIB_battlegroup_clearance) then {
 if (_infantryOnly) exitWith {
     private _classes = [KPLIB_o_inf_classes, KPLIB_o_militiaInfantry] select (_readiness < 50);
 
-    [_position, _classes, round ((12 max (_size * 4)) / BATTLEGROUP_SQUAD_SIZE)] call KPLIB_fnc_enemy_spawnBattlegroupSquad;
+    private _steps = [];
+
+    if (_classes isNotEqualTo []) then {
+        for "_squad" from 1 to (round ((12 max (_size * 4)) / BATTLEGROUP_SQUAD_SIZE)) do {
+            private _holder = [grpNull, _position];
+
+            for "_member" from 1 to BATTLEGROUP_SQUAD_SIZE do {
+                _steps pushBack [KPLIB_fnc_enemy_spawnGroupUnit, [_holder, selectRandom _classes]];
+            };
+
+            _steps pushBack [KPLIB_fnc_enemy_startBattlegroupSquad, [_holder]];
+        };
+    };
+
+    _steps pushBack [KPLIB_fnc_campaign_addStat, ["stats_hostile_battlegroups"]];
+
+    [_steps] call KPLIB_fnc_core_runSteps;
 };
 
 private _pool = [KPLIB_o_battleGrpVehicles, KPLIB_o_battleGrpVehiclesLight] select (_readiness < 50);

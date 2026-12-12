@@ -1,30 +1,29 @@
 /*
-    File: fn_enemy_spawnSquad.sqf
+    File: fn_enemy_findSquadPosition.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
-    Date: 2026-12-11
-    Last Update: 2026-12-11
+    Date: 2026-12-12
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns an infantry squad at a free spot near a sector. The squad is cut down by the strength
-        factor.
+        Finds a free position near a sector for a garrison squad and stores it in the holder of the squad.
+        The holder keeps no position when none is found, so the squad is not spawned.
 
     Parameter(s):
+        _holder - Group and spawn position as [group, position] [ARRAY, defaults to []]
         _sector - Sector marker [STRING, defaults to ""]
-        _classes - Unit classes of the squad [ARRAY, defaults to []]
 
     Returns:
-        Group, grpNull when it could not be placed [GROUP]
+        Nothing
 */
 
 #include "..\defines.hpp"
 
-params [
-    ["_sector", "", [""]],
-    ["_classes", [], [[]]]
-];
 
-if (_sector isEqualTo "") exitWith {grpNull};
+params [
+    ["_holder", [], [[]]],
+    ["_sector", "", [""]]
+];
 
 private _center = (markerPos _sector) getPos [random 100, random 360];
 private _spawnPosition = [];
@@ -37,13 +36,6 @@ for "_attempt" from 1 to SQUAD_SPAWN_ATTEMPTS do {
 
 if (_spawnPosition isEqualTo []) exitWith {
     [format ["Couldn't find infantry spawn position for sector %1", _sector], "WARNING"] call KPLIB_fnc_core_log;
-    grpNull
 };
 
-private _group = createGroup [KPLIB_side_enemy, true];
-
-{
-    [_x, _spawnPosition, _group] call KPLIB_fnc_core_createManagedUnit;
-} forEach (_classes select [0, round ((count _classes) * ([] call KPLIB_fnc_enemy_getStrengthFactor))]);
-
-_group
+_holder set [1, _spawnPosition];
