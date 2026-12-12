@@ -255,6 +255,7 @@ class RscTitles {
     #include "modules\hud\ui\overlay.hpp"
 };
 
+#include "modules\persistence\ui\admin.hpp"
 #include "modules\command\ui\permissions.hpp"
 #include "modules\fob\ui\repackage.hpp"
 #include "modules\resources\ui\production.hpp"

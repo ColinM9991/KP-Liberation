@@ -21,7 +21,7 @@ if (canSuspend) exitWith {
     [KPLIB_fnc_persistence_save, _this] call CBA_fnc_directCall;
 };
 
-if (!isServer || KPLIB_endgame == 1) exitWith {};
+if (!isServer || {KPLIB_endgame == 1} || {GVAR(isLocked)}) exitWith {};
 
 if (!KPLIB_init) exitWith {
     ["Framework is not initialized, skipping save", "SAVE"] call KPLIB_fnc_core_log;

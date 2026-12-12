@@ -7530,6 +7530,42 @@
         <Key ID="STR_PERMISSIONS_NOTHING_TO_IMPORT">
             <Original>There is no exported permission list in your profile.</Original>
         </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_ACTION">
+            <Original>-- CAMPAIGN SAVE</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_TITLE">
+            <Original>Campaign save</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_INFO">
+            <Original>Export copies the server save into your profile. Import replaces the server save with that copy, and it loads after the next mission restart.</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_EXPORT">
+            <Original>Export</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_IMPORT">
+            <Original>Import</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_NO_EXPORT">
+            <Original>No save exported to your profile yet.</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_EXPORTED_AT">
+            <Original>Exported save: %1, %2</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_EXPORTED">
+            <Original>Campaign save exported to your profile.</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_NOTHING_SAVED">
+            <Original>The server has no save to export yet.</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_WRONG_MAP">
+            <Original>The exported save is from %1 and cannot be used on this map.</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_REJECTED">
+            <Original>The server rejected the save, it is not a Liberation save.</Original>
+        </Key>
+        <Key ID="STR_PERSISTENCE_ADMIN_IMPORTED">
+            <Original>%1 imported a campaign save. Saving is paused until the mission restarts.</Original>
+        </Key>
         <Key ID="STR_OPTIONS_TAB_GENERAL">
             <Original>General</Original>
         </Key>
