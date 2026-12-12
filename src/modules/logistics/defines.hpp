@@ -16,8 +16,8 @@
 #define PSVAR(var, val) (KPLIB_logisticsLogic setVariable [#var, val, true])
 #define PGVAR(var, default) (KPLIB_logisticsLogic getVariable [#var, default])
 
-#define PERMISSION_RECYCLE 4
-#define PERMISSION_MISC 5
+#define PERMISSION_RECYCLE "recycling"
+#define PERMISSION_MISC "misc"
 
 #define TARGET (([] call KPLIB_fnc_logistics_getTarget) select 0)
 #define TARGET_MAX_RANGE 15

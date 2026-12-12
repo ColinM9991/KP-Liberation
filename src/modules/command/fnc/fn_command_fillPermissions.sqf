@@ -30,6 +30,8 @@ if (isNull _display) exitWith {};
 _display setVariable ["KPLIB_command_controls", []];
 _display setVariable ["KPLIB_command_rows", createHashMap];
 
+[_display] call KPLIB_fnc_command_createPermissionHeader;
+
 private _search = toLower ctrlText (_display displayCtrl PERMISSIONS_SEARCH_IDC);
 private _onlineOnly = cbChecked (_display displayCtrl PERMISSIONS_ONLINE_IDC);
 private _permissions = _display getVariable "KPLIB_command_permissions";

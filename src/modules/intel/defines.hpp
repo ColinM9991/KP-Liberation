@@ -17,7 +17,7 @@
 #define PGVAR(var, default) (missionNamespace getVariable ["KPLIB_intel_" + #var, default])
 
 #define NEVER -99999
-#define PERMISSION_MISC 5
+#define PERMISSION_MISC "misc"
 
 #define ACTION_RANGE 5
 #define ACTION_CACHE_TIME 1

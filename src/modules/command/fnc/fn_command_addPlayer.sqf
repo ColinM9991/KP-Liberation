@@ -2,7 +2,7 @@
     File: fn_command_addPlayer.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -33,7 +33,8 @@ private _defaultIndex = _permissions findIf {(_x select PERMISSION_UID) isEqualT
 if (_defaultIndex isEqualTo -1) exitWith {false};
 if ((_permissions findIf {(_x select PERMISSION_UID) isEqualTo _uid}) isNotEqualTo -1) exitWith {false};
 
-private _updated = _permissions + [[_uid, _name, +(_permissions select _defaultIndex select PERMISSION_FLAGS)]];
+private _flags = +(_permissions select _defaultIndex select PERMISSION_FLAGS);
+private _updated = _permissions + [[_uid, _name, _flags]];
 
 PSVAR(permissions, _updated);
 

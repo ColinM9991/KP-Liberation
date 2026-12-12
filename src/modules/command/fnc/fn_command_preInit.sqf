@@ -2,7 +2,7 @@
     File: fn_command_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -17,6 +17,22 @@
 */
 
 #include "..\defines.hpp"
+
+KPLIB_command_permissionTypes = createHashMap;
+KPLIB_command_permissionOrder = [];
+
+{
+    _x params ["_key", "_name"];
+
+    [_key, format ["STR_PERMISSIONS_HEADER_%1", _name], format ["STR_PERMISSIONS_TOOLTIP_%1", _name]] call KPLIB_fnc_command_registerPermission;
+} forEach [
+    ["light", "LIGHT"],
+    ["armored", "ARMORED"],
+    ["air", "AIR"],
+    ["construction", "CONSTRUCTION"],
+    ["recycling", "RECYCLING"],
+    ["misc", "MISC"]
+];
 
 if (isServer) then {
     KPLIB_commandLogic = [true] call CBA_fnc_createNamespace;

@@ -9,7 +9,7 @@
         Checks if the local player holds a permission.
 
     Parameter(s):
-        _permission - 0 light vehicles, 1 armoured vehicles, 2 air vehicles, 3 construction, 4 recycling, 5 miscellaneous [NUMBER, defaults to -1]
+        _permission - Permission key, such as "light", "armored", "air", "construction", "recycling" or "misc" [STRING, defaults to ""]
 
     Returns:
         True if the player holds the permission [BOOL]
@@ -18,9 +18,13 @@
 #include "..\defines.hpp"
 
 params [
-    ["_permission", -1, [0]]
+    ["_permission", "", [""]]
 ];
 
 if !(KPLIB_param_permissions) exitWith {true};
 
-PGVAR(ownPermissions, []) param [_permission, false]
+private _own = GVAR(ownPermissions);
+
+if (isNil "_own") exitWith {false};
+
+_own getOrDefault [_permission, false]

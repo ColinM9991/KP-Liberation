@@ -2,7 +2,7 @@
     File: fn_command_load.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,6 +21,6 @@ params [
     ["_data", createHashMap, [createHashMap]]
 ];
 
-private _permissions = _data getOrDefault ["permissions", []];
+private _permissions = [_data getOrDefault ["permissions", []]] call KPLIB_fnc_command_convertLegacyPermissions;
 
 PSVAR(permissions, _permissions);

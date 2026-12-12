@@ -18,9 +18,12 @@
 #define PERMISSIONS_AT(N) (PERMISSIONS_BODY_Y + UI_H(N))
 #define PERMISSIONS_INNER_X (PERMISSIONS_X + UI_W(UI_PAD))
 #define PERMISSIONS_INNER_W (PERMISSIONS_W - 2 * UI_PAD)
-#define PERMISSIONS_HEADER_X(INDEX) (PERMISSIONS_INNER_X + UI_W(52 + (INDEX) * 16))
 #define PERMISSIONS_SEARCH_W 70
 #define PERMISSIONS_LIST_Y 15
+
+class KPLIB_command_permissionHeader: KPLIB_ui_textSmall {
+    style = ST_CENTER;
+};
 
 class liberation_permissions {
     idd = 5118;
@@ -68,64 +71,11 @@ class liberation_permissions {
             h = UI_H(0.2);
         };
         class HeaderPlayer: KPLIB_ui_textSmall {
+            idc = 9973;
             text = "$STR_PERMISSIONS_PLAYER";
             x = PERMISSIONS_INNER_X;
             y = PERMISSIONS_AT(9);
             w = UI_W(50);
-            h = UI_H(UI_ROW);
-        };
-        class Header0: KPLIB_ui_textSmall {
-            text = "$STR_PERMISSIONS_HEADER_LIGHT";
-            tooltip = "$STR_PERMISSIONS_TOOLTIP_LIGHT";
-            style = ST_CENTER;
-            x = PERMISSIONS_HEADER_X(0);
-            y = PERMISSIONS_AT(9);
-            w = UI_W(16);
-            h = UI_H(UI_ROW);
-        };
-        class Header1: KPLIB_ui_textSmall {
-            text = "$STR_PERMISSIONS_HEADER_ARMORED";
-            tooltip = "$STR_PERMISSIONS_TOOLTIP_ARMORED";
-            style = ST_CENTER;
-            x = PERMISSIONS_HEADER_X(1);
-            y = PERMISSIONS_AT(9);
-            w = UI_W(16);
-            h = UI_H(UI_ROW);
-        };
-        class Header2: KPLIB_ui_textSmall {
-            text = "$STR_PERMISSIONS_HEADER_AIR";
-            tooltip = "$STR_PERMISSIONS_TOOLTIP_AIR";
-            style = ST_CENTER;
-            x = PERMISSIONS_HEADER_X(2);
-            y = PERMISSIONS_AT(9);
-            w = UI_W(16);
-            h = UI_H(UI_ROW);
-        };
-        class Header3: KPLIB_ui_textSmall {
-            text = "$STR_PERMISSIONS_HEADER_CONSTRUCTION";
-            tooltip = "$STR_PERMISSIONS_TOOLTIP_CONSTRUCTION";
-            style = ST_CENTER;
-            x = PERMISSIONS_HEADER_X(3);
-            y = PERMISSIONS_AT(9);
-            w = UI_W(16);
-            h = UI_H(UI_ROW);
-        };
-        class Header4: KPLIB_ui_textSmall {
-            text = "$STR_PERMISSIONS_HEADER_RECYCLING";
-            tooltip = "$STR_PERMISSIONS_TOOLTIP_RECYCLING";
-            style = ST_CENTER;
-            x = PERMISSIONS_HEADER_X(4);
-            y = PERMISSIONS_AT(9);
-            w = UI_W(16);
-            h = UI_H(UI_ROW);
-        };
-        class Header5: KPLIB_ui_textSmall {
-            text = "$STR_PERMISSIONS_HEADER_MISC";
-            tooltip = "$STR_PERMISSIONS_TOOLTIP_MISC";
-            style = ST_CENTER;
-            x = PERMISSIONS_HEADER_X(5);
-            y = PERMISSIONS_AT(9);
-            w = UI_W(16);
             h = UI_H(UI_ROW);
         };
     };
@@ -163,6 +113,33 @@ class liberation_permissions {
             text = "$STR_RECYCLING_CANCEL";
             action = "closeDialog 0";
             x = UI_BTN_X(PERMISSIONS_X, PERMISSIONS_W, 1);
+            y = UI_BTN_Y(PERMISSIONS_BODY_BOTTOM);
+            w = UI_W(UI_BTN_W);
+            h = UI_H(UI_BTN_H);
+        };
+        class ButtonReset: KPLIB_ui_button {
+            text = "$STR_PERMISSIONS_RESET";
+            tooltip = "$STR_PERMISSIONS_TOOLTIP_RESET";
+            action = "[] call KPLIB_fnc_command_resetPermissions";
+            x = UI_BTN_X(PERMISSIONS_X, PERMISSIONS_W, 2);
+            y = UI_BTN_Y(PERMISSIONS_BODY_BOTTOM);
+            w = UI_W(UI_BTN_W);
+            h = UI_H(UI_BTN_H);
+        };
+        class ButtonImport: KPLIB_ui_button {
+            text = "$STR_PERMISSIONS_IMPORT";
+            tooltip = "$STR_PERMISSIONS_TOOLTIP_IMPORT";
+            action = "[] call KPLIB_fnc_command_importPermissions";
+            x = UI_BTN_X(PERMISSIONS_X, PERMISSIONS_W, 3);
+            y = UI_BTN_Y(PERMISSIONS_BODY_BOTTOM);
+            w = UI_W(UI_BTN_W);
+            h = UI_H(UI_BTN_H);
+        };
+        class ButtonExport: KPLIB_ui_button {
+            text = "$STR_PERMISSIONS_EXPORT";
+            tooltip = "$STR_PERMISSIONS_TOOLTIP_EXPORT";
+            action = "[] call KPLIB_fnc_command_exportPermissions";
+            x = UI_BTN_X(PERMISSIONS_X, PERMISSIONS_W, 4);
             y = UI_BTN_Y(PERMISSIONS_BODY_BOTTOM);
             w = UI_W(UI_BTN_W);
             h = UI_H(UI_BTN_H);

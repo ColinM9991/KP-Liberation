@@ -132,7 +132,7 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (KPLIB_range_fob * 0.8)}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_command_hasPermission}
+            || {['construction'] call KPLIB_fnc_command_hasPermission}
         }
     ",
     -750,
@@ -153,7 +153,7 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_command_hasPermission}
+            || {['construction'] call KPLIB_fnc_command_hasPermission}
         }
         && {(_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo []}
     ",
@@ -175,7 +175,7 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_command_hasPermission}
+            || {['construction'] call KPLIB_fnc_command_hasPermission}
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 4)}
@@ -198,7 +198,7 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_command_hasPermission}
+            || {['construction'] call KPLIB_fnc_command_hasPermission}
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 5)}
@@ -221,7 +221,7 @@ if (isNil "KPLIB_resources_global") then {KPLIB_resources_global = false;};
         && {alive _originalTarget}
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[3] call KPLIB_fnc_command_hasPermission}
+            || {['construction'] call KPLIB_fnc_command_hasPermission}
         }
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []] select 3) isEqualTo [])}
         && {!((_originalTarget getVariable ['KPLIB_nearProd', []]) select 6)}

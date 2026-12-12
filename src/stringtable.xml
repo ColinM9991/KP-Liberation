@@ -7503,6 +7503,33 @@
         <Key ID="STR_PERMISSIONS_HEADER_MISC">
             <Original>Other</Original>
         </Key>
+        <Key ID="STR_PERMISSIONS_RESET">
+            <Original>Reset all</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_TOOLTIP_RESET">
+            <Original>Give every player the default permissions</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_IMPORT">
+            <Original>Import</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_TOOLTIP_IMPORT">
+            <Original>Load the permission list exported to your profile</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_EXPORT">
+            <Original>Export</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_TOOLTIP_EXPORT">
+            <Original>Store this permission list in your profile to use in another campaign</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_EXPORTED">
+            <Original>Permission list exported to your profile.</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_IMPORTED">
+            <Original>Permission list imported. Save to apply it.</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_NOTHING_TO_IMPORT">
+            <Original>There is no exported permission list in your profile.</Original>
+        </Key>
         <Key ID="STR_OPTIONS_TAB_GENERAL">
             <Original>General</Original>
         </Key>

@@ -83,7 +83,7 @@ params [
         }
         && {
             _originalTarget getVariable ['KPLIB_hasDirectAccess', false]
-            || {[5] call KPLIB_fnc_command_hasPermission}
+            || {['misc'] call KPLIB_fnc_command_hasPermission}
         }
     ",
     -760,

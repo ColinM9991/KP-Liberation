@@ -50,51 +50,56 @@ _label ctrlSetText _name;
 _label ctrlSetFontHeight PERMISSIONS_FONT_HEIGHT;
 _label ctrlSetTextColor ([UI_RGBA_WHITE, UI_RGBA_MUTED] select _isDim);
 
-private _cells = [];
+private _types = [] call KPLIB_fnc_command_getPermissionTypes;
+private _columnWidth = [_types] call KPLIB_fnc_command_getPermissionColumnWidth;
+private _cells = createHashMap;
 
 {
+    _x params ["_key", "", "_tooltip"];
+
     private _cell = ["KPLIB_ui_checkbox", [
-        PERMISSIONS_NAME_WIDTH + _forEachIndex * PERMISSIONS_COLUMN_WIDTH + PERMISSIONS_CHECK_OFFSET_X,
+        PERMISSIONS_NAME_WIDTH + _forEachIndex * _columnWidth + (_columnWidth - PERMISSIONS_CHECK_WIDTH) / 2,
         _y + PERMISSIONS_CHECK_OFFSET_Y,
         PERMISSIONS_CHECK_WIDTH,
         PERMISSIONS_CHECK_HEIGHT
     ]] call _create;
 
-    _cell ctrlSetTooltip localize format ["STR_PERMISSIONS_TOOLTIP_%1", _x];
-    _cell setVariable ["KPLIB_command_target", [_uid, _name, _forEachIndex]];
+    _cell ctrlSetTooltip localize _tooltip;
+    _cell setVariable ["KPLIB_command_target", [_uid, _name, _key]];
     _cell ctrlAddEventHandler ["CheckedChanged", {
         params ["_control", "_checked"];
 
-        (_control getVariable "KPLIB_command_target") params ["_uid", "", "_index"];
+        (_control getVariable "KPLIB_command_target") params ["_uid", "", "_key"];
         private _display = ctrlParent _control;
-        private _entry = (_display getVariable "KPLIB_command_permissions") getOrDefault [_uid, []];
-        private _flags = [_entry, PERMISSION_FLAGS, PERMISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
+        private _permissions = _display getVariable "KPLIB_command_permissions";
+        private _entry = _permissions getOrDefault [_uid, []];
+        private _flags = [[_entry, PERMISSION_FLAGS, []] call KPLIB_fnc_core_selectOrDefault, [values _permissions] call KPLIB_fnc_command_getDefaultFlags] call KPLIB_fnc_command_resolveFlags;
 
-        if ((_flags select _index) isEqualTo (_checked isEqualTo 1)) exitWith {};
+        if ((_flags getOrDefault [_key, false]) isEqualTo (_checked isEqualTo 1)) exitWith {};
 
         ((_control getVariable "KPLIB_command_target") + [_display]) call KPLIB_fnc_command_togglePermission;
     }];
 
-    _cells pushBack _cell;
-} forEach PERMISSIONS_KEYS;
+    _cells set [_key, _cell];
+} forEach _types;
 
 {
-    _x params ["_text", "_tooltip", "_xPosition", "_flags"];
+    _x params ["_text", "_tooltip", "_xPosition", "_value"];
 
     private _button = ["KPLIB_ui_buttonTab", [_xPosition, _y, PERMISSIONS_BUTTON_WIDTH, PERMISSIONS_ROW_HEIGHT]] call _create;
     _button ctrlSetText localize _text;
     _button ctrlSetTooltip localize _tooltip;
     _button ctrlSetFontHeight PERMISSIONS_FONT_SMALL;
     _button ctrlSetTextColor PERMISSIONS_COLOR_LINK;
-    _button setVariable ["KPLIB_command_target", [_uid, _name, _flags]];
+    _button setVariable ["KPLIB_command_target", [_uid, _name, _value]];
     _button ctrlAddEventHandler ["ButtonClick", {
         params ["_control"];
 
         ((_control getVariable "KPLIB_command_target") + [ctrlParent _control]) call KPLIB_fnc_command_togglePermission;
     }];
 } forEach [
-    ["STR_PERMISSIONS_ALL", "STR_PERMISSIONS_TOOLTIP_ALL", PERMISSIONS_BUTTON_ALL_X, PERMISSION_ALL],
-    ["STR_PERMISSIONS_NONE", "STR_PERMISSIONS_TOOLTIP_NONE", PERMISSIONS_BUTTON_NONE_X, PERMISSION_NONE]
+    ["STR_PERMISSIONS_ALL", "STR_PERMISSIONS_TOOLTIP_ALL", PERMISSIONS_BUTTON_ALL_X, true],
+    ["STR_PERMISSIONS_NONE", "STR_PERMISSIONS_TOOLTIP_NONE", PERMISSIONS_BUTTON_NONE_X, false]
 ];
 
 (_display getVariable "KPLIB_command_rows") set [_uid, _cells];

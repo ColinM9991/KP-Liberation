@@ -23,9 +23,11 @@ params [
     ["_uid", "", [""]]
 ];
 
-private _entry = (_display getVariable "KPLIB_command_permissions") getOrDefault [_uid, []];
-private _flags = [_entry, PERMISSION_FLAGS, PERMISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
+private _permissions = _display getVariable "KPLIB_command_permissions";
+private _entry = _permissions getOrDefault [_uid, []];
+private _defaults = [values _permissions] call KPLIB_fnc_command_getDefaultFlags;
+private _flags = [[_entry, PERMISSION_FLAGS, []] call KPLIB_fnc_core_selectOrDefault, _defaults] call KPLIB_fnc_command_resolveFlags;
 
 {
-    _x cbSetChecked (_flags select _forEachIndex);
-} forEach ((_display getVariable "KPLIB_command_rows") getOrDefault [_uid, []]);
+    _y cbSetChecked (_flags getOrDefault [_x, false]);
+} forEach ((_display getVariable "KPLIB_command_rows") getOrDefault [_uid, createHashMap]);

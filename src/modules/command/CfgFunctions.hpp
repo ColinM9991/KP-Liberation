@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -20,6 +20,12 @@ class Command {
     class command_start {};
     class command_getCommander {};
     class command_getPermissions {};
+    class command_registerPermission {};
+    class command_getPermissionTypes {};
+    class command_resolveFlags {};
+    class command_getDefaultFlags {};
+    class command_convertLegacyPermissions {};
+    class command_hasDirectAccess {};
     class command_hasPermission {};
     class command_updateOwnPermissions {};
     class command_setPermissions {};
@@ -34,6 +40,11 @@ class Command {
     class command_togglePermission {};
     class command_refreshPermissionRow {};
     class command_savePermissions {};
+    class command_getPermissionColumnWidth {};
+    class command_createPermissionHeader {};
+    class command_resetPermissions {};
+    class command_exportPermissions {};
+    class command_importPermissions {};
     class command_requestZeus {};
     class command_createZeus {};
     class command_updateZeusArea {};

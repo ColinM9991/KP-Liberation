@@ -20,12 +20,12 @@
 #define PERMISSION_NAME 1
 #define PERMISSION_FLAGS 2
 #define PERMISSION_DEFAULT_UID "Default"
-#define PERMISSION_NONE [false, false, false, false, false, false]
-#define PERMISSION_ALL [true, true, true, true, true, true]
+#define PERMISSION_LEGACY_KEYS ["light", "armored", "air", "construction", "recycling", "misc"]
+#define PERMISSION_EXPORT_KEY "KPLIB_command_permissionsExport"
 #define PERMISSION_WARNING_INTERVAL 5
 #define WHITELIST_CHECK_DELAY 2
 
-#define VEHICLE_PERMISSIONS [["Car", "STR_PERMISSION_NO_LIGHT"], ["Tank", "STR_PERMISSION_NO_ARMOR"], ["Air", "STR_PERMISSION_NO_AIR"]]
+#define VEHICLE_PERMISSIONS [["Car", "light", "STR_PERMISSION_NO_LIGHT"], ["Tank", "armored", "STR_PERMISSION_NO_ARMOR"], ["Air", "air", "STR_PERMISSION_NO_AIR"]]
 
 #define ZEUS_SYNC_INTERVAL 10
 #define ZEUS_REQUEST_DELAY 5
@@ -44,6 +44,7 @@
 #define PERMISSIONS_GROUP_IDC 9969
 #define PERMISSIONS_ONLINE_IDC 9970
 #define PERMISSIONS_SEARCH_IDC 9971
+#define PERMISSIONS_HEADER_IDC 9973
 #define PERMISSIONS_GRID_W (pixelW * pixelGrid * 0.5)
 #define PERMISSIONS_GRID_H (pixelH * pixelGrid * 0.5)
 #define PERMISSIONS_ROW_HEIGHT (6 * PERMISSIONS_GRID_H)
@@ -61,5 +62,4 @@
 #define PERMISSIONS_FONT_SMALL (3.6 * PERMISSIONS_GRID_H)
 #define PERMISSIONS_COLOR_STRIPE [1, 1, 1, 0.03]
 #define PERMISSIONS_COLOR_LINK [1, 1, 1, 0.6]
-#define PERMISSIONS_KEYS ["LIGHT", "ARMORED", "AIR", "CONSTRUCTION", "RECYCLING", "MISC"]
 #define SUPPORT_MODULE_START_DELAY 5

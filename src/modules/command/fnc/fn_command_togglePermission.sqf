@@ -9,10 +9,10 @@
         Changes the permissions of one player in the open permissions dialog.
 
     Parameter(s):
-        _uid - UID of the player, or "Default" [STRING, defaults to ""]
-        _name - Name of the player [STRING, defaults to ""]
-        _change - Permission number to toggle or flags to set [NUMBER or ARRAY, defaults to []]
-        _display - Permissions dialog [DISPLAY, defaults to displayNull]
+        _uid - UID of the entry [STRING, defaults to ""]
+        _name - Player name of the entry [STRING, defaults to ""]
+        _change - Permission key to flip, or a value to give every permission [STRING or BOOL, defaults to ""]
+        _display - Permissions display [DISPLAY, defaults to displayNull]
 
     Returns:
         Nothing
@@ -23,18 +23,23 @@
 params [
     ["_uid", "", [""]],
     ["_name", "", [""]],
-    ["_change", [], [0, []]],
+    ["_change", "", ["", true]],
     ["_display", displayNull, [displayNull]]
 ];
 
 private _permissions = _display getVariable "KPLIB_command_permissions";
-private _entry = _permissions getOrDefault [_uid, [_uid, _name, PERMISSION_NONE], true];
+private _defaults = [values _permissions] call KPLIB_fnc_command_getDefaultFlags;
+private _entry = _permissions getOrDefault [_uid, [_uid, _name, []], true];
+private _flags = [_entry select PERMISSION_FLAGS, _defaults] call KPLIB_fnc_command_resolveFlags;
 
-if (_change isEqualType 0) then {
-    private _flags = _entry select PERMISSION_FLAGS;
-    _flags set [_change, !(_flags select _change)];
+if (_change isEqualType "") then {
+    _flags set [_change, !(_flags getOrDefault [_change, false])];
 } else {
-    _entry set [PERMISSION_FLAGS, +_change];
+    {
+        _flags set [_x, _change];
+    } forEach KPLIB_command_permissionOrder;
 };
+
+_entry set [PERMISSION_FLAGS, _flags toArray false];
 
 [_display, _uid] call KPLIB_fnc_command_refreshPermissionRow;

@@ -2,7 +2,7 @@
     File: fn_command_checkVehiclePermission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,9 +24,13 @@ params [
 if ((_vehicle getCargoIndex player) isNotEqualTo -1 || {_vehicle isKindOf "ParachuteBase"}) exitWith {};
 
 private _vehiclePermissions = VEHICLE_PERMISSIONS;
-private _permission = _vehiclePermissions findIf {_vehicle isKindOf (_x select 0)};
+private _index = _vehiclePermissions findIf {_vehicle isKindOf (_x select 0)};
 
-if (_permission isEqualTo -1 || {[_permission] call KPLIB_fnc_command_hasPermission}) exitWith {};
+if (_index isEqualTo -1) exitWith {};
+
+(_vehiclePermissions select _index) params ["", "_permission", "_message"];
+
+if ([_permission] call KPLIB_fnc_command_hasPermission) exitWith {};
 
 moveOut player;
-hint localize (_vehiclePermissions select _permission select 1);
+hint localize _message;
