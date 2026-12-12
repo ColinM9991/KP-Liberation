@@ -21,7 +21,7 @@ params [
     ["_unit", objNull, [objNull]]
 ];
 
-private _color = if (_unit in units group player) then {
+private _color = if (group _unit isEqualTo group player) then {
     GVAR(nameTagColors) getOrDefault [_unit getVariable ["KPLIB_squad_color", "MAIN"], NAME_TAG_COLOR_MAIN]
 } else {
     NAME_TAG_COLOR_OTHER
