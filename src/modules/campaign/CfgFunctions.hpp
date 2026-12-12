@@ -32,6 +32,10 @@ class Campaign {
     class campaign_captureSector {};
     class campaign_loseSector {};
     class campaign_spawnDefenders {};
+    class campaign_getPlayerGarrison {};
+    class campaign_setPlayerGarrison {};
+    class campaign_spawnPlayerGarrison {};
+    class campaign_storePlayerGarrison {};
     class campaign_isVictory {};
     class campaign_checkVictory {};
     class campaign_end {};

@@ -45,6 +45,17 @@ class Command {
     class command_resetPermissions {};
     class command_exportPermissions {};
     class command_importPermissions {};
+    class command_playerHasPermission {};
+    class command_getGarrisonSector {};
+    class command_updateGarrisonSector {};
+    class command_addGarrisonAction {};
+    class command_getGarrisonCandidates {};
+    class command_openGarrison {};
+    class command_refreshGarrison {};
+    class command_requestGarrisonAssign {};
+    class command_canManageGarrison {};
+    class command_assignGarrison {};
+    class command_releaseGarrison {};
     class command_requestZeus {};
     class command_createZeus {};
     class command_updateZeusArea {};

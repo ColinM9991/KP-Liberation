@@ -25,6 +25,7 @@ private _marker = SECTOR_MARKER(_sector);
 private _playerSectors = PGVAR(playerSectors, []) - [_marker];
 
 [_playerSectors] call KPLIB_fnc_campaign_setPlayerSectors;
+[_marker, [], []] call KPLIB_fnc_campaign_setPlayerGarrison;
 ["stats_sectors_lost"] call KPLIB_fnc_campaign_addStat;
 ["STR_JOURNAL_SECTOR_LOST", [markerText _marker]] call KPLIB_fnc_campaign_addJournalEntry;
 

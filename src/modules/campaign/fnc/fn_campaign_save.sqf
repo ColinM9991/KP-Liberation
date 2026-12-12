@@ -27,3 +27,4 @@ _data set ["sectorTowers", GVAR(towers) toArray false];
 _data set ["vehicleUnlocks", PGVAR(vehicleUnlocks, [])];
 _data set ["journal", GVAR(journal)];
 _data set ["session", GVAR(session)];
+_data set ["playerGarrisons", PGVAR(playerGarrisons, [])];

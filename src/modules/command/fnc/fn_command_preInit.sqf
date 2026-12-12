@@ -31,7 +31,8 @@ KPLIB_command_permissionOrder = [];
     ["air", "AIR"],
     ["construction", "CONSTRUCTION"],
     ["recycling", "RECYCLING"],
-    ["misc", "MISC"]
+    ["misc", "MISC"],
+    ["garrison", "GARRISON"]
 ];
 
 if (isServer) then {
@@ -55,6 +56,8 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_fob_event_built", KPLIB_fnc_command_updateZeusAreas] call CBA_fnc_addEventHandler;
     ["KPLIB_fob_event_removed", KPLIB_fnc_command_updateZeusAreas] call CBA_fnc_addEventHandler;
+    ["KPLIB_command_event_garrisonAssignRequested", KPLIB_fnc_command_assignGarrison] call CBA_fnc_addEventHandler;
+    ["KPLIB_command_event_garrisonReleaseRequested", KPLIB_fnc_command_releaseGarrison] call CBA_fnc_addEventHandler;
 };
 
 if (hasInterface) then {
@@ -62,6 +65,16 @@ if (hasInterface) then {
     ["KPLIB_core_event_playerSpawned", KPLIB_fnc_command_linkSupportModule] call CBA_fnc_addEventHandler;
     ["KPLIB_command_event_permissionsChanged", KPLIB_fnc_command_updateOwnPermissions] call CBA_fnc_addEventHandler;
     ["KPLIB_command_event_zeusAssigned", KPLIB_fnc_command_initAssignedZeus] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerSpawned", KPLIB_fnc_command_addGarrisonAction] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerReady", {
+        [KPLIB_fnc_command_updateGarrisonSector, GARRISON_SECTOR_INTERVAL] call CBA_fnc_addPerFrameHandler;
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_command_event_garrisonChanged", {
+        params [["_message", "", [""]]];
+
+        [localize _message] call CBA_fnc_notify;
+        [] call KPLIB_fnc_command_refreshGarrison;
+    }] call CBA_fnc_addEventHandler;
 };
 
 ["Module initialized", "COMMAND"] call KPLIB_fnc_core_log;

@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Restores the sectors held by the players from the loaded save data.
+        Restores the sectors held by the players and their garrisons from the loaded save data.
 
     Parameter(s):
         _data - Loaded save data by key [HASHMAP, defaults to an empty hashmap]
@@ -42,5 +42,9 @@ SVAR(playtimeStart, CBA_missionTime);
 SVAR(towers, createHashMapFromArray _towers);
 SVAR(journal, _journal);
 SVAR(session, _session);
+
+private _garrisons = (_data getOrDefault ["playerGarrisons", []]) select {(_x select 0) in _playerSectors};
+
+PSVAR(playerGarrisons, _garrisons);
 
 [_data getOrDefault ["vehicleUnlocks", []]] call KPLIB_fnc_campaign_assignVehicleUnlocks;

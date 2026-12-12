@@ -257,6 +257,7 @@ class RscTitles {
 
 #include "modules\persistence\ui\admin.hpp"
 #include "modules\command\ui\permissions.hpp"
+#include "modules\command\ui\garrison.hpp"
 #include "modules\fob\ui\repackage.hpp"
 #include "modules\resources\ui\production.hpp"
 #include "modules\logistics\ui\recycle.hpp"

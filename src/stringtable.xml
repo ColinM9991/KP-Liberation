@@ -7503,6 +7503,12 @@
         <Key ID="STR_PERMISSIONS_HEADER_MISC">
             <Original>Other</Original>
         </Key>
+        <Key ID="STR_PERMISSIONS_HEADER_GARRISON">
+            <Original>Garrison</Original>
+        </Key>
+        <Key ID="STR_PERMISSIONS_TOOLTIP_GARRISON">
+            <Original>Allows the player to hand AI over to the garrison of a held sector and take it back</Original>
+        </Key>
         <Key ID="STR_PERMISSIONS_RESET">
             <Original>Reset all</Original>
         </Key>
@@ -7565,6 +7571,54 @@
         </Key>
         <Key ID="STR_PERSISTENCE_ADMIN_IMPORTED">
             <Original>%1 imported a campaign save. Saving is paused until the mission restarts.</Original>
+        </Key>
+        <Key ID="STR_GARRISON_ACTION">
+            <Original>-- SECTOR GARRISON</Original>
+        </Key>
+        <Key ID="STR_GARRISON_TITLE">
+            <Original>Sector garrison</Original>
+        </Key>
+        <Key ID="STR_GARRISON_AVAILABLE">
+            <Original>AI nearby that can join the garrison</Original>
+        </Key>
+        <Key ID="STR_GARRISON_INFO">
+            <Original>Infantry: %1 / %2&lt;br/&gt;Vehicles: %3 / %4&lt;br/&gt;%5</Original>
+        </Key>
+        <Key ID="STR_GARRISON_NO_VEHICLES">
+            <Original>No vehicles</Original>
+        </Key>
+        <Key ID="STR_GARRISON_OWN_AI">
+            <Original>AI in your squad (%1)</Original>
+        </Key>
+        <Key ID="STR_GARRISON_ASSIGN">
+            <Original>Assign</Original>
+        </Key>
+        <Key ID="STR_GARRISON_TOOLTIP_ASSIGN">
+            <Original>Hand the selected AI and the vehicles they crew over to this sector. They defend it when it is attacked.</Original>
+        </Key>
+        <Key ID="STR_GARRISON_RELEASE">
+            <Original>Release</Original>
+        </Key>
+        <Key ID="STR_GARRISON_TOOLTIP_RELEASE">
+            <Original>Bring the whole garrison back to you</Original>
+        </Key>
+        <Key ID="STR_GARRISON_REFUSED">
+            <Original>You can not manage the garrison of this sector.</Original>
+        </Key>
+        <Key ID="STR_GARRISON_NOTHING_TO_ASSIGN">
+            <Original>There is no AI near you to assign.</Original>
+        </Key>
+        <Key ID="STR_GARRISON_FULL">
+            <Original>The garrison of this sector is full.</Original>
+        </Key>
+        <Key ID="STR_GARRISON_ASSIGNED">
+            <Original>AI added to the sector garrison.</Original>
+        </Key>
+        <Key ID="STR_GARRISON_RELEASED_SQUAD">
+            <Original>The garrison joined your squad.</Original>
+        </Key>
+        <Key ID="STR_GARRISON_RELEASED_GROUP">
+            <Original>The garrison is back as a separate group, your squad is full.</Original>
         </Key>
         <Key ID="STR_OPTIONS_TAB_GENERAL">
             <Original>General</Original>

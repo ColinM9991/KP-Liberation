@@ -63,6 +63,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 [_stateMachine, KPLIB_fnc_campaign_scanHeldSector, {
     [_this] call KPLIB_fnc_campaign_enterState;
     [_this] call KPLIB_fnc_campaign_spawnDefenders;
+    [_this] call KPLIB_fnc_campaign_spawnPlayerGarrison;
 }, {}, "defending"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, KPLIB_fnc_campaign_scanHeldSector, {
@@ -72,6 +73,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
     [_this, false] call KPLIB_fnc_campaign_setSectorAttacked;
     [_this, DEFENDER_CLEANUP_DELAY] call KPLIB_fnc_core_releaseAttackSlot;
     [KPLIB_fnc_core_removeDefenders, [SECTOR_DEFENDERS(_this)], DEFENDER_CLEANUP_DELAY] call CBA_fnc_waitAndExecute;
+    [KPLIB_fnc_campaign_storePlayerGarrison, [_this], DEFENDER_CLEANUP_DELAY] call CBA_fnc_waitAndExecute;
 }, "vulnerable"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, {}, KPLIB_fnc_campaign_loseSector, {}, "lost"] call CBA_statemachine_fnc_addState;
@@ -156,6 +158,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 }, {
     [_this] call KPLIB_fnc_core_releaseAttackSlot;
     [SECTOR_DEFENDERS(_this)] call KPLIB_fnc_core_removeDefenders;
+    [_this] call KPLIB_fnc_campaign_storePlayerGarrison;
 }, "attackRepelled"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "defending", "vulnerable", {
