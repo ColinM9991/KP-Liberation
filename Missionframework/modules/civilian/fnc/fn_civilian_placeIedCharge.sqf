@@ -30,6 +30,7 @@ private _charge = objNull;
 if (_trigger isEqualTo "pressure") then {
     _charge = createMine [selectRandom IED_CLASSES, _position, [], 0];
     _charge setDir (random 360);
+    _charge setVariable ["KPLIB_civilian_iedSite", _site];
     KPLIB_side_enemy revealMine _charge;
     KPLIB_side_resistance revealMine _charge;
     (_site getVariable "mines") pushBack _charge;

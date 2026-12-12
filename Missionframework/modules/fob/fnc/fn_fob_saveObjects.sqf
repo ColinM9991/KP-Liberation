@@ -58,7 +58,7 @@ private _footGroups = allGroups select {
 
     {
         _mines pushBack [getPosWorld _x, [vectorDirVisual _x, vectorUpVisual _x], typeOf _x, _x mineDetectedBy KPLIB_side_player];
-    } forEach (allMines inAreaArray [_fob, _range, _range]);
+    } forEach ((allMines inAreaArray [_fob, _range, _range]) select {isNil {_x getVariable "KPLIB_civilian_iedSite"}});
 } forEach PGVAR(fobs, []);
 
 _data set ["objects", _objects];
