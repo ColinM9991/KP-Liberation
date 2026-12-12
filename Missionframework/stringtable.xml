@@ -7198,6 +7198,9 @@
         <Key ID="STR_JOURNAL_AIR_STRIKE">
             <Original>Enemy aircraft struck near %1.</Original>
         </Key>
+        <Key ID="STR_INTEL_WARNING_FORTIFY">
+            <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
+        </Key>
     </Package>
 
     <Package name="KPPLM">

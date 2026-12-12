@@ -93,4 +93,6 @@ class Enemy {
     class enemy_spawnPostUnit {};
     class enemy_spawnGarrisonVehicle {};
     class enemy_getTargetPosition {};
+    class enemy_getFortification {};
+    class enemy_getFortifyOperation {};
 };

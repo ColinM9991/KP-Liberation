@@ -27,6 +27,9 @@ private _weights = _data getOrDefault ["weights", WEIGHTS_DEFAULT];
 PSVAR(readiness, _readiness);
 PSVAR(weights, _weights);
 
-(_data getOrDefault ["enemyCommander", []]) params [["_budget", COMMANDER_START_BUDGET, [0]]];
+(_data getOrDefault ["enemyCommander", []]) params [["_budget", COMMANDER_START_BUDGET, [0]], ["_levels", [], [[]]]];
+
+private _fortifications = createHashMapFromArray _levels;
 
 SVAR(budget, _budget);
+SVAR(fortifications, _fortifications);

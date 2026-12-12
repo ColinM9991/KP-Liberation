@@ -32,6 +32,7 @@ private _increase = switch (true) do {
 };
 
 [_increase] call KPLIB_fnc_enemy_addReadiness;
+GVAR(fortifications) deleteAt _marker;
 
 [] call KPLIB_fnc_enemy_redirectBattlegroups;
 

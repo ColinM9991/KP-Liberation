@@ -23,6 +23,7 @@ SVAR(garrisons, createHashMap);
 SVAR(operations, createHashMap);
 SVAR(pendingOperations, 0);
 SVAR(budget, COMMANDER_START_BUDGET);
+SVAR(fortifications, createHashMap);
 SVAR(lastIncomingTime, NEVER);
 SVAR(garrisonQueues, createHashMap);
 SVAR(defenders, []);
@@ -46,6 +47,7 @@ if (isServer) then {
     ["raid", [] call KPLIB_fnc_enemy_getRaidOperation] call KPLIB_fnc_enemy_registerOperation;
     ["counterAttack", [] call KPLIB_fnc_enemy_getCounterAttackOperation] call KPLIB_fnc_enemy_registerOperation;
     ["airStrike", [] call KPLIB_fnc_enemy_getAirStrikeOperation] call KPLIB_fnc_enemy_registerOperation;
+    ["fortify", [] call KPLIB_fnc_enemy_getFortifyOperation] call KPLIB_fnc_enemy_registerOperation;
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;

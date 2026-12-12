@@ -9,7 +9,8 @@
         Spawns the garrison of an activated sector on this machine.
 
     Parameter(s):
-        _marker - Sector marker [STRING, defaults to ""]
+        _marker        - Sector marker [STRING, defaults to ""]
+        _fortification - Fortification level of the sector [NUMBER, defaults to 0]
 
     Returns:
         Nothing
@@ -18,7 +19,8 @@
 #include "..\defines.hpp"
 
 params [
-    ["_marker", "", [""]]
+    ["_marker", "", [""]],
+    ["_fortification", 0, [0]]
 ];
 
 private _position = markerPos _marker;
@@ -28,7 +30,7 @@ private _queue = [];
 GVAR(garrisons) set [_marker, _units];
 GVAR(garrisonQueues) set [_marker, _queue];
 
-([_marker] call KPLIB_fnc_enemy_getGarrisonComposition) params [
+([_marker, _fortification] call KPLIB_fnc_enemy_getGarrisonComposition) params [
     "_squadType", "_squadCount", "_vehicles", "_buildingUnits", "_buildingRange"
 ];
 

@@ -9,14 +9,18 @@
         Decides what defends a sector: squads, vehicles and units inside buildings.
 
     Parameter(s):
-        _marker - Sector marker [STRING, defaults to ""]
+        _marker        - Sector marker [STRING, defaults to ""]
+        _fortification - Fortification level of the sector [NUMBER, defaults to 0]
 
     Returns:
         [squad type, squad count, vehicle classnames, building units, building range] [ARRAY]
 */
 
+#include "..\defines.hpp"
+
 params [
-    ["_marker", "", [""]]
+    ["_marker", "", [""]],
+    ["_fortification", 0, [0]]
 ];
 
 private _readiness = [] call KPLIB_fnc_enemy_getReadiness;
@@ -117,6 +121,14 @@ switch (true) do {
 
         if (95 call _rollAbove) then _addAdaptiveVehicle;
     };
+};
+
+if (_fortification > 0) then {
+    _squadCount = _squadCount + ceil (_fortification / 2);
+    _buildingUnits = round (_buildingUnits * (1 + FORTIFY_BUILDING_FACTOR * _fortification));
+
+    if (_fortification >= 2) then _addMilitiaVehicle;
+    if (_fortification >= FORTIFY_MAX_LEVEL) then _addAdaptiveVehicle;
 };
 
 if (_buildingUnits > 0 && {KPLIB_param_adaptive}) then {
