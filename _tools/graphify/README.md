@@ -31,6 +31,14 @@ graphify path KPLIB_fnc_build_handleKeys KPLIB_resources_event_storageChanged
 graphify query "what happens when a sector is captured"
 ```
 
+## Claude Code hooks
+
+`graphify install --project --platform claude` created `.claude/` and the graphify section in `CLAUDE.md`. The hooks remind Claude to query the graph before it searches. They call `graphify` by name, so it has to be on the `PATH`.
+
+Running that command again restores graphify's own text in `CLAUDE.md`, which says to run `graphify update .`. Put the `build_sqf_graph.py` instruction back afterwards.
+
+The hooks do not react when a `.sqf` file is opened directly, because graphify does not count it as source code. They do react to searches.
+
 ## What is in it
 
 Nodes are functions, other `.sqf`, `.hpp` and `.ext` files, and `KPLIB_<module>_event_<name>` events.
