@@ -35,41 +35,52 @@ _wreck setDir (random 360);
 
 private _pilotGroup = createGroup [KPLIB_side_enemy, true];
 private _pilotPosition = _crashSite getPos [25, random 360];
-private _pilots = [];
+private _pilotUnits = [];
 
 for "_pilot" from 1 to 2 do {
-    private _unit = [KPLIB_b_heliPilotUnit, _pilotPosition getPos [1, random 360], _pilotGroup, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
+    _pilotUnits pushBack [KPLIB_b_heliPilotUnit, _pilotPosition getPos [1, random 360], "PRIVATE", 0.5];
+};
+
+[_pilotGroup, _pilotUnits, {
+    params ["_unit"];
 
     _unit setDir (random 360);
     [_unit] call KPLIB_fnc_enemy_surrenderUnit;
+}, {
+    params ["_pilotGroup"];
 
-    _pilots pushBack _unit;
-};
+    [KPLIB_fnc_intel_updateRescue, RESCUE_INTERVAL, [units _pilotGroup]] call CBA_fnc_addPerFrameHandler;
+}] call KPLIB_fnc_core_spawnUnits;
 
 private _corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]] apply {
     _crashSite vectorAdd [(_x select 0) * RESCUE_PATROL_SIZE, (_x select 1) * RESCUE_PATROL_SIZE, 0]
 };
 private _patrol = createGroup [KPLIB_side_enemy, true];
 
-{
-    [_x, _corners select 0, _patrol, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-} forEach ([] call KPLIB_fnc_enemy_getSquadComposition);
+[_patrol, ([] call KPLIB_fnc_enemy_getSquadComposition) apply {[_x, _corners select 0, "PRIVATE", 0.5]}, {}, {
+    params ["_patrol", "_corners"];
 
-[_patrol] call KPLIB_fnc_core_resetWaypoints;
+    [_patrol] call KPLIB_fnc_core_resetWaypoints;
 
-{
-    [_patrol, _x, 0, ["MOVE"], ["LIMITED", "SAFE", "NO CHANGE", 5]] call KPLIB_fnc_core_addWaypoints;
-} forEach _corners;
+    {
+        [_patrol, _x, 0, ["MOVE"], ["LIMITED", "SAFE", "NO CHANGE", 5]] call KPLIB_fnc_core_addWaypoints;
+    } forEach _corners;
 
-[_patrol, _corners select 0, 0, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+    [_patrol, _corners select 0, 0, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+}, _corners] call KPLIB_fnc_core_spawnUnits;
 
 private _sentries = createGroup [KPLIB_side_enemy, true];
+private _sentryUnits = [];
 
 for "_sentry" from 1 to (2 + floor (random 3)) do {
-    [KPLIB_o_sentry, _pilotPosition getPos [1, random 360], _sentries, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
+    _sentryUnits pushBack [KPLIB_o_sentry, _pilotPosition getPos [1, random 360], "PRIVATE", 0.5];
 };
 
-(leader _sentries) setDir (random 360);
+[_sentries, _sentryUnits, {}, {
+    params ["_sentries"];
+
+    (leader _sentries) setDir (random 360);
+}] call KPLIB_fnc_core_spawnUnits;
 
 (createVehicle [KPLIB_o_transportTruck, _crashSite getPos [25, random 360], [], 0, "NONE"]) setDir (random 360);
 
@@ -82,7 +93,5 @@ private _pool = [KPLIB_o_armyVehicles, KPLIB_o_armyVehiclesLight] select (([] ca
 } forEach RESCUE_VEHICLE_CHANCES;
 
 [_crashSite, "lib_intel_sar"] call KPLIB_fnc_intel_markMission;
-
-[KPLIB_fnc_intel_updateRescue, RESCUE_INTERVAL, [_pilots]] call CBA_fnc_addPerFrameHandler;
 
 true

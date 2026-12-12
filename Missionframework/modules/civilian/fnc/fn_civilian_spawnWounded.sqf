@@ -27,20 +27,22 @@ if !(([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "f
 private _center = markerPos _sector;
 private _group = createGroup [KPLIB_side_civilian, true];
 
-for "_index" from 1 to (WOUNDED_MIN + ceil (random WOUNDED_RANDOM)) do {
-    private _position = [];
+private _specs = [];
 
+for "_index" from 1 to (WOUNDED_MIN + ceil (random WOUNDED_RANDOM)) do {
     for "_attempt" from 1 to WOUNDED_POSITION_ATTEMPTS do {
         private _candidate = _center getPos [50 + random 150, random 360];
 
         if (!surfaceIsWater _candidate && {([_candidate, WOUNDED_PLAYER_CLEARANCE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []}) exitWith {
-            _position = _candidate;
+            _specs pushBack [selectRandom KPLIB_c_units, _candidate];
         };
     };
+};
 
-    if (_position isEqualTo []) then {continue};
+[_group, _specs, {
+    params ["_civilian", "_sector", "_index"];
 
-    private _civilian = [selectRandom KPLIB_c_units, _position, _group] call KPLIB_fnc_core_createManagedUnit;
+    private _position = getPosATL _civilian;
 
     _civilian setDir (random 360);
     {
@@ -65,7 +67,7 @@ for "_index" from 1 to (WOUNDED_MIN + ceil (random WOUNDED_RANDOM)) do {
 
     ["KPLIB_core_event_animationRequested", [_civilian, selectRandom WOUNDED_ANIMATIONS]] call CBA_fnc_globalEvent;
     ["KPLIB_civilian_event_woundedSpawned", [_civilian]] call CBA_fnc_globalEvent;
-};
+}, {}, _sector] call KPLIB_fnc_core_spawnUnits;
 
 if (isNil {GVAR(woundedMachine)}) then {
     SVAR(woundedMachine, [] call KPLIB_fnc_civilian_createWoundedMachine);

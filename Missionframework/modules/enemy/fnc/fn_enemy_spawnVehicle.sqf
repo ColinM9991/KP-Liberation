@@ -14,6 +14,9 @@
         _class - Vehicle class [STRING, defaults to ""]
         _precise - Spawn exactly at the position instead of a free spot around it [BOOL, defaults to false]
         _randomDirection - Face a random direction [BOOL, defaults to true]
+        _onCrewed - Code run with [group, vehicle, arguments] once the crew is in. When given, a militia
+                    crew spawns one unit at a time [CODE, defaults to {}]
+        _arguments - Arguments handed to the code [ANY, defaults to []]
 
     Returns:
         Vehicle, objNull when it could not be placed [OBJECT]
@@ -25,7 +28,9 @@ params [
     ["_position", [0, 0, 0], [[]], [2, 3]],
     ["_class", "", [""]],
     ["_precise", false, [false]],
-    ["_randomDirection", true, [false]]
+    ["_randomDirection", true, [false]],
+    ["_onCrewed", {}, [{}]],
+    ["_arguments", []]
 ];
 
 if (_position isEqualTo [0, 0, 0] || {_class isEqualTo ""}) exitWith {objNull};
@@ -69,15 +74,25 @@ if (_class in KPLIB_o_helicopters) then {
 [_vehicle] call KPLIB_fnc_core_clearCargo;
 [_vehicle] call KPLIB_fnc_core_addObjectInit;
 
-if (_class in KPLIB_o_militiaVehicles) then {
-    [_vehicle] call KPLIB_fnc_enemy_spawnMilitiaCrew;
+private _isMilitia = _class in KPLIB_o_militiaVehicles;
+private _group = grpNull;
+
+if (_isMilitia) then {
+    _group = [_vehicle, _onCrewed, _arguments] call KPLIB_fnc_enemy_spawnMilitiaCrew;
 } else {
-    (units (createVehicleCrew _vehicle)) joinSilent (createGroup [KPLIB_side_enemy, true]);
+    _group = createGroup [KPLIB_side_enemy, true];
+    (units (createVehicleCrew _vehicle)) joinSilent _group;
 };
+
+_vehicle setVariable ["KPLIB_enemy_crewGroup", _group];
 
 [{
     _this allowDamage true;
     _this setDamage 0;
 }, _vehicle, VEHICLE_SPAWN_PROTECTION] call CBA_fnc_waitAndExecute;
+
+if (!_isMilitia) then {
+    [_group, _vehicle, _arguments] call _onCrewed;
+};
 
 _vehicle

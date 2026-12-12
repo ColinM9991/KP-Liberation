@@ -24,11 +24,15 @@ params [
 ];
 
 private _position = markerPos _sector;
-private _vehicle = [_position, _class] call KPLIB_fnc_enemy_spawnVehicle;
+private _vehicle = [_position, _class, false, true, {
+    params ["_group", "_vehicle", "_arguments"];
+    _arguments params ["_position", "_units"];
+
+    [_group, _position] call KPLIB_fnc_enemy_addDefenceWaypoints;
+
+    _units append (crew _vehicle);
+}, [_position, _units]] call KPLIB_fnc_enemy_spawnVehicle;
 
 if (isNull _vehicle) exitWith {};
 
-[group (effectiveCommander _vehicle), _position] call KPLIB_fnc_enemy_addDefenceWaypoints;
-
 _units pushBack _vehicle;
-_units append (crew _vehicle);

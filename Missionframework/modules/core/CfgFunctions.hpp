@@ -74,6 +74,12 @@ class Core {
     class core_getSideUnits {};
     class core_countUnitsBySide {};
     class core_processWork {};
+    class core_spawnUnits {};
+    class core_spawnUnit {};
+    class core_spawnCrew {};
+    class core_finishSpawn {};
+    class core_isGroupSpawning {};
+    class core_cancelSpawn {};
     class core_setDiaryRecord {};
     class core_restoreDiary {};
     class core_addPlayerAction {};

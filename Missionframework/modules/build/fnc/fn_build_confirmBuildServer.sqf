@@ -111,10 +111,15 @@ private _skipped = 0;
             private _group = createGroup [KPLIB_side_player, true];
             private _units = _className select [0, _unitCap - _unitCount];
 
-            {
-                private _unit = [_x, ASLToAGL _position, _group] call KPLIB_fnc_core_createManagedUnit;
+            private _spawnPosition = ASLToAGL _position;
+
+            [_group, _units apply {[_x, _spawnPosition]}, {
+                params ["_unit"];
+
                 ["KPLIB_build_event_itemBuilt", _unit] call CBA_fnc_localEvent;
-            } forEach _units;
+            }, {
+                [] call KPLIB_fnc_resources_updateCounts;
+            }] call KPLIB_fnc_core_spawnUnits;
 
             _unitCount = _unitCount + count _units;
         };

@@ -2,7 +2,7 @@
     File: fn_core_removeDefenders.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -18,6 +18,8 @@
 params [
     ["_group", grpNull, [grpNull]]
 ];
+
+[_group] call KPLIB_fnc_core_cancelSpawn;
 
 {
     deleteVehicle _x;

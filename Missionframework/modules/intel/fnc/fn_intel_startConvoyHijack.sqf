@@ -79,11 +79,11 @@ _convoy setSpeedMode "LIMITED";
 
 private _troops = createGroup [KPLIB_side_enemy, true];
 
-{
-    private _soldier = [_x, _start, _troops, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
+[_troops, ([] call KPLIB_fnc_enemy_getSquadComposition) apply {[_x, _start, "PRIVATE", 0.5]}, {
+    params ["_soldier", "_troopTruck"];
 
     _soldier moveInCargo _troopTruck;
-} forEach ([] call KPLIB_fnc_enemy_getSquadComposition);
+}, {}, _troopTruck] call KPLIB_fnc_core_spawnUnits;
 
 private _markers = [];
 private _mark = {

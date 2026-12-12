@@ -85,9 +85,13 @@ private _objects = [];
     _x params ["_position", "_units"];
 
     private _group = createGroup [KPLIB_side_player, true];
+    private _specs = [];
+
     {
-        [_x, [_position, _group] select (_forEachIndex > 0), _group] call KPLIB_fnc_core_createManagedUnit;
+        _specs pushBack [_x, [_position, _group] select (_forEachIndex > 0)];
     } forEach _units;
+
+    [_group, _specs] call KPLIB_fnc_core_spawnUnits;
 } forEach (_data getOrDefault ["aiGroups", []]);
 
 ["Saved AI units placed", "SAVE"] call KPLIB_fnc_core_log;

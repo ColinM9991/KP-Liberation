@@ -45,10 +45,12 @@ if (_classes isEqualTo []) exitWith {
 };
 
 private _class = _classes deleteAt 0;
-private _vehicle = [_position, _class] call KPLIB_fnc_enemy_spawnVehicle;
 
-if (!isNull _vehicle) then {
-    private _group = group (effectiveCommander _vehicle);
+[_position, _class, false, true, {
+    params ["_group", "_vehicle", "_arguments"];
+    _arguments params ["_position", "_class", "_groups"];
+
+    if (isNull _group) exitWith {};
 
     [_group] call KPLIB_fnc_enemy_directBattlegroup;
     _groups pushBack _group;
@@ -60,6 +62,6 @@ if (!isNull _vehicle) then {
             [_vehicle] call KPLIB_fnc_enemy_transportTroops;
         };
     };
-};
+}, [_position, _class, _groups]] call KPLIB_fnc_enemy_spawnVehicle;
 
 [KPLIB_fnc_enemy_spawnBattlegroupVehicle, [_position, _classes, _groups], BATTLEGROUP_SPAWN_INTERVAL] call CBA_fnc_waitAndExecute;

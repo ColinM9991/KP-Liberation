@@ -19,32 +19,32 @@ params [
     ["_profile", locationNull, [locationNull]]
 ];
 
-
 private _position = [_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get;
 private _data = [_profile, "data", createHashMap] call KPLIB_fnc_profile_get;
 private _group = grpNull;
+private _route = {
+    params ["_group"];
+
+    if (isNull _group) exitWith {};
+
+    [_group] call KPLIB_fnc_enemy_routePatrol;
+
+    private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
+
+    if (!isNull _headlessClient) then {
+        _group setGroupOwner (owner _headlessClient);
+    };
+};
 
 if ("vehicle" in _data) then {
-    private _vehicle = [_position, _data get "vehicle"] call KPLIB_fnc_enemy_spawnVehicle;
+    private _vehicle = [_position, _data get "vehicle", false, true, _route] call KPLIB_fnc_enemy_spawnVehicle;
 
     _vehicle setDamage (_data getOrDefault ["vehicleDamage", 0]);
-    _group = group (effectiveCommander _vehicle);
+    _group = _vehicle getVariable ["KPLIB_enemy_crewGroup", grpNull];
 } else {
     _group = createGroup [KPLIB_side_enemy, true];
 
-    {
-        [_x, _position, _group, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-    } forEach (_data getOrDefault ["units", []]);
-};
-
-if (isNull _group) exitWith {grpNull};
-
-[_group] call KPLIB_fnc_enemy_routePatrol;
-
-private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-if (!isNull _headlessClient) then {
-    _group setGroupOwner (owner _headlessClient);
+    [_group, (_data getOrDefault ["units", []]) apply {[_x, _position, "PRIVATE", 0.5]}, {}, _route] call KPLIB_fnc_core_spawnUnits;
 };
 
 _group

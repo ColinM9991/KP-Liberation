@@ -33,16 +33,6 @@ _vehicle setDir (getDir _road);
     _vehicle setHitPointDamage [_x, 1];
 } forEach (((getAllHitPointsDamage _vehicle) select 0) select {"FWheel" in _x});
 
-private _group = createGroup [KPLIB_side_enemy, true];
-private _officer = [KPLIB_o_officer, _position, _group, "CAPTAIN", 30] call KPLIB_fnc_core_createManagedUnit;
-
-for "_guard" from 1 to HVT_GUARDS do {
-    [selectRandom KPLIB_o_militiaInfantry, _group, _group] call KPLIB_fnc_core_createManagedUnit;
-};
-
-[_group, _position, 100, ["MOVE"], ["LIMITED", "SAFE", "YELLOW", 10]] call KPLIB_fnc_core_addWaypoints;
-[_group, _position, 100, ["MOVE", "MOVE", "MOVE", "CYCLE"]] call KPLIB_fnc_core_addWaypoints;
-
 private _markerPosition = _position vectorAdd [INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), INFORMANT_MARKER_OFFSET - random (2 * INFORMANT_MARKER_OFFSET), 0];
 private _marker = createMarker [HVT_MARKER, _markerPosition];
 _marker setMarkerTypeLocal "hd_unknown";
@@ -56,10 +46,26 @@ _zone setMarkerColor KPLIB_color_enemyActive;
 
 ["KPLIB_core_event_notificationRequested", ["lib_civ_hvt_start", [markerText ([10000, _markerPosition] call KPLIB_fnc_campaign_getNearestSector)]]] call CBA_fnc_globalEvent;
 
-private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
+private _group = createGroup [KPLIB_side_enemy, true];
+private _specs = [[KPLIB_o_officer, _position, "CAPTAIN", 30]];
 
-if (!isNull _headlessClient) then {
-    _group setGroupOwner (owner _headlessClient);
+for "_guard" from 1 to HVT_GUARDS do {
+    _specs pushBack [selectRandom KPLIB_o_militiaInfantry, _group];
 };
 
-[KPLIB_fnc_civilian_updateHvtTask, 1, [_officer, _group, _vehicle, KPLIB_civinfo_task_duration]] call CBA_fnc_addPerFrameHandler;
+[_group, _specs, {}, {
+    params ["_group", "_arguments"];
+    _arguments params ["_position", "_vehicle"];
+
+    [_group, _position, 100, ["MOVE"], ["LIMITED", "SAFE", "YELLOW", 10]] call KPLIB_fnc_core_addWaypoints;
+    [_group, _position, 100, ["MOVE", "MOVE", "MOVE", "CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+
+    private _officer = (units _group) param [0, objNull];
+    private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
+
+    if (!isNull _headlessClient) then {
+        _group setGroupOwner (owner _headlessClient);
+    };
+
+    [KPLIB_fnc_civilian_updateHvtTask, 1, [_officer, _group, _vehicle, KPLIB_civinfo_task_duration]] call CBA_fnc_addPerFrameHandler;
+}, [_position, _vehicle]] call KPLIB_fnc_core_spawnUnits;

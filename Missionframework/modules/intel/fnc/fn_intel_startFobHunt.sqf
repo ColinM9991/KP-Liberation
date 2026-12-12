@@ -67,31 +67,40 @@ SVAR(missionObjects, _objectives);
 private _defenders = createGroup [KPLIB_side_enemy, true];
 private _amount = ((FOB_HUNT_DEFENDERS * (sqrt KPLIB_param_unitcap)) min FOB_HUNT_DEFENDERS) min (count _defenderSpecs);
 
-{
+private _directions = [];
+private _defenderUnits = ((_defenderSpecs call BIS_fnc_arrayShuffle) select [0, _amount]) apply {
     _x params ["_class", "_offset", "_direction"];
 
-    private _position = [(_center select 0) + (_offset select 0), (_center select 1) + (_offset select 1), _offset select 2];
-    private _defender = [_class, _position, _defenders, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
+    _directions pushBack _direction;
 
-    _defender setDir _direction;
-    _defender setPos _position;
+    [_class, [(_center select 0) + (_offset select 0), (_center select 1) + (_offset select 1), _offset select 2], "PRIVATE", 0.5]
+};
+
+[_defenders, _defenderUnits, {
+    params ["_defender", "_arguments", "_index"];
+    _arguments params ["_defenderUnits", "_directions"];
+
+    _defender setDir (_directions select _index);
+    _defender setPos ((_defenderUnits select _index) select 1);
     [_defender] call KPLIB_fnc_enemy_addDefender;
-} forEach ((_defenderSpecs call BIS_fnc_arrayShuffle) select [0, _amount]);
+}, {}, [_defenderUnits, _directions]] call KPLIB_fnc_core_spawnUnits;
 
 private _route = _corners apply {[(_center select 0) + (_x select 0), (_center select 1) + (_x select 1), 0]};
 private _sentries = createGroup [KPLIB_side_enemy, true];
+private _sentryUnits = [];
+_sentryUnits resize [ceil ((FOB_HUNT_SENTRIES_MIN + floor (random FOB_HUNT_SENTRIES_RANDOM)) * (sqrt KPLIB_param_unitcap)), [KPLIB_o_sentry, _route select 0, "PRIVATE", 0.5]];
 
-for "_sentry" from 1 to (ceil ((FOB_HUNT_SENTRIES_MIN + floor (random FOB_HUNT_SENTRIES_RANDOM)) * (sqrt KPLIB_param_unitcap))) do {
-    [KPLIB_o_sentry, _route select 0, _sentries, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-};
+[_sentries, _sentryUnits, {}, {
+    params ["_sentries", "_route"];
 
-[_sentries] call KPLIB_fnc_core_resetWaypoints;
+    [_sentries] call KPLIB_fnc_core_resetWaypoints;
 
-{
-    [_sentries, _x, -1, ["MOVE"], ["LIMITED", "SAFE", "NO CHANGE", 5]] call KPLIB_fnc_core_addWaypoints;
-} forEach _route;
+    {
+        [_sentries, _x, -1, ["MOVE"], ["LIMITED", "SAFE", "NO CHANGE", 5]] call KPLIB_fnc_core_addWaypoints;
+    } forEach _route;
 
-[_sentries, _route select 0, -1, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+    [_sentries, _route select 0, -1, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+}, _route] call KPLIB_fnc_core_spawnUnits;
 
 [_center, "lib_intel_fob"] call KPLIB_fnc_intel_markMission;
 

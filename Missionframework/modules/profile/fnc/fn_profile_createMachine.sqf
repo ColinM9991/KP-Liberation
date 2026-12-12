@@ -45,6 +45,7 @@ private _stateMachine = [{
 
 [_stateMachine, "real", "virtual", {
     [_this] call KPLIB_fnc_profile_exists
+    && {!([_this getVariable ["group", grpNull]] call KPLIB_fnc_core_isGroupSpawning)}
     && {((units (_this getVariable ["group", grpNull])) findIf {alive _x}) isEqualTo -1}
 }, {
     [_this] call KPLIB_fnc_profile_remove;
@@ -52,6 +53,7 @@ private _stateMachine = [{
 
 [_stateMachine, "real", "virtual", {
     [_this] call KPLIB_fnc_profile_exists
+    && {!([_this getVariable ["group", grpNull]] call KPLIB_fnc_core_isGroupSpawning)}
     && {!([_this, KPLIB_param_profileRange + DESPAWN_MARGIN] call KPLIB_fnc_profile_isPlayerNear)}
 }, {
     [_this] call KPLIB_fnc_profile_despawn;

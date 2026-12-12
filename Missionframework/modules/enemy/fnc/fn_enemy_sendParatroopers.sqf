@@ -2,7 +2,7 @@
     File: fn_enemy_sendParatroopers.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -49,33 +49,40 @@ if (isNull _helicopter) then {
 
 if (isNull _helicopter) exitWith {};
 
-private _pilots = group (driver _helicopter);
 private _paratroopers = createGroup [KPLIB_side_enemy, true];
+private _specs = [];
+_specs resize [PARATROOPER_COUNT, [KPLIB_o_paratrooper, _origin]];
 
-for "_member" from 1 to PARATROOPER_COUNT do {
-    private _unit = [KPLIB_o_paratrooper, _origin, _paratroopers] call KPLIB_fnc_core_createManagedUnit;
+[_paratroopers, _specs, {
+    params ["_unit", "_arguments"];
+    _arguments params ["_helicopter"];
 
     removeBackpack _unit;
     _unit addBackpack "B_Parachute";
     _unit moveInCargo _helicopter;
-};
+}, {
+    params ["_paratroopers", "_arguments"];
+    _arguments params ["_helicopter", "_position"];
 
-[_pilots] call KPLIB_fnc_core_resetWaypoints;
-[_paratroopers] call KPLIB_fnc_core_resetWaypoints;
+    private _pilots = group (driver _helicopter);
 
-_helicopter flyInHeight PARATROOPER_FLIGHT_HEIGHT;
+    [_pilots] call KPLIB_fnc_core_resetWaypoints;
+    [_paratroopers] call KPLIB_fnc_core_resetWaypoints;
 
-[_pilots, _position, 25, ["MOVE", "MOVE"], ["FULL", "CARELESS", "BLUE", 100]] call KPLIB_fnc_core_addWaypoints;
-[_pilots, _position, 700, ["MOVE", "MOVE", "MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 100]] call KPLIB_fnc_core_addWaypoints;
-_pilots setCurrentWaypoint [_pilots, 1];
+    _helicopter flyInHeight PARATROOPER_FLIGHT_HEIGHT;
 
-[_paratroopers, _position, 100, ["MOVE"], ["NORMAL", "COMBAT", "YELLOW", 50]] call KPLIB_fnc_core_addWaypoints;
-[_paratroopers, _position, 100, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 50]] call KPLIB_fnc_core_addWaypoints;
+    [_pilots, _position, 25, ["MOVE", "MOVE"], ["FULL", "CARELESS", "BLUE", 100]] call KPLIB_fnc_core_addWaypoints;
+    [_pilots, _position, 700, ["MOVE", "MOVE", "MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 100]] call KPLIB_fnc_core_addWaypoints;
+    _pilots setCurrentWaypoint [_pilots, 1];
 
-[{
-    params ["_helicopter", "_position"];
+    [_paratroopers, _position, 100, ["MOVE"], ["NORMAL", "COMBAT", "YELLOW", 50]] call KPLIB_fnc_core_addWaypoints;
+    [_paratroopers, _position, 100, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 50]] call KPLIB_fnc_core_addWaypoints;
 
-    !alive _helicopter
-    || {damage _helicopter > PARATROOPER_DROP_DAMAGE}
-    || {_helicopter distance _position < PARATROOPER_DROP_DISTANCE}
-}, KPLIB_fnc_enemy_dropParatroopers, [_helicopter, _position, _pilots, _paratroopers]] call CBA_fnc_waitUntilAndExecute;
+    [{
+        params ["_helicopter", "_position"];
+
+        !alive _helicopter
+        || {damage _helicopter > PARATROOPER_DROP_DAMAGE}
+        || {_helicopter distance _position < PARATROOPER_DROP_DISTANCE}
+    }, KPLIB_fnc_enemy_dropParatroopers, [_helicopter, _position, _pilots, _paratroopers]] call CBA_fnc_waitUntilAndExecute;
+}, [_helicopter, _position]] call KPLIB_fnc_core_spawnUnits;

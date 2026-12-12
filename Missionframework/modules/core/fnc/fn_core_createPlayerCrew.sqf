@@ -24,29 +24,25 @@ params [
 
 private _group = createVehicleCrew _vehicle;
 
-if (side _group isNotEqualTo KPLIB_side_player) then {
-    {
-        deleteVehicle _x;
-    } forEach units _group;
+if (side _group isEqualTo KPLIB_side_player) exitWith {
+    _group setBehaviour "SAFE";
 
-    _group = createGroup [KPLIB_side_player, true];
-
-    for "_i" from 1 to CREW_SIZE do {
-        [KPLIB_b_crewUnit, getPosATL _vehicle, _group] call KPLIB_fnc_core_createManagedUnit;
-    };
-
-    (units _group) params [["_driver", objNull], ["_gunner", objNull], ["_commander", objNull]];
-    _driver moveInDriver _vehicle;
-    _gunner moveInGunner _vehicle;
-    _commander moveInCommander _vehicle;
-
-    {
-        if (isNull objectParent _x) then {
-            deleteVehicle _x;
-        };
-    } forEach units _group;
+    _group
 };
 
-_group setBehaviour "SAFE";
+{
+    deleteVehicle _x;
+} forEach units _group;
+
+_group = createGroup [KPLIB_side_player, true];
+
+private _classes = [];
+_classes resize [CREW_SIZE, KPLIB_b_crewUnit];
+
+[_vehicle, _group, _classes, {
+    params ["_group"];
+
+    _group setBehaviour "SAFE";
+}] call KPLIB_fnc_core_spawnCrew;
 
 _group

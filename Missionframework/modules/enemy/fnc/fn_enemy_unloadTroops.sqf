@@ -32,55 +32,57 @@ private _crew = group (driver _vehicle);
 private _crewCount = count (crew _vehicle);
 private _squad = createGroup [KPLIB_side_enemy, true];
 
-{
-    [_x, _origin, _squad, "PRIVATE", 0.5] call KPLIB_fnc_core_createManagedUnit;
-} forEach ([] call KPLIB_fnc_enemy_getSquadComposition);
+[_squad, ([] call KPLIB_fnc_enemy_getSquadComposition) apply {[_x, _origin, "PRIVATE", 0.5]}, {
+    params ["_unit", "_arguments"];
+    _arguments params ["_vehicle"];
 
-{
-    _x moveInCargo _vehicle;
-} forEach (units _squad);
-
-{
-    deleteWaypoint _x;
-} forEachReversed (waypoints _squad);
-
-[{
-    params ["_vehicle", "_objective", "_crew", "_crewCount", "_squad"];
-
-    private _position = getPosATL _vehicle;
-    private _unload = _crew addWaypoint [_position, 0, 0];
-    _unload setWaypointType "TR UNLOAD";
-    _unload setWaypointCompletionRadius 200;
-
-    private _getOut = _squad addWaypoint [_position, 0];
-    _getOut setWaypointType "GETOUT";
-    _getOut setWaypointCompletionRadius 200;
-    _getOut synchronizeWaypoint [_unload];
+    _unit moveInCargo _vehicle;
+}, {
+    params ["_squad", "_arguments"];
+    _arguments params ["_vehicle", "_objective", "_crew", "_crewCount"];
 
     {
-        unassignVehicle _x;
-    } forEach (units _squad);
-    _squad leaveVehicle _vehicle;
-    (units _squad) allowGetIn false;
-
-    [_squad, _position, 250, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 5]] call KPLIB_fnc_core_addWaypoints;
+        deleteWaypoint _x;
+    } forEachReversed (waypoints _squad);
 
     [{
-        params ["_vehicle", "", "", "_crewCount"];
+        params ["_vehicle", "_objective", "_crew", "_crewCount", "_squad"];
 
-        !alive _vehicle || {count (crew _vehicle) <= _crewCount}
-    }, {
+        private _position = getPosATL _vehicle;
+        private _unload = _crew addWaypoint [_position, 0, 0];
+        _unload setWaypointType "TR UNLOAD";
+        _unload setWaypointCompletionRadius 200;
+
+        private _getOut = _squad addWaypoint [_position, 0];
+        _getOut setWaypointType "GETOUT";
+        _getOut setWaypointCompletionRadius 200;
+        _getOut synchronizeWaypoint [_unload];
+
+        {
+            unassignVehicle _x;
+        } forEach (units _squad);
+        _squad leaveVehicle _vehicle;
+        (units _squad) allowGetIn false;
+
+        [_squad, _position, 250, ["MOVE"], ["UNCHANGED", "UNCHANGED", "NO CHANGE", 5]] call KPLIB_fnc_core_addWaypoints;
+
         [{
-            params ["", "_objective", "_crew", "", "_squad"];
+            params ["_vehicle", "", "", "_crewCount"];
 
-            {
-                deleteWaypoint _x;
-            } forEachReversed (waypoints _crew);
+            !alive _vehicle || {count (crew _vehicle) <= _crewCount}
+        }, {
+            [{
+                params ["", "_objective", "_crew", "", "_squad"];
 
-            [_crew, _objective, 100, ["SAD"], ["NORMAL", "COMBAT", "RED", 30]] call KPLIB_fnc_core_addWaypoints;
-            [_crew, _objective, 100, ["SAD", "CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+                {
+                    deleteWaypoint _x;
+                } forEachReversed (waypoints _crew);
 
-            [KPLIB_fnc_enemy_directBattlegroup, [_squad], TRANSPORT_ATTACK_DELAY] call CBA_fnc_waitAndExecute;
-        }, _this, TRANSPORT_LEAVE_DELAY] call CBA_fnc_waitAndExecute;
-    }, _this] call CBA_fnc_waitUntilAndExecute;
-}, [_vehicle, _objective, _crew, _crewCount, _squad], TRANSPORT_BOARDING_DELAY] call CBA_fnc_waitAndExecute;
+                [_crew, _objective, 100, ["SAD"], ["NORMAL", "COMBAT", "RED", 30]] call KPLIB_fnc_core_addWaypoints;
+                [_crew, _objective, 100, ["SAD", "CYCLE"]] call KPLIB_fnc_core_addWaypoints;
+
+                [KPLIB_fnc_enemy_directBattlegroup, [_squad], TRANSPORT_ATTACK_DELAY] call CBA_fnc_waitAndExecute;
+            }, _this, TRANSPORT_LEAVE_DELAY] call CBA_fnc_waitAndExecute;
+        }, _this] call CBA_fnc_waitUntilAndExecute;
+    }, [_vehicle, _objective, _crew, _crewCount, _squad], TRANSPORT_BOARDING_DELAY] call CBA_fnc_waitAndExecute;
+}, [_vehicle, _objective, _crew, _crewCount]] call KPLIB_fnc_core_spawnUnits;
