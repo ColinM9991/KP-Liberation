@@ -26,7 +26,7 @@ if (isNil "FOB_build_in_progress") then {
 };
 
 _object addAction [
-    ["<t color='#FFFF00'>", localize "STR_FOB_ACTION", "</t> <img size='2' image='res\ui_deployfob.paa'/>"] joinString "",
+    ["<t color='#FFFF00'>", localize "STR_FOB_ACTION", "</t> <img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\container_ca.paa'/>"] joinString "",
     {_this call KPLIB_fnc_build_requestFob;},
     nil,
     -752,

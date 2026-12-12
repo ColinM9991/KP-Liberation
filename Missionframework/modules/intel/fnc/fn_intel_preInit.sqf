@@ -32,21 +32,21 @@ SVAR(warningCount, 0);
 [MISSION_FOB_HUNT, createHashMapFromArray [
     ["title", "STR_SECONDARY_MISSION0"],
     ["briefing", "STR_SECONDARY_BRIEFING0"],
-    ["image", "res\secondary\fob_hunting.jpg"],
+    ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\destroy_ca.paa"],
     ["getCost", {KPLIB_secondary_missions_costs select 0}],
     ["start", KPLIB_fnc_intel_startFobHunt]
 ]] call KPLIB_fnc_intel_registerTask;
 [MISSION_CONVOY, createHashMapFromArray [
     ["title", "STR_SECONDARY_MISSION1"],
     ["briefing", "STR_SECONDARY_BRIEFING1"],
-    ["image", "res\secondary\convoy_hijack.jpg"],
+    ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa"],
     ["getCost", {KPLIB_secondary_missions_costs select 1}],
     ["start", KPLIB_fnc_intel_startConvoyHijack]
 ]] call KPLIB_fnc_intel_registerTask;
 [MISSION_RESCUE, createHashMapFromArray [
     ["title", "STR_SECONDARY_MISSION2"],
     ["briefing", "STR_SECONDARY_BRIEFING2"],
-    ["image", "res\secondary\sar.jpg"],
+    ["image", "\a3\ui_f\data\igui\cfg\simpletasks\types\heli_ca.paa"],
     ["getCost", {KPLIB_secondary_missions_costs select 2}],
     ["start", KPLIB_fnc_intel_startRescue]
 ]] call KPLIB_fnc_intel_registerTask;

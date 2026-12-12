@@ -77,10 +77,10 @@ params [
     }, -507],
     ["STR_RECYCLE", ACTION_RECYCLE, {
         [TARGET] call KPLIB_fnc_logistics_openRecycle;
-    }, -900, true, " <img size='2' image='res\ui_recycle.paa'/>"],
+    }, -900, true, " <img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa'/>"],
     ["STR_UNFLIP", ACTION_UNFLIP, {
         private _vehicle = TARGET;
 
         ["KPLIB_logistics_event_unflipRequested", [_vehicle], _vehicle] call CBA_fnc_targetEvent;
-    }, -950, true, " <img size='2' image='res\ui_flipveh.paa'/>"]
+    }, -950, true, " <img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa'/>"]
 ];

@@ -40,7 +40,7 @@ _player addAction [
 
 // HALO
 _player addAction [
-    ["<t color='#80FF80'>", localize "STR_HALO_ACTION", "</t><img size='2' image='res\ui_redeploy.paa'/>"] joinString "",
+    ["<t color='#80FF80'>", localize "STR_HALO_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\land_ca.paa'/>"] joinString "",
     {[] call KPLIB_fnc_player_openHalo;},
     nil,
     -710,
@@ -60,7 +60,7 @@ _player addAction [
 
 // Redeploy
 _player addAction [
-    ["<t color='#80FF80'>", localize "STR_DEPLOY_ACTION", "</t><img size='2' image='res\ui_redeploy.paa'/>"] joinString "",
+    ["<t color='#80FF80'>", localize "STR_DEPLOY_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\run_ca.paa'/>"] joinString "",
     {[] call KPLIB_fnc_player_requestRedeploy;},
     nil,
     -720,
@@ -97,7 +97,7 @@ _player addAction [
 
 // Arsenal
 _player addAction [
-    ["<t color='#FFFF00'>", localize "STR_ARSENAL_ACTION", "</t><img size='2' image='res\ui_arsenal.paa'/>"] joinString "",
+    ["<t color='#FFFF00'>", localize "STR_ARSENAL_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\actions\gear_ca.paa'/>"] joinString "",
     {[] call KPLIB_fnc_player_openArsenal;},
     nil,
     -740,
@@ -118,7 +118,7 @@ _player addAction [
 
 // Build
 _player addAction [
-    ["<t color='#FFFF00'>", localize "STR_BUILD_ACTION", "</t><img size='2' image='res\ui_build.paa'/>"] joinString "",
+    ["<t color='#FFFF00'>", localize "STR_BUILD_ACTION", "</t><img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\repair_ca.paa'/>"] joinString "",
     {[] call KPLIB_fnc_build_begin},
     nil,
     -750,

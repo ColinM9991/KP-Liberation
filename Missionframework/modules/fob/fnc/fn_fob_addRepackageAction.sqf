@@ -22,7 +22,7 @@ params [
 if (isNull _object) exitWith {};
 
 _object addAction [
-    ["<t color='#FFFF00'>", localize "STR_FOB_REPACKAGE", "</t> <img size='2' image='res\ui_deployfob.paa'/>"] joinString "",
+    ["<t color='#FFFF00'>", localize "STR_FOB_REPACKAGE", "</t> <img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\container_ca.paa'/>"] joinString "",
     {createDialog "liberation_repackage_fob";},
     nil,
     -754,
