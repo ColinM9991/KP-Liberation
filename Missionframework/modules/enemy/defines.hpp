@@ -58,7 +58,7 @@
 #define COMMANDER_MAX_BUDGET 300
 #define COMMANDER_BASE_INCOME 2.5
 #define COMMANDER_MAX_PENDING 2
-#define COMMANDER_SECTOR_VALUES [[KPLIB_sectors_capital, 4], [KPLIB_sectors_military, 3], [KPLIB_sectors_factory, 3], [KPLIB_sectors_city, 2], [KPLIB_sectors_tower, 1]]
+#define COMMANDER_SECTOR_VALUES [["capital", 4], ["military", 3], ["factory", 3], ["city", 2], ["tower", 1]]
 #define RAID_COST 100
 #define RAID_PREPARATION 600
 #define RAID_FOB_VALUE 3

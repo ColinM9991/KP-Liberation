@@ -21,7 +21,7 @@ params [
     ["_sector", "", [""]]
 ];
 
-if !(_sector in KPLIB_sectors_factory || {_sector in KPLIB_sectors_city}) exitWith {};
+if !(([_sector] call KPLIB_fnc_campaign_getSectorType) in ["factory", "city"]) exitWith {};
 
 private _supplied = PGVAR(suppliedSectors, []);
 

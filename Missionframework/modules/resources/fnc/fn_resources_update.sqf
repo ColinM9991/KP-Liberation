@@ -43,7 +43,7 @@ private _fobResources = ([] call KPLIB_fnc_fob_getFobs) apply {
 };
 
 private _aircraftSlots = [_heliSlots, _planeSlots];
-private _cities = {_x in KPLIB_sectors_city} count ([] call KPLIB_fnc_campaign_getPlayerSectors);
+private _cities = {([_x] call KPLIB_fnc_campaign_getSectorType) isEqualTo "city"} count ([] call KPLIB_fnc_campaign_getPlayerSectors);
 private _barracks = {["barracks", _x] call KPLIB_fnc_fob_hasUpgrade} count ([] call KPLIB_fnc_fob_getFobs);
 private _infantryCap = (INFANTRY_CAP_BASE + INFANTRY_CAP_PER_CITY * _cities + INFANTRY_CAP_PER_BARRACKS * _barracks) * KPLIB_param_resourcesMulti;
 

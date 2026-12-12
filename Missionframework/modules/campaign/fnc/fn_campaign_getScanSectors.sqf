@@ -25,7 +25,7 @@ if (time < GVAR(nextSectorScan)) exitWith {[]};
 
 SVAR(nextSectorScan, time + SECTOR_SCAN_INTERVAL);
 
-private _playerSectors = PGVAR(playerSectors, []);
+private _playerSectors = PGVAR(playerSectorSet, createHashMap);
 private _activationRange = [[] call KPLIB_fnc_core_getEnemyCount] call KPLIB_fnc_campaign_getActivationRange;
 private _drones = allUnitsUAV;
 private _playerUnits = (units KPLIB_side_player) + (_drones select {side _x isEqualTo KPLIB_side_player});

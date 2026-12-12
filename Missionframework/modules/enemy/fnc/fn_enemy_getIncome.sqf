@@ -18,16 +18,17 @@
 #include "..\defines.hpp"
 
 
-private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
+private _values = createHashMapFromArray COMMANDER_SECTOR_VALUES;
 private _total = 0;
 private _held = 0;
 
 {
-    _x params ["_sectors", "_value"];
+    _total = _total + (_values get ([_x] call KPLIB_fnc_campaign_getSectorType));
+} forEach KPLIB_sectors_all;
 
-    _total = _total + _value * count _sectors;
-    _held = _held + _value * count (_sectors - _playerSectors);
-} forEach COMMANDER_SECTOR_VALUES;
+{
+    _held = _held + (_values get ([_x] call KPLIB_fnc_campaign_getSectorType));
+} forEach ([] call KPLIB_fnc_campaign_getEnemySectors);
 
 if (_total isEqualTo 0) exitWith {0};
 

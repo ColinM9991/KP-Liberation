@@ -35,7 +35,7 @@ if (KPLIB_use_liberation_civilians && {KPLIB_param_civActivity > 0}) then {
     };
 };
 
-if (_sector in (KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory)) then {
+if (([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"]) then {
     ([_sector, _reputation] call KPLIB_fnc_civilian_getSectorIedPlan) params ["_iedCount", "_iedRadius"];
 
     for "_ied" from 1 to _iedCount do {

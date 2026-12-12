@@ -2,7 +2,7 @@
     File: fn_campaign_updateSectorMarkers.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,7 +21,7 @@ private _unlockMarkers = GVAR(unlockMarkers);
 
 if (isNil "_unlockMarkers") exitWith {};
 
-private _playerSectors = PGVAR(playerSectors, []);
+private _playerSectors = PGVAR(playerSectorSet, createHashMap);
 
 {
     _x setMarkerColorLocal ([KPLIB_color_enemy, KPLIB_color_player] select (_x in _playerSectors));

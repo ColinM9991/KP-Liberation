@@ -37,7 +37,7 @@ if (!isNull (objectParent _unit) && {_unit isNotEqualTo (driver (objectParent _u
 
 [_group] call KPLIB_fnc_core_resetWaypoints;
 
-private _sectors = (KPLIB_sectors_all - ([] call KPLIB_fnc_campaign_getPlayerSectors)) apply {[(markerPos _x) distance _unit, _x]};
+private _sectors = ([] call KPLIB_fnc_campaign_getEnemySectors) apply {[(markerPos _x) distance _unit, _x]};
 _sectors = _sectors select {(_x select 0) < PRISONER_ESCAPE_RANGE};
 
 if (_sectors isEqualTo []) exitWith {};

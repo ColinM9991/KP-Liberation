@@ -81,13 +81,13 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 }, {}, "defended"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, "idle", "held", {
-    SECTOR_MARKER(_this) in PGVAR(playerSectors, [])
+    IS_PLAYER_SECTOR(SECTOR_MARKER(_this))
 }, {}, "playerOwned"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "idle", "enemy", {true}, {}, "enemyOwned"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "enemy", "held", {
-    SECTOR_MARKER(_this) in PGVAR(playerSectors, [])
+    IS_PLAYER_SECTOR(SECTOR_MARKER(_this))
 }, {}, "handedOver"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "enemy", "activating", {
@@ -99,7 +99,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 [_stateMachine, "activating", "spawning", {
     SECTOR_ELAPSED(_this) >= ([SECTOR_BLUFOR_NEAR(_this)] call KPLIB_fnc_campaign_getActivationDelay)
     && {SECTOR_BLUFOR_NEAR(_this) > 0}
-    && {!(SECTOR_MARKER(_this) in PGVAR(playerSectors, []))}
+    && {!IS_PLAYER_SECTOR(SECTOR_MARKER(_this))}
 }, {}, "playersStayed"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "activating", "cooldown", {
@@ -132,7 +132,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 }, {}, "captureSettled"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "held", "enemy", {
-    !(SECTOR_MARKER(_this) in PGVAR(playerSectors, []))
+    !IS_PLAYER_SECTOR(SECTOR_MARKER(_this))
 }, {}, "handedBack"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "held", "contested", {

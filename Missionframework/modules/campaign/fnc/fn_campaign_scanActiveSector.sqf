@@ -23,7 +23,7 @@ params [
 
 private _marker = SECTOR_MARKER(_sector);
 private _position = SECTOR_POSITION(_sector);
-private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select (_marker in KPLIB_sectors_capital);
+private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select ((KPLIB_sectors_types getOrDefault [_marker, ""]) isEqualTo "capital");
 
 _sector setVariable ["KPLIB_campaign_owner", [_position, _captureRadius] call KPLIB_fnc_campaign_getAreaOwner];
 

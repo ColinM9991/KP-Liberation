@@ -23,9 +23,8 @@ createHashMapFromArray [
     ["getTargets", {
         if (GVAR(budget) < FORTIFY_MIN_BUDGET) exitWith {[]};
 
-        private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
-        private _front = (_playerSectors apply {markerPos _x}) + ([] call KPLIB_fnc_fob_getFobs);
-        private _candidates = KPLIB_sectors_all - _playerSectors - ([] call KPLIB_fnc_campaign_getActiveSectors);
+        private _front = (([] call KPLIB_fnc_campaign_getPlayerSectors) apply {markerPos _x}) + ([] call KPLIB_fnc_fob_getFobs);
+        private _candidates = ([] call KPLIB_fnc_campaign_getEnemySectors) - ([] call KPLIB_fnc_campaign_getActiveSectors);
 
         _candidates select {
             private _position = markerPos _x;
@@ -41,15 +40,11 @@ createHashMapFromArray [
         if (
             _marker isEqualTo ""
             || {_level >= FORTIFY_MAX_LEVEL}
-            || {_marker in ([] call KPLIB_fnc_campaign_getPlayerSectors)}
+            || {[_marker] call KPLIB_fnc_campaign_isPlayerSector}
             || {_marker in ([] call KPLIB_fnc_campaign_getActiveSectors)}
         ) exitWith {0};
 
-        private _index = COMMANDER_SECTOR_VALUES findIf {_marker in (_x select 0)};
-
-        if (_index isEqualTo -1) exitWith {0};
-
-        private _value = (COMMANDER_SECTOR_VALUES select _index) select 1;
+        private _value = (createHashMapFromArray COMMANDER_SECTOR_VALUES) getOrDefault [[_marker] call KPLIB_fnc_campaign_getSectorType, 0];
 
         (_value / 4) * (1 + random 0.5) / (1 + _level)
     }],
@@ -60,7 +55,7 @@ createHashMapFromArray [
 
         if (
             _level >= FORTIFY_MAX_LEVEL
-            || {_marker in ([] call KPLIB_fnc_campaign_getPlayerSectors)}
+            || {[_marker] call KPLIB_fnc_campaign_isPlayerSector}
             || {_marker in ([] call KPLIB_fnc_campaign_getActiveSectors)}
         ) exitWith {false};
 

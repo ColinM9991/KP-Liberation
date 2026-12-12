@@ -47,8 +47,8 @@ private _rollAbove = {
     (random 100) > _this
 };
 
-switch (true) do {
-    case (_marker in KPLIB_sectors_capital): {
+switch ([_marker] call KPLIB_fnc_campaign_getSectorType) do {
+    case "capital": {
         if (_readiness < 30) then {_squadType = "militia";};
 
         _squadCount = 2;
@@ -68,7 +68,7 @@ switch (true) do {
         _buildingUnits = round (50 * _populationFactor);
         _buildingRange = 200;
     };
-    case (_marker in KPLIB_sectors_city): {
+    case "city": {
         if (_readiness < 50) then {_squadType = "militia";};
 
         _squadCount = 1;
@@ -87,7 +87,7 @@ switch (true) do {
         _buildingUnits = round ((18 + round (_readiness / 10)) * _populationFactor);
         _buildingRange = 120;
     };
-    case (_marker in KPLIB_sectors_military): {
+    case "military": {
         _squadCount = 2;
         (_unitCap >= 1.5) call _addSquadIf;
 
@@ -102,7 +102,7 @@ switch (true) do {
         _buildingUnits = round ((18 + round (_readiness / 4)) * _populationFactor);
         _buildingRange = 120;
     };
-    case (_marker in KPLIB_sectors_factory): {
+    case "factory": {
         if (_readiness < 40) then {_squadType = "militia";};
 
         _squadCount = 1;
@@ -114,7 +114,7 @@ switch (true) do {
         _buildingUnits = round ((18 + round (_readiness / 10)) * _populationFactor);
         _buildingRange = 120;
     };
-    case (_marker in KPLIB_sectors_tower): {
+    case "tower": {
         _squadCount = 1;
         (_readiness > 30) call _addSquadIf;
         (_unitCap >= 1.5) call _addSquadIf;

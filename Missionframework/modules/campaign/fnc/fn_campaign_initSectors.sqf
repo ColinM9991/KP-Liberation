@@ -25,6 +25,7 @@ KPLIB_sectors_military = [];
 KPLIB_sectors_positions = [];
 KPLIB_sectors_spawn = [];
 KPLIB_sectors_tower = [];
+KPLIB_sectors_types = createHashMap;
 
 {
     switch (true) do {
@@ -41,6 +42,20 @@ KPLIB_sectors_tower = [];
 KPLIB_sectors_all = KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory + KPLIB_sectors_military + KPLIB_sectors_tower;
 KPLIB_sectors_byPosition = createHashMapFromArray (KPLIB_sectors_all apply {[markerPos _x, _x]});
 KPLIB_sectors_positions = keys KPLIB_sectors_byPosition;
+
+{
+    _x params ["_type", "_sectors"];
+
+    {
+        KPLIB_sectors_types set [_x, _type];
+    } forEach _sectors;
+} forEach [
+    ["capital", KPLIB_sectors_capital],
+    ["city", KPLIB_sectors_city],
+    ["factory", KPLIB_sectors_factory],
+    ["military", KPLIB_sectors_military],
+    ["tower", KPLIB_sectors_tower]
+];
 
 if (isServer) then {
     {

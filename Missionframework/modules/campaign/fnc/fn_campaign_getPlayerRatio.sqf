@@ -15,16 +15,18 @@
         Share between 0 and 1 [NUMBER]
 */
 
+#include "..\defines.hpp"
+
 params [
     ["_sector", "", [""]]
 ];
 
 private _position = markerPos _sector;
-private _range = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * 1.4] select (_sector in KPLIB_sectors_capital);
+private _range = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * 1.4] select ((KPLIB_sectors_types getOrDefault [_sector, ""]) isEqualTo "capital");
 ([_position, _range, [KPLIB_side_player, KPLIB_side_enemy]] call KPLIB_fnc_core_countUnitsBySide) params ["_players", "_enemies"];
 
 if (_players + _enemies == 0) exitWith {
-    [0, 1] select (_sector in ([] call KPLIB_fnc_campaign_getPlayerSectors))
+    [0, 1] select IS_PLAYER_SECTOR(_sector)
 };
 
 _players / (_players + _enemies)

@@ -30,7 +30,7 @@ if (isServer) then {
     SVAR(journal, []);
     SVAR(session, 1);
 
-    PSVAR(playerSectors, []);
+    [[]] call KPLIB_fnc_campaign_setPlayerSectors;
     PSVAR(activeSectors, []);
     PSVAR(attacks, []);
 

@@ -25,7 +25,7 @@ params [
 
 private _spread = SECTOR_CIVILIANS_SPREAD;
 
-if (_sector in KPLIB_sectors_capital) then {
+if (([_sector] call KPLIB_fnc_campaign_getSectorType) isEqualTo "capital") then {
     _spread = _spread * SECTOR_CIVILIANS_CAPITAL_SPREAD;
 };
 

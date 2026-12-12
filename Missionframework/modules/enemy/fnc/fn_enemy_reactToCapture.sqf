@@ -22,12 +22,13 @@ params [
 ];
 
 private _difficulty = KPLIB_param_difficulty;
-private _increase = switch (true) do {
-    case (_marker in KPLIB_sectors_capital): {(floor (random 10)) * _difficulty};
-    case (_marker in KPLIB_sectors_city): {(floor (random 6)) * _difficulty};
-    case (_marker in KPLIB_sectors_military): {5 + (floor (random 11)) * _difficulty};
-    case (_marker in KPLIB_sectors_factory): {3 + (floor (random 7)) * _difficulty};
-    case (_marker in KPLIB_sectors_tower): {floor (random 4)};
+private _sectorType = [_marker] call KPLIB_fnc_campaign_getSectorType;
+private _increase = switch (_sectorType) do {
+    case "capital": {(floor (random 10)) * _difficulty};
+    case "city": {(floor (random 6)) * _difficulty};
+    case "military": {5 + (floor (random 11)) * _difficulty};
+    case "factory": {3 + (floor (random 7)) * _difficulty};
+    case "tower": {floor (random 4)};
     default {0};
 };
 
@@ -36,7 +37,7 @@ GVAR(fortifications) deleteAt _marker;
 
 [] call KPLIB_fnc_enemy_redirectBattlegroups;
 
-private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select (_marker in KPLIB_sectors_capital);
+private _captureRadius = [KPLIB_range_sectorCapture, KPLIB_range_sectorCapture * CAPITAL_CAPTURE_RADIUS_FACTOR] select (_sectorType isEqualTo "capital");
 [markerPos _marker, _captureRadius * CAPTURE_SURRENDER_RADIUS_FACTOR, false] call KPLIB_fnc_enemy_surrenderUnits;
 
 ["counterAttack", _marker] call KPLIB_fnc_enemy_planOperation;

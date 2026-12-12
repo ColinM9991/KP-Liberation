@@ -40,7 +40,7 @@ private _stateMachine = [{
 [_stateMachine, "holding", "calling", {
     private _marker = _this getVariable "marker";
 
-    _marker in KPLIB_sectors_capital
+    ([_marker] call KPLIB_fnc_campaign_getSectorType) isEqualTo "capital"
     || {
         ([markerPos _marker, KPLIB_range_sectorCapture, KPLIB_side_enemy] call KPLIB_fnc_core_getUnitsCount)
         < (_this getVariable "garrison") * REINFORCEMENT_LOSS_SHARE
@@ -49,9 +49,10 @@ private _stateMachine = [{
 
 [_stateMachine, "calling", "finished", {
     private _tower = _this getVariable "tower";
-    private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
 
-    _tower isEqualTo "" || {_tower in _playerSectors} || {(_this getVariable "marker") in _playerSectors}
+    _tower isEqualTo ""
+    || {[_tower] call KPLIB_fnc_campaign_isPlayerSector}
+    || {[_this getVariable "marker"] call KPLIB_fnc_campaign_isPlayerSector}
 }, {}, "cancelled"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "calling", "arriving", {

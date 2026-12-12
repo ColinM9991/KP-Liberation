@@ -16,6 +16,7 @@ class Campaign {
         preInit = 1;
     };
     class campaign_initSectors {};
+    class campaign_getSectorType {};
     class campaign_load {};
     class campaign_save {};
     class campaign_start {};
@@ -35,6 +36,9 @@ class Campaign {
     class campaign_checkVictory {};
     class campaign_end {};
     class campaign_getPlayerSectors {};
+    class campaign_getEnemySectors {};
+    class campaign_isPlayerSector {};
+    class campaign_setPlayerSectors {};
     class campaign_getActiveSectors {};
     class campaign_getAttacks {};
     class campaign_initMarkers {};

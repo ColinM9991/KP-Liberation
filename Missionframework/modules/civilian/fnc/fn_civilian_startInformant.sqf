@@ -30,7 +30,7 @@ private _stateMachine = [{
 }] call CBA_statemachine_fnc_create;
 
 private _ownsTown = {
-    (([] call KPLIB_fnc_campaign_getPlayerSectors) findIf {_x in KPLIB_sectors_city || {_x in KPLIB_sectors_capital}}) > -1
+    (([] call KPLIB_fnc_campaign_getPlayerSectors) findIf {([_x] call KPLIB_fnc_campaign_getSectorType) in ["city", "capital"]}) > -1
 };
 private _lose = {
     deleteMarker INFORMANT_MARKER;
@@ -56,7 +56,7 @@ private _lose = {
 [_stateMachine, "waiting", "arriving", {
     CBA_missionTime >= (_this getVariable "dueAt")
     && {([] call KPLIB_fnc_civilian_getReputation) >= REPUTATION_FRIENDLY}
-    && {(([] call KPLIB_fnc_campaign_getPlayerSectors) findIf {_x in KPLIB_sectors_city || {_x in KPLIB_sectors_capital}}) > -1}
+    && {(([] call KPLIB_fnc_campaign_getPlayerSectors) findIf {([_x] call KPLIB_fnc_campaign_getSectorType) in ["city", "capital"]}) > -1}
 }, {}, "due"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "arriving", "hiding", {

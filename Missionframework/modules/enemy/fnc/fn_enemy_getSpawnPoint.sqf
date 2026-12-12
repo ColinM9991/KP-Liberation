@@ -29,7 +29,7 @@ params [
 
 private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
 private _playerPositions = ([] call KPLIB_fnc_fob_getFobs) + (_playerSectors apply {markerPos _x});
-private _enemyPositions = (KPLIB_sectors_all - _playerSectors) apply {markerPos _x};
+private _enemyPositions = ([] call KPLIB_fnc_campaign_getEnemySectors) apply {markerPos _x};
 private _objective = GVAR(objectivePosition);
 private _playerUnits = [KPLIB_side_player] call KPLIB_fnc_core_getSideUnits;
 private _spawnPoints = [KPLIB_sectors_spawn - GVAR(reservedSpawnPoints), []] select (_playerPositions isEqualTo []);

@@ -26,8 +26,10 @@ createHashMapFromArray [
     ["getScore", {
         params [["_marker", "", [""]]];
 
-        if (_marker isEqualTo "" || {_marker in KPLIB_sectors_tower}) exitWith {0};
-        if (_marker in KPLIB_sectors_capital) exitWith {1};
+        private _sectorType = [_marker] call KPLIB_fnc_campaign_getSectorType;
+
+        if (_sectorType in ["", "tower"]) exitWith {0};
+        if (_sectorType isEqualTo "capital") exitWith {1};
 
         private _roll = random (150 / (KPLIB_param_difficulty * KPLIB_param_aggressivity));
 

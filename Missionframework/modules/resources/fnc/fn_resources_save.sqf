@@ -2,7 +2,7 @@
     File: fn_resources_save.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -36,7 +36,7 @@ private _crates = [];
     {
         _crates pushBack [typeOf _x, _x getVariable ["KPLIB_crate_value", 0], getPosATL _x];
     } forEach ((nearestObjects [markerPos _x, KPLIB_crates, KPLIB_range_sectorCapture]) select {isNull attachedTo _x});
-} forEach (([] call KPLIB_fnc_campaign_getPlayerSectors) select {_x in KPLIB_sectors_factory || {_x in KPLIB_sectors_city}});
+} forEach (([] call KPLIB_fnc_campaign_getPlayerSectors) select {([_x] call KPLIB_fnc_campaign_getSectorType) in ["factory", "city"]});
 
 _data set ["storages", _storages];
 _data set ["crates", _crates];

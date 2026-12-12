@@ -32,7 +32,7 @@ if (
     !(_type in _keys)
     || {isNil "_target"}
     || {
-        (KPLIB_sectors_tower arrayIntersect ([] call KPLIB_fnc_campaign_getPlayerSectors)) isEqualTo []
+        (KPLIB_sectors_tower findIf {[_x] call KPLIB_fnc_campaign_isPlayerSector}) isEqualTo -1
         && {!(["signals"] call KPLIB_fnc_fob_hasUpgrade)}
     }
 ) exitWith {};

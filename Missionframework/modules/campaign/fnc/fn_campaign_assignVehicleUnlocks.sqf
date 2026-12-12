@@ -23,7 +23,7 @@ params [
 ];
 
 private _unlocks = _saved select {
-    (_x select 0) in KPLIB_b_vehToUnlock && {(_x select 1) in KPLIB_sectors_military}
+    (_x select 0) in KPLIB_b_vehToUnlock && {(KPLIB_sectors_types getOrDefault [_x select 1, ""]) isEqualTo "military"}
 };
 
 private _freeVehicles = KPLIB_b_vehToUnlock - (_unlocks apply {_x select 0});

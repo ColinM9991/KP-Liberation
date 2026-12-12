@@ -21,7 +21,7 @@ params [
     ["_marker", "", [""]]
 ];
 
-if (_marker in KPLIB_sectors_tower) exitWith {};
+if (([_marker] call KPLIB_fnc_campaign_getSectorType) isEqualTo "tower") exitWith {};
 if (([] call KPLIB_fnc_enemy_getReadiness) <= REINFORCEMENT_MIN_READINESS) exitWith {};
 
 private _request = [] call CBA_fnc_createNamespace;

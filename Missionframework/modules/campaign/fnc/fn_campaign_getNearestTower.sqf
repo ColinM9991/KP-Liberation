@@ -17,17 +17,18 @@
         Marker of the tower sector, "" if there is none [STRING]
 */
 
+#include "..\defines.hpp"
+
 params [
     ["_position", [0, 0, 0], [[]], [2, 3]],
     ["_side", KPLIB_side_enemy, [sideEmpty]],
     ["_radius", 1000, [0]]
 ];
 
-private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
 private _heldByPlayer = _side isNotEqualTo KPLIB_side_enemy;
 
 private _towers = ([_position, _radius] call KPLIB_fnc_campaign_getSectorsInRange) select {
-    _x in KPLIB_sectors_tower && {(_x in _playerSectors) isEqualTo _heldByPlayer}
+    (KPLIB_sectors_types getOrDefault [_x, ""]) isEqualTo "tower" && {IS_PLAYER_SECTOR(_x) isEqualTo _heldByPlayer}
 };
 
 _towers param [0, ""]

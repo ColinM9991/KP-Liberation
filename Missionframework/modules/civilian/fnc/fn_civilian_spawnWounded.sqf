@@ -2,7 +2,7 @@
     File: fn_civilian_spawnWounded.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
     ["_sector", "", [""]]
 ];
 
-if !(_sector in (KPLIB_sectors_capital + KPLIB_sectors_city + KPLIB_sectors_factory)) exitWith {};
+if !(([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"]) exitWith {};
 
 private _center = markerPos _sector;
 private _group = createGroup [KPLIB_side_civilian, true];

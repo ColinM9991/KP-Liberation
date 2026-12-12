@@ -21,7 +21,7 @@ params [
     ["_sector", "", [""]]
 ];
 
-if !(_sector in KPLIB_sectors_military) exitWith {};
+if (([_sector] call KPLIB_fnc_campaign_getSectorType) isNotEqualTo "military") exitWith {};
 if (_sector in GVAR(searchedSectors)) exitWith {};
 
 GVAR(searchedSectors) pushBack _sector;

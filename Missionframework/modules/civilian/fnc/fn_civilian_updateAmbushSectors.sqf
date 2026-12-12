@@ -17,10 +17,9 @@
 
 #include "..\defines.hpp"
 
-private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
 private _hostile = ([] call KPLIB_fnc_civilian_getReputation) <= REPUTATION_HOSTILE;
 private _current = PGVAR(ambushSectors, []);
-private _sectors = _current select {_hostile && {_x in _playerSectors}};
+private _sectors = _current select {_hostile && {[_x] call KPLIB_fnc_campaign_isPlayerSector}};
 private _ambushed = [];
 
 if (_hostile) then {
@@ -44,7 +43,7 @@ if (_hostile) then {
         if ((random 100) <= KPLIB_resistance_ambush_chance) then {
             _ambushed pushBack _x;
         };
-    } forEach ((KPLIB_sectors_city + KPLIB_sectors_capital) select {_x in _playerSectors});
+    } forEach ((KPLIB_sectors_city + KPLIB_sectors_capital) select {[_x] call KPLIB_fnc_campaign_isPlayerSector});
 };
 
 if (_sectors isNotEqualTo _current) then {

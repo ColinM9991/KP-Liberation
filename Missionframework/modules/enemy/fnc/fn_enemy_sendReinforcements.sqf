@@ -2,7 +2,7 @@
     File: fn_enemy_sendReinforcements.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,13 +24,11 @@ params [
     ["_tower", "", [""]]
 ];
 
-private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
-
 if (
     !(_marker in ([] call KPLIB_fnc_campaign_getActiveSectors))
-    || {_marker in _playerSectors}
-    || {_tower in _playerSectors}
-    || {([] call KPLIB_fnc_campaign_isCapitalActive) && {!(_marker in KPLIB_sectors_capital)}}
+    || {[_marker] call KPLIB_fnc_campaign_isPlayerSector}
+    || {[_tower] call KPLIB_fnc_campaign_isPlayerSector}
+    || {([] call KPLIB_fnc_campaign_isCapitalActive) && {([_marker] call KPLIB_fnc_campaign_getSectorType) isNotEqualTo "capital"}}
 ) exitWith {};
 
 private _call = GVAR(reinforcementCall) + 1;

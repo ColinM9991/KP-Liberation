@@ -26,7 +26,7 @@ private _target = GVAR(reinforcementTarget);
 
 if (_target isNotEqualTo "") exitWith {[markerPos _target]};
 
-private _sectors = (KPLIB_sectors_all - ([] call KPLIB_fnc_campaign_getPlayerSectors)) select {
+private _sectors = ([] call KPLIB_fnc_campaign_getEnemySectors) select {
     _origin distance2D (markerPos _x) < PATROL_SECTOR_RANGE
 };
 

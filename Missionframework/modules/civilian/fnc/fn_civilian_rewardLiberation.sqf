@@ -21,9 +21,9 @@ params [
     ["_sector", "", [""]]
 ];
 
-private _isCapital = _sector in KPLIB_sectors_capital;
+private _isCapital = ([_sector] call KPLIB_fnc_campaign_getSectorType) isEqualTo "capital";
 
-if (!_isCapital && {!(_sector in KPLIB_sectors_city)}) exitWith {};
+if (!_isCapital && {([_sector] call KPLIB_fnc_campaign_getSectorType) isNotEqualTo "city"}) exitWith {};
 
 private _destroyed = 0;
 

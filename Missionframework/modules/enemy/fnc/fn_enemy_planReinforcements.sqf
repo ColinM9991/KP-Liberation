@@ -2,7 +2,7 @@
     File: fn_enemy_planReinforcements.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -33,7 +33,7 @@ if (_tower isEqualTo "") exitWith {};
 private _kilometres = ((markerPos _tower) distance _position) / 1000;
 private _delay = ((_kilometres ^ REINFORCEMENT_DISTANCE_EXPONENT) * REINFORCEMENT_TIME_PER_KM) / (KPLIB_param_difficulty * KPLIB_param_aggressivity);
 
-if (_marker in KPLIB_sectors_capital) then {
+if (([_marker] call KPLIB_fnc_campaign_getSectorType) isEqualTo "capital") then {
     _delay = _delay * REINFORCEMENT_CAPITAL_TIME_FACTOR;
 };
 

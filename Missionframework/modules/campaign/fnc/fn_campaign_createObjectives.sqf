@@ -33,12 +33,7 @@ private _class = OBJECTIVE_CLASSES select _classIndex;
 private _marker = SECTOR_MARKER(_sector);
 private _position = SECTOR_POSITION(_sector);
 private _radius = KPLIB_range_sectorCapture * OBJECTIVE_RADIUS_FACTOR;
-private _countIndex = OBJECTIVE_COUNTS findIf {_marker in (_x select 0)};
-private _count = 1;
-
-if (_countIndex > -1) then {
-    _count = (OBJECTIVE_COUNTS select _countIndex) select 1;
-};
+private _count = (createHashMapFromArray OBJECTIVE_COUNTS) getOrDefault [KPLIB_sectors_types getOrDefault [_marker, ""], 1];
 
 private _spots = [];
 

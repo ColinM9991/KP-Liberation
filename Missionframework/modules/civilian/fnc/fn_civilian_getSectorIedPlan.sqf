@@ -25,9 +25,9 @@ params [
 
 if (_reputation >= 0) exitWith {[0, 0]};
 
-(switch (true) do {
-    case (_sector in KPLIB_sectors_capital): {[2, 4, 16, 200]};
-    case (_sector in KPLIB_sectors_city): {[0, 4, 12, 120]};
+(switch ([_sector] call KPLIB_fnc_campaign_getSectorType) do {
+    case "capital": {[2, 4, 16, 200]};
+    case "city": {[0, 4, 12, 120]};
     default {[0, 3, 8, 120]};
 }) params ["_base", "_dice", "_limit", "_radius"];
 

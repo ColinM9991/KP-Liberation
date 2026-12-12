@@ -105,7 +105,7 @@ private _enter = {
 }, {}, "factoryActivated"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "captureFactory", "secureFactory", {
-    (_this getVariable "factory") in ([] call KPLIB_fnc_campaign_getPlayerSectors)
+    [_this getVariable "factory"] call KPLIB_fnc_campaign_isPlayerSector
 }, {
     ["KPLIB_Tasks_Tutorial_Sector_02", "SUCCEEDED"] call BIS_fnc_taskSetState;
 }, "factoryCaptured"] call CBA_statemachine_fnc_addTransition;

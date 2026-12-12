@@ -23,7 +23,7 @@ params [
 
 private _playerSectors = (_data getOrDefault ["sectorsPlayer", []]) arrayIntersect KPLIB_sectors_all;
 
-PSVAR(playerSectors, _playerSectors);
+[_playerSectors] call KPLIB_fnc_campaign_setPlayerSectors;
 
 private _stats = GVAR(stats);
 {

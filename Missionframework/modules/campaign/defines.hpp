@@ -13,6 +13,7 @@
 #define GVAR(var) (KPLIB_campaignLogic getVariable #var)
 #define PSVAR(var, val) (KPLIB_campaignLogic setVariable [#var, val, true])
 #define PGVAR(var, default) (KPLIB_campaignLogic getVariable [#var, default])
+#define IS_PLAYER_SECTOR(marker) (marker in (KPLIB_campaignLogic getVariable ["playerSectorSet", createHashMap]))
 
 #define SECTOR_MARKER(sector) (sector getVariable "KPLIB_campaign_marker")
 #define SECTOR_OWNER(sector) (sector getVariable ["KPLIB_campaign_owner", sideUnknown])
@@ -76,7 +77,7 @@
 #define JOURNAL_HEADING_SIZE 16
 
 #define OBJECTIVE_CLASSES ["Land_DataTerminal_01_F", "Land_SatellitePhone_F"]
-#define OBJECTIVE_COUNTS [[KPLIB_sectors_capital, 3], [KPLIB_sectors_military, 2]]
+#define OBJECTIVE_COUNTS [["capital", 3], ["military", 2]]
 #define OBJECTIVE_RADIUS_FACTOR 0.6
 #define OBJECTIVE_SEARCH_RADIUS 30
 #define OBJECTIVE_MARKER_PREFIX "KPLIB_campaign_objective_"

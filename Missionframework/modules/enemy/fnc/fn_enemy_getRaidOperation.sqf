@@ -34,25 +34,17 @@ createHashMapFromArray [
     ["getTargets", {
         if !([] call (GVAR(operations) get "raid" get "canRaid")) exitWith {[]};
 
-        private _sectorValues = createHashMap;
-
-        {
-            _x params ["_sectors", "_value"];
-
-            {
-                _sectorValues set [_x, _value];
-            } forEach _sectors;
-        } forEach COMMANDER_SECTOR_VALUES;
+        private _values = createHashMapFromArray COMMANDER_SECTOR_VALUES;
 
         (([] call KPLIB_fnc_fob_getFobs) apply {[_x, RAID_FOB_VALUE]})
-        + (([] call KPLIB_fnc_campaign_getPlayerSectors) apply {[markerPos _x, _sectorValues getOrDefault [_x, 1]]})
+        + (([] call KPLIB_fnc_campaign_getPlayerSectors) apply {[markerPos _x, _values getOrDefault [[_x] call KPLIB_fnc_campaign_getSectorType, 1]]})
     }],
     ["getScore", {
         params [["_target", [], [[]]]];
 
         _target params [["_position", [0, 0, 0]], ["_value", 0]];
 
-        private _enemySectors = KPLIB_sectors_all - ([] call KPLIB_fnc_campaign_getPlayerSectors);
+        private _enemySectors = [] call KPLIB_fnc_campaign_getEnemySectors;
 
         if (_enemySectors isEqualTo []) exitWith {0};
 

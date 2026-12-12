@@ -2,7 +2,7 @@
     File: fn_enemy_routePatrol.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -36,7 +36,7 @@ if (_target isNotEqualTo "") exitWith {
 };
 
 private _origin = getPos (leader _group);
-private _sectors = (KPLIB_sectors_all - ([] call KPLIB_fnc_campaign_getPlayerSectors)) select {
+private _sectors = ([] call KPLIB_fnc_campaign_getEnemySectors) select {
     _origin distance (markerPos _x) < PATROL_SECTOR_RANGE
 };
 

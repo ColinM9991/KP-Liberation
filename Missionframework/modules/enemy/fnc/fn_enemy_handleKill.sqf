@@ -25,7 +25,7 @@ params [
 
 if (side _killer isNotEqualTo KPLIB_side_player) exitWith {};
 
-private _enemyCapitals = KPLIB_sectors_capital - ([] call KPLIB_fnc_campaign_getPlayerSectors);
+private _enemyCapitals = KPLIB_sectors_capital select {!([_x] call KPLIB_fnc_campaign_isPlayerSector)};
 
 if ((_enemyCapitals findIf {_unit distance (markerPos _x) < READINESS_CAPITAL_KILL_RADIUS}) > -1) then {
     [READINESS_CAPITAL_KILL_GAIN * KPLIB_param_difficulty] call KPLIB_fnc_enemy_addReadiness;
