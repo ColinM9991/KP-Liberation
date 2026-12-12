@@ -7106,7 +7106,7 @@
             <Original>Expected attack</Original>
         </Key>
         <Key ID="STR_INTEL_DEFENDED">
-            <Original>The attack near %1 was beaten off. Intel gained: %2.</Original>
+            <Original>The attack near %1 has ended. Intel gained: %2.</Original>
         </Key>
         <Key ID="STR_CIV_QUESTION">
             <Original>Question civilian</Original>
@@ -7136,10 +7136,10 @@
             <Original>Comms card</Original>
         </Key>
         <Key ID="STR_COMMS_INTRO">
-            <Original>Squads and their radio nets. Your own squad is highlighted.</Original>
+            <Original>Squads and their radio nets.</Original>
         </Key>
         <Key ID="STR_COMMS_VANILLA">
-            <Original>No radio mod is loaded. Squads talk on the group channel, squad leaders on the side channel.</Original>
+            <Original>No radio mod is loaded.</Original>
         </Key>
         <Key ID="STR_COMMS_COMMAND_NET">
             <Original>Command net on the long range radio: %1</Original>
@@ -7157,10 +7157,10 @@
             <Original>Set my radio to the net of my squad</Original>
         </Key>
         <Key ID="STR_COMMS_APPLIED">
-            <Original>Radio set to the net of your squad.</Original>
+            <Original>Radio set to your squad's net.</Original>
         </Key>
         <Key ID="STR_COMMS_NO_RADIO">
-            <Original>You carry no radio to set.</Original>
+            <Original>You carry no radio.</Original>
         </Key>
         <Key ID="STR_COMMS_NO_PLAN">
             <Original>Your squad has no radio net yet.</Original>
@@ -7262,7 +7262,7 @@
             <Original>Courier intercept</Original>
         </Key>
         <Key ID="STR_SECONDARY_COURIER_BRIEFING">
-            <Original>An enemy officer is carrying orders between two sectors by car. Stop the courier on the road, kill or capture the officer and recover his documents. They show where every enemy installation stands.</Original>
+            <Original>An enemy officer is carrying orders between two sectors by car. His documents show where every enemy installation stands.</Original>
         </Key>
         <Key ID="STR_SECONDARY_COURIER_MARKER">
             <Original>Courier route</Original>
@@ -7283,7 +7283,7 @@
             <Original>The courier reached its destination.</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_DONE">
-            <Original>%4 at %1 dealt with. Objectives left: %2.</Original>
+            <Original>%4 at %1 dealt with.</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_TERMINAL">
             <Original>Data terminal</Original>
@@ -7361,10 +7361,10 @@
             <Original>%1: %2 objectives are marked on the map. Secure them and beat the garrison to take the sector.</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_PENDING">
-            <Original>The garrison of %1 is beaten. Secure the remaining objectives (%2) to take the sector.</Original>
+            <Original>The garrison of %1 is cleared. Objectives left: %2.</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_SECURED">
-            <Original>%3 secured the %4 at %1. Objectives left: %2.</Original>
+            <Original>%3 secured the %4 at %1.</Original>
         </Key>
         <Key ID="STR_FOB_UPGRADE_CIVIL_AFFAIRS">
             <Original>Civil affairs office (nearby towns grow friendlier)</Original>
@@ -7391,7 +7391,7 @@
             <Original>Apply</Original>
         </Key>
         <Key ID="STR_PRODUCTION_NEEDS">
-            <Original>Build a %1 facility in this sector to produce it.</Original>
+            <Original>Requires a %1 facility in this sector.</Original>
         </Key>
         <Key ID="STR_PRODUCTION_STOCK">
             <Original>%1 / %2</Original>
