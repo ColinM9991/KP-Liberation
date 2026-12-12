@@ -54,6 +54,9 @@ class Enemy {
     class enemy_planOperation {};
     class enemy_launchOperation {};
     class enemy_spawnBattlegroup {};
+    class enemy_createBattlegroup {};
+    class enemy_despawnBattlegroup {};
+    class enemy_isBattlegroupActive {};
     class enemy_spawnBattlegroupVehicle {};
     class enemy_spawnAirWing {};
     class enemy_transportTroops {};

@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Shares the rough positions of the enemy patrols that are not spawned with the clients, for the sighting markers.
+        Shares the rough positions of the enemy patrols and battlegroups that are not spawned with the clients, for the sighting markers.
 
     Parameter(s):
         None
@@ -17,18 +17,16 @@
 
 #include "..\defines.hpp"
 
-
+private _profiles = (GVAR(patrols) apply {_x getVariable ["profile", locationNull]}) + ([BATTLEGROUP_PROFILE_TYPE] call KPLIB_fnc_profile_getProfiles);
 private _positions = [];
 
 {
-    private _profile = _x getVariable ["profile", locationNull];
-
-    if ([_profile] call KPLIB_fnc_profile_exists && {!([_profile, "isReal", false] call KPLIB_fnc_profile_get)}) then {
-        ([_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get) params ["_posX", "_posY"];
+    if ([_x] call KPLIB_fnc_profile_exists && {!([_x, "isReal", false] call KPLIB_fnc_profile_get)}) then {
+        ([_x, "position", [0, 0, 0]] call KPLIB_fnc_profile_get) params ["_posX", "_posY"];
 
         _positions pushBack [round _posX, round _posY, 0];
     };
-} forEach GVAR(patrols);
+} forEach _profiles;
 
 if (_positions isNotEqualTo PGVAR(virtualPatrols, [])) then {
     PSVAR(virtualPatrols, _positions);

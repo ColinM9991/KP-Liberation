@@ -57,8 +57,6 @@ createHashMapFromArray [
 
         if !([] call (GVAR(operations) get "raid" get "canRaid")) exitWith {false};
 
-        [_target select 0, (random 100) < BATTLEGROUP_INFANTRY_CHANCE] call KPLIB_fnc_enemy_spawnBattlegroup;
-
-        true
+        [_target select 0, (random 100) < BATTLEGROUP_INFANTRY_CHANCE] call KPLIB_fnc_enemy_createBattlegroup
     }]
 ]

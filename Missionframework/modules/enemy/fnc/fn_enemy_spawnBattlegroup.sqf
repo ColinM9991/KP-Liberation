@@ -1,77 +1,58 @@
 /*
     File: fn_enemy_spawnBattlegroup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
-    Date: 2026-12-11
+    Date: 2026-12-12
     Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Spawns a battlegroup at a spawn point near a position and sends it against the players:
-        infantry squads or vehicles, which arrive one after the other.
+        Spawn code of the battlegroup profiles. Spawns the squads and vehicles of a battlegroup and sends them at its target.
 
     Parameter(s):
-        _target - Marker or position to spawn near, "" for anywhere [STRING or ARRAY, defaults to ""]
-        _infantryOnly - Spawn infantry squads instead of vehicles [BOOL, defaults to false]
+        _profile - Profile [LOCATION, defaults to locationNull]
 
     Returns:
-        Nothing
+        Groups of the battlegroup, filled as they spawn [ARRAY of GROUPs]
 */
 
 #include "..\defines.hpp"
 
 params [
-    ["_target", "", ["", []]],
-    ["_infantryOnly", false, [false]]
+    ["_profile", locationNull, [locationNull]]
 ];
 
-if (KPLIB_endgame isEqualTo 1) exitWith {};
+private _data = [_profile, "data", createHashMap] call KPLIB_fnc_profile_get;
+private _position = [_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get;
+private _destination = _data getOrDefault ["destination", _position];
+private _roads = _position nearRoads BATTLEGROUP_ROAD_RANGE;
 
-private _origin = if (_target isEqualType "") then [{markerPos _target}, {_target}];
-private _spawnMarker = [[2000, 1000] select _infantryOnly, 3000, false, _origin] call KPLIB_fnc_enemy_getSpawnPoint;
-
-if (_spawnMarker isEqualTo "") exitWith {};
-
-private _position = markerPos _spawnMarker;
-private _readiness = PGVAR(readiness, 0);
-private _size = (round (KPLIB_battlegroup_size * ([] call KPLIB_fnc_enemy_getStrengthFactor) * (sqrt KPLIB_param_aggressivity))) min BATTLEGROUP_MAX_SIZE;
-
-if (_readiness < 60) then {
-    _size = round (_size * 0.65);
+if (_roads isNotEqualTo []) then {
+    _position = getPosATL (_roads select 0);
 };
-
-["KPLIB_enemy_event_battlegroupSpawned", [_spawnMarker]] call CBA_fnc_globalEvent;
 
 if (worldName in KPLIB_battlegroup_clearance) then {
     [_position, 15] call KPLIB_fnc_core_clearTerrain;
 };
 
-if (_infantryOnly) exitWith {
-    private _classes = [KPLIB_o_inf_classes, KPLIB_o_militiaInfantry] select (_readiness < 50);
+private _groups = [];
 
-    private _steps = [];
+{
+    private _group = createGroup [KPLIB_side_enemy, true];
 
-    if (_classes isNotEqualTo []) then {
-        for "_squad" from 1 to (round ((12 max (_size * 4)) / BATTLEGROUP_SQUAD_SIZE)) do {
-            private _holder = [grpNull, _position];
+    _groups pushBack _group;
 
-            for "_member" from 1 to BATTLEGROUP_SQUAD_SIZE do {
-                _steps pushBack [KPLIB_fnc_enemy_spawnGroupUnit, [_holder, selectRandom _classes]];
-            };
+    [_group, _x apply {[_x, _position, "PRIVATE", BATTLEGROUP_SQUAD_PLACEMENT]}, {}, {
+        params ["_group", "_destination"];
 
-            _steps pushBack [KPLIB_fnc_enemy_startBattlegroupSquad, [_holder]];
-        };
-    };
+        [_group, _destination] call KPLIB_fnc_enemy_startBattlegroupSquad;
+    }, _destination] call KPLIB_fnc_core_spawnUnits;
+} forEach (_data getOrDefault ["squads", []]);
 
-    _steps pushBack [KPLIB_fnc_campaign_addStat, ["stats_hostile_battlegroups"]];
+private _vehicles = _data getOrDefault ["vehicles", []];
 
-    [_steps] call KPLIB_fnc_core_runSteps;
+if (_vehicles isNotEqualTo []) then {
+    [_position, +_vehicles, _groups, _destination, _data getOrDefault ["airWing", false]] call KPLIB_fnc_enemy_spawnBattlegroupVehicle;
+    _data set ["airWing", false];
 };
 
-private _pool = [KPLIB_o_battleGrpVehicles, KPLIB_o_battleGrpVehiclesLight] select (_readiness < 50);
-private _classes = [];
-
-for "_vehicle" from 1 to _size do {
-    _classes pushBack (selectRandom _pool);
-};
-
-[_position, _classes, []] call KPLIB_fnc_enemy_spawnBattlegroupVehicle;
+_groups

@@ -16,6 +16,17 @@
         Nothing
 */
 
+#include "..\defines.hpp"
+
 {
     [_x] call KPLIB_fnc_enemy_directBattlegroup;
 } forEach (allGroups select {_x getVariable ["KPLIB_isBattleGroup", false]});
+
+{
+    private _objective = [[_x, "position", [0, 0, 0]] call KPLIB_fnc_profile_get] call KPLIB_fnc_enemy_getNearestObjective;
+
+    if (_objective isNotEqualTo []) then {
+        ([_x, "data", createHashMap] call KPLIB_fnc_profile_get) set ["destination", _objective];
+        [_x, [_objective]] call KPLIB_fnc_profile_setRoute;
+    };
+} forEach ([BATTLEGROUP_PROFILE_TYPE] call KPLIB_fnc_profile_getProfiles);

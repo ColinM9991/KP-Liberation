@@ -40,8 +40,6 @@ createHashMapFromArray [
 
         if (([] call KPLIB_fnc_core_getEnemyCount) >= KPLIB_cap_battlegroup) exitWith {false};
 
-        [_marker, (random 100) < COUNTER_ATTACK_INFANTRY_CHANCE] call KPLIB_fnc_enemy_spawnBattlegroup;
-
-        true
+        [_marker, (random 100) < COUNTER_ATTACK_INFANTRY_CHANCE] call KPLIB_fnc_enemy_createBattlegroup
     }]
 ]

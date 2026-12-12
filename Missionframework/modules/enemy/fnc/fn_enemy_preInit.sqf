@@ -50,6 +50,20 @@ if (isServer) then {
         ["persistent", true]
     ]] call KPLIB_fnc_profile_registerType;
 
+    [BATTLEGROUP_PROFILE_TYPE, createHashMapFromArray [
+        ["spawn", KPLIB_fnc_enemy_spawnBattlegroup],
+        ["despawn", KPLIB_fnc_enemy_despawnBattlegroup],
+        ["canSpawn", {
+            params ["_profile"];
+
+            !surfaceIsWater ([_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get)
+        }],
+        ["isActive", KPLIB_fnc_enemy_isBattlegroupActive],
+        ["getStrength", KPLIB_fnc_enemy_getProfileStrength],
+        ["takeLosses", KPLIB_fnc_enemy_weakenProfile],
+        ["persistent", true]
+    ]] call KPLIB_fnc_profile_registerType;
+
     ["raid", [] call KPLIB_fnc_enemy_getRaidOperation] call KPLIB_fnc_enemy_registerOperation;
     ["counterAttack", [] call KPLIB_fnc_enemy_getCounterAttackOperation] call KPLIB_fnc_enemy_registerOperation;
     ["airStrike", [] call KPLIB_fnc_enemy_getAirStrikeOperation] call KPLIB_fnc_enemy_registerOperation;

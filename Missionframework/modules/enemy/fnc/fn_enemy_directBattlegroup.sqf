@@ -6,23 +6,26 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Sends a group to attack the player FOB or sector nearest to it and warns the players of the
-        incoming attack.
+        Sends a group to attack a position and warns the players of the incoming attack.
 
     Parameter(s):
         _group - Group to send [GROUP, defaults to grpNull]
+        _objective - Position to attack, [] for the player FOB or sector nearest to the group [ARRAY, defaults to []]
 
     Returns:
         Nothing
 */
 
 params [
-    ["_group", grpNull, [grpNull]]
+    ["_group", grpNull, [grpNull]],
+    ["_objective", [], [[]]]
 ];
 
 if (isNull _group) exitWith {};
 
-private _objective = [getPosATL (leader _group)] call KPLIB_fnc_enemy_getNearestObjective;
+if (_objective isEqualTo []) then {
+    _objective = [getPosATL (leader _group)] call KPLIB_fnc_enemy_getNearestObjective;
+};
 
 if (_objective isEqualTo []) exitWith {};
 

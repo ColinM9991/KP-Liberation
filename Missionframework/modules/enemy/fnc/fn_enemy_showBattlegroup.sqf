@@ -10,7 +10,7 @@
         where it started for a while.
 
     Parameter(s):
-        _marker - Spawn point marker of the battlegroup [STRING, defaults to ""]
+        _marker - Sector the battlegroup set off from [STRING, defaults to ""]
 
     Returns:
         Nothing

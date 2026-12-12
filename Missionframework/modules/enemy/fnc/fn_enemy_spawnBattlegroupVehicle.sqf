@@ -12,6 +12,8 @@
         _position - Position the battlegroup spawns at [ARRAY, defaults to [0, 0, 0]]
         _classes - Vehicle classes still to spawn [ARRAY, defaults to []]
         _groups - Groups spawned so far [ARRAY, defaults to []]
+        _destination - Position the battlegroup attacks, [] for the nearest player FOB or sector [ARRAY, defaults to []]
+        _withAirWing - Send an air wing along once the last vehicle is out [BOOL, defaults to false]
 
     Returns:
         Nothing
@@ -22,18 +24,19 @@
 params [
     ["_position", [0, 0, 0], [[]], [2, 3]],
     ["_classes", [], [[]]],
-    ["_groups", [], [[]]]
+    ["_groups", [], [[]]],
+    ["_destination", [], [[]]],
+    ["_withAirWing", false, [false]]
 ];
 
+if (_destination isEqualTo []) then {
+    _destination = [_position] call KPLIB_fnc_enemy_getNearestObjective;
+};
+
 if (_classes isEqualTo []) exitWith {
-    private _objective = [_position] call KPLIB_fnc_enemy_getNearestObjective;
-
-    if (KPLIB_param_aggressivity > ATTACK_MIN_AGGRESSIVITY) then {
-        [_objective] call KPLIB_fnc_enemy_spawnAirWing;
+    if (_withAirWing) then {
+        [_destination] call KPLIB_fnc_enemy_spawnAirWing;
     };
-
-    [-(round ((count _groups) + random (count _groups)))] call KPLIB_fnc_enemy_addReadiness;
-    ["stats_hostile_battlegroups"] call KPLIB_fnc_campaign_addStat;
 
     {
         private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
@@ -48,20 +51,20 @@ private _class = _classes deleteAt 0;
 
 [_position, _class, false, true, {
     params ["_group", "_vehicle", "_arguments"];
-    _arguments params ["_position", "_class", "_groups"];
+    _arguments params ["_destination", "_class", "_groups"];
 
     if (isNull _group) exitWith {};
 
-    [_group] call KPLIB_fnc_enemy_directBattlegroup;
+    [_group, _destination] call KPLIB_fnc_enemy_directBattlegroup;
     _groups pushBack _group;
 
     if (_class in KPLIB_o_troopTransports && {([] call KPLIB_fnc_core_getEnemyCount) < KPLIB_cap_battlegroup}) then {
         if (_vehicle isKindOf "Air") then {
-            [[_position] call KPLIB_fnc_enemy_getNearestObjective, _vehicle] call KPLIB_fnc_enemy_sendParatroopers;
+            [_destination, _vehicle] call KPLIB_fnc_enemy_sendParatroopers;
         } else {
             [_vehicle] call KPLIB_fnc_enemy_transportTroops;
         };
     };
-}, [_position, _class, _groups]] call KPLIB_fnc_enemy_spawnVehicle;
+}, [_destination, _class, _groups]] call KPLIB_fnc_enemy_spawnVehicle;
 
-[KPLIB_fnc_enemy_spawnBattlegroupVehicle, [_position, _classes, _groups], BATTLEGROUP_SPAWN_INTERVAL] call CBA_fnc_waitAndExecute;
+[KPLIB_fnc_enemy_spawnBattlegroupVehicle, [_position, _classes, _groups, _destination, _withAirWing], BATTLEGROUP_SPAWN_INTERVAL] call CBA_fnc_waitAndExecute;
