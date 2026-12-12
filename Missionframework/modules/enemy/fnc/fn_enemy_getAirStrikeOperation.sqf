@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Builds the definition of the air strike operation: an air wing against players in tanks or aircraft.
+        Builds the definition of the air strike operation: an air wing against players the enemy saw in tanks or aircraft.
 
     Parameter(s):
         None
@@ -29,6 +29,7 @@ createHashMapFromArray [
 
         (allPlayers - (entities "HeadlessClient_F")) select {
             alive _x
+            && {[getPosATL _x, KNOWLEDGE_STRIKE_RANGE] call KPLIB_fnc_enemy_isSighted}
             && {
                 (_armor >= AIR_RESPONSE_WEIGHT && {(objectParent _x) isKindOf "Tank"})
                 || {_air >= AIR_RESPONSE_WEIGHT && {(objectParent _x) isKindOf "Air"}}

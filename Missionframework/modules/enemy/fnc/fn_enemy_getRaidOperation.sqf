@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Builds the definition of the raid operation: a battlegroup against a player FOB or sector.
+        Builds the definition of the raid operation: a battlegroup against a player sector or a FOB the enemy has found.
 
     Parameter(s):
         None
@@ -36,7 +36,7 @@ createHashMapFromArray [
 
         private _values = createHashMapFromArray COMMANDER_SECTOR_VALUES;
 
-        (([] call KPLIB_fnc_fob_getFobs) apply {[_x, RAID_FOB_VALUE]})
+        ((([] call KPLIB_fnc_fob_getFobs) select {[_x] call KPLIB_fnc_enemy_isFobKnown}) apply {[_x, RAID_FOB_VALUE]})
         + (([] call KPLIB_fnc_campaign_getPlayerSectors) apply {[markerPos _x, _values getOrDefault [[_x] call KPLIB_fnc_campaign_getSectorType, 1]]})
     }],
     ["getScore", {

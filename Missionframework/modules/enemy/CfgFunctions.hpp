@@ -101,4 +101,10 @@ class Enemy {
     class enemy_publishPatrols {};
     class enemy_getProfileStrength {};
     class enemy_weakenProfile {};
+    class enemy_scanSightings {};
+    class enemy_addSightings {};
+    class enemy_isSighted {};
+    class enemy_isFobKnown {};
+    class enemy_updateKnowledge {};
+    class enemy_getReconOperation {};
 };

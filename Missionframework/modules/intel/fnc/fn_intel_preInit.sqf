@@ -67,6 +67,13 @@ if (isServer) then {
     ["KPLIB_intel_event_missionRequested", KPLIB_fnc_intel_startMission] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_operationPlanned", KPLIB_fnc_intel_warnOperation] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_objectiveSecured", {[OBJECTIVE_INTEL] call KPLIB_fnc_intel_addIntel;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_fobDiscovered", {
+        params [["_position", [0, 0, 0], [[]]]];
+
+        if ([] call KPLIB_fnc_intel_canIntercept) then {
+            ["KPLIB_intel_event_warningIssued", ["STR_INTEL_WARNING_FOB_FOUND", [[_position] call KPLIB_fnc_fob_getName]]] call CBA_fnc_globalEvent;
+        };
+    }] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_operationLaunched", {
         params [["_type", "", [""]], "_target"];
 

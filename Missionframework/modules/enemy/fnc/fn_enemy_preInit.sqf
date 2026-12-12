@@ -30,6 +30,9 @@ SVAR(defenders, []);
 SVAR(defenderRanges, createHashMap);
 SVAR(patrols, []);
 SVAR(orphanPatrols, []);
+SVAR(sightings, createHashMap);
+SVAR(knownFobs, []);
+SVAR(recon, []);
 SVAR(reinforcementRequests, []);
 SVAR(reinforcementTarget, "");
 SVAR(reinforcementCall, 0);
@@ -68,6 +71,9 @@ if (isServer) then {
     ["counterAttack", [] call KPLIB_fnc_enemy_getCounterAttackOperation] call KPLIB_fnc_enemy_registerOperation;
     ["airStrike", [] call KPLIB_fnc_enemy_getAirStrikeOperation] call KPLIB_fnc_enemy_registerOperation;
     ["fortify", [] call KPLIB_fnc_enemy_getFortifyOperation] call KPLIB_fnc_enemy_registerOperation;
+    ["recon", [] call KPLIB_fnc_enemy_getReconOperation] call KPLIB_fnc_enemy_registerOperation;
+
+    ["KPLIB_enemy_event_playersSighted", KPLIB_fnc_enemy_addSightings] call CBA_fnc_addEventHandler;
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_enemy_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;
@@ -104,6 +110,9 @@ if (isServer) then {
 if (isServer || !hasInterface) then {
     ["KPLIB_enemy_event_garrisonRequested", KPLIB_fnc_enemy_spawnGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_garrisonReleased", KPLIB_fnc_enemy_removeGarrison] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_started", {
+        [KPLIB_fnc_enemy_scanSightings, KNOWLEDGE_INTERVAL] call CBA_fnc_addPerFrameHandler;
+    }] call CBA_fnc_addEventHandler;
 };
 
 if (hasInterface) then {

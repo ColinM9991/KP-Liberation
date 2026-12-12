@@ -7201,6 +7201,9 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_INTEL_WARNING_FOB_FOUND">
+            <Original>Radio intercept: the enemy has found FOB %1.</Original>
+        </Key>
         <Key ID="STR_FOB_UPGRADE_BARRACKS">
             <Original>Barracks (raises the AI infantry cap)</Original>
         </Key>
