@@ -26,19 +26,23 @@ private _count = count _fighters;
 
 if (_count < 2) exitWith {};
 
+private _positions = _fighters apply {_x getVariable ["position", [0, 0, 0]]};
+
 {
     private _first = _x;
+    private _start = _forEachIndex + 1;
     private _side = _first getVariable ["side", sideUnknown];
-    private _position = _first getVariable ["position", [0, 0, 0]];
+    private _near = (_positions select [_start, _count]) inAreaArrayIndexes [_positions select _forEachIndex, COMBAT_RANGE, COMBAT_RANGE];
 
     {
+        private _other = _fighters select (_start + _x);
+
         if (
-            [_first] call KPLIB_fnc_profile_exists
-            && {[_x] call KPLIB_fnc_profile_exists}
-            && {(_side getFriend (_x getVariable ["side", sideUnknown])) < COMBAT_HOSTILE_BELOW}
-            && {_position distance2D (_x getVariable ["position", [0, 0, 0]]) < COMBAT_RANGE}
+            (_side getFriend (_other getVariable ["side", sideUnknown])) < COMBAT_HOSTILE_BELOW
+            && {[_first] call KPLIB_fnc_profile_exists}
+            && {[_other] call KPLIB_fnc_profile_exists}
         ) then {
-            [_first, _x] call KPLIB_fnc_profile_resolveFight;
+            [_first, _other] call KPLIB_fnc_profile_resolveFight;
         };
-    } forEach (_fighters select [_forEachIndex + 1, _count]);
+    } forEach _near;
 } forEach _fighters;
