@@ -26,9 +26,9 @@ private _getKeyName = {
 };
 
 private _mouse = localize "STR_BUILD_KEY_LMB";
-private _ctrl = DIK_LCONTROL call _getKeyName;
-private _shift = DIK_LSHIFT call _getKeyName;
-private _alt = DIK_LMENU call _getKeyName;
+private _ctrl = (DIK_LCONTROL call _getKeyName) regexReplace ["^Left ", ""];
+private _shift = (DIK_LSHIFT call _getKeyName) regexReplace ["^Left ", ""];
+private _alt = (DIK_LMENU call _getKeyName) regexReplace ["^Left ", ""];
 
 private _controls = [
     [_mouse, "STR_BUILD_CONTROL_PLACE"],
@@ -52,14 +52,23 @@ _controls append [
     [BUILD_KEY_CANCEL call _getKeyName, "STR_BUILD_CONTROL_CANCEL"]
 ];
 
-private _width = selectMax (_controls apply {count (_x select 0)});
-private _text = (_controls apply {
-    _x params ["_keys", "_label"];
-    private _padding = "";
-    for "_i" from (count _keys) to _width do {
-        _padding = _padding + "&#160;";
-    };
-    format ["<t font='EtelkaMonospacePro' color='#ffd966'>%1%2</t> %3", _keys, _padding, localize _label]
-}) joinString "<br/>";
+private _keys = _display displayCtrl BUILD_CONTROLS_INFORMATION;
+private _labels = _display displayCtrl BUILD_CONTROLS_LABELS;
+private _background = _display displayCtrl BUILD_CONTROLS_BACKGROUND;
 
-(_display displayCtrl BUILD_CONTROLS_INFORMATION) ctrlSetStructuredText parseText _text;
+_keys ctrlSetStructuredText parseText ((_controls apply {format ["<t color='#ffd966'>%1</t>", _x select 0]}) joinString "<br/>");
+_labels ctrlSetStructuredText parseText ((_controls apply {localize (_x select 1)}) joinString "<br/>");
+
+private _height = ctrlTextHeight _keys;
+(ctrlPosition _background) params ["", "_y", "", "_h"];
+private _top = _y + _h - _height - 2 * BUILD_CONTROLS_PADDING;
+
+{
+    _x ctrlSetPositionY (_top + BUILD_CONTROLS_PADDING);
+    _x ctrlSetPositionH _height;
+    _x ctrlCommit 0;
+} forEach [_keys, _labels];
+
+_background ctrlSetPositionY _top;
+_background ctrlSetPositionH (_height + 2 * BUILD_CONTROLS_PADDING);
+_background ctrlCommit 0;

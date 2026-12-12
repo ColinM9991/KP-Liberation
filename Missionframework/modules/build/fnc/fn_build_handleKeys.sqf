@@ -2,7 +2,7 @@
     File: fn_build_handleKeys.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-23
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -15,6 +15,7 @@
         Function reached the end [BOOL]
 */
 
+#include "..\ui\defines.hpp"
 #include "..\defines.hpp"
 
 params [
@@ -48,6 +49,10 @@ switch (_key) do {
         if (_ctrl && GVAR(isBuilding)) exitWith {false};
 
         private _cursorObject = GVAR(cursorObject);
+        if (isNull _cursorObject) then {
+            private _cartRow = lnbCurSelRow (GVAR(display) displayCtrl BUILD_CART_IDC);
+            _cursorObject = GVAR(buildCart) param [_cartRow, objNull];
+        };
         if (isNull _cursorObject) exitWith {false};
 
         if (!(GVAR(isBuilding))) then {

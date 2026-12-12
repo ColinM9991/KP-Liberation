@@ -49,8 +49,9 @@
 #define TOTAL_Y (GROUP_H - 16 * GRID_H)
 #define BUTTON_Y (GROUP_H - BUTTON_HEIGHT - INSET_Y)
 
-#define CONTROLS_W (56 * GRID_W)
-#define CONTROLS_H (44 * GRID_H)
+#define CONTROLS_W (76 * GRID_W)
+#define CONTROLS_H (60 * GRID_H)
+#define CONTROLS_KEYS_W (34 * GRID_W)
 #define CONTROLS_X MIDDLE_X
 #define CONTROLS_Y (safeZoneY + safeZoneH - (VERTICAL_OFFSET * GRID_H) - CONTROLS_H)
 
@@ -96,14 +97,28 @@ class RscBuildDialog
 			};
 		};
 
-		class ControlsInformation : KPLIB_ui_structuredText {
-			idc = BUILD_CONTROLS_INFORMATION;
+		class ControlsBackground : KPLIB_ui_background {
+			idc = BUILD_CONTROLS_BACKGROUND;
 			x = CONTROLS_X;
 			y = CONTROLS_Y;
 			w = CONTROLS_W;
 			h = CONTROLS_H;
-			size = UI_TEXT_S;
 			colorBackground[] = UI_COLOR_HUD_CARD;
+		};
+
+		class ControlsInformation : KPLIB_ui_structuredText {
+			idc = BUILD_CONTROLS_INFORMATION;
+			x = CONTROLS_X + INSET_X;
+			y = CONTROLS_Y;
+			w = CONTROLS_KEYS_W;
+			h = CONTROLS_H;
+			size = UI_TEXT_S;
+		};
+
+		class ControlsLabels : ControlsInformation {
+			idc = BUILD_CONTROLS_LABELS;
+			x = CONTROLS_X + INSET_X + CONTROLS_KEYS_W;
+			w = CONTROLS_W - CONTROLS_KEYS_W - 2 * INSET_X;
 		};
 
 		class LeftPanelHeaderBackground : KPLIB_ui_marker

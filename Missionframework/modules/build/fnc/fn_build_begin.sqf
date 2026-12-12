@@ -89,6 +89,24 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 		ctrlSetFocus (GVAR(display) displayCtrl BUILD_PANEL_LEFT_HEADER);
 	}];
 
+	(_display displayCtrl BUILD_CART_IDC) ctrlAddEventHandler ["LBSelChanged", {
+		params [
+			["_control", nil, [controlNull]],
+			["_selectedIndex", -1, [-1]]
+		];
+
+		private _object = GVAR(buildCart) param [_selectedIndex, objNull];
+		if (isNull _object) exitWith {};
+
+		if (GVAR(isBuilding)) then {
+			deleteVehicle GVAR(cursorObject);
+			SVAR(isBuilding, false);
+		};
+
+		SVAR(cursorObject, _object);
+		ctrlSetFocus (GVAR(display) displayCtrl BUILD_PANEL_RIGHT_HEADER);
+	}];
+
 	_buildCategoriesCombo ctrlAddEventHandler ["LBSelChanged", {
 		params [
 			["_control", nil, [controlNull]],

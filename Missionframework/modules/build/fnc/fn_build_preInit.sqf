@@ -110,8 +110,9 @@ if (hasInterface) then {
 		private _display = GVAR(display);
 		private _buildCartList = _display displayCtrl BUILD_CART_IDC;
 
-		_buildCartList lnbDeleteRow _rowIndex;
 		_buildCart deleteAt _rowIndex;
+		_buildCartList lnbDeleteRow _rowIndex;
+		_buildCartList lnbSetCurSelRow -1;
 
 		[] call KPLIB_fnc_build_refreshBuildList;
 		[] call KPLIB_fnc_build_refreshHeader;
