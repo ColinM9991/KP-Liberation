@@ -27,7 +27,7 @@ gulp <task_name>
 | Task        | Desc                                           |
 | ----------- | ---------------------------------------------- |
 | clean       | removes `build/` dir                           |
-| build       | assembles missionfolder and sets config values |
+| build       | empties each missionfolder, assembles it and sets config values |
 | pbo         | packs missionfolders into PBOs                 |
 | zip         | creates release ZIPs                           |
 | workshop    | uploads built PBOs to Steam workshop           |

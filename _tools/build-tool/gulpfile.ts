@@ -8,7 +8,7 @@ import * as del from "del";
 
 import { resolve } from "path";
 
-import { MissionPaths, uploadLegacy } from "./src";
+import { MissionPaths, uploadLegacy, emptyFolder } from "./src";
 import { Preset, FolderStructureInfo } from "./src";
 
 const repoRoot = resolve('..', '..');
@@ -40,6 +40,12 @@ for (let preset of presets) {
     taskNames.push('mission_' + taskName);
 
     gulp.task('mission_' + taskName, gulp.series(
+        /** Remove the files of the last build from output dir, the dir itself stays as it may be a symlink */
+        function outputClean (done: () => void) {
+            emptyFolder(mission.getOutputDir());
+            done();
+        },
+
         /** Copy mission framework to output dir */
         function frameworkCopy () {
             return gulp.src(mission.getFrameworkPath().concat('/**/*'))
