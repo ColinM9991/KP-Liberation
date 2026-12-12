@@ -33,18 +33,6 @@ private _transfers = GVAR(transfers) - [_profile];
 
 SVAR(transfers, _transfers);
 
-if (_marker isEqualTo "" || {[_marker] call KPLIB_fnc_campaign_isPlayerSector}) exitWith {};
-
-private _record = GVAR(garrisonRecords) getOrDefault [_marker, []];
-
-if (_record isEqualTo []) exitWith {};
-
-private _factor = (_record select 0) + _share;
-
-if (_factor >= 1) then {
-    GVAR(garrisonRecords) deleteAt _marker;
-} else {
-    _record set [0, _factor];
-};
+if !([_marker, _share] call KPLIB_fnc_enemy_reinforceGarrison) exitWith {};
 
 [format ["Transfer reached %1 with %2 of %3 soldiers", markerText _marker, _arrived, _sent], "ENEMY"] call KPLIB_fnc_core_log;

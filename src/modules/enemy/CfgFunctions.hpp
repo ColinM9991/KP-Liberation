@@ -87,6 +87,13 @@ class Enemy {
     class enemy_retirePatrol {};
     class enemy_routePatrol {};
     class enemy_routePatrols {};
+    class enemy_getPatrolJob {};
+    class enemy_planPatrolJob {};
+    class enemy_assignPatrolJob {};
+    class enemy_updatePatrolJob {};
+    class enemy_getCheckpointPosition {};
+    class enemy_startPatrolGroup {};
+    class enemy_reinforceGarrison {};
     class enemy_watchGarrison {};
     class enemy_createReinforcementMachine {};
     class enemy_planReinforcements {};

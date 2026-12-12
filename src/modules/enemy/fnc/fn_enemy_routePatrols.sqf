@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Gives every patrol that is out its waypoints again, after the reinforcement target changed.
+        Gives every patrol that is out a new job, after the reinforcement target changed.
 
     Parameter(s):
         None
@@ -19,13 +19,8 @@
 
 {
     private _profile = _x getVariable ["profile", locationNull];
-    private _group = [_profile, "group", grpNull] call KPLIB_fnc_profile_get;
 
-    if (isNull _group) then {
-        private _position = [_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get;
-
-        [_profile, [_position] call KPLIB_fnc_enemy_getPatrolRoute] call KPLIB_fnc_profile_setRoute;
-    } else {
-        [_group] call KPLIB_fnc_enemy_routePatrol;
+    if ([_profile] call KPLIB_fnc_profile_exists) then {
+        [_profile, [_profile] call KPLIB_fnc_enemy_planPatrolJob] call KPLIB_fnc_enemy_assignPatrolJob;
     };
 } forEach GVAR(patrols);

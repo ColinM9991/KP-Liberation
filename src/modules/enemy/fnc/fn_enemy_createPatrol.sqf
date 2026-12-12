@@ -25,7 +25,18 @@ params [
 private _orphans = GVAR(orphanPatrols) select {[_x] call KPLIB_fnc_profile_exists};
 
 if (_orphans isNotEqualTo []) exitWith {
-    _patrol setVariable ["profile", _orphans deleteAt 0];
+    private _orphan = _orphans deleteAt 0;
+    private _job = [_orphan] call KPLIB_fnc_enemy_getPatrolJob;
+
+    if ((_job select 0) isEqualTo "patrol") then {
+        _job set [1, [_orphan, "position", [0, 0, 0]] call KPLIB_fnc_profile_get];
+    };
+
+    _job set [2, -1];
+    _job set [3, CBA_missionTime];
+    [_orphan, _job] call KPLIB_fnc_enemy_assignPatrolJob;
+
+    _patrol setVariable ["profile", _orphan];
     _patrol setVariable ["startedAt", CBA_missionTime];
     SVAR(orphanPatrols, _orphans);
 };
@@ -65,8 +76,9 @@ if (_patrol getVariable "infantry") then {
     _data set ["vehicleDamage", 0];
 };
 
-private _route = [_position] call KPLIB_fnc_enemy_getPatrolRoute;
-private _profile = [PATROL_PROFILE_TYPE, KPLIB_side_enemy, _position, _route, _speed, _data] call KPLIB_fnc_profile_create;
+private _profile = [PATROL_PROFILE_TYPE, KPLIB_side_enemy, _position, [], _speed, _data] call KPLIB_fnc_profile_create;
+
+[_profile, [_profile] call KPLIB_fnc_enemy_planPatrolJob] call KPLIB_fnc_enemy_assignPatrolJob;
 
 _patrol setVariable ["profile", _profile];
 _patrol setVariable ["startedAt", CBA_missionTime];

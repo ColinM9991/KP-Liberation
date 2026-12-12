@@ -27,7 +27,9 @@ private _stateMachine = [{
 [_stateMachine, {}, {
     [_this] call KPLIB_fnc_enemy_createPatrol;
 }, {}, "spawning"] call CBA_statemachine_fnc_addState;
-[_stateMachine, {}, {}, {}, "active"] call CBA_statemachine_fnc_addState;
+[_stateMachine, {
+    [_this] call KPLIB_fnc_enemy_updatePatrolJob;
+}, {}, {}, "active"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, "idle", "spawning", {
     CBA_missionTime >= (_this getVariable "readyAt")
@@ -55,6 +57,7 @@ private _stateMachine = [{
 [_stateMachine, "active", "idle", {
     CBA_missionTime - (_this getVariable "startedAt") > PATROL_LIFETIME
     && {!([_this getVariable "profile", "isReal", false] call KPLIB_fnc_profile_get)}
+    && {(([_this getVariable "profile"] call KPLIB_fnc_enemy_getPatrolJob) select 0) in ["patrol", "reinforce"]}
 }, {
     [_this] call KPLIB_fnc_enemy_retirePatrol;
 }, "expired"] call CBA_statemachine_fnc_addTransition;
