@@ -70,18 +70,11 @@ if (hasInterface) then {
     ["KPLIB_campaign_event_journalAdded", KPLIB_fnc_campaign_appendJournal] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_playerSpawned", KPLIB_fnc_campaign_addObjectiveAction] call CBA_fnc_addEventHandler;
 
-    {
-        _x params ["_event", "_key"];
+    ["KPLIB_campaign_event_objectivesPending", {
+        params [["_marker", "", [""]], ["_count", 0, [0]]];
 
-        [_event, {
-            params [["_marker", "", [""]], ["_count", 0, [0]], ["_name", "", [""]]];
-
-            [format [localize _thisArgs, markerText _marker, _count, _name]] call CBA_fnc_notify;
-        }, _key] call CBA_fnc_addEventHandlerArgs;
-    } forEach [
-        ["KPLIB_campaign_event_objectivesCreated", "STR_OBJECTIVE_CREATED"],
-        ["KPLIB_campaign_event_objectivesPending", "STR_OBJECTIVE_PENDING"]
-    ];
+        [format [localize "STR_OBJECTIVE_PENDING", markerText _marker, _count]] call CBA_fnc_notify;
+    }] call CBA_fnc_addEventHandler;
 
     ["KPLIB_campaign_event_objectiveSecured", {
         params [["_marker", "", [""]], ["_count", 0, [0]], ["_name", "", [""]], "", "", ["_title", "", [""]]];

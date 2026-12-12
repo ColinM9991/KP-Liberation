@@ -23,7 +23,7 @@ if (isServer) then {
         ["title", "STR_OBJECTIVE_DEPOT"],
         ["description", "STR_OBJECTIVE_DEPOT_TASK"],
         ["taskType", "car"],
-        ["sectorTypes", ["military", "factory", "capital"]],
+        ["sectorTypes", ["military", "factory"]],
         ["outdoors", true],
         ["create", {
             params ["", "_spot"];

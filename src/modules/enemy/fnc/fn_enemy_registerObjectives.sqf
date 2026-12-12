@@ -21,7 +21,7 @@
     ["title", "STR_OBJECTIVE_COMMS"],
     ["description", "STR_OBJECTIVE_COMMS_TASK"],
     ["taskType", "radio"],
-    ["sectorTypes", ["military", "tower", "capital"]],
+    ["sectorTypes", ["military", "capital"]],
     ["canHold", true],
     ["create", {
         params ["", "_spot"];

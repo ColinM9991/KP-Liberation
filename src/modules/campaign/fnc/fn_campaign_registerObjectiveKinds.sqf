@@ -17,20 +17,21 @@
 
 #include "..\defines.hpp"
 
-["terminal", createHashMapFromArray [
-    ["title", "STR_OBJECTIVE_TERMINAL"],
-    ["description", "STR_OBJECTIVE_TERMINAL_TASK"],
+["laptop", createHashMapFromArray [
+    ["title", "STR_OBJECTIVE_LAPTOP"],
+    ["description", "STR_OBJECTIVE_LAPTOP_TASK"],
     ["taskType", "download"],
+    ["sectorTypes", ["military"]],
     ["canHold", true],
     ["weight", 2],
     ["create", {
         params ["", "_spot"];
 
-        private _classIndex = OBJECTIVE_CLASSES findIf {isClass (configFile >> "CfgVehicles" >> _x)};
+        private _classIndex = OBJECTIVE_LAPTOP_CLASSES findIf {isClass (configFile >> "CfgVehicles" >> _x)};
 
         if (_classIndex isEqualTo -1) exitWith {objNull};
 
-        private _object = createVehicle [OBJECTIVE_CLASSES select _classIndex, _spot, [], 0, "CAN_COLLIDE"];
+        private _object = createVehicle [OBJECTIVE_LAPTOP_CLASSES select _classIndex, _spot, [], 0, "CAN_COLLIDE"];
 
         _object setDir (random 360);
         _object setPosATL _spot;

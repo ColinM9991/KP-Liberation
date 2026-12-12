@@ -107,7 +107,3 @@ for "_index" from 1 to _count do {
 };
 
 _sector setVariable ["KPLIB_campaign_objectives", _objects];
-
-if (_objects isNotEqualTo []) then {
-    ["KPLIB_campaign_event_objectivesCreated", [_marker, count _objects]] call CBA_fnc_globalEvent;
-};

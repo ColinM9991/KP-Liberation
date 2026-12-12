@@ -76,7 +76,7 @@
 #define JOURNAL_PROFILE_KEY "KPLIB_campaign_session"
 #define JOURNAL_HEADING_SIZE 16
 
-#define OBJECTIVE_CLASSES ["Land_DataTerminal_01_F", "Land_SatellitePhone_F"]
+#define OBJECTIVE_LAPTOP_CLASSES ["Land_Laptop_unfolded_F", "Land_Laptop_02_unfolded_F"]
 #define OBJECTIVE_DEFAULT_WEIGHT 1
 #define OBJECTIVE_TASK_PREFIX "KPLIB_objective_"
 #define OBJECTIVE_TASK_CLEANUP 300

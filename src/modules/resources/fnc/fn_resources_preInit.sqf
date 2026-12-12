@@ -25,7 +25,7 @@ if (isServer) then {
         ["title", "STR_OBJECTIVE_CACHE"],
         ["description", "STR_OBJECTIVE_CACHE_TASK"],
         ["taskType", "destroy"],
-        ["sectorTypes", ["military", "factory", "capital"]],
+        ["sectorTypes", ["city", "military", "factory", "capital"]],
         ["canHold", true],
         ["create", KPLIB_fnc_resources_createCache]
     ]] call KPLIB_fnc_campaign_registerObjective;

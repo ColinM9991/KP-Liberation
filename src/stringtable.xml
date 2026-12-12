@@ -7257,8 +7257,8 @@
         <Key ID="STR_SECONDARY_ROADBLOCK_DONE">
             <Original>Roadblock duty is over. Intel +%1.</Original>
         </Key>
-        <Key ID="STR_OBJECTIVE_TERMINAL_TASK">
-            <Original>Hack the data terminal.</Original>
+        <Key ID="STR_OBJECTIVE_LAPTOP_TASK">
+            <Original>Take the intel from the laptop.</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_CACHE_TASK">
             <Original>Seize or destroy the weapons cache.</Original>
@@ -7308,8 +7308,8 @@
         <Key ID="STR_OBJECTIVE_DONE">
             <Original>%4 at %1 dealt with.</Original>
         </Key>
-        <Key ID="STR_OBJECTIVE_TERMINAL">
-            <Original>Data terminal</Original>
+        <Key ID="STR_OBJECTIVE_LAPTOP">
+            <Original>Intel laptop</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_CACHE">
             <Original>Weapons cache</Original>
@@ -7380,9 +7380,6 @@
         <Key ID="STR_OBJECTIVE_ACTION">
             <Original>Secure objective</Original>
         </Key>
-        <Key ID="STR_OBJECTIVE_CREATED">
-            <Original>%1: %2 objectives are marked on the map. Secure them and beat the garrison to take the sector.</Original>
-        </Key>
         <Key ID="STR_OBJECTIVE_PENDING">
             <Original>The garrison of %1 is cleared. Objectives left: %2.</Original>
         </Key>
@@ -7448,9 +7445,6 @@
         </Key>
         <Key ID="STR_HUD_SHARE">
             <Original>%1%2 %3</Original>
-        </Key>
-        <Key ID="STR_HUD_GROUPS">
-            <Original>%1 enemy groups</Original>
         </Key>
         <Key ID="STR_SQUAD_SEAT">
             <Original>Seat</Original>
