@@ -39,10 +39,10 @@ private _size = ctrlFontHeight _list;
 private _fit = {
     params ["_text", "_space"];
 
-    if ((getTextWidth [_text, UI_FONT_LIST, _size]) <= _space) exitWith {_text};
+    if ((_text getTextWidth [UI_FONT_LIST, _size]) <= _space) exitWith {_text};
 
     private _chars = toArray _text;
-    while {_chars isNotEqualTo [] && {(getTextWidth [(toString _chars) + "...", UI_FONT_LIST, _size]) > _space}} do {
+    while {_chars isNotEqualTo [] && {(((toString _chars) + "...") getTextWidth [UI_FONT_LIST, _size]) > _space}} do {
         _chars deleteAt (count _chars - 1);
     };
 
@@ -55,7 +55,7 @@ _value = [_value, _width * ((_columns select 3) - (_columns select _valueColumn)
 
 private _iconWidth = [0, pixelW * pixelGrid * 3] select (_icon isNotEqualTo "");
 private _nameSpace = [
-    _width - (getTextWidth [_value, UI_FONT_LIST, _size]) - 0.032,
+    _width - (_value getTextWidth [UI_FONT_LIST, _size]) - 0.032,
     _width * (_columns select 1)
 ] select _hasSub;
 
