@@ -2,6 +2,12 @@
 
 These rules apply to every change in this repository. The coding standards come from the build system (`Missionframework/modules/build`), which is the reference implementation, plus the parts of the [ACE3 coding guidelines](https://ace3.acemod.org/wiki/development/coding-guidelines) that fit a mission. When something here is unclear, match the build system. Where ACE and this file disagree, this file wins. The CBA/ACE macro system (`GVAR`, `FUNC`, `QUOTE`, `EFUNC`, `PREP`, `script_component.hpp`) is not used: function, event and variable names are written out in full so the code reads as plain SQF. The only macros are each module's own `SVAR`/`GVAR` accessors, constants and IDCs.
 
+## Static check
+
+Run `python _tools/sqf-check/check.py` (or pass the changed files) before every commit and fix everything it reports. It catches unbalanced brackets, unregistered or undefined functions, undefined macros and macro calls whose arguments the preprocessor splits.
+
+**A macro argument must never contain a comma.** Arma's preprocessor has no variadic macros and splits arguments on every comma, even inside `()`, `[]` or `{}`, so `SVAR(courier, [_profile, objNull])` or `PGVAR(list, createHashMapFromArray [["a", 1]])` fails to compile. Assign the value to a local variable and pass that: `private _courier = [_profile, objNull]; SVAR(courier, _courier);`. This has broken the mission more than once.
+
 ## Git
 
 - Commit only on the branch you were asked to work on. Never push.
@@ -202,7 +208,7 @@ A module that has both kinds keeps its machine-local state on the same namespace
 ```
 
 - Other modules never touch a module's state. They call its getter functions (`KPLIB_fnc_campaign_getPlayerSectors`) or listen to its events.
-- A macro argument must not contain a comma, because the preprocessor splits arguments on every comma, even inside brackets. Assign the value to a local variable first and pass that.
+- A macro argument must not contain a comma, because the preprocessor splits arguments on every comma, even inside parentheses or brackets. Assign the value to a local variable first and pass that. See "Static check".
 
 - Key codes, IDCs and other constants are macros in `defines.hpp` or `ui/defines.hpp`, never literal numbers in code.
 

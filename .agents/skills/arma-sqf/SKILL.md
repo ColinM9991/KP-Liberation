@@ -58,6 +58,8 @@ If none of these settles the syntax, say so. Do not guess.
 
 ## Before finishing
 
+- No macro argument contains a comma, not even inside `()`, `[]` or `{}`: the preprocessor splits on all of them. Pass a local variable instead.
+- `python _tools/sqf-check/check.py` reports no problems for the changed files.
 - Each command's argument locality holds on the machine the code runs on.
 - Each command with a local effect runs on every machine that needs the effect.
 - No call that suspends runs in unscheduled code.
