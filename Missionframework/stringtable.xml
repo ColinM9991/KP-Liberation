@@ -7306,20 +7306,8 @@
         <Key ID="STR_HUD_CITY">
             <Original>Town</Original>
         </Key>
-        <Key ID="STR_HUD_FACTORY">
-            <Original>Factory</Original>
-        </Key>
-        <Key ID="STR_HUD_MILITARY">
-            <Original>Military base</Original>
-        </Key>
-        <Key ID="STR_HUD_TOWER">
-            <Original>Radio tower</Original>
-        </Key>
         <Key ID="STR_HUD_HELD">
             <Original>held</Original>
-        </Key>
-        <Key ID="STR_HUD_CAPTURING">
-            <Original>capturing</Original>
         </Key>
         <Key ID="STR_HUD_ENEMY">
             <Original>enemy held</Original>

@@ -48,18 +48,10 @@ CAPTURE_MARKER setMarkerColorLocal _color;
 CAPTURE_MARKER setMarkerSizeLocal [_radius, _radius];
 
 private _ratio = [_sector] call KPLIB_fnc_campaign_getPlayerRatio;
-private _isPlayerSector = [_sector] call KPLIB_fnc_campaign_isPlayerSector;
-private _type = switch (_sectorType) do {
-    case "capital": {"STR_HUD_CAPITAL"};
-    case "factory": {"STR_HUD_FACTORY"};
-    case "military": {"STR_HUD_MILITARY"};
-    case "tower": {"STR_HUD_TOWER"};
-    default {"STR_HUD_CITY"};
-};
-private _state = switch (true) do {
-    case (_isPlayerSector): {"STR_HUD_HELD"};
-    case (_ratio > 0): {"STR_HUD_CAPTURING"};
-    default {"STR_HUD_ENEMY"};
+private _subtitle = switch (_sectorType) do {
+    case "capital": {localize "STR_HUD_CAPITAL"};
+    case "city": {localize "STR_HUD_CITY"};
+    default {""};
 };
 private _enemyGroups = {
     side _x isEqualTo KPLIB_side_enemy && {alive leader _x} && {(leader _x) distance2D _position < _radius}
@@ -72,9 +64,22 @@ _bar ctrlCommit CAPTURE_BAR_COMMIT_TIME;
 
 (_overlay displayCtrl IDC_SECTOR_NAME) ctrlSetText (markerText _sector);
 
-private _stateControl = _overlay displayCtrl IDC_SECTOR_STATE;
-_stateControl ctrlSetText format ["%1 · %2", localize _type, localize _state];
-_stateControl ctrlSetTextColor ([SECTOR_COLOR_ENEMY, SECTOR_COLOR_PLAYER] select _isPlayerSector);
+private _hasSubtitle = _subtitle isNotEqualTo "";
+(_overlay displayCtrl IDC_SECTOR_STATE) ctrlSetText _subtitle;
+
+if (_hasSubtitle isNotEqualTo (_overlay getVariable ["KPLIB_hud_sectorSubtitle", true])) then {
+    _overlay setVariable ["KPLIB_hud_sectorSubtitle", _hasSubtitle];
+
+    private _top = _barY - SECTOR_GRID_H * ([7, 11] select _hasSubtitle);
+    private _background = _overlay displayCtrl IDC_SECTOR_BACKGROUND;
+    _background ctrlSetPositionY _top;
+    _background ctrlSetPositionH (SECTOR_GRID_H * ([17, 21] select _hasSubtitle));
+    _background ctrlCommit 0;
+
+    private _name = _overlay displayCtrl IDC_SECTOR_NAME;
+    _name ctrlSetPositionY (_top + SECTOR_GRID_H);
+    _name ctrlCommit 0;
+};
 
 (_overlay displayCtrl IDC_SECTOR_SHARE) ctrlSetText format [localize "STR_HUD_SHARE", round (_ratio * 100), "%", [KPLIB_side_player] call BIS_fnc_sideName];
 (_overlay displayCtrl IDC_SECTOR_ENEMIES) ctrlSetText format [localize "STR_HUD_GROUPS", _enemyGroups];

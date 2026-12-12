@@ -18,7 +18,7 @@
 #define HUD_RSC_AT(N) (HUD_RSC_Y + UI_H(N))
 #define HUD_CARD_W 64
 #define HUD_CARD_X UI_RIGHT_X(HUD_CARD_W, HUD_MARGIN)
-#define HUD_SECTOR_H 17
+#define HUD_SECTOR_H 21
 #define HUD_SECTOR_Y (HUD_RSC_Y - UI_H(HUD_SECTOR_H + UI_PAD))
 #define HUD_ATTACK_H 13
 #define HUD_ATTACK_Y (HUD_SECTOR_Y - UI_H(HUD_ATTACK_H + UI_PAD))
@@ -219,18 +219,18 @@ class KPLIB_overlay {
             w = UI_W(HUD_CARD_INNER_W);
             h = UI_H(UI_ROW);
         };
-        class LabelSectorState: KPLIB_ui_textSmallRight {
+        class LabelSectorState: KPLIB_ui_textSmall {
             idc = 206;
             x = HUD_CARD_X + UI_W(UI_PAD);
-            y = HUD_SECTOR_Y + UI_H(1);
+            y = HUD_SECTOR_Y + UI_H(6);
             w = UI_W(HUD_CARD_INNER_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(4);
         };
         class CaptureFrame: ctrlStatic {
             idc = 202;
             colorBackground[] = UI_COLOR_TRACK;
             x = HUD_CARD_X + UI_W(UI_PAD);
-            y = HUD_SECTOR_Y + UI_H(7);
+            y = HUD_SECTOR_Y + UI_H(11);
             w = UI_W(HUD_CARD_INNER_W);
             h = UI_H(1.6);
         };
@@ -238,7 +238,7 @@ class KPLIB_overlay {
             idc = 203;
             colorBackground[] = {0.75, 0.15, 0.1, 1};
             x = HUD_CARD_X + UI_W(UI_PAD);
-            y = HUD_SECTOR_Y + UI_H(7);
+            y = HUD_SECTOR_Y + UI_H(11);
             w = UI_W(HUD_CARD_INNER_W);
             h = UI_H(1.6);
         };
@@ -249,14 +249,14 @@ class KPLIB_overlay {
         class LabelShare: KPLIB_ui_textSmall {
             idc = 207;
             x = HUD_CARD_X + UI_W(UI_PAD);
-            y = HUD_SECTOR_Y + UI_H(10);
+            y = HUD_SECTOR_Y + UI_H(14);
             w = UI_W(HUD_CARD_INNER_W);
             h = UI_H(UI_ROW);
         };
         class LabelEnemies: KPLIB_ui_textSmallRight {
             idc = 208;
             x = HUD_CARD_X + UI_W(UI_PAD);
-            y = HUD_SECTOR_Y + UI_H(10);
+            y = HUD_SECTOR_Y + UI_H(14);
             w = UI_W(HUD_CARD_INNER_W);
             h = UI_H(UI_ROW);
         };
