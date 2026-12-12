@@ -2,7 +2,7 @@
     File: fn_logistics_showConvoy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,7 +26,7 @@ private _display = findDisplay CONVOYS_IDD;
 
 if (isNull _display) exitWith {};
 
-private _convoy = [_convoys, lbCurSel (_display displayCtrl CONVOYS_IDC_LIST), []] call KPLIB_fnc_core_selectOrDefault;
+private _convoy = [_convoys, lnbCurSelRow (_display displayCtrl CONVOYS_IDC_LIST), []] call KPLIB_fnc_core_selectOrDefault;
 private _hasConvoy = _convoy isNotEqualTo [];
 
 _convoy params [
@@ -62,6 +62,7 @@ private _enable = {
 [[CONVOYS_IDC_ABORT], _status in [STATUS_AT_A, STATUS_TO_B, STATUS_AT_B, STATUS_TO_A]] call _enable;
 
 "spawn_marker" setMarkerPosLocal markers_reset;
+_display setVariable ["KPLIB_logistics_convoy", _convoy];
 
 if (!_hasConvoy) exitWith {
     (_display displayCtrl CONVOYS_IDC_LABEL_A) ctrlShow false;
@@ -69,15 +70,28 @@ if (!_hasConvoy) exitWith {
 };
 
 (_display displayCtrl CONVOYS_IDC_NAME) ctrlSetText _name;
-(_display displayCtrl CONVOYS_IDC_STATUS) ctrlSetText localize (CONVOYS_STATUS_TEXTS select _status);
-(_display displayCtrl CONVOYS_IDC_DESTINATION) ctrlSetText (CONVOYS_STATUS_DESTINATIONS select _status);
+private _destination = CONVOYS_STATUS_DESTINATIONS select _status;
+private _statusText = localize (CONVOYS_STATUS_TEXTS select _status);
+
+(_display displayCtrl CONVOYS_IDC_STATUS) ctrlSetText ([
+    format [localize "STR_LOGISTIC_SUB_TO", _statusText, _destination, _trucks],
+    format [localize "STR_LOGISTIC_SUB", _statusText, _trucks]
+] select (_destination isEqualTo "-"));
 (_display displayCtrl CONVOYS_IDC_TRUCKS) ctrlSetText str _trucks;
 
-if (_status in [STATUS_AT_A, STATUS_AT_B]) then {
-    private _position = [_positionB, _positionA] select (_status == STATUS_AT_A);
+private _isTravelling = _status in [STATUS_TO_A, STATUS_TO_B];
+private _travelTime = [_convoy] call KPLIB_fnc_logistics_getTravelTime;
+
+(_display displayCtrl CONVOYS_IDC_PROGRESS) progressSetPosition ([0, 1 - _time / (_travelTime max 1)] select (_isTravelling && {_time != CONVOY_NO_TIME}));
+
+if (_status isNotEqualTo STATUS_STANDBY && {_positionA isNotEqualTo CONVOY_NO_POSITION}) then {
+    private _position = switch (true) do {
+        case (_isTravelling): {[_convoy] call KPLIB_fnc_logistics_getConvoyPosition};
+        case (_status == STATUS_AT_B): {_positionB};
+        default {_positionA};
+    };
     private _map = _display displayCtrl CONVOYS_IDC_MAP;
 
-    "spawn_marker" setMarkerPosLocal _position;
     _map ctrlMapAnimAdd [CONVOYS_MAP_ANIMATION_TIME, CONVOYS_MAP_ZOOM, _position];
     ctrlMapAnimCommit _map;
 };
@@ -109,7 +123,8 @@ SVAR(convoyDestinations, _destinations);
     {
         _x params ["_destinationName", "", "_supplies", "_ammo", "_fuel"];
 
-        _combo lbAdd format ["%1 (%2/%3/%4)", _destinationName, _supplies, _ammo, _fuel];
+        private _row = _combo lbAdd _destinationName;
+        _combo lbSetTextRight [_row, format ["%1 / %2 / %3", _supplies, _ammo, _fuel]];
     } forEach _destinations;
 
     _combo ctrlShow !_hasPosition;

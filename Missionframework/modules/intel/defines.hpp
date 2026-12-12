@@ -9,6 +9,8 @@
         Shared macros and constants of the intel module.
 */
 
+#include "..\core\ui\style.hpp"
+
 #define SVAR(var, val) (KPLIB_intelLogic set [#var, val])
 #define GVAR(var) (KPLIB_intelLogic get #var)
 #define PSVAR(var, val) (missionNamespace setVariable ["KPLIB_intel_" + #var, val, true])
@@ -60,6 +62,8 @@
 #define MISSIONS_IDC_START 103
 #define MISSIONS_IDC_IMAGE 106
 #define MISSIONS_IDC_INTEL 107
+#define MISSIONS_IDC_TITLE 105
+#define MISSIONS_IDC_COST 108
 #define MISSIONS_UPDATE_INTERVAL 0.5
 
 #define FOB_HUNT_TEMPLATE "modules\intel\data\fobTemplates\%1\template%2.sqf"

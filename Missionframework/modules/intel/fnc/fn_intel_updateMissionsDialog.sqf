@@ -30,13 +30,13 @@ private _running = PGVAR(mission, MISSION_NONE);
 private _isRunning = _running isNotEqualTo MISSION_NONE;
 private _runningIndex = GVAR(taskOrder) find _running;
 
-if (_isRunning && {(lbCurSel _list) isNotEqualTo _runningIndex}) then {
-    _list lbSetCurSel _runningIndex;
+if (_isRunning && {(lnbCurSelRow _list) isNotEqualTo _runningIndex}) then {
+    _list lnbSetCurSelRow _runningIndex;
 };
 
 _list ctrlEnable !_isRunning;
 
-private _selected = [GVAR(taskOrder), lbCurSel _list, MISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
+private _selected = [GVAR(taskOrder), lnbCurSelRow _list, MISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
 private _cost = [] call ((GVAR(tasks) getOrDefault [_selected, createHashMap]) getOrDefault ["getCost", {0}]);
 private _tooltip = switch (true) do {
     case (_isRunning): {localize "STR_SECONDARY_IN_PROGRESS"};
@@ -47,4 +47,8 @@ private _tooltip = switch (true) do {
 _start ctrlEnable (_tooltip isEqualTo "");
 _start ctrlSetTooltip _tooltip;
 
-(_display displayCtrl MISSIONS_IDC_INTEL) ctrlSetText (format [localize "STR_SECONDARY_INTEL", _intel]);
+(_display displayCtrl MISSIONS_IDC_INTEL) ctrlSetText str round _intel;
+
+private _costLabel = _display displayCtrl MISSIONS_IDC_COST;
+_costLabel ctrlSetText format [localize "STR_SECONDARY_COST_HAVE", _cost, round _intel];
+_costLabel ctrlSetTextColor ([UI_RGBA_INTEL, UI_RGBA_AMMO] select (_cost > _intel));

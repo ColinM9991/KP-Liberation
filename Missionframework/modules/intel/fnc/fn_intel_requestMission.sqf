@@ -17,7 +17,7 @@
 
 #include "..\defines.hpp"
 
-private _index = lbCurSel ((findDisplay MISSIONS_IDD) displayCtrl MISSIONS_IDC_LIST);
+private _index = lnbCurSelRow ((findDisplay MISSIONS_IDD) displayCtrl MISSIONS_IDC_LIST);
 private _name = [GVAR(taskOrder), _index, MISSION_NONE] call KPLIB_fnc_core_selectOrDefault;
 
 closeDialog 0;

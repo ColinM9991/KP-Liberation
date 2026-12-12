@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Adds the row of one player to the permissions dialog: the name, one toggle per permission and the buttons to grant or deny everything.
+        Adds the row of one player to the permissions dialog with one check cell per permission.
 
     Parameter(s):
         _display - Permissions dialog [DISPLAY, defaults to displayNull]
@@ -24,53 +24,61 @@ params [
     ["_display", displayNull, [displayNull]],
     ["_uid", "", [""]],
     ["_name", "", [""]],
-    ["_row", 0, [0]]
+    ["_row", 0, [0]],
+    ["_isDim", false, [false]]
 ];
 
 private _group = _display displayCtrl PERMISSIONS_GROUP_IDC;
+private _controls = _display getVariable "KPLIB_command_controls";
 private _y = _row * PERMISSIONS_ROW_HEIGHT;
+private _create = {
+    params ["_class", "_position"];
 
-if (_row % 2 isEqualTo 0) then {
-    private _stripe = _display ctrlCreate ["ctrlStatic", -1, _group];
-    _stripe ctrlSetPosition [0, _y, PERMISSIONS_ROW_WIDTH, PERMISSIONS_ROW_HEIGHT];
-    _stripe ctrlSetBackgroundColor PERMISSIONS_COLOR_STRIPE;
-    _stripe ctrlCommit 0;
+    private _control = _display ctrlCreate [_class, -1, _group];
+    _control ctrlSetPosition _position;
+    _control ctrlCommit 0;
+    _controls pushBack _control;
+    _control
 };
 
-private _label = _display ctrlCreate ["KPLIB_ui_text", -1, _group];
-_label ctrlSetPosition [0, _y, PERMISSIONS_NAME_WIDTH, PERMISSIONS_ROW_HEIGHT];
+if (_row % 2 isEqualTo 1) then {
+    (["ctrlStatic", [0, _y, PERMISSIONS_ROW_WIDTH, PERMISSIONS_ROW_HEIGHT]] call _create) ctrlSetBackgroundColor PERMISSIONS_COLOR_STRIPE;
+};
+
+private _label = ["KPLIB_ui_text", [0, _y, PERMISSIONS_NAME_WIDTH, PERMISSIONS_ROW_HEIGHT]] call _create;
 _label ctrlSetText _name;
 _label ctrlSetFontHeight PERMISSIONS_FONT_HEIGHT;
-_label ctrlCommit 0;
+_label ctrlSetTextColor ([UI_RGBA_WHITE, UI_RGBA_MUTED] select _isDim);
 
-private _toggles = [];
+private _cells = [];
 
 {
-    private _toggle = _display ctrlCreate ["RscActiveText", -1, _group];
-    _toggle ctrlSetPosition [PERMISSIONS_NAME_WIDTH + _forEachIndex * PERMISSIONS_COLUMN_WIDTH, _y, PERMISSIONS_COLUMN_WIDTH, PERMISSIONS_ROW_HEIGHT];
-    _toggle ctrlSetText localize format ["STR_PERMISSIONS_%1", _x];
-    _toggle ctrlSetTooltip localize format ["STR_PERMISSIONS_TOOLTIP_%1", _x];
-    _toggle ctrlSetFontHeight PERMISSIONS_FONT_HEIGHT;
-    _toggle ctrlCommit 0;
-    _toggle setVariable ["KPLIB_command_target", [_uid, _name, _forEachIndex]];
-    _toggle ctrlAddEventHandler ["ButtonClick", {
+    private _cell = ["KPLIB_ui_buttonIcon", [
+        PERMISSIONS_NAME_WIDTH + _forEachIndex * PERMISSIONS_COLUMN_WIDTH + PERMISSIONS_CELL_OFFSET_X,
+        _y + PERMISSIONS_CELL_OFFSET_Y,
+        PERMISSIONS_CELL_WIDTH,
+        PERMISSIONS_CELL_HEIGHT
+    ]] call _create;
+
+    _cell ctrlSetTooltip localize format ["STR_PERMISSIONS_TOOLTIP_%1", _x];
+    _cell setVariable ["KPLIB_command_target", [_uid, _name, _forEachIndex]];
+    _cell ctrlAddEventHandler ["ButtonClick", {
         params ["_control"];
 
         ((_control getVariable "KPLIB_command_target") + [ctrlParent _control]) call KPLIB_fnc_command_togglePermission;
     }];
 
-    _toggles pushBack _toggle;
-} forEach ["LIGHT", "ARMORED", "AIR", "CONSTRUCTION", "RECYCLING", "MISC"];
+    _cells pushBack _cell;
+} forEach PERMISSIONS_KEYS;
 
 {
     _x params ["_text", "_tooltip", "_xPosition", "_flags"];
 
-    private _button = _display ctrlCreate ["KPLIB_ui_button", -1, _group];
-    _button ctrlSetPosition [_xPosition, _y + PERMISSIONS_BUTTON_OFFSET, PERMISSIONS_BUTTON_WIDTH, PERMISSIONS_BUTTON_HEIGHT];
+    private _button = ["KPLIB_ui_buttonTab", [_xPosition, _y, PERMISSIONS_BUTTON_WIDTH, PERMISSIONS_ROW_HEIGHT]] call _create;
     _button ctrlSetText localize _text;
     _button ctrlSetTooltip localize _tooltip;
-    _button ctrlSetFontHeight PERMISSIONS_FONT_HEIGHT;
-    _button ctrlCommit 0;
+    _button ctrlSetFontHeight PERMISSIONS_FONT_SMALL;
+    _button ctrlSetTextColor PERMISSIONS_COLOR_LINK;
     _button setVariable ["KPLIB_command_target", [_uid, _name, _flags]];
     _button ctrlAddEventHandler ["ButtonClick", {
         params ["_control"];
@@ -82,6 +90,6 @@ private _toggles = [];
     ["STR_PERMISSIONS_NONE", "STR_PERMISSIONS_TOOLTIP_NONE", PERMISSIONS_BUTTON_NONE_X, PERMISSION_NONE]
 ];
 
-(_display getVariable "KPLIB_command_rows") set [_uid, _toggles];
+(_display getVariable "KPLIB_command_rows") set [_uid, _cells];
 
 [_display, _uid] call KPLIB_fnc_command_refreshPermissionRow;

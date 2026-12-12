@@ -9,6 +9,8 @@
         State accessors and constants for the resources module.
 */
 
+#include "..\core\ui\style.hpp"
+
 #define PSVAR(var, val) (KPLIB_resourcesLogic setVariable [#var, val, true])
 #define PGVAR(var, default) (KPLIB_resourcesLogic getVariable [#var, default])
 #define PUBLISH(var, val) if (PGVAR(var, []) isNotEqualTo (val)) then {PSVAR(var, val);}
@@ -52,6 +54,10 @@
 #define PRODUCTION_IDC_STORAGE 75806
 #define PRODUCTION_IDC_TIMER 75807
 #define PRODUCTION_IDC_FACILITIES [75808, 75809, 758010]
+#define PRODUCTION_IDC_BARS [758019, 758020, 758021]
+#define PRODUCTION_IDC_TIMER_BAR 758018
+#define PRODUCTION_IDC_FILTER 758022
+#define PRODUCTION_IDC_APPLY 758015
 #define PRODUCTION_IDC_STOCK [758011, 758012, 758013]
 #define PRODUCTION_IDC_MAP 758016
 #define PRODUCTION_MAP_ZOOM 0.2
@@ -62,6 +68,7 @@
 #define PRODUCTION_COLOR_NO_STORAGE [0.6, 0.6, 0.6, 0.8]
 #define PRODUCTION_RESOURCE_COLORS [[0.45, 0.8, 0.35, 1], [0.92, 0.36, 0.3, 1], [0.95, 0.78, 0.25, 1], [1, 1, 1, 1]]
 #define PRODUCTION_RESOURCE_NAMES ["STR_MANPOWER", "STR_AMMO", "STR_FUEL"]
+#define PRODUCTION_RESOURCE_ICONS [UI_ICON_SUPPLIES, UI_ICON_AMMO, UI_ICON_FUEL, UI_ICON_SUPPLIES]
 #define SECTOR_CRATE_ATTEMPTS 10
 #define SVAR(var, val) (KPLIB_resourcesLogic setVariable [#var, val])
 #define GVAR(var) (KPLIB_resourcesLogic getVariable #var)

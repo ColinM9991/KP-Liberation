@@ -29,6 +29,7 @@ class Command {
     class command_enforceWhitelist {};
     class command_checkVehiclePermission {};
     class command_openPermissions {};
+    class command_fillPermissions {};
     class command_createPermissionRow {};
     class command_togglePermission {};
     class command_refreshPermissionRow {};

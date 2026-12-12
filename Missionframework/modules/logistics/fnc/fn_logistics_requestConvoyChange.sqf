@@ -2,7 +2,7 @@
     File: fn_logistics_requestConvoyChange.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,7 +23,7 @@ params [
 ];
 
 private _display = findDisplay CONVOYS_IDD;
-private _index = lbCurSel (_display displayCtrl CONVOYS_IDC_LIST);
+private _index = lnbCurSelRow (_display displayCtrl CONVOYS_IDC_LIST);
 
 if (_change == "add") exitWith {
     ["KPLIB_logistics_event_convoyAddRequested", []] call CBA_fnc_serverEvent;

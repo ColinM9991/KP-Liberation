@@ -30,6 +30,7 @@ private _display = ctrlParent _list;
 private _definition = GVAR(tasks) getOrDefault [[GVAR(taskOrder), _index, MISSION_NONE] call KPLIB_fnc_core_selectOrDefault, createHashMap];
 
 (_display displayCtrl MISSIONS_IDC_IMAGE) ctrlSetText (_definition getOrDefault ["image", ""]);
+(_display displayCtrl MISSIONS_IDC_TITLE) ctrlSetText localize (_definition getOrDefault ["title", ""]);
 (_display displayCtrl MISSIONS_IDC_BRIEFING) ctrlSetStructuredText (parseText (localize (_definition getOrDefault ["briefing", ""])));
 
 [] call KPLIB_fnc_intel_updateMissionsDialog;

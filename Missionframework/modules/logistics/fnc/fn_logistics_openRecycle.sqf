@@ -2,7 +2,7 @@
     File: fn_logistics_openRecycle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -33,7 +33,7 @@ SVAR(recycleTarget, _object);
 
 createDialog "liberation_recycle";
 
-ctrlSetText [RECYCLE_IDC_TITLE, format [localize "STR_RECYCLING_YIELD", getText (configOf _object >> "displayName")]];
+ctrlSetText [RECYCLE_IDC_TITLE, getText (configOf _object >> "displayName")];
 
 {
     ctrlSetText [_x, str (_value select _forEachIndex)];

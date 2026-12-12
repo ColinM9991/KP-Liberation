@@ -6,20 +6,22 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Dialog listing the production sectors with their output, storage and location.
+        Dialog listing the production sectors with their output, stock and location.
 */
 
 #define PRODUCTION_W 200
-#define PRODUCTION_CONTENT_H 100
+#define PRODUCTION_CONTENT_H 116
 #define PRODUCTION_X UI_CENTER_X(PRODUCTION_W)
-#define PRODUCTION_Y UI_CENTER_Y(UI_TITLE + PRODUCTION_CONTENT_H + UI_FOOTER)
+#define PRODUCTION_Y UI_CENTER_Y(UI_TITLE + PRODUCTION_CONTENT_H)
 #define PRODUCTION_BODY_Y (PRODUCTION_Y + UI_H(UI_TITLE))
-#define PRODUCTION_FOOTER_Y (PRODUCTION_BODY_Y + UI_H(PRODUCTION_CONTENT_H))
+#define PRODUCTION_BODY_BOTTOM (PRODUCTION_BODY_Y + UI_H(PRODUCTION_CONTENT_H))
+#define PRODUCTION_LIST_X (PRODUCTION_X + UI_W(UI_PAD))
+#define PRODUCTION_LIST_W 48
 #define PRODUCTION_DETAIL_X (PRODUCTION_X + UI_W(52))
-#define PRODUCTION_DETAIL_W 60
-#define PRODUCTION_VALUE_X (PRODUCTION_DETAIL_X + UI_W(28))
-#define PRODUCTION_VALUE_W 32
-#define PRODUCTION_ROW(INDEX) (PRODUCTION_BODY_Y + UI_H(UI_PAD + (INDEX) * 6))
+#define PRODUCTION_DETAIL_W 58
+#define PRODUCTION_AT(N) (PRODUCTION_BODY_Y + UI_H(N))
+#define PRODUCTION_PRODUCE_W ((PRODUCTION_DETAIL_W - 2 * UI_GAP) / 3)
+#define PRODUCTION_PRODUCE_X(INDEX) (PRODUCTION_DETAIL_X + UI_W((INDEX) * (PRODUCTION_PRODUCE_W + UI_GAP)))
 
 class liberation_production {
     idd = 75801;
@@ -39,80 +41,132 @@ class liberation_production {
             w = UI_W(PRODUCTION_W);
             h = UI_H(PRODUCTION_CONTENT_H);
         };
-        class Footer: KPLIB_ui_footer {
-            x = PRODUCTION_X;
-            y = PRODUCTION_FOOTER_Y;
-            w = UI_W(PRODUCTION_W);
-            h = UI_H(UI_FOOTER);
+        class FilterPanel: KPLIB_ui_panel {
+            x = PRODUCTION_LIST_X;
+            y = PRODUCTION_AT(UI_PAD);
+            w = UI_W(PRODUCTION_LIST_W);
+            h = UI_H(UI_ROW);
         };
-        class FacilitiesTitle: KPLIB_ui_section {
-            text = "$STR_PRODUCTION_FACILITIES";
+        class FilterPlaceholder: KPLIB_ui_placeholder {
+            idc = 758023;
+            text = "$STR_UI_FILTER";
+            x = PRODUCTION_LIST_X;
+            y = PRODUCTION_AT(UI_PAD);
+            w = UI_W(PRODUCTION_LIST_W);
+            h = UI_H(UI_ROW);
+        };
+        class TimerLabel: KPLIB_ui_textMuted {
+            text = "$STR_PRODUCTION_TIMER";
             x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(5);
+            y = PRODUCTION_AT(16);
+            w = UI_W(30);
+            h = UI_H(UI_ROW);
+        };
+        class TimerTrack: KPLIB_ui_track {
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(21.5);
+            w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class StockTitle: KPLIB_ui_section {
+            text = "$STR_PRODUCTION_STORAGEDETAIL";
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(26);
             w = UI_W(PRODUCTION_DETAIL_W);
             h = UI_H(UI_ROW);
         };
-        class StorageTitle: KPLIB_ui_section {
-            text = "$STR_PRODUCTION_STORAGEDETAIL";
+        class SuppliesIcon: KPLIB_ui_picture {
+            text = UI_ICON_SUPPLIES;
+            colorText[] = UI_COLOR_SUPPLIES;
             x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(9);
+            y = PRODUCTION_AT(33);
+            w = UI_W(UI_ROW);
+            h = UI_H(UI_ROW);
+        };
+        class SuppliesLabel: KPLIB_ui_text {
+            text = "$STR_MANPOWER";
+            x = PRODUCTION_DETAIL_X + UI_W(UI_ROW + UI_GAP);
+            y = PRODUCTION_AT(33);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class SuppliesTrack: KPLIB_ui_track {
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(38.5);
             w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class SuppliesCaption: KPLIB_ui_textSmall {
+            text = "$STR_MANPOWER";
+            style = ST_CENTER;
+            x = PRODUCTION_PRODUCE_X(0);
+            y = PRODUCTION_AT(79.5);
+            w = UI_W(PRODUCTION_PRODUCE_W);
+            h = UI_H(UI_ROW);
+        };
+        class AmmoIcon: KPLIB_ui_picture {
+            text = UI_ICON_AMMO;
+            colorText[] = UI_COLOR_AMMO;
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(41);
+            w = UI_W(UI_ROW);
+            h = UI_H(UI_ROW);
+        };
+        class AmmoLabel: KPLIB_ui_text {
+            text = "$STR_AMMO";
+            x = PRODUCTION_DETAIL_X + UI_W(UI_ROW + UI_GAP);
+            y = PRODUCTION_AT(41);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class AmmoTrack: KPLIB_ui_track {
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(46.5);
+            w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class AmmoCaption: KPLIB_ui_textSmall {
+            text = "$STR_AMMO";
+            style = ST_CENTER;
+            x = PRODUCTION_PRODUCE_X(1);
+            y = PRODUCTION_AT(79.5);
+            w = UI_W(PRODUCTION_PRODUCE_W);
+            h = UI_H(UI_ROW);
+        };
+        class FuelIcon: KPLIB_ui_picture {
+            text = UI_ICON_FUEL;
+            colorText[] = UI_COLOR_FUEL;
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(49);
+            w = UI_W(UI_ROW);
+            h = UI_H(UI_ROW);
+        };
+        class FuelLabel: KPLIB_ui_text {
+            text = "$STR_FUEL";
+            x = PRODUCTION_DETAIL_X + UI_W(UI_ROW + UI_GAP);
+            y = PRODUCTION_AT(49);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class FuelTrack: KPLIB_ui_track {
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(54.5);
+            w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class FuelCaption: KPLIB_ui_textSmall {
+            text = "$STR_FUEL";
+            style = ST_CENTER;
+            x = PRODUCTION_PRODUCE_X(2);
+            y = PRODUCTION_AT(79.5);
+            w = UI_W(PRODUCTION_PRODUCE_W);
             h = UI_H(UI_ROW);
         };
         class ProduceTitle: KPLIB_ui_section {
             text = "$STR_PRODUCTION_PRODUCE";
             x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(13);
+            y = PRODUCTION_AT(58);
             w = UI_W(PRODUCTION_DETAIL_W);
-            h = UI_H(UI_ROW);
-        };
-        class SectorTypeLabel: KPLIB_ui_textMuted {
-            text = "$STR_PRODUCTION_TYPE";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(1);
-            w = UI_W(28);
-            h = UI_H(UI_ROW);
-        };
-        class SectorProdLabel: KPLIB_ui_textMuted {
-            text = "$STR_PRODUCTION_PRODUCING";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(2);
-            w = UI_W(28);
-            h = UI_H(UI_ROW);
-        };
-        class SectorStorageLabel: KPLIB_ui_textMuted {
-            text = "$STR_PRODUCTION_STORAGE";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(3);
-            w = UI_W(28);
-            h = UI_H(UI_ROW);
-        };
-        class SectorTimerLabel: KPLIB_ui_textMuted {
-            text = "$STR_PRODUCTION_TIMER";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(4);
-            w = UI_W(28);
-            h = UI_H(UI_ROW);
-        };
-        class StorageSupplyLabel: KPLIB_ui_textMuted {
-            text = "$STR_MANPOWER";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(10);
-            w = UI_W(28);
-            h = UI_H(UI_ROW);
-        };
-        class StorageAmmoLabel: KPLIB_ui_textMuted {
-            text = "$STR_AMMO";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(11);
-            w = UI_W(28);
-            h = UI_H(UI_ROW);
-        };
-        class StorageFuelLabel: KPLIB_ui_textMuted {
-            text = "$STR_FUEL";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(12);
-            w = UI_W(28);
             h = UI_H(UI_ROW);
         };
     };
@@ -124,130 +178,150 @@ class liberation_production {
             w = UI_W(UI_TITLE);
             h = UI_H(UI_TITLE);
         };
-        class ProductionList: KPLIB_ui_listbox {
+        class Filter: KPLIB_ui_search {
+            idc = 758022;
+            x = PRODUCTION_LIST_X;
+            y = PRODUCTION_AT(UI_PAD);
+            w = UI_W(PRODUCTION_LIST_W);
+            h = UI_H(UI_ROW);
+        };
+        class ProductionList: KPLIB_ui_listRich {
             idc = 75802;
-            x = PRODUCTION_X + UI_W(UI_PAD);
-            y = PRODUCTION_BODY_Y + UI_H(UI_PAD);
-            w = UI_W(48);
-            h = UI_H(PRODUCTION_CONTENT_H - 2 * UI_PAD);
+            x = PRODUCTION_LIST_X;
+            y = PRODUCTION_AT(UI_PAD + UI_ROW + UI_GAP);
+            w = UI_W(PRODUCTION_LIST_W);
+            h = UI_H(PRODUCTION_CONTENT_H - 2 * UI_PAD - UI_ROW - UI_GAP);
         };
-        class SectorName: KPLIB_ui_section {
+        class SectorName: KPLIB_ui_textName {
             idc = 75803;
-            font = UI_FONT_TITLE;
             x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(0);
+            y = PRODUCTION_AT(UI_PAD);
             w = UI_W(PRODUCTION_DETAIL_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(7);
         };
-        class SectorType: KPLIB_ui_textRight {
+        class SectorType: KPLIB_ui_textSmall {
             idc = 75804;
-            x = PRODUCTION_VALUE_X;
-            y = PRODUCTION_ROW(1);
-            w = UI_W(PRODUCTION_VALUE_W);
-            h = UI_H(UI_ROW);
-        };
-        class SectorProd: KPLIB_ui_textRight {
-            idc = 75805;
-            x = PRODUCTION_VALUE_X;
-            y = PRODUCTION_ROW(2);
-            w = UI_W(PRODUCTION_VALUE_W);
-            h = UI_H(UI_ROW);
-        };
-        class SectorStorage: KPLIB_ui_textRight {
-            idc = 75806;
-            x = PRODUCTION_VALUE_X;
-            y = PRODUCTION_ROW(3);
-            w = UI_W(PRODUCTION_VALUE_W);
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(9);
+            w = UI_W(PRODUCTION_DETAIL_W);
             h = UI_H(UI_ROW);
         };
         class SectorTimer: KPLIB_ui_textRight {
             idc = 75807;
-            x = PRODUCTION_VALUE_X;
-            y = PRODUCTION_ROW(4);
-            w = UI_W(PRODUCTION_VALUE_W);
+            x = PRODUCTION_DETAIL_X + UI_W(30);
+            y = PRODUCTION_AT(16);
+            w = UI_W(PRODUCTION_DETAIL_W - 30);
             h = UI_H(UI_ROW);
         };
-        class FacilitiesSupply: KPLIB_ui_text {
-            idc = 75808;
-            text = "$STR_MANPOWER";
+        class TimerBar: KPLIB_ui_progress {
+            idc = 758018;
             x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(6);
+            y = PRODUCTION_AT(21.5);
             w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class SectorStorage: KPLIB_ui_sectionRight {
+            idc = 75806;
+            x = PRODUCTION_DETAIL_X + UI_W(28);
+            y = PRODUCTION_AT(26);
+            w = UI_W(PRODUCTION_DETAIL_W - 28 - UI_GAP);
             h = UI_H(UI_ROW);
         };
-        class FacilitiesAmmo: KPLIB_ui_text {
-            idc = 75809;
-            text = "$STR_AMMO";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(7);
-            w = UI_W(PRODUCTION_DETAIL_W);
-            h = UI_H(UI_ROW);
-        };
-        class FacilitiesFuel: KPLIB_ui_text {
-            idc = 758010;
-            text = "$STR_FUEL";
-            x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(8);
-            w = UI_W(PRODUCTION_DETAIL_W);
-            h = UI_H(UI_ROW);
-        };
-        class StorageSupply: KPLIB_ui_textRight {
+        class SuppliesValue: KPLIB_ui_textRight {
             idc = 758011;
-            x = PRODUCTION_VALUE_X;
-            y = PRODUCTION_ROW(10);
-            w = UI_W(PRODUCTION_VALUE_W);
+            x = PRODUCTION_DETAIL_X + UI_W(28);
+            y = PRODUCTION_AT(33);
+            w = UI_W(PRODUCTION_DETAIL_W - 28);
             h = UI_H(UI_ROW);
         };
-        class StorageAmmo: KPLIB_ui_textRight {
-            idc = 758012;
-            x = PRODUCTION_VALUE_X;
-            y = PRODUCTION_ROW(11);
-            w = UI_W(PRODUCTION_VALUE_W);
-            h = UI_H(UI_ROW);
-        };
-        class StorageFuel: KPLIB_ui_textRight {
-            idc = 758013;
-            x = PRODUCTION_VALUE_X;
-            y = PRODUCTION_ROW(12);
-            w = UI_W(PRODUCTION_VALUE_W);
-            h = UI_H(UI_ROW);
-        };
-        class ProduceToolBox: KPLIB_ui_toolbox {
-            idc = 758014;
-            rows = 1;
-            columns = 3;
-            strings[] = {"$STR_MANPOWER", "$STR_AMMO", "$STR_FUEL"};
-            values[] = {0, 1, 2};
-            onToolBoxSelChanged = "(ctrlParent (_this select 0)) setVariable ['KPLIB_resources_choice', _this select 1]";
+        class SuppliesBar: KPLIB_ui_progress {
+            idc = 758019;
+            colorBar[] = UI_COLOR_SUPPLIES;
             x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(14);
+            y = PRODUCTION_AT(38.5);
             w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class AmmoValue: KPLIB_ui_textRight {
+            idc = 758012;
+            x = PRODUCTION_DETAIL_X + UI_W(28);
+            y = PRODUCTION_AT(41);
+            w = UI_W(PRODUCTION_DETAIL_W - 28);
             h = UI_H(UI_ROW);
+        };
+        class AmmoBar: KPLIB_ui_progress {
+            idc = 758020;
+            colorBar[] = UI_COLOR_AMMO;
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(46.5);
+            w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class FuelValue: KPLIB_ui_textRight {
+            idc = 758013;
+            x = PRODUCTION_DETAIL_X + UI_W(28);
+            y = PRODUCTION_AT(49);
+            w = UI_W(PRODUCTION_DETAIL_W - 28);
+            h = UI_H(UI_ROW);
+        };
+        class FuelBar: KPLIB_ui_progress {
+            idc = 758021;
+            colorBar[] = UI_COLOR_FUEL;
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(54.5);
+            w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(UI_BAR);
+        };
+        class SuppliesButton: KPLIB_ui_buttonIcon {
+            idc = 75808;
+            text = UI_ICON_SUPPLIES;
+            onButtonClick = "(ctrlParent (_this select 0)) setVariable ['KPLIB_resources_choice', [75808, 75809, 758010] find ctrlIDC (_this select 0)]; [] call KPLIB_fnc_resources_showProductionSite;";
+            x = PRODUCTION_PRODUCE_X(0);
+            y = PRODUCTION_AT(65);
+            w = UI_W(PRODUCTION_PRODUCE_W);
+            h = UI_H(14);
+        };
+        class AmmoButton: KPLIB_ui_buttonIcon {
+            idc = 75809;
+            text = UI_ICON_AMMO;
+            onButtonClick = "(ctrlParent (_this select 0)) setVariable ['KPLIB_resources_choice', [75808, 75809, 758010] find ctrlIDC (_this select 0)]; [] call KPLIB_fnc_resources_showProductionSite;";
+            x = PRODUCTION_PRODUCE_X(1);
+            y = PRODUCTION_AT(65);
+            w = UI_W(PRODUCTION_PRODUCE_W);
+            h = UI_H(14);
+        };
+        class FuelButton: KPLIB_ui_buttonIcon {
+            idc = 758010;
+            text = UI_ICON_FUEL;
+            onButtonClick = "(ctrlParent (_this select 0)) setVariable ['KPLIB_resources_choice', [75808, 75809, 758010] find ctrlIDC (_this select 0)]; [] call KPLIB_fnc_resources_showProductionSite;";
+            x = PRODUCTION_PRODUCE_X(2);
+            y = PRODUCTION_AT(65);
+            w = UI_W(PRODUCTION_PRODUCE_W);
+            h = UI_H(14);
+        };
+        class ProduceReason: KPLIB_ui_textSmall {
+            idc = 75805;
+            style = ST_MULTI + ST_NO_RECT;
+            x = PRODUCTION_DETAIL_X;
+            y = PRODUCTION_AT(86);
+            w = UI_W(PRODUCTION_DETAIL_W);
+            h = UI_H(19);
         };
         class ButtonSaveSector: KPLIB_ui_buttonPrimary {
             idc = 758015;
-            text = "$STR_CONFIRM";
+            text = "$STR_UI_APPLY";
             action = "[] call KPLIB_fnc_resources_requestProductionChange";
             x = PRODUCTION_DETAIL_X;
-            y = PRODUCTION_ROW(15);
+            y = UI_BTN_Y(PRODUCTION_BODY_BOTTOM);
             w = UI_W(PRODUCTION_DETAIL_W);
-            h = UI_H(UI_ROW);
+            h = UI_H(UI_BTN_H);
         };
         class SectorMap: KPLIB_ui_map {
             idc = 758016;
-            x = PRODUCTION_X + UI_W(114);
-            y = PRODUCTION_BODY_Y + UI_H(UI_PAD);
-            w = UI_W(PRODUCTION_W - 114 - UI_PAD);
+            x = PRODUCTION_X + UI_W(112);
+            y = PRODUCTION_AT(UI_PAD);
+            w = UI_W(PRODUCTION_W - 112 - UI_PAD);
             h = UI_H(PRODUCTION_CONTENT_H - 2 * UI_PAD);
-        };
-        class ButtonClose2: KPLIB_ui_button {
-            idc = 758017;
-            text = "$STR_CLOSE";
-            action = "closeDialog 0";
-            x = PRODUCTION_X + UI_W(PRODUCTION_W - UI_BUTTON - UI_GAP);
-            y = PRODUCTION_FOOTER_Y + UI_H(UI_GAP);
-            w = UI_W(UI_BUTTON);
-            h = UI_H(UI_ROW);
         };
     };
 };

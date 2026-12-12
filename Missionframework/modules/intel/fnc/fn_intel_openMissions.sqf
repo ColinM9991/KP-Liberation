@@ -23,10 +23,12 @@ private _display = findDisplay MISSIONS_IDD;
 private _list = _display displayCtrl MISSIONS_IDC_LIST;
 
 {
-    _list lbAdd (localize (GVAR(tasks) get _x get "title"));
+    private _task = GVAR(tasks) get _x;
+
+    [_list, localize (_task get "title"), "", format [localize "STR_SECONDARY_COST_VALUE", [] call (_task get "getCost")], _task get "image", UI_RGBA_WHITE] call KPLIB_fnc_core_addListRow;
 } forEach GVAR(taskOrder);
 
-_list lbSetCurSel 0;
+_list lnbSetCurSelRow 0;
 
 [] call KPLIB_fnc_intel_updateMissionsDialog;
 
