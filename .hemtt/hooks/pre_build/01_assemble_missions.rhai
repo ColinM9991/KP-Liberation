@@ -2,7 +2,8 @@
 // its mission.sqm from Missionbasefiles and its preset values. HEMTT then lints and packs the addons.
 // Nothing is written to the addons folder on disk, HEMTT_VFS only exists in memory.
 //
-// hemtt build also writes each mission as a folder to build/<mission>.<map>.
+// hemtt build also writes each mission as a folder to build/<mission>.<map>. Hooks run on one thread and writing
+// files is slow on Windows, so only files that changed are written and files that are gone from src are removed.
 //
 // HEMTT turns stringtable.xml into stringtable.bin, and nothing confirms that the game reads that file in a
 // mission. It skips the file when a key has no Original or English text, so the packed copy gets such a key.
@@ -126,16 +127,53 @@ fn fill(target, source, sqm, files) {
     }
 }
 
-fn empty(folder) {
+fn read_tree(folder) {
+    let tree = #{ folders: #{}, texts: #{}, binaries: #{} };
     for entry in folder.list() {
+        let name = entry.file_name();
         if entry.is_dir() {
-            entry.remove_dir_all();
-        } else {
-            entry.remove_file();
+            tree.folders[name] = read_tree(entry);
+        } else if entry.file_ext() == "paa" || entry.file_ext() == "ogg" {
+            tree.binaries[name] = entry;
+        } else if name != "mission.sqm" {
+            tree.texts[name] = entry.open_file().read();
         }
-        if entry.exists() {
-            throw "Could not remove " + entry + ", is the mission open in the game?";
+    }
+    tree
+}
+
+fn remove(entry) {
+    if entry.is_dir() {
+        entry.remove_dir_all();
+    } else {
+        entry.remove_file();
+    }
+    if entry.exists() {
+        throw "Could not remove " + entry + ", is the mission open in the game?";
+    }
+}
+
+fn update(folder, tree) {
+    folder.create_dir_all();
+    let current = #{};
+    for entry in folder.list() {
+        let name = entry.file_name();
+        if name in tree.texts && entry.is_file() {
+            current[name] = entry.open_file().read();
+        } else if !(name in tree.folders && entry.is_dir()) {
+            remove(entry);
         }
+    }
+    for name in tree.texts.keys() {
+        if !(name in current) || current[name] != tree.texts[name] {
+            folder.join(name).create_file().write(tree.texts[name]);
+        }
+    }
+    for name in tree.binaries.keys() {
+        tree.binaries[name].copy(folder.join(name));
+    }
+    for name in tree.folders.keys() {
+        update(folder.join(name), tree.folders[name]);
     }
 }
 
@@ -150,6 +188,7 @@ if check {
 }
 
 let stringtable = HEMTT_RFS.join("src").join("stringtable.xml").open_file().read();
+let tree = if check { () } else { read_tree(HEMTT_RFS.join("src")) };
 
 for preset in presets {
     let mission = preset.missionName + "." + preset.map;
@@ -179,15 +218,12 @@ for preset in presets {
     );
 
     if HEMTT.mode() == "build" {
-        let folder = HEMTT_RFS.join("build").join(mission);
-        folder.create_dir_all();
-        empty(folder);
-        fill(
-            folder,
-            HEMTT_RFS.join("src"),
-            HEMTT_RFS.join("Missionbasefiles").join(preset.sourceFolder).join("mission.sqm"),
-            files
-        );
+        let mission_tree = tree;
+        for name in files.keys() {
+            mission_tree.texts[name] = files[name];
+        }
+        mission_tree.texts["mission.sqm"] = HEMTT_RFS.join("Missionbasefiles").join(preset.sourceFolder).join("mission.sqm").open_file().read();
+        update(HEMTT_RFS.join("build").join(mission), mission_tree);
         print("Assembled build/" + mission);
     }
 

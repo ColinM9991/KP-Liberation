@@ -203,7 +203,7 @@ winget install hemtt
 | `hemtt build` | Writes every mission to `build/<mission>.<map>` and its PBO to `build/pbo`. |
 | `build.bat` | Runs both. `hemtt build` repeats the lints for every map, so they go to `build/lints.txt`. |
 
-For local testing, link a folder from `build` into `Documents\Arma 3\missions`. The build empties the folder and fills it again, so the link keeps working.
+For local testing, link a folder from `build` into `Documents\Arma 3\missions`. The build updates the files in the folder and never replaces the folder itself, so the link keeps working.
 
 | Folder | Content |
 | --- | --- |
