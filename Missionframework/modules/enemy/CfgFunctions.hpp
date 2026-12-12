@@ -121,6 +121,7 @@ class Enemy {
     class enemy_fireMortar {};
     class enemy_isJammed {};
     class enemy_getInstallationOperation {};
+    class enemy_getPlantIedsOperation {};
     class enemy_registerObjectives {};
     class enemy_createCourier {};
     class enemy_spawnCourier {};

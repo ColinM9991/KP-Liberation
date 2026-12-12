@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_persistence_event_load handler. Restores the civilian reputation and the guerilla strength.
+        KPLIB_persistence_event_load handler. Restores the civilian reputation, the guerilla strength and the IED sites.
 
     Parameter(s):
         _data - Save data by key [HASHMAP, defaults to an empty hashmap]
@@ -32,6 +32,12 @@ private _civilAffairs = createHashMapFromArray (_data getOrDefault ["civilAffair
 
 SVAR(townReputation, _townReputation);
 SVAR(civilAffairs, _civilAffairs);
+
+{
+    _x params [["_position", [0, 0, 0], [[]]], ["_trigger", "pressure", [""]], ["_variant", "single", [""]], ["_sideIndex", 0, [0]]];
+
+    [_position, _trigger, _variant, [[KPLIB_side_enemy, KPLIB_side_resistance], _sideIndex, KPLIB_side_enemy] call KPLIB_fnc_core_selectOrDefault] call KPLIB_fnc_civilian_addIedSite;
+} forEach (_data getOrDefault ["iedSites", []]);
 
 if (count _data > 0) then {
     [] call KPLIB_fnc_civilian_applyReputation;

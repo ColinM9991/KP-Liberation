@@ -23,7 +23,7 @@ params [
     ["_reputation", 0, [0]]
 ];
 
-if (_reputation >= 0) exitWith {[0, 0]};
+if (_reputation >= 0 || {KPLIB_param_iedDensity isEqualTo 0}) exitWith {[0, 0]};
 
 (switch ([_sector] call KPLIB_fnc_campaign_getSectorType) do {
     case "capital": {[2, 4, 16, 200]};

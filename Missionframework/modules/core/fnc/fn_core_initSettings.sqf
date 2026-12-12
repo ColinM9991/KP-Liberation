@@ -50,6 +50,12 @@ private _addList = {
     ["1000", "1500", "2000", "2500", "3000"],
     1500
 ] call _addList;
+["KPLIB_param_iedDensity", "STR_PARAMS_IEDDENSITY", _mission,
+    [0, 0.5, 1, 2],
+    [_disabled, localize "STR_PARAMS_IEDDENSITY_LOW", localize "STR_PARAMS_IEDDENSITY_NORMAL", localize "STR_PARAMS_IEDDENSITY_HIGH"],
+    1
+] call _addList;
+["KPLIB_param_suicideBombers", "STR_PARAMS_SUICIDEBOMBERS", _mission, true] call _addCheckbox;
 ["KPLIB_param_difficulty", "STR_PARAMS_DIFFICULTY", _mission,
     [0.5, 0.75, 1, 1.25, 1.5, 2, 4, 10],
     ["STR_PARAMS_DIFFICULTY1", "STR_PARAMS_DIFFICULTY2", "STR_PARAMS_DIFFICULTY3", "STR_PARAMS_DIFFICULTY4", "STR_PARAMS_DIFFICULTY5", "STR_PARAMS_DIFFICULTY6", "STR_PARAMS_DIFFICULTY7", "STR_PARAMS_DIFFICULTY8"] apply {localize _x},

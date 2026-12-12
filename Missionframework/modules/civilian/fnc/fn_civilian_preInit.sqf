@@ -26,7 +26,8 @@ SVAR(populationSteps, createHashMap);
 SVAR(sectorGuerilla, createHashMap);
 SVAR(blockedSectors, createHashMap);
 SVAR(wounded, []);
-SVAR(ieds, []);
+SVAR(iedSites, []);
+SVAR(iedPropCache, []);
 SVAR(ambushes, []);
 SVAR(patrols, []);
 SVAR(cells, createHashMap);
@@ -113,8 +114,12 @@ if (isServer) then {
     ["KPLIB_logistics_event_convoyAdvanced", KPLIB_fnc_civilian_tryConvoyAmbush] call CBA_fnc_addEventHandler;
 
     ["KPLIB_civilian_event_guerillaStrengthChangeRequested", KPLIB_fnc_civilian_addGuerillaStrength] call CBA_fnc_addEventHandler;
-    ["KPLIB_civilian_event_iedDetonated", {
-        ["stats_ieds_detonated"] call KPLIB_fnc_campaign_addStat;
+    ["KPLIB_civilian_event_iedSitesRequested", KPLIB_fnc_civilian_requestIedSites] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_iedSearchRequested", KPLIB_fnc_civilian_searchIedProp] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_iedsPlanted", {
+        params [["_position", [0, 0, 0], [[]]]];
+
+        [_position, IED_PLANT_COUNT, IED_PLANT_RADIUS, KPLIB_side_enemy] call KPLIB_fnc_civilian_planIedSites;
     }] call CBA_fnc_addEventHandler;
 };
 
@@ -129,6 +134,7 @@ if (isServer || !hasInterface) then {
 if (hasInterface) then {
     ["KPLIB_civilian_event_message", KPLIB_fnc_civilian_showMessage] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_playerSpawned", KPLIB_fnc_civilian_addQuestionAction] call CBA_fnc_addEventHandler;
+    ["KPLIB_core_event_playerSpawned", KPLIB_fnc_civilian_addIedAction] call CBA_fnc_addEventHandler;
     ["KPLIB_civilian_event_woundedSpawned", KPLIB_fnc_civilian_addHealAction] call CBA_fnc_addEventHandler;
 };
 

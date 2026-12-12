@@ -157,6 +157,7 @@ if (isServer) then {
     ["fortify", [] call KPLIB_fnc_enemy_getFortifyOperation] call KPLIB_fnc_enemy_registerOperation;
     ["recon", [] call KPLIB_fnc_enemy_getReconOperation] call KPLIB_fnc_enemy_registerOperation;
     ["installation", [] call KPLIB_fnc_enemy_getInstallationOperation] call KPLIB_fnc_enemy_registerOperation;
+    ["plantIeds", [] call KPLIB_fnc_enemy_getPlantIedsOperation] call KPLIB_fnc_enemy_registerOperation;
 
     ["KPLIB_enemy_event_playersSighted", KPLIB_fnc_enemy_addSightings] call CBA_fnc_addEventHandler;
 

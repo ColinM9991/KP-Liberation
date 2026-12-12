@@ -1,13 +1,12 @@
 /*
     File: fn_civilian_createIedMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
-    Date: 2026-12-11
+    Date: 2026-12-12
     Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the state machine over the IEDs of this machine. An armed IED goes off when enough
-        players come close and is given up when its sector calms down.
+        Creates the state machine over the IED sites. A site is placed in the world while players are near and taken out again when they leave.
 
     Parameter(s):
         None
@@ -21,42 +20,36 @@
 private _stateMachine = [{
     if !([KPLIB_civilianLogic, "iedTick", IED_INTERVAL] call KPLIB_fnc_core_isTickDue) exitWith {[]};
 
-    +GVAR(ieds)
+    +GVAR(iedSites)
 }] call CBA_statemachine_fnc_create;
 
-[_stateMachine, {}, {}, {}, "armed"] call CBA_statemachine_fnc_addState;
+[_stateMachine, {}, {}, {}, "virtual"] call CBA_statemachine_fnc_addState;
+[_stateMachine, {
+    [_this] call KPLIB_fnc_civilian_updateIedSite;
+}, {}, {}, "real"] call CBA_statemachine_fnc_addState;
 [_stateMachine, {}, {
-    SVAR(ieds, GVAR(ieds) - [_this]);
-    _this call CBA_fnc_deleteNamespace;
+    [_this] call KPLIB_fnc_civilian_removeIedSite;
 }, {}, "spent"] call CBA_statemachine_fnc_addState;
 
-[_stateMachine, "armed", "spent", {
-    private _mine = _this getVariable "mine";
-
-    !mineActive _mine
-    || {!([_this getVariable "sector", _this getVariable "ambush", _this getVariable "createdAt"] call KPLIB_fnc_civilian_isSectorHot)}
+[_stateMachine, "virtual", "real", {
+    ([_this getVariable "position", IED_SITE_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isNotEqualTo []
 }, {
-    [{
-        deleteVehicle _this;
-    }, _this getVariable "mine", [IED_SECTOR_LIFETIME, IED_AMBUSH_LIFETIME] select (_this getVariable "ambush")] call CBA_fnc_waitAndExecute;
-}, "givenUp"] call CBA_statemachine_fnc_addTransition;
+    [_this] call KPLIB_fnc_civilian_spawnIedSite;
+}, "playersNear"] call CBA_statemachine_fnc_addTransition;
 
-[_stateMachine, "armed", "spent", {
-    private _position = getPosATL (_this getVariable "mine");
+[_stateMachine, "virtual", "spent", {
+    _this getVariable "isSpent"
+    || {(_this getVariable "expiresAt") > 0 && {CBA_missionTime > (_this getVariable "expiresAt")}}
+}, {}, "expired"] call CBA_statemachine_fnc_addTransition;
 
-    ({side _x == KPLIB_side_player} count (_position nearEntities ["Man", IED_RADIUS_INFANTRY])) >= (_this getVariable "infantry")
-    || {((_position nearEntities [["Car", "Tank", "Air"], IED_RADIUS_VEHICLE]) findIf {side _x == KPLIB_side_player}) > -1}
+[_stateMachine, "real", "spent", {
+    _this getVariable "isSpent"
+}, {}, "spent"] call CBA_statemachine_fnc_addTransition;
+
+[_stateMachine, "real", "virtual", {
+    ([_this getVariable "position", IED_SITE_RANGE + IED_SITE_MARGIN] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []
 }, {
-    private _mine = _this getVariable "mine";
-
-    if (_this getVariable "strong") then {
-        createVehicle [IED_STRONG_CLASS, getPosATL _mine, [], 0, "CAN_COLLIDE"];
-        deleteVehicle _mine;
-    } else {
-        _mine setDamage 1;
-    };
-
-    ["KPLIB_civilian_event_iedDetonated", []] call CBA_fnc_serverEvent;
-}, "triggered"] call CBA_statemachine_fnc_addTransition;
+    [_this] call KPLIB_fnc_civilian_despawnIedSite;
+}, "playersGone"] call CBA_statemachine_fnc_addTransition;
 
 _stateMachine

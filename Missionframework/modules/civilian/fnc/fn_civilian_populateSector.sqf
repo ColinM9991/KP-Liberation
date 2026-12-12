@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        KPLIB_civilian_event_populationRequested handler. Spawns the civilians, IEDs and guerillas of an activated sector.
+        KPLIB_civilian_event_populationRequested handler. Spawns the civilians and guerillas of an activated sector and asks the server for its IEDs.
 
     Parameter(s):
         _sector     - Activated sector [STRING, defaults to ""]
@@ -38,9 +38,7 @@ if (KPLIB_use_liberation_civilians && {KPLIB_param_civActivity > 0}) then {
 if (([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"]) then {
     ([_sector, _reputation] call KPLIB_fnc_civilian_getSectorIedPlan) params ["_iedCount", "_iedRadius"];
 
-    for "_ied" from 1 to _iedCount do {
-        _steps pushBack [KPLIB_fnc_civilian_spawnIeds, [_sector, _iedRadius, 1, false]];
-    };
+    ["KPLIB_civilian_event_iedSitesRequested", [_sector, _iedCount, _iedRadius, false]] call CBA_fnc_serverEvent;
 
     if ((random 100) <= KPLIB_resistance_sector_chance && {([] call KPLIB_fnc_civilian_getReputationTier) > 0}) then {
         _steps pushBack [KPLIB_fnc_civilian_spawnSectorGuerilla, [_sector]];

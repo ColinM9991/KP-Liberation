@@ -7201,6 +7201,30 @@
         <Key ID="STR_INTEL_WARNING_FORTIFY">
             <Original>Radio intercept: the enemy is sending reinforcements to dig in at %1. They arrive in about %2 minutes.</Original>
         </Key>
+        <Key ID="STR_IED_SEARCH">
+            <Original>Search for IED</Original>
+        </Key>
+        <Key ID="STR_IED_NOTHING">
+            <Original>Nothing found.</Original>
+        </Key>
+        <Key ID="STR_IED_DISARMED">
+            <Original>Device disarmed.</Original>
+        </Key>
+        <Key ID="STR_PARAMS_IEDDENSITY">
+            <Original>IED density</Original>
+        </Key>
+        <Key ID="STR_PARAMS_IEDDENSITY_LOW">
+            <Original>Low</Original>
+        </Key>
+        <Key ID="STR_PARAMS_IEDDENSITY_NORMAL">
+            <Original>Normal</Original>
+        </Key>
+        <Key ID="STR_PARAMS_IEDDENSITY_HIGH">
+            <Original>High</Original>
+        </Key>
+        <Key ID="STR_PARAMS_SUICIDEBOMBERS">
+            <Original>Suicide bombers</Original>
+        </Key>
         <Key ID="STR_SECONDARY_ROADBLOCK_TITLE">
             <Original>Roadblock duty</Original>
         </Key>

@@ -24,7 +24,7 @@ params [
     ["_ieds", 0, [0]]
 ];
 
-[_sector, IED_AMBUSH_RADIUS, _ieds, true] call KPLIB_fnc_civilian_spawnIeds;
+["KPLIB_civilian_event_iedSitesRequested", [_sector, _ieds, IED_AMBUSH_RADIUS, true]] call CBA_fnc_serverEvent;
 
 private _center = markerPos _sector;
 private _ignored = GVAR(ignoredBuildings);

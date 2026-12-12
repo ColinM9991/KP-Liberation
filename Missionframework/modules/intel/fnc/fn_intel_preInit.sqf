@@ -89,6 +89,7 @@ if (isServer) then {
     ["KPLIB_intel_event_missionRequested", KPLIB_fnc_intel_startMission] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_operationPlanned", KPLIB_fnc_intel_warnOperation] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_objectiveSecured", {[OBJECTIVE_INTEL] call KPLIB_fnc_intel_addIntel;}] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_iedCleared", {[IED_CLEAR_INTEL] call KPLIB_fnc_intel_addIntel;}] call CBA_fnc_addEventHandler;
     ["KPLIB_intel_event_carSearchRequested", KPLIB_fnc_intel_searchRoadblockCar] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_convoyDestroyed", {
         params [["_profile", locationNull, [locationNull]]];
