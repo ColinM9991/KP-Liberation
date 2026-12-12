@@ -1,90 +1,87 @@
+/*
+    File: repackage.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Dialog to repackage a FOB into a box or a truck.
+*/
+
+#define REPACKAGE_W 96
+#define REPACKAGE_CONTENT_H 12
+#define REPACKAGE_X UI_CENTER_X(REPACKAGE_W)
+#define REPACKAGE_Y UI_CENTER_Y(UI_TITLE + REPACKAGE_CONTENT_H + UI_FOOTER)
+#define REPACKAGE_BODY_Y (REPACKAGE_Y + UI_H(UI_TITLE))
+#define REPACKAGE_FOOTER_Y (REPACKAGE_BODY_Y + UI_H(REPACKAGE_CONTENT_H))
+#define REPACKAGE_BUTTON_W 28
+#define REPACKAGE_BUTTON_X(INDEX) (REPACKAGE_X + UI_W(REPACKAGE_W - (3 - (INDEX)) * (REPACKAGE_BUTTON_W + UI_GAP)))
+
 class liberation_repackage_fob {
     idd = 5755;
-    movingEnable = false;
-    controlsBackground[] = { "OuterBG", "RecycleBG", "OuterBG_F", "InnerBG", "InnerBG_F" };
-    controls[] = { "Header", "ButtonClose", "Infotext","TruckButton","BoxButton","CancelButton"};
-    objects[] = {};
+    movingEnable = 0;
 
-    class RecycleBG: BgPicture {
-        x = (0.35 * safezoneW + safezoneX) - ( 2 * BORDERSIZE);
-        y = (0.4 * safezoneH + safezoneY) - (3 * BORDERSIZE);
-        w = (0.3 * safezoneW) + (4 * BORDERSIZE);
-        h = (0.2 * safezoneH) + (6 * BORDERSIZE);
+    class controlsBackground {
+        class Title: KPLIB_ui_title {
+            text = "$STR_FOB_REPACKAGE_TITLE";
+            x = REPACKAGE_X;
+            y = REPACKAGE_Y;
+            w = UI_W(REPACKAGE_W);
+            h = UI_H(UI_TITLE);
+        };
+        class Background: KPLIB_ui_background {
+            x = REPACKAGE_X;
+            y = REPACKAGE_BODY_Y;
+            w = UI_W(REPACKAGE_W);
+            h = UI_H(REPACKAGE_CONTENT_H);
+        };
+        class Footer: KPLIB_ui_footer {
+            x = REPACKAGE_X;
+            y = REPACKAGE_FOOTER_Y;
+            w = UI_W(REPACKAGE_W);
+            h = UI_H(UI_FOOTER);
+        };
+        class Infotext: KPLIB_ui_textCenter {
+            text = "$STR_FOB_REPACKAGE_CONFIRM";
+            x = REPACKAGE_X + UI_W(UI_PAD);
+            y = REPACKAGE_BODY_Y + UI_H(3.5);
+            w = UI_W(REPACKAGE_W - 2 * UI_PAD);
+            h = UI_H(UI_ROW);
+        };
     };
-    class OuterBG: StdBG {
-        colorBackground[] = COLOR_BROWN;
-        x = (0.35 * safezoneW + safezoneX) - ( 2 * BORDERSIZE);
-        y = (0.4 * safezoneH + safezoneY) - (3 * BORDERSIZE);
-        w = (0.3 * safezoneW) + (4 * BORDERSIZE);
-        h = (0.2 * safezoneH) + (6 * BORDERSIZE);
-    };
-    class OuterBG_F: OuterBG {
-        style = ST_FRAME;
-    };
-    class InnerBG: OuterBG {
-        colorBackground[] = COLOR_GREEN;
-        x = (0.35 * safezoneW + safezoneX)  - ( BORDERSIZE);
-        y = 0.45 * safezoneH + safezoneY - (1.5 * BORDERSIZE);
-        w = (0.3 * safezoneW) +  (2 * BORDERSIZE);
-        h = 0.15 * safezoneH  + (3 * BORDERSIZE);
-    };
-    class InnerBG_F: InnerBG {
-        style = ST_FRAME;
-    };
-    class Header: StdHeader {
-        x = 0.35 * safezoneW + safezoneX - (BORDERSIZE);
-        y = 0.39 * safezoneH + safezoneY;
-        w = 0.3 * safezoneW + ( 2 * BORDERSIZE);
-        h = 0.05 * safezoneH - (BORDERSIZE);
-        text = $STR_FOB_REPACKAGE_TITLE;
-    };
-    class ButtonClose: StdButton {
-        idc = 101;
-        x = 0.632 * safezoneW + safezoneX;
-        w = 0.015 * safezoneW;
-        h = 0.02 * safezoneH;
-        y = 0.402 * safezoneH + safezoneY;
-        text = "X";
-        action = "closeDialog 0";
-    };
-    class Infotext: StdText {
-        idc = -1;
-        style = ST_CENTER;
-        x = (0.35 * safezoneW + safezoneX);
-        w = (0.3 * safezoneW);
-        h = (0.03 * safezoneH);
-        y = (0.45 * safezoneH + safezoneY);
-        colorText[] = {0.9, 0.9, 0.9, 1};
-        text = $STR_FOB_REPACKAGE_CONFIRM;
-    };
-    class BoxButton: StdButton {
-        idc = 120;
-        x = (0.38 * safezoneW + safezoneX) - (BORDERSIZE);
-        y = (0.55 * safezoneH + safezoneY);
-        w = (0.08 * safezoneW) - (BORDERSIZE);
-        h = (0.045 * safezoneH);
-        sizeEx = 0.023 * safezoneH;
-        text = $STR_FOBBOX;
-        action = "[false] call KPLIB_fnc_fob_requestRepackage";
-    };
-    class TruckButton: StdButton {
-        idc = 120;
-        x = (0.46 * safezoneW + safezoneX);
-        y = (0.55 * safezoneH + safezoneY);
-        w = (0.08 * safezoneW) - (BORDERSIZE);
-        h = (0.045 * safezoneH);
-        sizeEx = 0.023 * safezoneH;
-        text = $STR_FOBTRUCK;
-        action = "[true] call KPLIB_fnc_fob_requestRepackage";
-    };
-    class CancelButton: StdButton {
-        idc = 121;
-        x = (0.54 * safezoneW + safezoneX) + (BORDERSIZE);
-        y = (0.55 * safezoneH + safezoneY);
-        w = (0.08 * safezoneW);
-        h = (0.045 * safezoneH);
-        sizeEx = 0.023 * safezoneH;
-        text = $STR_RECYCLING_CANCEL;
-        action = "closeDialog 0";
+
+    class controls {
+        class CloseCross: KPLIB_ui_buttonClose {
+            x = REPACKAGE_X + UI_W(REPACKAGE_W - UI_TITLE);
+            y = REPACKAGE_Y;
+            w = UI_W(UI_TITLE);
+            h = UI_H(UI_TITLE);
+        };
+        class CancelButton: KPLIB_ui_button {
+            idc = 121;
+            text = "$STR_RECYCLING_CANCEL";
+            action = "closeDialog 0";
+            x = REPACKAGE_BUTTON_X(0);
+            y = REPACKAGE_FOOTER_Y + UI_H(UI_GAP);
+            w = UI_W(REPACKAGE_BUTTON_W);
+            h = UI_H(UI_ROW);
+        };
+        class BoxButton: KPLIB_ui_buttonPrimary {
+            idc = 120;
+            default = 0;
+            text = "$STR_FOBBOX";
+            action = "[false] call KPLIB_fnc_fob_requestRepackage";
+            x = REPACKAGE_BUTTON_X(1);
+            y = REPACKAGE_FOOTER_Y + UI_H(UI_GAP);
+            w = UI_W(REPACKAGE_BUTTON_W);
+            h = UI_H(UI_ROW);
+        };
+        class TruckButton: BoxButton {
+            idc = 122;
+            text = "$STR_FOBTRUCK";
+            action = "[true] call KPLIB_fnc_fob_requestRepackage";
+            x = REPACKAGE_BUTTON_X(2);
+        };
     };
 };

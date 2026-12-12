@@ -1,86 +1,74 @@
+/*
+    File: menu.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Start menu shown after the intro with the deploy and tutorial choices.
+*/
+
+#define MENU_W 80
+#define MENU_H 54
+#define MENU_X (safeZoneX + UI_W(16))
+#define MENU_Y UI_CENTER_Y(MENU_H)
+
 class liberation_menu {
     idd = 5651;
-    movingEnable = false;
-    controls[] = { "Splash", "Start", "Help" };
-    objects[] = {};
+    movingEnable = 0;
 
-    class Splash {
-        idc = -1;
-        type =  CT_STATIC ;
-        style = ST_PICTURE;
-        colorText[] = COLOR_WHITE;
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.1 * safezoneH;
-        x = 0.08 * safezoneW + safezoneX;
-        w = 0.25 * safezoneW;
-        y = 0.15 * safezoneH + safezoneY;
-        h = 0.43 * safezoneH;
-        text = "res\splash_libe2.paa";
-    };
-    class Start {
-        idc = 321;
-        type = CT_SHORTCUT_BUTTON;
-        style = ST_CENTER;
-        x = (0.137 * safezoneW + safezoneX) - (BORDERSIZE);
-        y = (0.53 * safezoneH + safezoneY);
-        w = (0.15 * safezoneW) - (BORDERSIZE);
-        h = (0.07 * safezoneH);
-        sizeEx = 0.025 * safezoneH;
-        size = 0.025 * safezoneH;
-        text = "";
-        action = "[false] call KPLIB_fnc_player_closeMenu";
-        textureNoShortcut = "res\btn_join_spl_idl3.paa";
-        animTextureNormal = "res\btn_join_spl_idl3.paa";
-        animTextureDisabled = "res\btn_join_spl_idl3.paa";
-        animTextureOver = "res\btn_join_spl_hov3.paa";
-        animTextureFocused = "res\btn_join_spl_idl3.paa";
-        animTexturePressed = "res\btn_join_spl_hov3.paa";
-        animTextureDefault = "res\btn_join_spl_idl3.paa";
-        color[] = COLOR_WHITE;
-        color2[] = COLOR_WHITE;
-        colorActiveBackground[] = COLOR_WHITE;
-        colorBackground[] = COLOR_WHITE;
-        colorBackgroundFocused[] = COLOR_WHITE;
-        colorBackground2[] = COLOR_WHITE;
-        colorDisabled[] = COLOR_WHITE;
-        colorFocused[] = COLOR_WHITE;
-        font = FontM;
-        soundEnter[] = { "", 0, 1 };  // no sound
-        soundPush[] = {"\a3\Ui_f\data\Sound\CfgIngameUI\hintExpand", 0.891251, 1};
-        soundClick[] = { "", 0, 1 };  // no sound
-        soundEscape[] = { "", 0, 1 };  // no sound
-        class HitZone {
-            Left = 0;
-            Right = 0;
-            Top = 0;
-            Bottom = 0;
+    class controlsBackground {
+        class Background: KPLIB_ui_background {
+            x = MENU_X;
+            y = MENU_Y;
+            w = UI_W(MENU_W);
+            h = UI_H(MENU_H);
         };
-        class ShortcutPos {
-            Left = 0;
-            Top = 0;
-            w = 0;
-            h = 0;
+        class Accent: KPLIB_ui_title {
+            x = MENU_X;
+            y = MENU_Y;
+            w = UI_W(MENU_W);
+            h = UI_H(UI_GAP);
         };
-        class TextPos {
-            left = 0;
-            top = 0;
-            right = 0;
-            bottom = 0;
+        class Name: KPLIB_ui_text {
+            text = "$STR_DIARY_SUBJECT";
+            font = UI_FONT_NUMBER;
+            sizeEx = UI_TEXT_HUGE;
+            x = MENU_X + UI_W(4);
+            y = MENU_Y + UI_H(4);
+            w = UI_W(MENU_W - 8);
+            h = UI_H(14);
+        };
+        class Version: KPLIB_ui_textMuted {
+            text = "$STR_MISSION_VERSION";
+            x = MENU_X + UI_W(4);
+            y = MENU_Y + UI_H(18);
+            w = UI_W(MENU_W - 8);
+            h = UI_H(UI_ROW);
         };
     };
-    class Help: Start {
-        idc = 322;
-        y = (0.62 * safezoneH + safezoneY);
-        animTextureNormal = "res\btn_htp_spl_idl3.paa";
-        animTextureDisabled = "res\btn_htp_spl_idl3.paa";
-        animTextureOver = "res\btn_htp_spl_hov3.paa";
-        animTextureFocused = "res\btn_htp_spl_idl3.paa";
-        animTexturePressed = "res\btn_htp_spl_hov3.paa";
-        animTextureDefault = "res\btn_htp_spl_idl3.paa";
-        tooltipColorShade[] = COLOR_BROWN;
-        tooltipColorText[] = COLOR_WHITE;
-        tooltipColorBox[] = COLOR_GREEN;
-        action = "[true] call KPLIB_fnc_player_closeMenu";
+
+    class controls {
+        class Start: KPLIB_ui_buttonPrimary {
+            idc = 321;
+            text = "$STR_DEPLOY_BUTTON";
+            font = UI_FONT_TITLE;
+            sizeEx = UI_TEXT_L;
+            action = "[false] call KPLIB_fnc_player_closeMenu";
+            x = MENU_X + UI_W(4);
+            y = MENU_Y + UI_H(28);
+            w = UI_W(MENU_W - 8);
+            h = UI_H(9);
+        };
+        class Help: KPLIB_ui_button {
+            idc = 322;
+            text = "$STR_TUTO_TITLE";
+            action = "[true] call KPLIB_fnc_player_closeMenu";
+            x = MENU_X + UI_W(4);
+            y = MENU_Y + UI_H(40);
+            w = UI_W(MENU_W - 8);
+            h = UI_H(9);
+        };
     };
 };

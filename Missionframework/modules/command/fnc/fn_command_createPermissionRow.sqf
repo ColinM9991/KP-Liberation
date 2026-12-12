@@ -2,7 +2,7 @@
     File: fn_command_createPermissionRow.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -31,14 +31,14 @@ private _group = _display displayCtrl PERMISSIONS_GROUP_IDC;
 private _y = _row * PERMISSIONS_ROW_HEIGHT;
 
 if (_row % 2 isEqualTo 0) then {
-    private _stripe = _display ctrlCreate ["RscBackground", -1, _group];
+    private _stripe = _display ctrlCreate ["ctrlStatic", -1, _group];
     _stripe ctrlSetPosition [0, _y, PERMISSIONS_ROW_WIDTH, PERMISSIONS_ROW_HEIGHT];
     _stripe ctrlSetBackgroundColor PERMISSIONS_COLOR_STRIPE;
     _stripe ctrlCommit 0;
 };
 
-private _label = _display ctrlCreate ["RscText", -1, _group];
-_label ctrlSetPosition [0, _y, PERMISSIONS_COLUMN_WIDTH, PERMISSIONS_ROW_HEIGHT];
+private _label = _display ctrlCreate ["KPLIB_ui_text", -1, _group];
+_label ctrlSetPosition [0, _y, PERMISSIONS_NAME_WIDTH, PERMISSIONS_ROW_HEIGHT];
 _label ctrlSetText _name;
 _label ctrlSetFontHeight PERMISSIONS_FONT_HEIGHT;
 _label ctrlCommit 0;
@@ -47,7 +47,7 @@ private _toggles = [];
 
 {
     private _toggle = _display ctrlCreate ["RscActiveText", -1, _group];
-    _toggle ctrlSetPosition [(_forEachIndex + 1) * PERMISSIONS_COLUMN_WIDTH, _y, PERMISSIONS_COLUMN_WIDTH, PERMISSIONS_ROW_HEIGHT];
+    _toggle ctrlSetPosition [PERMISSIONS_NAME_WIDTH + _forEachIndex * PERMISSIONS_COLUMN_WIDTH, _y, PERMISSIONS_COLUMN_WIDTH, PERMISSIONS_ROW_HEIGHT];
     _toggle ctrlSetText localize format ["STR_PERMISSIONS_%1", _x];
     _toggle ctrlSetTooltip localize format ["STR_PERMISSIONS_TOOLTIP_%1", _x];
     _toggle ctrlSetFontHeight PERMISSIONS_FONT_HEIGHT;
@@ -65,7 +65,7 @@ private _toggles = [];
 {
     _x params ["_text", "_tooltip", "_xPosition", "_flags"];
 
-    private _button = _display ctrlCreate ["RscButton", -1, _group];
+    private _button = _display ctrlCreate ["KPLIB_ui_button", -1, _group];
     _button ctrlSetPosition [_xPosition, _y + PERMISSIONS_BUTTON_OFFSET, PERMISSIONS_BUTTON_WIDTH, PERMISSIONS_BUTTON_HEIGHT];
     _button ctrlSetText localize _text;
     _button ctrlSetTooltip localize _tooltip;

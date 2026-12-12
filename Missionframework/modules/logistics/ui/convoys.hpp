@@ -1,402 +1,348 @@
+/*
+    File: convoys.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Dialog to manage logistic convoys, their trucks, routes and cargo.
+*/
+
+#define CONVOYS_W 200
+#define CONVOYS_CONTENT_H 106
+#define CONVOYS_X UI_CENTER_X(CONVOYS_W)
+#define CONVOYS_Y UI_CENTER_Y(UI_TITLE + CONVOYS_CONTENT_H + UI_FOOTER)
+#define CONVOYS_BODY_Y (CONVOYS_Y + UI_H(UI_TITLE))
+#define CONVOYS_FOOTER_Y (CONVOYS_BODY_Y + UI_H(CONVOYS_CONTENT_H))
+#define CONVOYS_LIST_W 48
+#define CONVOYS_DETAIL_X (CONVOYS_X + UI_W(52))
+#define CONVOYS_DETAIL_W 60
+#define CONVOYS_HALF_W 29.5
+#define CONVOYS_THIRD_W 19
+#define CONVOYS_VALUE_X (CONVOYS_DETAIL_X + UI_W(28))
+#define CONVOYS_VALUE_W 32
+#define CONVOYS_ROW(INDEX) (CONVOYS_BODY_Y + UI_H(UI_PAD + (INDEX) * 6))
+
 class liberation_logistic {
     idd = 75802;
-    movingEnable = false;
-    controlsBackground[] = {};
+    movingEnable = 0;
 
-    controls[] = {
-        "OuterBG1", "OuterBG_F1", "InnerBG1", "InnerBG_F1", "InnerBG2", "InnerBG_F2", "InnerBG3", "InnerBG_F3",
-        "Header", "ButtonClose", "LogisticList", "ButtonCreateLogisticGroup", "ButtonDeleteLogisticGroup",
-        "LogisticName", "StatusLabel", "Status", "TimeLabel", "Time", "DestinationLabel", "Destination",
-        "LoadedTitle", "TruckCountLabel", "TruckCount", "LoadedSupplyLabel", "LoadedSupply", "LoadedAmmoLabel", "LoadedAmmo", "LoadedFuelLabel", "LoadedFuel", "ButtonBuyTruck", "ButtonSellTruck",
-        "ATitle", "ACombo", "ASupp", "AAmmo", "AFuel",
-        "BTitle", "BCombo", "BSupp", "BAmmo", "BFuel",
-        "ALabel", "BLabel",
-        "ButtonSaveLogistic", "ButtonAbortLogistic",
-        "LogisticMap", "ButtonClose2"
+    class controlsBackground {
+        class Title: KPLIB_ui_title {
+            text = "$STR_LOGISTIC_HEADER";
+            x = CONVOYS_X;
+            y = CONVOYS_Y;
+            w = UI_W(CONVOYS_W);
+            h = UI_H(UI_TITLE);
+        };
+        class Background: KPLIB_ui_background {
+            x = CONVOYS_X;
+            y = CONVOYS_BODY_Y;
+            w = UI_W(CONVOYS_W);
+            h = UI_H(CONVOYS_CONTENT_H);
+        };
+        class Footer: KPLIB_ui_footer {
+            x = CONVOYS_X;
+            y = CONVOYS_FOOTER_Y;
+            w = UI_W(CONVOYS_W);
+            h = UI_H(UI_FOOTER);
+        };
     };
 
-    objects[] = {};
-
-    class OuterBG1: StdBG {
-        colorBackground[] = COLOR_BROWN;
-        x = (0.2 * safezoneW + safezoneX) - (2 * BORDERSIZE);
-        y = (0.15 * safezoneH + safezoneY) - (3 * BORDERSIZE);
-        w = (0.6 * safezoneW) + (4 * BORDERSIZE);
-        h = (0.65 * safezoneH) + (6 * BORDERSIZE);
-    };
-    class OuterBG_F1: OuterBG1 {
-        style = ST_FRAME;
-    };
-    class InnerBG1: OuterBG1 {
-        colorBackground[] = COLOR_GREEN;
-        x = (0.2 * safezoneW + safezoneX) - (BORDERSIZE);
-        y = (0.2 * safezoneH + safezoneY) - (1.5 * BORDERSIZE);
-        w = (0.12 * safezoneW) + (2 * BORDERSIZE);
-        h = (0.55 * safezoneH) + (3 * BORDERSIZE);
-    };
-    class InnerBG_F1: InnerBG1 {
-        style = ST_FRAME;
-    };
-    class InnerBG2: OuterBG1 {
-        colorBackground[] = COLOR_GREEN;
-        x = (0.338 * safezoneW + safezoneX) - (BORDERSIZE);
-        y = (0.2 * safezoneH + safezoneY) - (1.5 * BORDERSIZE);
-        w = (0.153 * safezoneW) + (2 * BORDERSIZE);
-        h = (0.55 * safezoneH) + (3 * BORDERSIZE);
-    };
-    class InnerBG_F2: InnerBG2 {
-        style = ST_FRAME;
-    };
-    class InnerBG3: OuterBG1 {
-        colorBackground[] = COLOR_GREEN;
-        x = (0.51 * safezoneW + safezoneX) - (BORDERSIZE);
-        y = (0.2 * safezoneH + safezoneY) - (1.5 * BORDERSIZE);
-        w = (0.29 * safezoneW) + (2 * BORDERSIZE);
-        h = (0.55 * safezoneH) + (3 * BORDERSIZE);
-    };
-    class InnerBG_F3: InnerBG3 {
-        style = ST_FRAME;
-    };
-    class Header: StdHeader {
-        x = 0.2 * safezoneW + safezoneX - (BORDERSIZE);
-        y = 0.14 * safezoneH + safezoneY;
-        w = 0.6 * safezoneW + ( 2 * BORDERSIZE);
-        h = 0.05 * safezoneH - (BORDERSIZE);
-        text = $STR_LOGISTIC_HEADER;
-    };
-    class ButtonClose: StdButton {
-        idc = 75801;
-        x = 0.785 * safezoneW + safezoneX;
-        y = 0.145 * safezoneH + safezoneY;
-        w = 0.015 * safezoneW;
-        h = 0.02 * safezoneH;
-        text = "X";
-        action = "closeDialog 0";
-    };
-    class LogisticList: StdListBox {
-        idc = 75802;
-        x = (0.2 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.2 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.12 * safezoneW) + BORDERSIZE;
-        h = (0.50 * safezoneH) + (1.5 * BORDERSIZE);
-        shadow = 2;
-        onLBSelChanged="";
-    };
-    class ButtonCreateLogisticGroup: StdButton {
-         idc = 75803;
-        sizeEx = 0.026 * safezoneH;
-        x = (0.2 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.7128 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.055 * safezoneW) + BORDERSIZE;
-        h = (0.045 * safezoneH);
-        text = $STR_ADD;
-        action = "['add'] call KPLIB_fnc_logistics_requestConvoyChange";
-    };
-    class ButtonDeleteLogisticGroup: StdButton {
-         idc = 75804;
-        sizeEx = 0.026 * safezoneH;
-        x = (0.265 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.7128 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.055 * safezoneW) + BORDERSIZE;
-        h = (0.045 * safezoneH);
-        text = $STR_DEL;
-        action = "['remove'] call KPLIB_fnc_logistics_requestConvoyChange";
-    };
-    class LogisticName: StdText {
-        idc = 75805;
-        style = ST_CENTER;
-        colorBackground[] = COLOR_BLACK_ALPHA;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.2 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = "";
-    };
-    class StatusLabel: StdText {
-        idc = 75806;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.23 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.07 * safezoneW);
-        h = (0.02 * safezoneH);
-        text = $STR_LOGISTIC_STATUS;
-    };
-    class Status: StatusLabel {
-        idc = 75807;
-        style = ST_RIGHT;
-        x = (0.4145 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        w = (0.08 * safezoneW);
-        text = "";
-    };
-    class TimeLabel: StdText {
-        idc = 75808;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.26 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.07 * safezoneW);
-        h = (0.02 * safezoneH);
-        text = $STR_PRODUCTION_TIMER;
-    };
-    class Time: TimeLabel {
-        idc = 75809;
-        style = ST_RIGHT;
-        x = (0.4145 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        w = (0.08 * safezoneW);
-        text = "";
-    };
-    class DestinationLabel: StdText {
-        idc = 758010;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.29 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.07 * safezoneW);
-        h = (0.02 * safezoneH);
-        text = $STR_LOGISTIC_DESTINATION;
-    };
-    class Destination: DestinationLabel {
-        idc = 758011;
-        style = ST_RIGHT;
-        x = (0.4145 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        w = (0.08 * safezoneW);
-        text = "";
-    };
-    class LoadedTitle: StdText {
-        idc = 758012;
-        style = ST_CENTER;
-        colorBackground[] = COLOR_BLACK_ALPHA;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.34 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = $STR_LOGISTIC_LOADEDDETAIL;
-    };
-    class TruckCountLabel: StdText {
-        idc = 758013;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.37 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.07 * safezoneW);
-        h = (0.02 * safezoneH);
-        text = $STR_LOGISTIC_TRUCKCOUNT;
-    };
-    class TruckCount: TruckCountLabel {
-        idc = 758014;
-        style = ST_RIGHT;
-        x = (0.4145 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        w = (0.08 * safezoneW);
-        text = "";
-    };
-    class LoadedSupplyLabel: StdText {
-        idc = 758015;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.4 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.07 * safezoneW);
-        h = (0.02 * safezoneH);
-        text = $STR_MANPOWER;
-    };
-    class LoadedSupply: LoadedSupplyLabel {
-        idc = 758016;
-        style = ST_RIGHT;
-        x = (0.4145 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        w = (0.08 * safezoneW);
-        text = "";
-    };
-    class LoadedAmmoLabel: StdText {
-        idc = 758017;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.43 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.07 * safezoneW);
-        h = (0.02 * safezoneH);
-        text = $STR_AMMO;
-    };
-    class LoadedAmmo: LoadedAmmoLabel {
-        idc = 758018;
-        style = ST_RIGHT;
-        x = (0.4145 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        w = (0.08 * safezoneW);
-        text = "";
-    };
-    class LoadedFuelLabel: StdText {
-        idc = 758019;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.46 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.07 * safezoneW);
-        h = (0.02 * safezoneH);
-        text = $STR_FUEL;
-    };
-    class LoadedFuel: LoadedFuelLabel {
-        idc = 758020;
-        style = ST_RIGHT;
-        x = (0.4145 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        w = (0.08 * safezoneW);
-        text = "";
-    };
-    class ButtonBuyTruck: StdButton {
-         idc = 758021;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.49 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.0725 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = $STR_LOGSTIC_BUYTRUCK;
-        tooltip = $STR_LOGISTIC_TT_BUYTRUCK;
-        action = "['buy'] call KPLIB_fnc_logistics_requestConvoyChange";
-    };
-    class ButtonSellTRuck: StdButton {
-         idc = 758022;
-        x = (0.4185 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.49 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.0725 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = $STR_LOGSTIC_SELLTRUCK;
-        tooltip = $STR_LOGISTIC_TT_SELLTRUCK;
-        action = "['sell'] call KPLIB_fnc_logistics_requestConvoyChange";
-    };
-    class ATitle: StdText {
-        idc = 758023;
-        style = ST_CENTER;
-        colorBackground[] = COLOR_BLACK_ALPHA;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.54 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = $STR_LOGISTIC_LABELA;
-    };
-    class ACombo: StdCombo {
-        idc = 758024;
-        sizeEx = 0.018 * safezoneH;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.57 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-    };
-    class ASupp: StdEdit {
-        idc = 758025;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.6 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = 0.05 * safezoneW;
-        text = "";
-        tooltip = $STR_LOGISTIC_TT_SUPPLY;
-        action = "";
-        autocomplete = "";
-    };
-    class AAmmo: StdEdit {
-        idc = 758026;
-        x = (0.392 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.6 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = 0.05 * safezoneW;
-        text = "";
-        tooltip = $STR_LOGISTIC_TT_AMMO;
-        action = "";
-        autocomplete = "";
-    };
-    class AFuel: StdEdit {
-        idc = 758027;
-        x = (0.446 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.6 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = 0.05 * safezoneW;
-        text = "";
-        tooltip = $STR_LOGISTIC_TT_FUEL;
-        action = "";
-        autocomplete = "";
-    };
-    class BTitle: StdText {
-        idc = 758028;
-        style = ST_CENTER;
-        colorBackground[] = COLOR_BLACK_ALPHA;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.63 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = $STR_LOGISTIC_LABELB;
-    };
-    class BCombo: StdCombo {
-        idc = 758029;
-        sizeEx = 0.018 * safezoneH;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.66 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-    };
-    class BSupp: StdEdit {
-        idc = 758030;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.69 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = 0.05 * safezoneW;
-        text = "";
-        tooltip = $STR_LOGISTIC_TT_SUPPLY;
-        action = "";
-        autocomplete = "";
-    };
-    class BAmmo: StdEdit {
-        idc = 758031;
-        x = (0.392 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.69 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = 0.05 * safezoneW;
-        text = "";
-        tooltip = $STR_LOGISTIC_TT_AMMO;
-        action = "";
-        autocomplete = "";
-    };
-    class BFuel: StdEdit {
-        idc = 758032;
-        x = (0.446 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.69 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = 0.05 * safezoneW;
-        text = "";
-        tooltip = $STR_LOGISTIC_TT_FUEL;
-        action = "";
-        autocomplete = "";
-    };
-    class ALabel: StdText {
-        idc = 758033;
-        style = ST_CENTER;
-        sizeEx = 0.018 * safezoneH;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.57 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = "";
-    };
-    class BLabel: StdText {
-        idc = 758034;
-        style = ST_CENTER;
-        sizeEx = 0.018 * safezoneH;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.66 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.02 * safezoneH);
-        text = "";
-    };
-    class ButtonSaveLogistic: StdButton {
-         idc = 758080;
-        sizeEx = 0.02 * safezoneH;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.7128 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.021 * safezoneH);
-        text = $STR_LOGISTIC_CONFIRM;
-        action = "['save'] call KPLIB_fnc_logistics_requestConvoyChange";
-    };
-    class ButtonAbortLogistic: StdButton {
-         idc = 758081;
-        sizeEx = 0.02 * safezoneH;
-        x = (0.338 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.7368 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.153 * safezoneW) + BORDERSIZE;
-        h = (0.021 * safezoneH);
-        text = $STR_LOGISTIC_CANCEL;
-        action = "['abort'] call KPLIB_fnc_logistics_requestConvoyChange";
-    };
-    class LogisticMap: kndr_MapControl {
-        idc = 758098;
-        x = (0.51 * safezoneW + safezoneX) - (0.5 * BORDERSIZE);
-        y = (0.2 * safezoneH + safezoneY) - (0.75 * BORDERSIZE);
-        w = (0.29 * safezoneW) + BORDERSIZE;
-        h = (0.55 * safezoneH) + (1.5 * BORDERSIZE);
-    };
-     class ButtonClose2: StdButton {
-         idc = 758099;
-        x = 0.455 * safezoneW + safezoneX;
-        y = 0.77 * safezoneH + safezoneY;
-        w = 0.09 * safezoneW;
-        h = 0.035 * safezoneH;
-        text = $STR_CLOSE;
-        action = "closeDialog 0";
+    class controls {
+        class CloseCross: KPLIB_ui_buttonClose {
+            x = CONVOYS_X + UI_W(CONVOYS_W - UI_TITLE);
+            y = CONVOYS_Y;
+            w = UI_W(UI_TITLE);
+            h = UI_H(UI_TITLE);
+        };
+        class LogisticList: KPLIB_ui_listbox {
+            idc = 75802;
+            x = CONVOYS_X + UI_W(UI_PAD);
+            y = CONVOYS_BODY_Y + UI_H(UI_PAD);
+            w = UI_W(CONVOYS_LIST_W);
+            h = UI_H(CONVOYS_CONTENT_H - 2 * UI_PAD - UI_ROW - UI_GAP);
+        };
+        class ButtonCreateLogisticGroup: KPLIB_ui_button {
+            idc = 75803;
+            text = "$STR_ADD";
+            action = "['add'] call KPLIB_fnc_logistics_requestConvoyChange";
+            x = CONVOYS_X + UI_W(UI_PAD);
+            y = CONVOYS_BODY_Y + UI_H(CONVOYS_CONTENT_H - UI_PAD - UI_ROW);
+            w = UI_W((CONVOYS_LIST_W - UI_GAP) / 2);
+            h = UI_H(UI_ROW);
+        };
+        class ButtonDeleteLogisticGroup: ButtonCreateLogisticGroup {
+            idc = 75804;
+            text = "$STR_DEL";
+            action = "['remove'] call KPLIB_fnc_logistics_requestConvoyChange";
+            x = CONVOYS_X + UI_W(UI_PAD + (CONVOYS_LIST_W + UI_GAP) / 2);
+        };
+        class LogisticName: KPLIB_ui_section {
+            idc = 75805;
+            font = UI_FONT_TITLE;
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(0);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class StatusLabel: KPLIB_ui_textMuted {
+            idc = 75806;
+            text = "$STR_LOGISTIC_STATUS";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(1);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class Status: KPLIB_ui_textRight {
+            idc = 75807;
+            x = CONVOYS_VALUE_X;
+            y = CONVOYS_ROW(1);
+            w = UI_W(CONVOYS_VALUE_W);
+            h = UI_H(UI_ROW);
+        };
+        class TimeLabel: KPLIB_ui_textMuted {
+            idc = 75808;
+            text = "$STR_PRODUCTION_TIMER";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(2);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class Time: KPLIB_ui_textRight {
+            idc = 75809;
+            x = CONVOYS_VALUE_X;
+            y = CONVOYS_ROW(2);
+            w = UI_W(CONVOYS_VALUE_W);
+            h = UI_H(UI_ROW);
+        };
+        class DestinationLabel: KPLIB_ui_textMuted {
+            idc = 758010;
+            text = "$STR_LOGISTIC_DESTINATION";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(3);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class Destination: KPLIB_ui_textRight {
+            idc = 758011;
+            x = CONVOYS_VALUE_X;
+            y = CONVOYS_ROW(3);
+            w = UI_W(CONVOYS_VALUE_W);
+            h = UI_H(UI_ROW);
+        };
+        class LoadedTitle: KPLIB_ui_section {
+            idc = 758012;
+            text = "$STR_LOGISTIC_LOADEDDETAIL";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(4);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class TruckCountLabel: KPLIB_ui_textMuted {
+            idc = 758013;
+            text = "$STR_LOGISTIC_TRUCKCOUNT";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(5);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class TruckCount: KPLIB_ui_textRight {
+            idc = 758014;
+            x = CONVOYS_VALUE_X;
+            y = CONVOYS_ROW(5);
+            w = UI_W(CONVOYS_VALUE_W);
+            h = UI_H(UI_ROW);
+        };
+        class LoadedSupplyLabel: KPLIB_ui_textMuted {
+            idc = 758015;
+            text = "$STR_MANPOWER";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(6);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class LoadedSupply: KPLIB_ui_textRight {
+            idc = 758016;
+            x = CONVOYS_VALUE_X;
+            y = CONVOYS_ROW(6);
+            w = UI_W(CONVOYS_VALUE_W);
+            h = UI_H(UI_ROW);
+        };
+        class LoadedAmmoLabel: KPLIB_ui_textMuted {
+            idc = 758017;
+            text = "$STR_AMMO";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(7);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class LoadedAmmo: KPLIB_ui_textRight {
+            idc = 758018;
+            x = CONVOYS_VALUE_X;
+            y = CONVOYS_ROW(7);
+            w = UI_W(CONVOYS_VALUE_W);
+            h = UI_H(UI_ROW);
+        };
+        class LoadedFuelLabel: KPLIB_ui_textMuted {
+            idc = 758019;
+            text = "$STR_FUEL";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(8);
+            w = UI_W(28);
+            h = UI_H(UI_ROW);
+        };
+        class LoadedFuel: KPLIB_ui_textRight {
+            idc = 758020;
+            x = CONVOYS_VALUE_X;
+            y = CONVOYS_ROW(8);
+            w = UI_W(CONVOYS_VALUE_W);
+            h = UI_H(UI_ROW);
+        };
+        class ButtonBuyTruck: KPLIB_ui_button {
+            idc = 758021;
+            text = "$STR_LOGSTIC_BUYTRUCK";
+            action = "['buy'] call KPLIB_fnc_logistics_requestConvoyChange";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(9);
+            w = UI_W(CONVOYS_HALF_W);
+            h = UI_H(UI_ROW);
+        };
+        class ButtonSellTruck: KPLIB_ui_button {
+            idc = 758022;
+            text = "$STR_LOGSTIC_SELLTRUCK";
+            action = "['sell'] call KPLIB_fnc_logistics_requestConvoyChange";
+            x = CONVOYS_DETAIL_X + UI_W(CONVOYS_DETAIL_W - CONVOYS_HALF_W);
+            y = CONVOYS_ROW(9);
+            w = UI_W(CONVOYS_HALF_W);
+            h = UI_H(UI_ROW);
+        };
+        class ATitle: KPLIB_ui_section {
+            idc = 758023;
+            text = "$STR_LOGISTIC_LABELA";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(10);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class ACombo: KPLIB_ui_combo {
+            idc = 758024;
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(11);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class ALabel: KPLIB_ui_textCenter {
+            idc = 758033;
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(11);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class ASupp: KPLIB_ui_edit {
+            idc = 758025;
+            tooltip = "$STR_LOGISTIC_TT_SUPPLY";
+            x = CONVOYS_DETAIL_X + UI_W(0 * (CONVOYS_THIRD_W + 1.5));
+            y = CONVOYS_ROW(12);
+            w = UI_W(CONVOYS_THIRD_W);
+            h = UI_H(UI_ROW);
+        };
+        class AAmmo: KPLIB_ui_edit {
+            idc = 758026;
+            tooltip = "$STR_LOGISTIC_TT_AMMO";
+            x = CONVOYS_DETAIL_X + UI_W(1 * (CONVOYS_THIRD_W + 1.5));
+            y = CONVOYS_ROW(12);
+            w = UI_W(CONVOYS_THIRD_W);
+            h = UI_H(UI_ROW);
+        };
+        class AFuel: KPLIB_ui_edit {
+            idc = 758027;
+            tooltip = "$STR_LOGISTIC_TT_FUEL";
+            x = CONVOYS_DETAIL_X + UI_W(2 * (CONVOYS_THIRD_W + 1.5));
+            y = CONVOYS_ROW(12);
+            w = UI_W(CONVOYS_THIRD_W);
+            h = UI_H(UI_ROW);
+        };
+        class BTitle: KPLIB_ui_section {
+            idc = 758028;
+            text = "$STR_LOGISTIC_LABELB";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(13);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class BCombo: KPLIB_ui_combo {
+            idc = 758029;
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(14);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class BLabel: KPLIB_ui_textCenter {
+            idc = 758034;
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(14);
+            w = UI_W(CONVOYS_DETAIL_W);
+            h = UI_H(UI_ROW);
+        };
+        class BSupp: KPLIB_ui_edit {
+            idc = 758030;
+            tooltip = "$STR_LOGISTIC_TT_SUPPLY";
+            x = CONVOYS_DETAIL_X + UI_W(0 * (CONVOYS_THIRD_W + 1.5));
+            y = CONVOYS_ROW(15);
+            w = UI_W(CONVOYS_THIRD_W);
+            h = UI_H(UI_ROW);
+        };
+        class BAmmo: KPLIB_ui_edit {
+            idc = 758031;
+            tooltip = "$STR_LOGISTIC_TT_AMMO";
+            x = CONVOYS_DETAIL_X + UI_W(1 * (CONVOYS_THIRD_W + 1.5));
+            y = CONVOYS_ROW(15);
+            w = UI_W(CONVOYS_THIRD_W);
+            h = UI_H(UI_ROW);
+        };
+        class BFuel: KPLIB_ui_edit {
+            idc = 758032;
+            tooltip = "$STR_LOGISTIC_TT_FUEL";
+            x = CONVOYS_DETAIL_X + UI_W(2 * (CONVOYS_THIRD_W + 1.5));
+            y = CONVOYS_ROW(15);
+            w = UI_W(CONVOYS_THIRD_W);
+            h = UI_H(UI_ROW);
+        };
+        class ButtonAbortLogistic: KPLIB_ui_button {
+            idc = 758081;
+            text = "$STR_LOGISTIC_CANCEL";
+            action = "['abort'] call KPLIB_fnc_logistics_requestConvoyChange";
+            x = CONVOYS_DETAIL_X;
+            y = CONVOYS_ROW(16);
+            w = UI_W(CONVOYS_HALF_W);
+            h = UI_H(UI_ROW);
+        };
+        class ButtonSaveLogistic: KPLIB_ui_buttonPrimary {
+            idc = 758080;
+            text = "$STR_LOGISTIC_CONFIRM";
+            action = "['save'] call KPLIB_fnc_logistics_requestConvoyChange";
+            x = CONVOYS_DETAIL_X + UI_W(CONVOYS_DETAIL_W - CONVOYS_HALF_W);
+            y = CONVOYS_ROW(16);
+            w = UI_W(CONVOYS_HALF_W);
+            h = UI_H(UI_ROW);
+        };
+        class LogisticMap: KPLIB_ui_map {
+            idc = 758098;
+            x = CONVOYS_X + UI_W(114);
+            y = CONVOYS_BODY_Y + UI_H(UI_PAD);
+            w = UI_W(CONVOYS_W - 114 - UI_PAD);
+            h = UI_H(CONVOYS_CONTENT_H - 2 * UI_PAD);
+        };
+        class ButtonClose2: KPLIB_ui_button {
+            idc = 758099;
+            text = "$STR_CLOSE";
+            action = "closeDialog 0";
+            x = CONVOYS_X + UI_W(CONVOYS_W - UI_BUTTON - UI_GAP);
+            y = CONVOYS_FOOTER_Y + UI_H(UI_GAP);
+            w = UI_W(UI_BUTTON);
+            h = UI_H(UI_ROW);
+        };
     };
 };

@@ -26,11 +26,11 @@ if (isNull _display) exitWith {};
 
 (_display displayCtrl BUILD_HEADER_RESOURCES) ctrlSetStructuredText formatText [
 	"%1%2 - %3%4 - %5%6 | %7/%8 %9 %10/%11 %12 %13/%14 %15",
-	image "res\ui_manpo.paa",
+	image "\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa",
 	_supplies - _cartSupplies,
-	image "res\ui_ammo.paa",
+	image "\a3\ui_f\data\igui\cfg\simpletasks\types\rearm_ca.paa",
 	_ammo - _cartAmmo,
-	image "res\ui_fuel.paa",
+	image "\a3\ui_f\data\igui\cfg\simpletasks\types\refuel_ca.paa",
 	_fuel - _cartFuel,
 	([] call KPLIB_fnc_resources_getUnitCount) + _cartUnits,
 	([] call KPLIB_fnc_resources_getUnitCap),

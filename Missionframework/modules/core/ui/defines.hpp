@@ -1,135 +1,60 @@
+/*
+    File: defines.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Shared grid sizes, colours and icons for every mission dialog and the HUD.
+*/
+
 #include "\a3\3DEN\UI\macros.inc"
 #include "\a3\3DEN\UI\macroexecs.inc"
 #include "\a3\ui_f\hpp\defineResincl.inc"
 
-// Control types
-#define CT_STATIC           0
-#define CT_BUTTON           1
-#define CT_EDIT             2
-#define CT_SLIDER           3
-#define CT_COMBO            4
-#define CT_LISTBOX          5
-#define CT_TOOLBOX          6
-#define CT_CHECKBOXES       7
-#define CT_PROGRESS         8
-#define CT_HTML             9
-#define CT_STATIC_SKEW      10
-#define CT_ACTIVETEXT       11
-#define CT_TREE             12
-#define CT_STRUCTURED_TEXT  13
-#define CT_CONTEXT_MENU     14
-#define CT_CONTROLS_GROUP   15
-#define CT_SHORTCUT_BUTTON  16 // Arma 2 - textured button
+#define UI_W(N) ((N) * GRID_W)
+#define UI_H(N) ((N) * GRID_H)
+#define UI_CENTER_X(N) (safeZoneX + (safeZoneW - UI_W(N)) / 2)
+#define UI_CENTER_Y(N) (safeZoneY + (safeZoneH - UI_H(N)) / 2)
+#define UI_RIGHT_X(N, GUTTER) (safeZoneX + safeZoneW - UI_W((N) + (GUTTER)))
 
-#define CT_XKEYDESC         40
-#define CT_XBUTTON          41
-#define CT_XLISTBOX         42
-#define CT_XSLIDER          43
-#define CT_XCOMBO           44
-#define CT_ANIMATED_TEXTURE 45
-#define CT_OBJECT           80
-#define CT_OBJECT_ZOOM      81
-#define CT_OBJECT_CONTAINER 82
-#define CT_OBJECT_CONT_ANIM 83
-#define CT_LINEBREAK        98
-#define CT_USER             99
-#define CT_MAP              100
-#define CT_MAP_MAIN         101
-#define CT_List_N_Box       102 // Arma 2 - N columns list box
+#define UI_ROW 5
+#define UI_TITLE 6
+#define UI_GAP 1
+#define UI_PAD 2
+#define UI_BUTTON 26
+#define UI_FOOTER (UI_ROW + 2 * UI_GAP)
 
+#define UI_TEXT_S (3.6 * GRID_H)
+#define UI_TEXT_M (4.32 * GRID_H)
+#define UI_TEXT_L (5 * GRID_H)
+#define UI_TEXT_XL (7 * GRID_H)
+#define UI_TEXT_HUGE (12 * GRID_H)
 
-// Static styles
-#define ST_POS            0x0F
-#define ST_HPOS           0x03
-#define ST_VPOS           0x0C
-#define ST_LEFT           0x00
-#define ST_RIGHT          0x01
-#define ST_CENTER         0x02
-#define ST_DOWN           0x04
-#define ST_UP             0x08
-#define ST_VCENTER        0x0c
+#define UI_FONT_TITLE "PuristaMedium"
+#define UI_FONT_NUMBER "PuristaSemibold"
 
-#define CT_MAP_MAIN 101
-#define ST_PICTURE 48
+#define UI_COLOR_PANEL {0.04, 0.05, 0.04, 0.86}
+#define UI_COLOR_SECTION {1, 1, 1, 0.06}
+#define UI_COLOR_STRIPE {1, 1, 1, 0.03}
+#define UI_COLOR_MUTED {1, 1, 1, 0.6}
+#define UI_COLOR_HUD_PANEL {0, 0, 0, 0.45}
+#define UI_COLOR_ACTIVE {"(profileNamespace getVariable ['GUI_BCG_RGB_R', 0.13])", "(profileNamespace getVariable ['GUI_BCG_RGB_G', 0.54])", "(profileNamespace getVariable ['GUI_BCG_RGB_B', 0.21])", 0.8}
+#define UI_COLOR_IGUI_TEXT {"(profileNamespace getVariable ['IGUI_TEXT_RGB_R', 1])", "(profileNamespace getVariable ['IGUI_TEXT_RGB_G', 1])", "(profileNamespace getVariable ['IGUI_TEXT_RGB_B', 1])", 1}
+#define UI_COLOR_IGUI_ERROR {"(profileNamespace getVariable ['IGUI_ERROR_RGB_R', 0.8])", "(profileNamespace getVariable ['IGUI_ERROR_RGB_G', 0])", "(profileNamespace getVariable ['IGUI_ERROR_RGB_B', 0])", 1}
+#define UI_COLOR_SUPPLIES {0.45, 0.8, 0.35, 1}
+#define UI_COLOR_AMMO {0.92, 0.36, 0.3, 1}
+#define UI_COLOR_FUEL {0.95, 0.78, 0.25, 1}
+#define UI_COLOR_INTEL {0.3, 0.62, 1, 1}
 
-#define ST_TYPE           0xF0
-#define ST_SINGLE         0
-#define ST_MULTI          16
-#define ST_TITLE_BAR      32
-#define ST_PICTURE        48
-#define ST_FRAME          64
-#define ST_BACKGROUND     80
-#define ST_GROUP_BOX      96
-#define ST_GROUP_BOX2     112
-#define ST_HUD_BACKGROUND 128
-#define ST_TILE_PICTURE   144
-#define ST_WITH_RECT      160
-#define ST_LINE           176
-
-#define ST_SHADOW         0x100
-#define ST_NO_RECT        0x200 // this style works for CT_STATIC in conjunction with ST_MULTI
-#define ST_KEEP_ASPECT_RATIO  0x800
-
-#define ST_TITLE          ST_TITLE_BAR + ST_CENTER
-
-// Slider styles
-#define SL_DIR            0x400
-#define SL_VERT           0
-#define SL_HORZ           0x400
-
-#define SL_TEXTURES       0x10
-
-// Listbox styles
-#define LB_TEXTURES       0x10
-#define LB_MULTI          0x20
-
-#define FontM             "puristaMedium"
-
-#define COLOR_BROWN { 0.30, 0.25, 0.2, 0.75 }
-#define COLOR_GREEN { 0.2, 0.23, 0.18, 0.75 }
-#define COLOR_GREEN_ALPHA { 0.2, 0.23, 0.18, 0.4 }
-#define COLOR_GREEN_NOALPHA { 0.2, 0.23, 0.18, 1 }
-#define COLOR_LIGHTGREEN { 0.4, 0.55, 0.36, 0.4 }
-#define COLOR_LIGHTGRAY { 0.6, 0.6, 0.6, 0.8 }
-#define COLOR_LIGHTGRAY_ALPHA { 0.6, 0.6, 0.6, 0.55 }
-#define COLOR_WHITE { 1, 1, 1, 1 }
-#define COLOR_NOALPHA { 0, 0, 0, 0 }
-#define COLOR_BLUFOR { 0, 0.3, 1, 1 }
-#define COLOR_OPFOR { 1, 0, 0, 1 }
-#define COLOR_GUER { 0.5, 0.5, 0.5, 0.5 }
-#define COLOR_WHITE_TRANSP { 1, 1, 1, 0.5 }
-#define COLOR_BLACK { 0, 0, 0, 1 }
-#define COLOR_BLACK_ALPHA { 0, 0, 0, 0.85 }
-#define COLOR_BLUFOR_NOALPHA { 0, 0, 1, 1 }
-#define COLOR_OPFOR_NOALPHA { 1, 0, 0, 1 }
-#define COLOR_RED_DISABLED { 1,0,0,0.4 }
-#define COLOR_BLEEDOUT { 0.66,0,0,0.8 }
-#define COLOR_BRIGHTGREEN { 0.2,1,0.2,1 }
-#define COLOR_BLUE {0.2,0.2,1,1}
-
-#define SHADOW_X  0.0008
-#define SHADOW_Y 0.0011
-#define ICONE_SPACY 0.025
-
-#define BORDERSIZE	0.01
-
-#define MAP_IDC 10023
-#define BUILD_DIALOG 5501
-#define BUILD_BTN_CLOSE 101
-#define BUILD_BTN_BUILD 120
-#define BUILD_BTN_BUILDMANNED 121
-#define BUILD_BTN_INFANTRY 102
-#define BUILD_BTN_LIGHT 103
-#define BUILD_BTN_HEAVY 104
-#define BUILD_BTN_AIR 105
-#define BUILD_BTN_DEFENCE 1106
-#define BUILD_BTN_BUILDING 109
-#define BUILD_BTN_SUPPORT 107
-#define BUILD_BTN_GROUPS 108
-#define BUILD_LNB_ITEMS 110
-#define BUILD_LBL_MANPOWER 131
-#define BUILD_LBL_AMMO 132
-#define BUILD_LBL_FUEL 133
-#define BUILD_LBL_CAP 134
-#define BUILD_LBL_PAGE 151
-#define BUILD_LNK_SECTOR 161
+#define UI_ICON_SUPPLIES "\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa"
+#define UI_ICON_AMMO "\a3\ui_f\data\igui\cfg\simpletasks\types\rearm_ca.paa"
+#define UI_ICON_FUEL "\a3\ui_f\data\igui\cfg\simpletasks\types\refuel_ca.paa"
+#define UI_ICON_INTEL "\a3\ui_f\data\igui\cfg\simpletasks\types\intel_ca.paa"
+#define UI_ICON_FOB "\a3\ui_f\data\map\markers\handdrawn\flag_CA.paa"
+#define UI_ICON_UNITS "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa"
+#define UI_ICON_HELI "\a3\air_f_beta\Heli_Transport_01\Data\UI\Map_Heli_Transport_01_base_CA.paa"
+#define UI_ICON_PLANE "\a3\Air_F_EPC\Plane_CAS_01\Data\UI\Map_Plane_CAS_01_CA.paa"
+#define UI_ICON_ALERT "\a3\ui_f\data\map\markers\handdrawn\warning_CA.paa"
+#define UI_ICON_CIVILIANS "\a3\ui_f\data\map\mapcontrol\tourism_CA.paa"

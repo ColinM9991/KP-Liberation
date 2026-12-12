@@ -1,344 +1,243 @@
+/*
+    File: overlay.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Mission overlay with the resource column, sector capture bar, attack warning and active sectors.
+*/
+
+#define HUD_MARGIN 2
+#define HUD_RSC_W 34
+#define HUD_RSC_ROW 5
+#define HUD_RSC_X UI_RIGHT_X(HUD_RSC_W, HUD_MARGIN)
+#define HUD_RSC_Y (safeZoneY + safeZoneH * 0.4)
+#define HUD_RSC_ROW_Y(INDEX) (HUD_RSC_Y + UI_H(1 + (INDEX) * HUD_RSC_ROW))
+#define HUD_BLOCK_W 60
+#define HUD_BLOCK_H 12
+#define HUD_BLOCK_X UI_RIGHT_X(HUD_BLOCK_W, HUD_MARGIN)
+#define HUD_SECTOR_Y (HUD_RSC_Y - UI_H(HUD_BLOCK_H + UI_PAD))
+#define HUD_ATTACK_Y (HUD_SECTOR_Y - UI_H(HUD_BLOCK_H + UI_PAD))
+#define HUD_BAR_W 56
+
 class KPLIB_overlay {
-    name = "KPLIB_overlay";
-    duration = 999999;
     idd = 6666;
-    movingEnable = true;
+    duration = 1e6;
+    fadeIn = 0;
+    fadeOut = 0;
+    movingEnable = 0;
     onLoad = "uiNamespace setVariable ['KPLIB_overlay', _this select 0];";
-    controls[] = {
-        BGPicture,
-        PictureFOBShadow, PictureFOB, LabelFOB,
-        PictureSuppliesShadow, PictureSupplies, LabelSupplies,
-        PictureAmmoShadow, PictureAmmo, LabelAmmo,
-        PictureFuelShadow, PictureFuel, LabelFuel,
-        PictureCapShadow, PictureCap, LabelCap,
-        PictureHeliShadow, PictureHeli, LabelHeli,
-        PicturePlaneShadow, PicturePlane, LabelPlane,
-        PictureCombatReadinessShadow, PictureCombatReadiness, LabelCombatReadiness,
-        PictureCivRepShadow, PictureCivRep, LabelCivRep,
-        PictureIntelShadow, PictureIntel, LabelIntel,
-        BGPictureActiveSectors, BGPictureSector,
-        CaptureFrame_OPFOR, CaptureFrame_BLUFOR, CaptureFrame,
-        LabelPoint,
-        ActiveSectors, AlertBGPicture, AlertLabel, AlertTimer
-    };
-    class BGPicture {
-        idc = 758001;
-        type =  CT_STATIC;
-        style = ST_PICTURE;
-        colorText[] = {0.8,0.8,0.8,0.9};
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.5;
-        x = 0.95 * safezoneW + safezoneX;
-        w = 0.075 * safezoneW;
-        y = 0.395 * safezoneH + safezoneY;
-        h = 0.255 * safezoneH;
-        text = "res\gradient.paa";
-    };
-    class BGPictureSector: BGPicture {
-        idc = 201;
-        x = 0.9 * safezoneW + safezoneX;
-        w = 0.15 * safezoneW;
-        y = 0.33 * safezoneH + safezoneY;
-        h = 0.05 * safezoneH;
-    };
-    class GenericLabel69 {
-        idc = -1;
-        type =  CT_STATIC;
-        style = ST_RIGHT;
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.022 * safezoneH;
-        x = 0.905 * safezoneW + safezoneX;
-        w = 0.08 * safezoneW;
-        y = 0.5225 * safezoneH + safezoneY;
-        h = 0.04 * safezoneH;
-        text = "";
-        shadow = 2;
-    };
-    class GenericPicture69 {
-        idc = -1;
-        type =  CT_STATIC;
-        style = ST_PICTURE;
-        colorText[] = {0.9,0.9,0.9,1};
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.5;
-        x = 0.985 * safezoneW + safezoneX;
-        w = 0.012 * safezoneW;
-        h = 0.0213333333 * safezoneH;
-    };
-    class PictureFOB: GenericPicture69 {
-        idc = 758002;
-        y = (0.4 + ( ICONE_SPACY * 0 ) ) * safezoneH + safezoneY;
-        text = "\A3\ui_f\data\map\markers\handdrawn\flag_CA.paa";
-    };
-    class PictureFOBShadow: PictureFOB {
-        idc = 758003;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 0 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelFOB: GenericLabel69 {
-        idc = 758004;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 0 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.8, 0.8, 0.8, 1};
-    };
-    class PictureSupplies: GenericPicture69 {
-        idc = 758005;
-        y = (0.4 + ( ICONE_SPACY * 1 ) ) * safezoneH + safezoneY;
-        text = "res\ui_manpo.paa";
-    };
-    class PictureSuppliesShadow: PictureSupplies {
-        idc = 758006;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 1 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelSupplies: GenericLabel69 {
-        idc = 758007;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 1 ) ) * safezoneH + safezoneY;
-        colorText[] = {0, 0.75, 0, 1};
-    };
-    class PictureAmmo: GenericPicture69 {
-        idc = 758008;
-        y = (0.4 + ( ICONE_SPACY * 2 ) ) * safezoneH + safezoneY;
-        text = "res\ui_ammo.paa";
-    };
-    class PictureAmmoShadow: PictureAmmo {
-        idc = 758009;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 2 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelAmmo: GenericLabel69 {
-        idc = 758010;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 2 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.75, 0, 0, 1};
-    };
-    class PictureFuel: GenericPicture69 {
-        idc = 758011;
-        y = (0.4 + ( ICONE_SPACY * 3 ) ) * safezoneH + safezoneY;
-        text = "res\ui_fuel.paa";
-    };
-    class PictureFuelShadow: PictureFuel {
-        idc = 758012;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 3 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelFuel: GenericLabel69 {
-        idc = 758013;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 3 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.75, 0.75, 0, 1};
-    };
-    class PictureCap: GenericPicture69 {
-        idc = 758014;
-        y = (0.4 + ( ICONE_SPACY * 4 ) ) * safezoneH + safezoneY;
-        text = "\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa";
-    };
-    class PictureCapShadow: PictureCap {
-        idc = 758015;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 4 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelCap: GenericLabel69 {
-        idc = 758016;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 4 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.8, 0.8, 0.8, 1};
-    };
-    class PictureHeli: GenericPicture69 {
-        idc = 758017;
-        y = (0.4 + ( ICONE_SPACY * 5 ) ) * safezoneH + safezoneY;
-        text = "\A3\air_f_beta\Heli_Transport_01\Data\UI\Map_Heli_Transport_01_base_CA.paa";
-    };
-    class PictureHeliShadow: PictureHeli {
-        idc = 758018;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 5 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelHeli: GenericLabel69 {
-        idc = 758019;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 5 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.8, 0.8, 0.8, 1};
-    };
-    class PicturePlane: GenericPicture69 {
-        idc = 758020;
-        y = (0.4 + ( ICONE_SPACY * 6 ) ) * safezoneH + safezoneY;
-        text = "\A3\Air_F_EPC\Plane_CAS_01\Data\UI\Map_Plane_CAS_01_CA.paa";
-    };
-    class PicturePlaneShadow: PicturePlane {
-        idc = 758021;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 6 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelPlane: GenericLabel69 {
-        idc = 758022;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 6 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.8, 0.8, 0.8, 1};
-    };
-    class PictureCombatReadiness: GenericPicture69 {
-        idc = 758023;
-        y = (0.4 + ( ICONE_SPACY * 7 ) ) * safezoneH + safezoneY;
-        text = "\A3\ui_f\data\map\markers\handdrawn\warning_CA.paa";
-    };
-    class PictureCombatReadinessShadow: PictureCombatReadiness {
-        idc = 758024;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 7 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelCombatReadiness: GenericLabel69 {
-        idc = 758025;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 7 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.8, 0.8, 0.8, 1};
-    };
-    class PictureCivRep: GenericPicture69 {
-        idc = 758026;
-        y = (0.4 + ( ICONE_SPACY * 8 ) ) * safezoneH + safezoneY;
-        text = "\A3\ui_f\data\map\mapcontrol\tourism_CA.paa";
-    };
-    class PictureCivRepShadow: PictureCivRep {
-        idc = 758027;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 8 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelCivRep: GenericLabel69 {
-        idc = 758028;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 8 ) ) * safezoneH + safezoneY;
-        colorText[] = {0.8, 0.8, 0.8, 1};
-    };
-    class PictureIntel: GenericPicture69 {
-        idc = 758029;
-        colorText[] = {0,0.45,0.95,1};
-        y = (0.4 + ( ICONE_SPACY * 9 ) ) * safezoneH + safezoneY;
-        text = "\A3\Ui_f\data\GUI\Cfg\Ranks\general_gs.paa";
-    };
-    class PictureIntelShadow: PictureIntel {
-        idc = 758030;
-        y = (0.4 + SHADOW_Y + ( ICONE_SPACY * 9 ) ) * safezoneH + safezoneY;
-        x = (0.985 + SHADOW_X) * safezoneW + safezoneX;
-        colorText[] = {0,0,0,0.7};
-    };
-    class LabelIntel: GenericLabel69 {
-        idc = 758031;
-        text = "";
-        y = (0.39 + ( ICONE_SPACY * 9 ) ) * safezoneH + safezoneY;
-        colorText[] = {0, 0.45, 0.95, 1};
-    };
-    class CaptureFrameStandard {
-        idc = -1;
-        type =  CT_STATIC;
-        font = FontM;
-        sizeEx = 0.023;
-        text = "";
-    };
-    class CaptureFrame: CaptureFrameStandard {
-        idc = 202;
-        style = ST_FRAME;
-        colorText[] = COLOR_BLACK;
-        colorBackground[] = COLOR_OPFOR_NOALPHA;
-        x = 0.9125 * safezoneW + safezoneX;
-        w = 0.085 * safezoneW;
-        y = 0.358 * safezoneH + safezoneY;
-        h = 0.012 * safezoneH;
-    };
-    class CaptureFrame_OPFOR: CaptureFrameStandard{
-        idc = 203;
-        style = ST_TYPE;
-        colorText[] = {0.6, 0, 0, 1};
-        colorBackground[] = {0.6, 0, 0, 1};
-        x = 0.9125 * safezoneW + safezoneX;
-        w = 0.084 * safezoneW;
-        y = 0.358 * safezoneH + safezoneY;
-        h = 0.011 * safezoneH;
-    };
-    class CaptureFrame_BLUFOR: CaptureFrameStandard{
-        idc = 244;
-        style = ST_TYPE;
-        colorText[] = {0, 0.2, 0.6, 1};
-        colorBackground[] = {0, 0.2, 0.6, 1};
-        x = 0.9125 * safezoneW + safezoneX;
-        w = 0.084 * safezoneW;
-        y = 0.358 * safezoneH + safezoneY;
-        h = 0.011 * safezoneH;
-    };
-    class LabelPoint: GenericLabel69 {
-        idc = 205;
-        text = "";
-        style = ST_RIGHT;
-        sizeEx = 0.024 * safezoneH;
-        x = 0.8 * safezoneW + safezoneX;
-        w = 0.2 * safezoneW;
-        y = 0.33 * safezoneH + safezoneY;
-        h = 0.03 * safezoneH;
-        colorText[] = {0.7, 0, 0, 1};
-    };
-    class ActiveSectors	{
-        idc = 516;
-        type = CT_STRUCTURED_TEXT;
-        colorBackground[] = COLOR_NOALPHA;
-        style = ST_RIGHT;
-        x = 0.7 * safezoneW + safezoneX;
-        w = 0.295 * safezoneW;
-        y = 0.8 * safezoneH + safezoneY;
-        h = 0.2 * safezoneH;
-        text= "";
-        size = 0.02 * safezoneH;
-        sizeEx = 0.02 * safezoneH;
-        shadow = 2;
-        font = FontM;
-        color = "#e0e000";
-        align = "right";
-        valign = "top";
-    };
-    class BGPictureActiveSectors: BGPicture {
-        idc = 517;
-        x = 0.93 * safezoneW + safezoneX;
-        w = 0.1 * safezoneW;
-        y = 0.8 * safezoneH + safezoneY;
-        h = 0.2 * safezoneH;
-    };
-    class AlertBGPicture: BGPicture {
-        idc = 401;
-        x = 0.9 * safezoneW + safezoneX;
-        w = 0.15 * safezoneW;
-        y = 0.27 * safezoneH + safezoneY;
-        h = 0.05 * safezoneH;
-    };
-    class AlertLabel: GenericLabel69 {
-        idc = 402;
-        text = "";
-        style = ST_CENTER;
-        sizeEx = 0.022 * safezoneH;
-        x = 0.9 * safezoneW + safezoneX;
-        w = 0.1 * safezoneW;
-        y = 0.2675 * safezoneH + safezoneY;
-        h = 0.03 * safezoneH;
-        colorText[] = {0.85, 0, 0, 1};
-    };
-    class AlertTimer: GenericLabel69 {
-        idc = 403;
-        text = "";
-        style = ST_CENTER;
-        sizeEx = 0.026 * safezoneH;
-        x = 0.9 * safezoneW + safezoneX;
-        w = 0.1 * safezoneW;
-        y = 0.29 * safezoneH + safezoneY;
-        h = 0.03 * safezoneH;
-        colorText[] = {0.85, 0, 0, 1};
+
+    class controls {
+        class BGPicture: ctrlStatic {
+            idc = 758001;
+            colorBackground[] = UI_COLOR_HUD_PANEL;
+            x = HUD_RSC_X;
+            y = HUD_RSC_Y;
+            w = UI_W(HUD_RSC_W);
+            h = UI_H(2 + 10 * HUD_RSC_ROW);
+        };
+        class ResourcePicture: KPLIB_ui_picture {
+            x = HUD_RSC_X + UI_W(HUD_RSC_W - 5);
+            w = UI_W(4);
+            h = UI_H(4);
+        };
+        class ResourceLabel: KPLIB_ui_textRight {
+            font = UI_FONT_NUMBER;
+            shadow = 1;
+            x = HUD_RSC_X + UI_W(1);
+            w = UI_W(HUD_RSC_W - 7);
+            h = UI_H(HUD_RSC_ROW);
+        };
+        class PictureFOB: ResourcePicture {
+            idc = 758002;
+            text = UI_ICON_FOB;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(0) + UI_H(0.5);
+        };
+        class LabelFOB: ResourceLabel {
+            idc = 758004;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(0);
+        };
+        class PictureSupplies: ResourcePicture {
+            idc = 758005;
+            text = UI_ICON_SUPPLIES;
+            colorText[] = UI_COLOR_SUPPLIES;
+            y = HUD_RSC_ROW_Y(1) + UI_H(0.5);
+        };
+        class LabelSupplies: ResourceLabel {
+            idc = 758007;
+            colorText[] = UI_COLOR_SUPPLIES;
+            y = HUD_RSC_ROW_Y(1);
+        };
+        class PictureAmmo: ResourcePicture {
+            idc = 758008;
+            text = UI_ICON_AMMO;
+            colorText[] = UI_COLOR_AMMO;
+            y = HUD_RSC_ROW_Y(2) + UI_H(0.5);
+        };
+        class LabelAmmo: ResourceLabel {
+            idc = 758010;
+            colorText[] = UI_COLOR_AMMO;
+            y = HUD_RSC_ROW_Y(2);
+        };
+        class PictureFuel: ResourcePicture {
+            idc = 758011;
+            text = UI_ICON_FUEL;
+            colorText[] = UI_COLOR_FUEL;
+            y = HUD_RSC_ROW_Y(3) + UI_H(0.5);
+        };
+        class LabelFuel: ResourceLabel {
+            idc = 758013;
+            colorText[] = UI_COLOR_FUEL;
+            y = HUD_RSC_ROW_Y(3);
+        };
+        class PictureCap: ResourcePicture {
+            idc = 758014;
+            text = UI_ICON_UNITS;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(4) + UI_H(0.5);
+        };
+        class LabelCap: ResourceLabel {
+            idc = 758016;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(4);
+        };
+        class PictureHeli: ResourcePicture {
+            idc = 758017;
+            text = UI_ICON_HELI;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(5) + UI_H(0.5);
+        };
+        class LabelHeli: ResourceLabel {
+            idc = 758019;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(5);
+        };
+        class PicturePlane: ResourcePicture {
+            idc = 758020;
+            text = UI_ICON_PLANE;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(6) + UI_H(0.5);
+        };
+        class LabelPlane: ResourceLabel {
+            idc = 758022;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(6);
+        };
+        class PictureCombatReadiness: ResourcePicture {
+            idc = 758023;
+            text = UI_ICON_ALERT;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(7) + UI_H(0.5);
+        };
+        class LabelCombatReadiness: ResourceLabel {
+            idc = 758025;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(7);
+        };
+        class PictureCivRep: ResourcePicture {
+            idc = 758026;
+            text = UI_ICON_CIVILIANS;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(8) + UI_H(0.5);
+        };
+        class LabelCivRep: ResourceLabel {
+            idc = 758028;
+            colorText[] = UI_COLOR_IGUI_TEXT;
+            y = HUD_RSC_ROW_Y(8);
+        };
+        class PictureIntel: ResourcePicture {
+            idc = 758029;
+            text = UI_ICON_INTEL;
+            colorText[] = UI_COLOR_INTEL;
+            y = HUD_RSC_ROW_Y(9) + UI_H(0.5);
+        };
+        class LabelIntel: ResourceLabel {
+            idc = 758031;
+            colorText[] = UI_COLOR_INTEL;
+            y = HUD_RSC_ROW_Y(9);
+        };
+        class BGPictureSector: ctrlStatic {
+            idc = 201;
+            colorBackground[] = UI_COLOR_HUD_PANEL;
+            x = HUD_BLOCK_X;
+            y = HUD_SECTOR_Y;
+            w = UI_W(HUD_BLOCK_W);
+            h = UI_H(HUD_BLOCK_H);
+        };
+        class LabelPoint: KPLIB_ui_textRight {
+            idc = 205;
+            font = UI_FONT_TITLE;
+            shadow = 1;
+            x = HUD_BLOCK_X + UI_W(UI_PAD);
+            y = HUD_SECTOR_Y + UI_H(1);
+            w = UI_W(HUD_BAR_W);
+            h = UI_H(UI_ROW);
+        };
+        class CaptureFrame: ctrlStatic {
+            idc = 202;
+            colorBackground[] = {0, 0, 0, 0.6};
+            x = HUD_BLOCK_X + UI_W(UI_PAD - 0.5);
+            y = HUD_SECTOR_Y + UI_H(7.5);
+            w = UI_W(HUD_BAR_W + 1);
+            h = UI_H(3);
+        };
+        class CaptureFrame_OPFOR: ctrlStatic {
+            idc = 203;
+            colorBackground[] = {0.75, 0.15, 0.1, 1};
+            x = HUD_BLOCK_X + UI_W(UI_PAD);
+            y = HUD_SECTOR_Y + UI_H(8);
+            w = UI_W(HUD_BAR_W);
+            h = UI_H(2);
+        };
+        class CaptureFrame_BLUFOR: CaptureFrame_OPFOR {
+            idc = 244;
+            colorBackground[] = {0.15, 0.45, 0.9, 1};
+        };
+        class AlertBGPicture: ctrlStatic {
+            idc = 401;
+            colorBackground[] = UI_COLOR_HUD_PANEL;
+            x = HUD_BLOCK_X;
+            y = HUD_ATTACK_Y;
+            w = UI_W(HUD_BLOCK_W);
+            h = UI_H(HUD_BLOCK_H);
+        };
+        class AlertLabel: KPLIB_ui_textCenter {
+            idc = 402;
+            font = UI_FONT_TITLE;
+            colorText[] = UI_COLOR_IGUI_ERROR;
+            shadow = 1;
+            x = HUD_BLOCK_X;
+            y = HUD_ATTACK_Y + UI_H(1);
+            w = UI_W(HUD_BLOCK_W);
+            h = UI_H(UI_ROW);
+        };
+        class AlertTimer: AlertLabel {
+            idc = 403;
+            font = UI_FONT_NUMBER;
+            sizeEx = UI_TEXT_L;
+            y = HUD_ATTACK_Y + UI_H(6);
+        };
+        class BGPictureActiveSectors: ctrlStatic {
+            idc = 517;
+            colorBackground[] = UI_COLOR_HUD_PANEL;
+            x = UI_RIGHT_X(HUD_BLOCK_W, HUD_MARGIN);
+            y = safeZoneY + safeZoneH * 0.8;
+            w = UI_W(HUD_BLOCK_W);
+            h = safeZoneH * 0.18;
+        };
+        class ActiveSectors: KPLIB_ui_structuredText {
+            idc = 516;
+            size = UI_TEXT_S;
+            shadow = 1;
+            x = UI_RIGHT_X(HUD_BLOCK_W - UI_PAD, HUD_MARGIN + UI_PAD);
+            y = safeZoneY + safeZoneH * 0.8 + UI_H(1);
+            w = UI_W(HUD_BLOCK_W - 2 * UI_PAD);
+            h = safeZoneH * 0.18 - UI_H(2);
+        };
     };
 };

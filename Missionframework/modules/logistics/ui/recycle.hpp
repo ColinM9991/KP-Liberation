@@ -1,155 +1,118 @@
+/*
+    File: recycle.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Confirmation dialog showing the resources gained from recycling an object.
+*/
+
+#define RECYCLE_W 96
+#define RECYCLE_CONTENT_H 20
+#define RECYCLE_X UI_CENTER_X(RECYCLE_W)
+#define RECYCLE_Y UI_CENTER_Y(UI_TITLE + RECYCLE_CONTENT_H + UI_FOOTER)
+#define RECYCLE_BODY_Y (RECYCLE_Y + UI_H(UI_TITLE))
+#define RECYCLE_FOOTER_Y (RECYCLE_BODY_Y + UI_H(RECYCLE_CONTENT_H))
+#define RECYCLE_COLUMN_W 30
+#define RECYCLE_COLUMN_X(INDEX) (RECYCLE_X + UI_W(3 + (INDEX) * RECYCLE_COLUMN_W))
+#define RECYCLE_VALUE_Y (RECYCLE_BODY_Y + UI_H(11))
+
 class liberation_recycle {
     idd = 5751;
-    movingEnable = false;
-    controlsBackground[] = { "OuterBG", "RecycleBG", "OuterBG_F", "InnerBG", "InnerBG_F" };
-    controls[] = { "Header", "ButtonClose",
-        "ManpowerImageShadow","AmmoImageShadow","FuelImageShadow",
-        "ManpowerImage","AmmoImage","FuelImage",
-        "Infotext","LabelManpower","LabelAmmo","LabelFuel",
-        "RecycleButton","CancelButton"
-    };
-    objects[] = {};
+    movingEnable = 0;
 
-    class RecycleBG: BgPicture {
-        x = (0.35 * safezoneW + safezoneX) - ( 2 * BORDERSIZE);
-        y = (0.4 * safezoneH + safezoneY) - (3 * BORDERSIZE);
-        w = (0.3 * safezoneW) + (4 * BORDERSIZE);
-        h = (0.2 * safezoneH) + (6 * BORDERSIZE);
-    };
-    class OuterBG: StdBG {
-        colorBackground[] = COLOR_BROWN;
-        x = (0.35 * safezoneW + safezoneX) - ( 2 * BORDERSIZE);
-        y = (0.4 * safezoneH + safezoneY) - (3 * BORDERSIZE);
-        w = (0.3 * safezoneW) + (4 * BORDERSIZE);
-        h = (0.2 * safezoneH) + (6 * BORDERSIZE);
-    };
-    class OuterBG_F: OuterBG {
-        style = ST_FRAME;
-    };
-    class InnerBG: OuterBG {
-        colorBackground[] = COLOR_GREEN;
-        x = (0.35 * safezoneW + safezoneX)  - ( BORDERSIZE);
-        y = 0.45 * safezoneH + safezoneY - (1.5 * BORDERSIZE);
-        w = (0.3 * safezoneW) +  (2 * BORDERSIZE);
-        h = 0.15 * safezoneH  + (3 * BORDERSIZE);
-    };
-    class InnerBG_F: InnerBG {
-        style = ST_FRAME;
-    };
-    class Header: StdHeader {
-        x = 0.35 * safezoneW + safezoneX - (BORDERSIZE);
-        y = 0.39 * safezoneH + safezoneY;
-        w = 0.3 * safezoneW + ( 2 * BORDERSIZE);
-        h = 0.05 * safezoneH - (BORDERSIZE);
-        text = $STR_RECYCLING;
-    };
-    class ButtonClose: StdButton {
-        idc = 101;
-        x = 0.632 * safezoneW + safezoneX;
-        w = 0.015 * safezoneW;
-        h = 0.02 * safezoneH;
-        y = 0.402 * safezoneH + safezoneY;
-        text = "X";
-        action = "closeDialog 0";
-    };
-    class IconImage {
-        idc = -1;
-        type = CT_STATIC;
-        style = ST_PICTURE;
-        colorText[] = {1, 1, 1, 1};
-        colorBackground[] = {0, 0, 0, 1};
-        font = FontM;
-        sizeEx = 0.023;
-        y = (0.5 * safezoneH + safezoneY);
-        w = (0.015 * safezoneW);
-        h = (0.025 * safezoneH);
-        moving = false;
-    };
-    class ManpowerImage: IconImage {
-        idc = 1085;
-        x = (0.42 * safezoneW + safezoneX);
-        text = "res\ui_manpo.paa";
-    };
-    class AmmoImage: IconImage {
-        idc = 1085;
-        x = (0.48 * safezoneW + safezoneX);
-        text = "res\ui_ammo.paa";
-    };
-    class FuelImage: IconImage {
-        idc = 1085;
-        x = (0.54 * safezoneW + safezoneX);
-        text = "res\ui_fuel.paa";
-    };
-    class ManpowerImageShadow: IconImage {
-        idc = 1085;
-        x = (0.42 * safezoneW + safezoneX)  + 0.003;
-        text = "res\ui_manpo.paa";
-        colorText[] = {0, 0, 0, 1};
-        y = (0.5 * safezoneH + safezoneY) + 0.005;
-    };
-    class AmmoImageShadow: IconImage {
-        idc = 1085;
-        x = (0.48 * safezoneW + safezoneX) + 0.003;
-        text = "res\ui_ammo.paa";
-        colorText[] = {0, 0, 0, 1};
-        y = (0.5 * safezoneH + safezoneY) + 0.005;
-    };
-    class FuelImageShadow: IconImage {
-        idc = 1085;
-        x = (0.54 * safezoneW + safezoneX)  + 0.003;
-        text = "res\ui_fuel.paa";
-        colorText[] = {0, 0, 0, 1};
-        y = (0.5 * safezoneH + safezoneY) + 0.005;
-    };
-    class Infotext: StdText {
-        idc = 134;
-        style = ST_CENTER;
-        x = (0.35 * safezoneW + safezoneX);
-        w = (0.3 * safezoneW);
-        h = (0.03 * safezoneH);
-        y = (0.45 * safezoneH + safezoneY);
-        colorText[] = {0.9, 0.9, 0.9, 1};
-    };
-    class LabelNumber: StdText {
-        y = (0.5 * safezoneH + safezoneY) - (0.5 * BORDERSIZE);
-        w = (0.1 * safezoneW);
-        h = (0.03 * safezoneH);
-        sizeEx = 0.03 * safezoneH;
-    };
-    class LabelManpower: LabelNumber {
-        idc = 131;
-        x = (0.44 * safezoneW + safezoneX) - BORDERSIZE;
-        colorText[] = {0, 0.75, 0, 1};
-    };
-    class LabelAmmo: LabelNumber {
-        idc = 132;
-        x = (0.5 * safezoneW + safezoneX) - BORDERSIZE;
-        colorText[] = {0.75, 0, 0, 1};
-    };
-    class LabelFuel: LabelNumber {
-        idc = 133;
-        x = (0.56 * safezoneW + safezoneX) - BORDERSIZE;
-        colorText[] = {0.75, 0.75, 0, 1};
-    };
-    class RecycleButton: StdButton {
-        idc = 120;
-        x = (0.4 * safezoneW + safezoneX) - (BORDERSIZE);
-        y = (0.55 * safezoneH + safezoneY);
-        w = (0.1 * safezoneW) - (BORDERSIZE);
-        h = (0.045 * safezoneH);
-        sizeEx = 0.025 * safezoneH;
-        text = $STR_RECYCLING_PROCEED;
-        action = "[] call KPLIB_fnc_logistics_confirmRecycle";
-    };
-    class CancelButton: StdButton {
-        idc = 121;
-        x = (0.5 * safezoneW + safezoneX) + (BORDERSIZE);
-        y = (0.55 * safezoneH + safezoneY);
-        w = (0.1 * safezoneW);
-        h = (0.045 * safezoneH);
-        sizeEx = 0.025 * safezoneH;
-        text = $STR_RECYCLING_CANCEL;
-        action = "closeDialog 0";
+    class controlsBackground {
+        class Title: KPLIB_ui_title {
+            text = "$STR_RECYCLING";
+            x = RECYCLE_X;
+            y = RECYCLE_Y;
+            w = UI_W(RECYCLE_W);
+            h = UI_H(UI_TITLE);
+        };
+        class Background: KPLIB_ui_background {
+            x = RECYCLE_X;
+            y = RECYCLE_BODY_Y;
+            w = UI_W(RECYCLE_W);
+            h = UI_H(RECYCLE_CONTENT_H);
+        };
+        class Footer: KPLIB_ui_footer {
+            x = RECYCLE_X;
+            y = RECYCLE_FOOTER_Y;
+            w = UI_W(RECYCLE_W);
+            h = UI_H(UI_FOOTER);
+        };
     };
 
+    class controls {
+        class CloseCross: KPLIB_ui_buttonClose {
+            x = RECYCLE_X + UI_W(RECYCLE_W - UI_TITLE);
+            y = RECYCLE_Y;
+            w = UI_W(UI_TITLE);
+            h = UI_H(UI_TITLE);
+        };
+        class Infotext: KPLIB_ui_textCenter {
+            idc = 134;
+            x = RECYCLE_X + UI_W(UI_PAD);
+            y = RECYCLE_BODY_Y + UI_H(3);
+            w = UI_W(RECYCLE_W - 2 * UI_PAD);
+            h = UI_H(UI_ROW);
+        };
+        class ManpowerImage: KPLIB_ui_picture {
+            text = UI_ICON_SUPPLIES;
+            colorText[] = UI_COLOR_SUPPLIES;
+            x = RECYCLE_COLUMN_X(0);
+            y = RECYCLE_VALUE_Y;
+            w = UI_W(6);
+            h = UI_H(6);
+        };
+        class AmmoImage: ManpowerImage {
+            text = UI_ICON_AMMO;
+            colorText[] = UI_COLOR_AMMO;
+            x = RECYCLE_COLUMN_X(1);
+        };
+        class FuelImage: ManpowerImage {
+            text = UI_ICON_FUEL;
+            colorText[] = UI_COLOR_FUEL;
+            x = RECYCLE_COLUMN_X(2);
+        };
+        class LabelManpower: KPLIB_ui_textNumber {
+            idc = 131;
+            style = ST_LEFT;
+            colorText[] = UI_COLOR_SUPPLIES;
+            x = RECYCLE_COLUMN_X(0) + UI_W(7);
+            y = RECYCLE_VALUE_Y;
+            w = UI_W(RECYCLE_COLUMN_W - 8);
+            h = UI_H(6);
+        };
+        class LabelAmmo: LabelManpower {
+            idc = 132;
+            colorText[] = UI_COLOR_AMMO;
+            x = RECYCLE_COLUMN_X(1) + UI_W(7);
+        };
+        class LabelFuel: LabelManpower {
+            idc = 133;
+            colorText[] = UI_COLOR_FUEL;
+            x = RECYCLE_COLUMN_X(2) + UI_W(7);
+        };
+        class CancelButton: KPLIB_ui_button {
+            idc = 121;
+            text = "$STR_RECYCLING_CANCEL";
+            action = "closeDialog 0";
+            x = RECYCLE_X + UI_W(RECYCLE_W - 2 * (UI_BUTTON + UI_GAP));
+            y = RECYCLE_FOOTER_Y + UI_H(UI_GAP);
+            w = UI_W(UI_BUTTON);
+            h = UI_H(UI_ROW);
+        };
+        class RecycleButton: KPLIB_ui_buttonPrimary {
+            idc = 120;
+            text = "$STR_RECYCLING_PROCEED";
+            action = "[] call KPLIB_fnc_logistics_confirmRecycle";
+            x = RECYCLE_X + UI_W(RECYCLE_W - UI_BUTTON - UI_GAP);
+            y = RECYCLE_FOOTER_Y + UI_H(UI_GAP);
+            w = UI_W(UI_BUTTON);
+            h = UI_H(UI_ROW);
+        };
+    };
 };

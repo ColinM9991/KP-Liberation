@@ -1,3 +1,14 @@
+/*
+    File: notifications.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Notification templates for campaign, FOB, intel and restart events.
+*/
+
 class CfgNotifications {
     class lib_default_notification {
         duration = 10;
@@ -9,66 +20,66 @@ class CfgNotifications {
     class lib_sector_captured: lib_default_notification {
         title = $STR_NOTIFICATION_SECTORCAPTURED_TITLE;
         description = $STR_NOTIFICATION_SECTORCAPTURED_TEXT;
-        iconPicture = "res\notif\ui_notif_sec_cap.paa";
-        color[] = { 0, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\attack_ca.paa";
+        color[] = UI_COLOR_SUPPLIES;
         sound = "taskSucceeded";
     };
     class lib_sector_attacked: lib_default_notification {
         title = $STR_NOTIFICATION_SECTORATTACKED_TITLE;
         description = $STR_NOTIFICATION_SECTORATTACKED_TEXT;
-        iconPicture = "res\notif\ui_notif_sec_una.paa";
-        color[] = { 1, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\danger_ca.paa";
+        color[] = UI_COLOR_FUEL;
         sound = "taskCanceled";
     };
     class lib_sector_lost: lib_default_notification {
         title = $STR_NOTIFICATION_SECTORLOST_TITLE;
         description = $STR_NOTIFICATION_SECTORLOST_TEXT;
-        iconPicture = "res\notif\ui_notif_sec_los.paa";
-        color[] = { 1, 0, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\kill_ca.paa";
+        color[] = UI_COLOR_AMMO;
         sound = "taskFailed";
     };
     class lib_sector_safe: lib_default_notification {
         title = $STR_NOTIFICATION_SECTORSAFE_TITLE;
         description = $STR_NOTIFICATION_SECTORSAFE_TEXT;
-        iconPicture = "res\notif\ui_notif_sec_saf.paa";
-        color[] = { 0, 0.35, 1, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\defend_ca.paa";
+        color[] = UI_COLOR_INTEL;
         sound = "taskUpdated";
         priority = 3;
     };
     class lib_fob_built: lib_default_notification {
         title = $STR_NOTIFICATION_FOBBUILT_TITLE;
         description = $STR_NOTIFICATION_FOBBUILT_TEXT;
-        iconPicture = "res\notif\ui_notif_fob_new.paa";
-        color[] = { 0, 0.35, 1, 1 };
+        iconPicture = UI_ICON_FOB;
+        color[] = UI_COLOR_INTEL;
         sound = "taskUpdated";
     };
     class lib_fob_safe: lib_default_notification {
         title = $STR_NOTIFICATION_FOBSAFE_TITLE;
         description = $STR_NOTIFICATION_FOBSAFE_TEXT;
-        iconPicture = "res\notif\ui_notif_fob_sec.paa";
-        color[] = { 0, 0.35, 1, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\defend_ca.paa";
+        color[] = UI_COLOR_INTEL;
         sound = "taskUpdated";
         priority = 3;
     };
     class lib_fob_attacked: lib_default_notification {
         title = $STR_NOTIFICATION_FOBATTACKED_TITLE;
         description = $STR_NOTIFICATION_FOBATTACKED_TEXT;
-        iconPicture = "res\notif\ui_notif_fob_und.paa";
-        color[] = { 1, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\danger_ca.paa";
+        color[] = UI_COLOR_FUEL;
         sound = "taskCanceled";
     };
     class lib_fob_lost: lib_default_notification {
         title = $STR_NOTIFICATION_FOBLOST_TITLE;
         description = $STR_NOTIFICATION_FOBLOST_TEXT;
-        iconPicture = "res\notif\ui_notif_fob_los.paa";
-        color[] = { 1, 0, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\destroy_ca.paa";
+        color[] = UI_COLOR_AMMO;
         sound = "taskFailed";
     };
     class lib_battlegroup: lib_default_notification {
         title = $STR_NOTIFICATION_BATTLEGROUP_TITLE;
         description = $STR_NOTIFICATION_BATTLEGROUP_TEXT;
-        iconPicture = "res\notif\ui_notif_bgp.paa";
-        color[] = { 1, 0, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\target_ca.paa";
+        color[] = UI_COLOR_AMMO;
         sound = "taskFailed";
     };
     class lib_incoming: lib_battlegroup {
@@ -76,8 +87,8 @@ class CfgNotifications {
     };
     class lib_intel: lib_default_notification {
         title = $STR_NOTIFICATION_INTEL_TITLE;
-        iconPicture = "res\notif\ui_notif_int.paa";
-        color[] = { 0, 0.35, 1, 1 };
+        iconPicture = UI_ICON_INTEL;
+        color[] = UI_COLOR_INTEL;
         sound = "taskUpdated";
     };
     class lib_intel_prisoner: lib_intel {
@@ -95,8 +106,8 @@ class CfgNotifications {
     class lib_secondary_fob_destroyed: lib_default_notification {
         title = $STR_NOTIFICATION_SECONDARY_TITLE;
         description = $STR_NOTIFICATION_SECONDARY_TEXT;
-        iconPicture = "res\notif\ui_notif_sob.paa";
-        color[] = { 0, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\destroy_ca.paa";
+        color[] = UI_COLOR_SUPPLIES;
         sound = "taskSucceeded";
     };
     class lib_secondary_convoy_destroyed: lib_secondary_fob_destroyed {
@@ -105,8 +116,8 @@ class CfgNotifications {
     class lib_reinforcements: lib_default_notification {
         title = $STR_NOTIFICATION_REINFORCEMENTS_TITLE;
         description = $STR_NOTIFICATION_REINFORCEMENTS_TEXT;
-        iconPicture = "res\notif\ui_notif_ref.paa";
-        color[] = { 1, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa";
+        color[] = UI_COLOR_FUEL;
         sound = "taskCanceled";
     };
     class lib_intel_sar: lib_intel {
@@ -114,7 +125,7 @@ class CfgNotifications {
     };
     class lib_intel_sar_failed: lib_secondary_fob_destroyed {
         description = $STR_NOTIFICATION_SAR_FAILED;
-        color[] = { 1, 0, 0, 1 };
+        color[] = UI_COLOR_AMMO;
         sound = "taskFailed";
     };
     class lib_intel_sar_succeeded: lib_secondary_fob_destroyed {
@@ -123,29 +134,29 @@ class CfgNotifications {
     class lib_restart_60_s: lib_default_notification {
         title = $STR_NOTIFICATION_RESTART_TITLE;
         description = $STR_NOTIFICATION_RESTART_SECOND;
-        iconPicture = "res\notif\ui_notif_restart.paa";
-        color[] = { 1, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\radio_ca.paa";
+        color[] = UI_COLOR_FUEL;
         sound = "taskCanceled";
     };
     class lib_restart_5_min: lib_default_notification {
         title = $STR_NOTIFICATION_RESTART_TITLE;
         description = $STR_NOTIFICATION_RESTART_FIVE;
-        iconPicture = "res\notif\ui_notif_restart.paa";
-        color[] = { 1, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\radio_ca.paa";
+        color[] = UI_COLOR_FUEL;
         sound = "taskCanceled";
     };
     class lib_restart_15_min: lib_default_notification {
         title = $STR_NOTIFICATION_RESTART_TITLE;
         description = $STR_NOTIFICATION_RESTART_FIFTEEN;
-        iconPicture = "res\notif\ui_notif_restart.paa";
-        color[] = { 1, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\radio_ca.paa";
+        color[] = UI_COLOR_FUEL;
         sound = "taskCanceled";
     };
     class lib_restart_30_min: lib_default_notification {
         title = $STR_NOTIFICATION_RESTART_TITLE;
         description = $STR_NOTIFICATION_RESTART_THIRTY;
-        iconPicture = "res\notif\ui_notif_restart.paa";
-        color[] = { 1, 1, 0, 1 };
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\radio_ca.paa";
+        color[] = UI_COLOR_FUEL;
         sound = "taskCanceled";
     };
     class lib_civ_informant_start: lib_intel {
@@ -172,8 +183,8 @@ class CfgNotifications {
     class lib_asymm_convoy_ambush: lib_default_notification {
         title = $STR_NOTIFICATION_ASYMMCONVOYAMBUSH_TITLE;
         description = $STR_NOTIFICATION_ASYMMCONVOYAMBUSH_TEXT;
-        iconPicture = "res\notif\ui_notif_camb.paa";
-        color[] = {1, 0, 0, 1};
+        iconPicture = "\a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa";
+        color[] = UI_COLOR_AMMO;
         sound = "taskCreated";
     };
     class lib_asymm_convoy_ambush_success: lib_asymm_convoy_ambush {
@@ -182,13 +193,13 @@ class CfgNotifications {
     };
     class lib_asymm_convoy_ambush_fail: lib_asymm_convoy_ambush {
         description = $STR_NOTIFICATION_ASYMMCONVOYAMBUSH_FAIL;
-        color[] = {1, 0, 0, 1};
+        color[] = UI_COLOR_AMMO;
         sound = "taskFailed";
     };
     class lib_asymm_guerilla_incoming: lib_reinforcements {
         title = $STR_NOTIFICATION_GUER_INC_TITLE;
         description = $STR_NOTIFICATION_GUER_INC;
-        color[] = {0, 0.5, 0, 1};
+        color[] = UI_COLOR_SUPPLIES;
         sound = "taskUpdated";
     };
 };

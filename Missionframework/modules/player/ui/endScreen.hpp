@@ -1,65 +1,92 @@
+/*
+    File: endScreen.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Victory screen with the campaign statistics.
+*/
+
+#define END_W 180
+#define END_H 92
+#define END_X UI_CENTER_X(END_W)
+#define END_Y UI_CENTER_Y(END_H)
+#define END_LINE(INDEX) (END_Y + UI_H(46 + (INDEX) * 7))
+
 class KPLIB_player_endScreen {
     idd = 5651;
-    movingEnable = false;
-    controls[] = { "Title", "SubTitle", "SubSubTitle", "Line1", "Line2", "Line3", "Line4", "Line5", "Line6"  };
-    objects[] = {};
+    movingEnable = 0;
 
-    class EndText: StdText {
-        shadow = 2;
-        sizeEx = 0.03 * safezoneH;
-        style = ST_LEFT;
-        x = (0.15 * safezoneW + safezoneX);
-        w = (0.8 * safezoneW);
-        h = (0.05 * safezoneH);
+    class controlsBackground {
+        class Background: KPLIB_ui_background {
+            x = END_X;
+            y = END_Y;
+            w = UI_W(END_W);
+            h = UI_H(END_H);
+        };
+        class Accent: KPLIB_ui_title {
+            x = END_X;
+            y = END_Y;
+            w = UI_W(END_W);
+            h = UI_H(UI_GAP);
+        };
     };
-    class Title: EndText {
-        style = ST_CENTER;
-        sizeEx = 0.1 * safezoneH;
-        x = (0.2 * safezoneW + safezoneX);
-        y = (0.17 * safezoneH + safezoneY);
-        w = (0.6 * safezoneW);
-        h = (0.1 * safezoneH);
-        text = $STR_VICTORY_TITLE;
-    };
-    class SubTitle: Title {
-        sizeEx = 0.04 * safezoneH;
-        y = (0.24 * safezoneH + safezoneY);
-        text = $STR_VICTORY_TEXT;
-    };
-    class SubSubTitle: Title {
-        idc = 690;
-        sizeEx = 0.035 * safezoneH;
-        y = (0.28 * safezoneH + safezoneY);
-        text = "";
-    };
-    class Line1: EndText {
-        idc = 691;
-        y = (0.45 * safezoneH + safezoneY);
-        text = "";
-    };
-    class Line2: EndText {
-        idc = 692;
-        y = (0.48 * safezoneH + safezoneY);
-        text = "";
-    };
-    class Line3: EndText {
-        idc = 693;
-        y = (0.51 * safezoneH + safezoneY);
-        text = "";
-    };
-    class Line4: EndText {
-        idc = 694;
-        y = (0.54 * safezoneH + safezoneY);
-        text = "";
-    };
-    class Line5: EndText {
-        idc = 695;
-        y = (0.57 * safezoneH + safezoneY);
-        text = "";
-    };
-    class Line6: EndText {
-        idc = 696;
-        y = (0.6 * safezoneH + safezoneY);
-        text = "";
+
+    class controls {
+        class Title: KPLIB_ui_textCenter {
+            text = "$STR_VICTORY_TITLE";
+            font = UI_FONT_NUMBER;
+            sizeEx = UI_TEXT_HUGE;
+            x = END_X;
+            y = END_Y + UI_H(5);
+            w = UI_W(END_W);
+            h = UI_H(16);
+        };
+        class SubTitle: Title {
+            text = "$STR_VICTORY_TEXT";
+            font = UI_FONT_TITLE;
+            sizeEx = UI_TEXT_XL;
+            y = END_Y + UI_H(22);
+            h = UI_H(9);
+        };
+        class SubSubTitle: KPLIB_ui_textCenter {
+            idc = 690;
+            colorText[] = UI_COLOR_MUTED;
+            sizeEx = UI_TEXT_L;
+            x = END_X;
+            y = END_Y + UI_H(32);
+            w = UI_W(END_W);
+            h = UI_H(7);
+        };
+        class Line1: KPLIB_ui_text {
+            idc = 691;
+            sizeEx = UI_TEXT_L;
+            x = END_X + UI_W(20);
+            y = END_LINE(0);
+            w = UI_W(END_W - 40);
+            h = UI_H(6);
+        };
+        class Line2: Line1 {
+            idc = 692;
+            y = END_LINE(1);
+        };
+        class Line3: Line1 {
+            idc = 693;
+            y = END_LINE(2);
+        };
+        class Line4: Line1 {
+            idc = 694;
+            y = END_LINE(3);
+        };
+        class Line5: Line1 {
+            idc = 695;
+            y = END_LINE(4);
+        };
+        class Line6: Line1 {
+            idc = 696;
+            y = END_LINE(5);
+        };
     };
 };

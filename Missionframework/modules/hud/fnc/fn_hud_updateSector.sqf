@@ -48,7 +48,7 @@ CAPTURE_MARKER setMarkerSizeLocal [_radius, _radius];
 
 private _bar = _overlay displayCtrl IDC_CAPTURE_BAR;
 (ctrlPosition _bar) params ["_barX", "_barY", "", "_barHeight"];
-_bar ctrlSetPosition [_barX, _barY, CAPTURE_BAR_WIDTH * safeZoneW * ([_sector] call KPLIB_fnc_campaign_getPlayerRatio), _barHeight];
+_bar ctrlSetPosition [_barX, _barY, CAPTURE_BAR_WIDTH * ([_sector] call KPLIB_fnc_campaign_getPlayerRatio), _barHeight];
 _bar ctrlCommit CAPTURE_BAR_COMMIT_TIME;
 
 private _name = _overlay displayCtrl IDC_SECTOR_NAME;

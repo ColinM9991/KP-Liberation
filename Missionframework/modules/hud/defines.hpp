@@ -25,7 +25,7 @@
 
 #define CAPTURE_MARKER "zone_capture"
 #define CAPITAL_CAPTURE_RADIUS_FACTOR 1.4
-#define CAPTURE_BAR_WIDTH 0.084
+#define CAPTURE_BAR_WIDTH (56 * pixelW * pixelGrid * 0.5)
 #define CAPTURE_BAR_COMMIT_TIME 2
 
 #define IDCS_SECTOR [201, 202, 203, 205, 244]
@@ -41,8 +41,8 @@
 #define READINESS_STEPS [25, 50, 75, 100]
 #define READINESS_COLORS [[0.8, 0.8, 0.8, 1], [0.8, 0.8, 0, 1], [0.8, 0.6, 0, 1], [0.8, 0.3, 0, 1], [0.8, 0, 0, 1]]
 #define REPUTATION_STEP 25
-#define REPUTATION_COLOR_GOOD [0, 0.7, 0, 1]
+#define REPUTATION_COLOR_GOOD [0.45, 0.8, 0.35, 1]
 #define REPUTATION_COLOR_NEUTRAL [0.8, 0.8, 0.8, 1]
-#define REPUTATION_COLOR_BAD [0.7, 0, 0, 1]
-#define SECTOR_COLOR_PLAYER [0, 0.3, 1, 1]
-#define SECTOR_COLOR_ENEMY [0.85, 0, 0, 1]
+#define REPUTATION_COLOR_BAD [0.85, 0.3, 0.25, 1]
+#define SECTOR_COLOR_PLAYER [0.3, 0.6, 1, 1]
+#define SECTOR_COLOR_ENEMY [0.9, 0.3, 0.25, 1]

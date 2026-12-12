@@ -24,9 +24,6 @@
 #define OPTIONS_RIGHT 87
 #define OPTIONS_COLUMN_W 84
 #define OPTIONS_BUTTON_W 26
-#define OPTIONS_COLOR_TITLE {"(profileNamespace getVariable ['GUI_BCG_RGB_R', 0.13])", "(profileNamespace getVariable ['GUI_BCG_RGB_G', 0.54])", "(profileNamespace getVariable ['GUI_BCG_RGB_B', 0.21])", "(profileNamespace getVariable ['GUI_BCG_RGB_A', 0.8])"}
-#define OPTIONS_COLOR_SECTION {1, 1, 1, 0.1}
-#define OPTIONS_COLOR_BACKGROUND {0, 0, 0, 0.7}
 #define OPTIONS_COLOR_WARNING {0.8, 0, 0, 0.75}
 
 class KPLIB_player_options {
@@ -34,27 +31,31 @@ class KPLIB_player_options {
     movingEnable = 0;
 
     class controlsBackground {
-        class Title: RscText {
+        class Title: KPLIB_ui_title {
             idc = -1;
             text = "$STR_KPPLM_TITLE";
             x = OPTIONS_X;
             y = OPTIONS_Y;
             w = OPTIONS_W * GRID_W;
-            h = OPTIONS_ROW_H * GRID_H;
-            colorBackground[] = OPTIONS_COLOR_TITLE;
+            h = OPTIONS_TITLE_H * GRID_H;
         };
-        class Background: RscText {
+        class Background: KPLIB_ui_background {
             idc = -1;
             x = OPTIONS_X;
             y = OPTIONS_Y + OPTIONS_TITLE_H * GRID_H;
             w = OPTIONS_W * GRID_W;
             h = OPTIONS_CONTENT_H * GRID_H;
-            colorBackground[] = OPTIONS_COLOR_BACKGROUND;
         };
     };
 
     class controls {
-        class Content: RscControlsGroupNoScrollbars {
+        class CloseCross: KPLIB_ui_buttonClose {
+            x = OPTIONS_X + (OPTIONS_W - OPTIONS_TITLE_H) * GRID_W;
+            y = OPTIONS_Y;
+            w = OPTIONS_TITLE_H * GRID_W;
+            h = OPTIONS_TITLE_H * GRID_H;
+        };
+        class Content: KPLIB_ui_groupNoScrollbars {
             idc = -1;
             x = OPTIONS_X;
             y = OPTIONS_Y + OPTIONS_TITLE_H * GRID_H;
@@ -62,16 +63,15 @@ class KPLIB_player_options {
             h = OPTIONS_CONTENT_H * GRID_H;
 
             class controls {
-                class PlayerTitle: RscText {
+                class PlayerTitle: KPLIB_ui_section {
                     idc = -1;
                     text = "$STR_KPPLM_LABELPLAYER";
                     x = OPTIONS_LEFT * GRID_W;
                     y = OPTIONS_ROW(0);
                     w = OPTIONS_COLUMN_W * GRID_W;
                     h = OPTIONS_ROW_H * GRID_H;
-                    colorBackground[] = OPTIONS_COLOR_SECTION;
                 };
-                class RankLabel: RscText {
+                class RankLabel: KPLIB_ui_textMuted {
                     idc = OPTIONS_IDC_RANK_LABEL;
                     text = "$STR_KPPLM_RANK";
                     x = OPTIONS_LEFT * GRID_W;
@@ -80,6 +80,7 @@ class KPLIB_player_options {
                     h = OPTIONS_ROW_H * GRID_H;
                 };
                 class Rank: RankLabel {
+                    colorText[] = {1, 1, 1, 1};
                     idc = OPTIONS_IDC_RANK;
                     text = "";
                     x = (OPTIONS_LEFT + 42) * GRID_W;
@@ -103,7 +104,7 @@ class KPLIB_player_options {
                     idc = OPTIONS_IDC_PLAYTIME;
                     y = OPTIONS_ROW(3);
                 };
-                class NoRanks: RscText {
+                class NoRanks: KPLIB_ui_textCenter {
                     idc = OPTIONS_IDC_NO_RANKS;
                     style = ST_CENTER;
                     text = "$STR_KPPLM_NORANKS";
@@ -118,14 +119,14 @@ class KPLIB_player_options {
                     text = "$STR_KPPLM_LABELGROUPS";
                     y = OPTIONS_ROW(4);
                 };
-                class Groups: RscListBox {
+                class Groups: KPLIB_ui_listbox {
                     idc = OPTIONS_IDC_GROUPS;
                     x = OPTIONS_LEFT * GRID_W;
                     y = OPTIONS_ROW(5);
                     w = OPTIONS_COLUMN_W * GRID_W;
                     h = (7 * OPTIONS_ROW_STEP - 1) * GRID_H;
                 };
-                class Join: RscButtonMenu {
+                class Join: KPLIB_ui_button {
                     idc = -1;
                     text = "$STR_KPPLM_JOIN";
                     x = OPTIONS_LEFT * GRID_W;
@@ -139,14 +140,14 @@ class KPLIB_player_options {
                     x = (OPTIONS_LEFT + 43) * GRID_W;
                     onButtonClick = "[] call KPLIB_fnc_player_createGroup;";
                 };
-                class GroupName: RscEdit {
+                class GroupName: KPLIB_ui_edit {
                     idc = OPTIONS_IDC_GROUP_NAME;
                     x = OPTIONS_LEFT * GRID_W;
                     y = OPTIONS_ROW(13);
                     w = 56 * GRID_W;
                     h = OPTIONS_ROW_H * GRID_H;
                 };
-                class Rename: RscButtonMenu {
+                class Rename: KPLIB_ui_button {
                     idc = OPTIONS_IDC_RENAME;
                     text = "$STR_KPPLM_RENAME";
                     x = (OPTIONS_LEFT + 58) * GRID_W;
@@ -155,7 +156,7 @@ class KPLIB_player_options {
                     h = OPTIONS_ROW_H * GRID_H;
                     onButtonClick = "[] call KPLIB_fnc_player_renameGroup;";
                 };
-                class Members: RscCombo {
+                class Members: KPLIB_ui_combo {
                     idc = OPTIONS_IDC_MEMBERS;
                     x = OPTIONS_LEFT * GRID_W;
                     y = OPTIONS_ROW(14);
@@ -173,14 +174,14 @@ class KPLIB_player_options {
                     text = "$STR_KPPLM_LABELVIEW";
                     x = OPTIONS_RIGHT * GRID_W;
                 };
-                class ViewFoot: RscEdit {
+                class ViewFoot: KPLIB_ui_edit {
                     idc = OPTIONS_IDC_VIEW_FOOT;
                     x = OPTIONS_RIGHT * GRID_W;
                     y = OPTIONS_ROW(1);
                     w = 20 * GRID_W;
                     h = OPTIONS_ROW_H * GRID_H;
                 };
-                class ViewFootLabel: RscText {
+                class ViewFootLabel: KPLIB_ui_text {
                     idc = -1;
                     text = "$STR_KPPLM_VIEWFOOT";
                     x = (OPTIONS_RIGHT + 22) * GRID_W;
@@ -204,7 +205,7 @@ class KPLIB_player_options {
                     text = "$STR_KPPLM_VIEWAIR";
                     y = OPTIONS_ROW(3);
                 };
-                class ObjectViewLabel: RscText {
+                class ObjectViewLabel: KPLIB_ui_text {
                     idc = -1;
                     text = "$STR_GREUH_OBJECTS";
                     x = OPTIONS_RIGHT * GRID_W;
@@ -212,14 +213,14 @@ class KPLIB_player_options {
                     w = 40 * GRID_W;
                     h = OPTIONS_ROW_H * GRID_H;
                 };
-                class ObjectView: RscXSliderH {
+                class ObjectView: KPLIB_ui_slider {
                     idc = OPTIONS_IDC_OBJECT_VIEW;
                     x = (OPTIONS_RIGHT + 42) * GRID_W;
                     y = OPTIONS_ROW(4);
                     w = 28 * GRID_W;
                     h = OPTIONS_ROW_H * GRID_H;
                 };
-                class ObjectViewValue: RscText {
+                class ObjectViewValue: KPLIB_ui_text {
                     idc = OPTIONS_IDC_OBJECT_VIEW_VALUE;
                     style = ST_RIGHT;
                     x = (OPTIONS_RIGHT + 72) * GRID_W;
@@ -227,7 +228,7 @@ class KPLIB_player_options {
                     w = 12 * GRID_W;
                     h = OPTIONS_ROW_H * GRID_H;
                 };
-                class TargetFpsLabel: RscText {
+                class TargetFpsLabel: KPLIB_ui_text {
                     idc = -1;
                     text = "$STR_GREUH_ADJUST_VIEW_DISTANCE_TO_KEEP_FPS_ABOVE";
                     x = OPTIONS_RIGHT * GRID_W;
@@ -249,7 +250,7 @@ class KPLIB_player_options {
                     text = "$STR_KPPLM_TEXTTERRAIN";
                     y = OPTIONS_ROW(7);
                 };
-                class Terrain: RscCombo {
+                class Terrain: KPLIB_ui_combo {
                     idc = OPTIONS_IDC_TERRAIN;
                     x = (OPTIONS_RIGHT + 42) * GRID_W;
                     y = OPTIONS_ROW(7);
@@ -290,14 +291,14 @@ class KPLIB_player_options {
                     text = "$STR_GREUH_PLATOON_SQUAD_AWARENESS";
                     y = OPTIONS_ROW(11);
                 };
-                class MapMarkers: RscCheckBox {
+                class MapMarkers: KPLIB_ui_checkbox {
                     idc = OPTIONS_IDC_MAP_MARKERS;
                     x = OPTIONS_RIGHT * GRID_W;
                     y = OPTIONS_ROW(12);
                     w = OPTIONS_ROW_H * GRID_W;
                     h = OPTIONS_ROW_H * GRID_H;
                 };
-                class MapMarkersLabel: RscText {
+                class MapMarkersLabel: KPLIB_ui_text {
                     idc = -1;
                     text = "$STR_GREUH_SHOW_TEAMMATES_ON_MAP";
                     x = (OPTIONS_RIGHT + 7) * GRID_W;
@@ -322,7 +323,7 @@ class KPLIB_player_options {
                     y = OPTIONS_ROW(14);
                 };
 
-                class Apply: RscButtonMenu {
+                class Apply: KPLIB_ui_buttonPrimary {
                     idc = -1;
                     text = "$STR_KPPLM_APPLY";
                     x = (OPTIONS_W - 2 * OPTIONS_BUTTON_W - 3) * GRID_W;
@@ -331,8 +332,12 @@ class KPLIB_player_options {
                     h = OPTIONS_ROW_H * GRID_H;
                     onButtonClick = "[] call KPLIB_fnc_player_saveOptions;";
                 };
-                class Close: Apply {
+                class Close: KPLIB_ui_button {
+                    idc = -1;
                     text = "$STR_DISP_CLOSE";
+                    y = OPTIONS_ROW(15);
+                    w = OPTIONS_BUTTON_W * GRID_W;
+                    h = OPTIONS_ROW_H * GRID_H;
                     x = (OPTIONS_W - OPTIONS_BUTTON_W - 1) * GRID_W;
                     onButtonClick = "closeDialog 0;";
                 };

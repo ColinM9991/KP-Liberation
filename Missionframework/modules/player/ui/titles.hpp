@@ -1,102 +1,93 @@
+/*
+    File: titles.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Intro credits, mission name splash and the fast travel fade.
+*/
+
 class intro1 {
-    name = "intro1";
-    duration = 4;
     idd = -1;
-    movingEnable = false;
-    controls[]= {
-        GenericLabelShadow, GenericLabel2
-    };
-    class GenericLabel2 {
-        idc = -1;
-        type =  CT_STATIC ;
-        style = ST_CENTER;
-        colorText[] = COLOR_WHITE;
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.035 * safezoneH;
-        x = 0.3 * safezoneW + safezoneX;
-        w = 0.4 * safezoneW;
-        y = 0.65 * safezoneH + safezoneY;
-        h = 0.1 * safezoneH;
-        text = "[GREUH], the Killah Potatoes and ColinM9991 present";
-        shadow = 1;
-    };
-    class GenericLabelShadow: GenericLabel2 {
-        shadow = 2;
+    duration = 4;
+    fadeIn = 1;
+    fadeOut = 1;
+    movingEnable = 0;
+
+    class controls {
+        class Credits: KPLIB_ui_textCenter {
+            text = "[GREUH], the Killah Potatoes and ColinM9991 present";
+            font = UI_FONT_TITLE;
+            sizeEx = UI_TEXT_XL;
+            shadow = 2;
+            x = safeZoneX;
+            y = safeZoneY + safeZoneH * 0.65;
+            w = safeZoneW;
+            h = UI_H(10);
+        };
     };
 };
+
 class intro2 {
-    name = "intro2";
-    duration = 7;
     idd = -1;
-    movingEnable = false;
-    controls[] = {
-        VersionLabelShadow, Splash, VersionLabel
-    };
-    class Splash {
-        idc = -1;
-        type =  CT_STATIC ;
-        style = ST_PICTURE;
-        colorText[] = COLOR_WHITE;
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.1 * safezoneH;
-        x = 0.325 * safezoneW + safezoneX;
-        w = 0.35 * safezoneW;
-        y = 0.2 * safezoneH + safezoneY;
-        h = 0.6 * safezoneH;
-        text = "res\splash_libe2.paa";
-    };
-    class VersionLabel {
-        idc = -1;
-        type =  CT_STATIC ;
-        style = ST_CENTER;
-        shadow = 1;
-        colorText[] = COLOR_WHITE;
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.035 * safezoneH;
-        x = 0.45 * safezoneW + safezoneX;
-        w = 0.3 * safezoneW;
-        y = 0.65 * safezoneH + safezoneY;
-        h = 0.1 * safezoneH;
-        text = $STR_MISSION_VERSION;
-    };
-    class VersionLabelShadow: VersionLabel {
-        shadow = 2;
-        font = FontM;
+    duration = 7;
+    fadeIn = 1;
+    fadeOut = 1;
+    movingEnable = 0;
+
+    class controls {
+        class Name: KPLIB_ui_textCenter {
+            text = "$STR_DIARY_SUBJECT";
+            font = UI_FONT_NUMBER;
+            sizeEx = 3 * UI_TEXT_HUGE;
+            shadow = 2;
+            x = safeZoneX;
+            y = UI_CENTER_Y(40);
+            w = safeZoneW;
+            h = UI_H(36);
+        };
+        class Accent: KPLIB_ui_title {
+            x = UI_CENTER_X(120);
+            y = UI_CENTER_Y(40) + UI_H(36);
+            w = UI_W(120);
+            h = UI_H(UI_GAP);
+        };
+        class Version: KPLIB_ui_textCenter {
+            text = "$STR_MISSION_VERSION";
+            font = UI_FONT_TITLE;
+            sizeEx = UI_TEXT_XL;
+            shadow = 2;
+            x = safeZoneX;
+            y = UI_CENTER_Y(40) + UI_H(39);
+            w = safeZoneW;
+            h = UI_H(10);
+        };
     };
 };
+
 class fasttravel {
-    name = "fasttravel";
-    duration = 4;
     idd = -1;
-    movingEnable = true;
-    controls[] = {
-        OuterBackground,GenericLabel111
-    };
-    class OuterBackground {
-        idc = -1;
-        type =  CT_STATIC ;
-        style = ST_LEFT;
-        colorText[] = COLOR_BLACK;
-        colorBackground[] = COLOR_BLACK;
-        font = FontM;
-        sizeEx = 0.023;
-        x = -3; y = -3;
-        w = 9;  h = 9;
-        text = "";
-    };
-    class GenericLabel111 {
-        idc = -1;
-        type =  CT_STATIC ;
-        style = ST_CENTER;
-        colorText[] = COLOR_WHITE;
-        colorBackground[] = COLOR_NOALPHA;
-        font = FontM;
-        sizeEx = 0.03;
-        x = 0; y = 0.75;
-        w = 1.0;  h = 0.1;
-        text = $STR_DEPLOY_IN_PROGRESS;
+    duration = 4;
+    movingEnable = 0;
+
+    class controls {
+        class Blackout: ctrlStatic {
+            colorBackground[] = {0, 0, 0, 1};
+            x = safeZoneXAbs;
+            y = safeZoneY;
+            w = safeZoneWAbs;
+            h = safeZoneH;
+        };
+        class Label: KPLIB_ui_textCenter {
+            text = "$STR_DEPLOY_IN_PROGRESS";
+            font = UI_FONT_TITLE;
+            sizeEx = UI_TEXT_XL;
+            x = safeZoneX;
+            y = safeZoneY + safeZoneH * 0.75;
+            w = safeZoneW;
+            h = UI_H(10);
+        };
     };
 };

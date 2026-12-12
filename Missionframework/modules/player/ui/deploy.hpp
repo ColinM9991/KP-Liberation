@@ -1,105 +1,100 @@
+/*
+    File: deploy.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-12
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Deploy dialog to pick a loadout and a spawn point.
+*/
+
+#define DEPLOY_W 80
+#define DEPLOY_CONTENT_H 122
+#define DEPLOY_X (safeZoneX + UI_W(16))
+#define DEPLOY_Y UI_CENTER_Y(UI_TITLE + DEPLOY_CONTENT_H + UI_FOOTER)
+#define DEPLOY_BODY_Y (DEPLOY_Y + UI_H(UI_TITLE))
+#define DEPLOY_FOOTER_Y (DEPLOY_BODY_Y + UI_H(DEPLOY_CONTENT_H))
+#define DEPLOY_INNER_X (DEPLOY_X + UI_W(UI_PAD))
+#define DEPLOY_INNER_W (DEPLOY_W - 2 * UI_PAD)
+#define DEPLOY_MAP_Y 74
+
 class liberation_deploy {
     idd = 5201;
-    movingEnable = false;
-    controlsBackground[] = {};
+    movingEnable = 0;
 
-    controls[] = {"OuterBG", "RecycleBG","OuterBG_F", "InnerBG", "InnerBG_F", "Header","DeployList","DeployButton","DeployMap", "LoadoutsCombo", "LabelDeploy", "LabelLoadout", "MapButton"};
+    class controlsBackground {
+        class Title: KPLIB_ui_title {
+            text = "$STR_DEPLOY_TITLE";
+            x = DEPLOY_X;
+            y = DEPLOY_Y;
+            w = UI_W(DEPLOY_W);
+            h = UI_H(UI_TITLE);
+        };
+        class Background: KPLIB_ui_background {
+            idc = 198;
+            x = DEPLOY_X;
+            y = DEPLOY_BODY_Y;
+            w = UI_W(DEPLOY_W);
+            h = UI_H(DEPLOY_CONTENT_H);
+        };
+        class Footer: KPLIB_ui_footer {
+            x = DEPLOY_X;
+            y = DEPLOY_FOOTER_Y;
+            w = UI_W(DEPLOY_W);
+            h = UI_H(UI_FOOTER);
+        };
+        class LabelLoadout: KPLIB_ui_textMuted {
+            text = "$STR_LOADOUT";
+            x = DEPLOY_INNER_X;
+            y = DEPLOY_BODY_Y + UI_H(UI_PAD);
+            w = UI_W(DEPLOY_INNER_W);
+            h = UI_H(UI_ROW);
+        };
+        class LabelDeploy: LabelLoadout {
+            text = "$STR_SPAWN_POINT";
+            y = DEPLOY_BODY_Y + UI_H(15);
+        };
+    };
 
-    objects[] = {};
-
-    class RecycleBG: BgPicture {
-        idc = 198;
-        x = (0.15 * safezoneW + safezoneX) - ( 2 * BORDERSIZE);
-        y = (0.12 * safezoneH + safezoneY) - (3 * BORDERSIZE);
-        w = (0.15 * safezoneW) + (4 * BORDERSIZE);
-        h = (0.75 * safezoneH) + (6 * BORDERSIZE);
-    };
-    class DeployMap: kndr_MapControl {
-        idc = 251;
-        x = (0.15 * safezoneW + safezoneX);
-        y = (0.57 * safezoneH + safezoneY);
-        w = (0.15 * safezoneW);
-        h = (0.25 * safezoneH) - ( 1.5 * BORDERSIZE);
-    };
-
-    class OuterBG: StdBG {
-        colorBackground[] = COLOR_BROWN;
-        x = (0.15 * safezoneW + safezoneX) - ( 2 * BORDERSIZE);
-        y = (0.12 * safezoneH + safezoneY) - (3 * BORDERSIZE);
-        w = (0.15 * safezoneW) + (4 * BORDERSIZE);
-        h = (0.75 * safezoneH) + (6 * BORDERSIZE);
-    };
-    class OuterBG_F: OuterBG {
-        style = ST_FRAME;
-    };
-    class InnerBG: OuterBG {
-        colorBackground[] = COLOR_GREEN;
-        x = (0.15 * safezoneW + safezoneX)  - ( BORDERSIZE);
-        y = 0.17 * safezoneH + safezoneY - (1.5 * BORDERSIZE);
-        w = (0.15 * safezoneW) +  (2 * BORDERSIZE);
-        h = 0.7 * safezoneH  + (3 * BORDERSIZE);
-    };
-    class InnerBG_F: InnerBG {
-        style = ST_FRAME;
-    };
-    class Header: StdHeader {
-        x = 0.15 * safezoneW + safezoneX - (BORDERSIZE);
-        y = 0.11 * safezoneH + safezoneY;
-        w = 0.15 * safezoneW + ( 2 * BORDERSIZE);
-        h = 0.05 * safezoneH - (BORDERSIZE);
-        text = $STR_DEPLOY_TITLE;
-    };
-    class LabelDeploy: StdText {
-        x = (0.15 * safezoneW + safezoneX);
-        w = (0.15 * safezoneW);
-        h = (0.03 * safezoneH);
-        y = 0.23 * safezoneH + safezoneY;
-        sizeEx = 0.018 * safezoneH;
-        text = $STR_SPAWN_POINT;
-    };
-    class DeployList: StdListBox {
-        idc = 201;
-        x = 0.15 * safezoneW + safezoneX;
-        w = 0.15 * safezoneW;
-        y = 0.26 * safezoneH + safezoneY;
-        h = (0.31 * safezoneH) - (1.5 * BORDERSIZE);
-        shadow = 2;
-        onLBSelChanged="";
-    };
-    class LabelLoadout: StdText {
-        x = (0.15 * safezoneW + safezoneX);
-        w = (0.15 * safezoneW);
-        h = (0.03 * safezoneH);
-        y = 0.16 * safezoneH + safezoneY;
-        sizeEx = 0.018 * safezoneH;
-        text = $STR_LOADOUT;
-    };
-    class LoadoutsCombo: StdCombo {
-        idc = 203;
-        x = (0.15 * safezoneW + safezoneX);
-        w = 0.15 * safezoneW;
-        y = 0.19 * safezoneH + safezoneY;
-        h = 0.03 * safezoneH;
-        sizeEx = 0.018 * safezoneH;
-      };
-    class DeployButton: StdButton {
-        idc = 202;
-        x = (0.15 * safezoneW + safezoneX);
-        y = (0.82 * safezoneH + safezoneY);
-        w = (0.15 * safezoneW);
-        h = (0.05 * safezoneH);
-        sizeEx = 0.05 * safezoneH;
-        text = $STR_DEPLOY_BUTTON;
-        action = "[] call KPLIB_fnc_player_deploy";
-    };
-    class MapButton: StdButton {
-        idc = 202;
-        x = (0.285 * safezoneW + safezoneX);
-        y = (0.56 * safezoneH + safezoneY);
-        w = (0.015 * safezoneW);
-        h = (0.025 * safezoneH);
-        sizeEx = 0.018 * safezoneH;
-        text = "<>";
-        action = "[] call KPLIB_fnc_player_toggleDeployMap";
+    class controls {
+        class LoadoutsCombo: KPLIB_ui_combo {
+            idc = 203;
+            x = DEPLOY_INNER_X;
+            y = DEPLOY_BODY_Y + UI_H(8);
+            w = UI_W(DEPLOY_INNER_W);
+            h = UI_H(UI_ROW);
+        };
+        class DeployList: KPLIB_ui_listbox {
+            idc = 201;
+            x = DEPLOY_INNER_X;
+            y = DEPLOY_BODY_Y + UI_H(21);
+            w = UI_W(DEPLOY_INNER_W);
+            h = UI_H(DEPLOY_MAP_Y - 21 - UI_PAD);
+        };
+        class DeployMap: KPLIB_ui_map {
+            idc = 251;
+            x = DEPLOY_INNER_X;
+            y = DEPLOY_BODY_Y + UI_H(DEPLOY_MAP_Y);
+            w = UI_W(DEPLOY_INNER_W);
+            h = UI_H(DEPLOY_CONTENT_H - DEPLOY_MAP_Y - UI_PAD);
+        };
+        class MapButton: KPLIB_ui_button {
+            text = "<>";
+            action = "[] call KPLIB_fnc_player_toggleDeployMap";
+            x = DEPLOY_INNER_X + UI_W(DEPLOY_INNER_W - UI_ROW);
+            y = DEPLOY_BODY_Y + UI_H(DEPLOY_MAP_Y);
+            w = UI_W(UI_ROW);
+            h = UI_H(UI_ROW);
+        };
+        class DeployButton: KPLIB_ui_buttonPrimary {
+            idc = 202;
+            text = "$STR_DEPLOY_BUTTON";
+            action = "[] call KPLIB_fnc_player_deploy";
+            x = DEPLOY_INNER_X;
+            y = DEPLOY_FOOTER_Y + UI_H(UI_GAP);
+            w = UI_W(DEPLOY_INNER_W);
+            h = UI_H(UI_ROW);
+        };
     };
 };
