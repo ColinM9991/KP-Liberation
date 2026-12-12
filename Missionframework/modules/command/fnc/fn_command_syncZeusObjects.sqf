@@ -24,14 +24,13 @@ if (_curators isEqualTo []) exitWith {};
 private _classes = GVAR(zeusClasses);
 
 if (isNil "_classes") then {
-    private _editableClasses = [toLower KPLIB_b_potato01] + KPLIB_crates + KPLIB_b_light_classes + KPLIB_b_heavy_classes
-        + KPLIB_b_air_classes + KPLIB_b_static_classes + KPLIB_b_support_classes;
+    _classes = createHashMapFromArray (([KPLIB_b_potato01] + KPLIB_crates) apply {[_x, true]});
+    _classes merge KPLIB_b_allVeh_classes;
 
     if (KPLIB_param_zeusAddEnemies) then {
-        _editableClasses append KPLIB_o_allVeh_classes;
+        _classes merge KPLIB_o_allVeh_classes;
     };
 
-    _classes = createHashMapFromArray (_editableClasses apply {[_x, true]});
     SVAR(zeusClasses, _classes);
 };
 
@@ -48,7 +47,7 @@ _editable append (vehicles select {
     alive _x
     && {isNull (attachedTo _x)}
     && {
-        (toLower (typeOf _x)) in _classes
+        (typeOf _x) in _classes
         || {_x getVariable ["KPLIB_captured", false]}
         || {_x getVariable ["KPLIB_seized", false]}
     }

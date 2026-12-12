@@ -24,14 +24,13 @@ params [
 private _vehicleClasses = GVAR(recyclableVehicles);
 
 if (isNil "_vehicleClasses") then {
-    _vehicleClasses = createHashMapFromArray ((
-        KPLIB_b_light_classes + KPLIB_b_heavy_classes + KPLIB_b_air_classes
-        + KPLIB_b_static_classes + KPLIB_b_support_classes + KPLIB_o_allVeh_classes
-    ) apply {[_x, true]});
+    _vehicleClasses = createHashMap;
+    _vehicleClasses merge KPLIB_b_allVeh_classes;
+    _vehicleClasses merge KPLIB_o_allVeh_classes;
     SVAR(recyclableVehicles, _vehicleClasses);
 };
 
-private _type = toLower typeOf _object;
+private _type = typeOf _object;
 
 alive _object
 && {(getObjectType _object) >= 8}
@@ -45,11 +44,11 @@ alive _object
     || {_type in KPLIB_b_deco_classes}
     || {_type in KPLIB_storageBuildings && {(_object getVariable ["KPLIB_storage_type", -1]) == 0}}
     || {_type in KPLIB_upgradeBuildings}
-    || {(typeOf _object) in KPLIB_ace_crates}
+    || {_type in KPLIB_ace_crates}
 }
 && {
     ((attachedObjects _object) findIf {!isNull _x}) == -1
-    || {(typeOf _object) == RECYCLE_ATTACHMENT_EXEMPT_CLASS}
+    || {_type == RECYCLE_ATTACHMENT_EXEMPT_CLASS}
 }
 && {(_object distance2D startbase) > STARTBASE_SAFE_RADIUS}
 && {(_object distance2D ([] call KPLIB_fnc_fob_getNearest)) < KPLIB_range_fob}

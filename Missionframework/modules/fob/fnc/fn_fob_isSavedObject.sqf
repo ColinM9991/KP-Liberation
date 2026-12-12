@@ -22,7 +22,6 @@ params [
 ];
 
 private _class = typeOf _object;
-private _lowerClass = toLower _class;
 
 alive _object
 && {speed _object < SAVE_MAX_SPEED}
@@ -30,7 +29,7 @@ alive _object
 && {(getPos _object) select 2 < SAVE_MAX_HEIGHT}
 && {!(_object getVariable ["KPLIB_edenObject", false])}
 && {!(_object getVariable ["KPLIB_preplaced", false])}
-&& {!(_lowerClass in KPLIB_crates)}
-&& {!(_lowerClass in KPLIB_storageBuildings)}
+&& {!(_class in KPLIB_crates)}
+&& {!(_class in KPLIB_storageBuildings)}
 && {!(_class in KPLIB_c_vehicles) || {_object getVariable ["KPLIB_seized", false]}}
-&& {!(_lowerClass in KPLIB_o_allVeh_classes) || {_object getVariable ["KPLIB_captured", false]}}
+&& {!(_class in KPLIB_o_allVeh_classes) || {_object getVariable ["KPLIB_captured", false]}}

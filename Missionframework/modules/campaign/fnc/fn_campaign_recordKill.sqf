@@ -2,7 +2,7 @@
     File: fn_campaign_recordKill.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -37,7 +37,7 @@ if !(_unit isKindOf "Man") exitWith {
     private _type = typeOf _unit;
 
     switch (true) do {
-        case (toLower _type in KPLIB_o_allVeh_classes): {
+        case (_type in KPLIB_o_allVeh_classes): {
             "stats_opfor_vehicles_killed" call _count;
             if (_byPlayer) then {"stats_opfor_vehicles_killed_by_players" call _count;};
         };

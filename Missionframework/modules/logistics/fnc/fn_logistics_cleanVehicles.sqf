@@ -19,16 +19,16 @@
 
 if (KPLIB_param_vehicleCleanup <= 0) exitWith {};
 
-private _classes = KPLIB_b_light_classes + KPLIB_b_heavy_classes + KPLIB_b_air_classes;
 private _range = KPLIB_range_fob * CLEANUP_RANGE_FACTOR;
 private _limit = CLEANUP_TICKS_PER_SETTING * KPLIB_param_vehicleCleanup;
 
 {
+    private _class = typeOf _x;
     private _fob = [getPos _x] call KPLIB_fnc_fob_getNearest;
     private _isAbandoned = _fob isNotEqualTo []
         && {_x distance _fob > _range}
         && {_x distance startbase > _range}
-        && {toLower (typeOf _x) in _classes}
+        && {_class in KPLIB_b_light_classes || {_class in KPLIB_b_heavy_classes} || {_class in KPLIB_b_air_classes}}
         && {crew _x isEqualTo []};
     private _ticks = [0, (_x getVariable ["KPLIB_logistics_emptyTicks", 0]) + 1] select _isAbandoned;
 

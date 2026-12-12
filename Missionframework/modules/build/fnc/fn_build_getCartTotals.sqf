@@ -2,7 +2,7 @@
     File: fn_build_getCartTotals.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -41,7 +41,7 @@ private _planes = 0;
             _units = _units + 1;
             _groupUnits = _groupUnits + 1;
         };
-        case ((toLower _className) in KPLIB_b_air_classes && {!([_className] call KPLIB_fnc_core_isClassUAV)}): {
+        case (_className in KPLIB_b_air_classes && {!([_className] call KPLIB_fnc_core_isClassUAV)}): {
             if (_className isKindOf "Plane") then {_planes = _planes + 1};
             if (_className isKindOf "Helicopter") then {_helis = _helis + 1};
         };

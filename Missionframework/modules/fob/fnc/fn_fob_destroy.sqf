@@ -2,7 +2,7 @@
     File: fn_fob_destroy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,9 +21,8 @@ params [
     ["_position", [0, 0, 0], [[]], [2, 3]]
 ];
 
-private _classes = [toLower KPLIB_b_fobBuilding] + KPLIB_b_deco_classes;
 private _objects = (_position nearObjects (KPLIB_range_fob * DESTRUCTION_RANGE_FACTOR)) select {
-    getObjectType _x >= 8 && {(toLower (typeOf _x)) in _classes}
+    getObjectType _x >= 8 && {(typeOf _x) isEqualTo KPLIB_b_fobBuilding || {(typeOf _x) in KPLIB_b_deco_classes}}
 };
 
 {

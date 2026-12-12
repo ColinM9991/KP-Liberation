@@ -34,6 +34,6 @@ private _classes = UPGRADE_CLASSES;
     private _class = missionNamespace getVariable [_variable, ""];
 
     if (_class isNotEqualTo "") then {
-        _classes set [toLower _class, _x];
+        _classes set [[_class] call KPLIB_fnc_core_getConfigCase, _x];
     };
 } forEach UPGRADE_TYPES;

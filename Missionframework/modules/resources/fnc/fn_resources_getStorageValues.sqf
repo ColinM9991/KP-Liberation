@@ -2,7 +2,7 @@
     File: fn_resources_getStorageValues.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
 private _values = [0, 0, 0];
 
 {
-    private _resource = KPLIB_crates find (toLower typeOf _x);
+    private _resource = KPLIB_crates find (typeOf _x);
 
     if (_resource == -1) then {
         [format ["Invalid object (%1) at storage area", typeOf _x], "ERROR"] call KPLIB_fnc_core_log;

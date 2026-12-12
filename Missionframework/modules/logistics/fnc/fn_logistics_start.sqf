@@ -2,7 +2,7 @@
     File: fn_logistics_start.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -18,7 +18,7 @@
 
 #include "..\defines.hpp"
 
-private _savedPotatoes = vehicles select {toLower (typeOf _x) isEqualTo toLower KPLIB_b_potato01};
+private _savedPotatoes = vehicles select {(typeOf _x) isEqualTo KPLIB_b_potato01};
 
 if (_savedPotatoes isEqualTo []) then {
     [] call KPLIB_fnc_logistics_spawnPotato;

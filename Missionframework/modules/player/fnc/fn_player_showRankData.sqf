@@ -30,7 +30,7 @@ private _rankName = if (_hasRanks) then {
     getText (configFile >> "CfgRanks" >> str rankId player >> "displayName")
 };
 
-(_display displayCtrl OPTIONS_IDC_INSIGNIA) ctrlSetText format [UI_ICON_RANK, toLower rank player];
+(_display displayCtrl OPTIONS_IDC_INSIGNIA) ctrlSetText format [UI_ICON_RANK, toLowerANSI rank player];
 (_display displayCtrl OPTIONS_IDC_PLAYER_NAME) ctrlSetText name player;
 (_display displayCtrl OPTIONS_IDC_PLAYER_SUB) ctrlSetText format ["%1 · %2", _rankName, groupId group player];
 

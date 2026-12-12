@@ -26,7 +26,7 @@ private _unitCount = {
 private _aircraft = vehicles select {
     alive _x
     && {!(_x getVariable ["KPLIB_preplaced", false])}
-    && {(toLower typeOf _x) in KPLIB_b_air_classes}
+    && {(typeOf _x) in KPLIB_b_air_classes}
     && {!([typeOf _x] call KPLIB_fnc_core_isClassUAV)}
 };
 

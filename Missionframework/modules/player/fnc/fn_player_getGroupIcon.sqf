@@ -28,14 +28,13 @@ private _crewIndex = (units _group) findIf {
 if (_crewIndex isEqualTo -1) exitWith {"b_inf"};
 
 private _class = typeOf (objectParent ((units _group) select _crewIndex));
-private _lowerClass = toLower _class;
 
 switch (true) do {
-    case (_lowerClass in KPLIB_b_light_classes): {"b_motor_inf"};
-    case (_lowerClass in KPLIB_b_heavy_classes): {"b_armor"};
-    case (_lowerClass in KPLIB_b_air_classes): {"b_air"};
-    case (_lowerClass in KPLIB_b_static_classes): {"b_mortar"};
-    case (_lowerClass in KPLIB_b_support_classes): {"b_maint"};
+    case (_class in KPLIB_b_light_classes): {"b_motor_inf"};
+    case (_class in KPLIB_b_heavy_classes): {"b_armor"};
+    case (_class in KPLIB_b_air_classes): {"b_air"};
+    case (_class in KPLIB_b_static_classes): {"b_mortar"};
+    case (_class in KPLIB_b_support_classes): {"b_maint"};
     case ([_class] call KPLIB_fnc_core_isClassUAV): {"b_uav"};
     default {"b_inf"};
 }

@@ -2,7 +2,7 @@
     File: fn_logistics_getRecycleValue.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,13 +23,12 @@ params [
 ];
 
 private _type = typeOf _object;
-private _typeLower = toLower _type;
 private _ratios = [RECYCLE_DEFAULT_RATIO, RECYCLE_DEFAULT_RATIO, RECYCLE_DEFAULT_RATIO];
 
 if !(
-    _typeLower in KPLIB_b_deco_classes
-    || {_typeLower in KPLIB_storageBuildings}
-    || {_typeLower in KPLIB_upgradeBuildings}
+    _type in KPLIB_b_deco_classes
+    || {_type in KPLIB_storageBuildings}
+    || {_type in KPLIB_upgradeBuildings}
     || {_type in KPLIB_ace_crates}
     || {_type in RECYCLE_FIXED_RATIO_CLASSES}
 ) then {
@@ -59,7 +58,7 @@ if !(
 
 private _value = [0, 0, 0];
 
-if (_typeLower in KPLIB_o_allVeh_classes) then {
+if (_type in KPLIB_o_allVeh_classes) then {
     _value = switch (true) do {
         case (_object isKindOf "Air"): {RECYCLE_VALUE_ENEMY_AIR};
         case (_object isKindOf "Tank"): {RECYCLE_VALUE_ENEMY_TANK};

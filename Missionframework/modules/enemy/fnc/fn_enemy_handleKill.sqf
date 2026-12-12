@@ -36,7 +36,7 @@ private _change = [0, 0, 0];
 if (_killer isKindOf "Man") then {
     _change = WEIGHTS_INFANTRY_KILL;
 } else {
-    private _type = toLower (typeOf (vehicle _killer));
+    private _type = typeOf (vehicle _killer);
 
     if (_type in KPLIB_allLandVeh_classes) then {
         _change = _change vectorAdd WEIGHTS_ARMOR_KILL;

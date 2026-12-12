@@ -2,7 +2,7 @@
     File: fn_civilian_getIgnoredBuildings.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,7 +23,7 @@ private _aliases = createHashMapFromArray [
     ["cup_chernarus_a3", "chernarus2020"]
 ];
 
-private _world = toLower worldName;
+private _world = toLowerANSI worldName;
 private _file = format [IGNORED_BUILDINGS_FILE, _aliases getOrDefault [_world, _world]];
 
 if !(fileExists _file) then {

@@ -24,10 +24,17 @@ SVAR(resupplyShown, false);
 SVAR(vehicleMarkers, []);
 SVAR(respawnMarkers, []);
 
-private _markedClasses = (KPLIB_b_light_classes + KPLIB_b_heavy_classes + KPLIB_b_air_classes + KPLIB_b_support_classes) - (EMPTY_VEHICLE_MARKER_SKIP apply {toLower _x});
+private _markedClasses = createHashMap;
 
-private _markedClassSet = createHashMapFromArray (_markedClasses apply {[_x, true]});
-SVAR(markedVehicleClasses, _markedClassSet);
+{
+    _markedClasses merge _x;
+} forEach [KPLIB_b_light_classes, KPLIB_b_heavy_classes, KPLIB_b_air_classes, KPLIB_b_support_classes];
+
+{
+    _markedClasses deleteAt ([_x] call KPLIB_fnc_core_getConfigCase);
+} forEach EMPTY_VEHICLE_MARKER_SKIP;
+
+SVAR(markedVehicleClasses, _markedClasses);
 
 if (KPLIB_param_mapMarkers) then {
     POTATO_MARKER setMarkerTextLocal "Potato 01";

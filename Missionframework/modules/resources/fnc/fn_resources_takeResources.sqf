@@ -2,7 +2,7 @@
     File: fn_resources_takeResources.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -31,7 +31,7 @@ private _remaining = +_resources;
     reverse _crates;
 
     {
-        private _resource = KPLIB_crates find (toLower typeOf _x);
+        private _resource = KPLIB_crates find (typeOf _x);
 
         if (_resource == -1) then {continue};
 

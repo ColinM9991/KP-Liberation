@@ -49,7 +49,13 @@ private _presets = [
 
 {
     private _variable = _x;
-    missionNamespace setVariable [_variable, (missionNamespace getVariable _variable) select {[_x select 0] call KPLIB_fnc_core_checkClass}];
+    private _entries = (missionNamespace getVariable _variable) select {[_x select 0] call KPLIB_fnc_core_checkClass};
+
+    {
+        _x set [0, [_x select 0] call KPLIB_fnc_core_getConfigCase];
+    } forEach _entries;
+
+    missionNamespace setVariable [_variable, _entries];
 } forEach [
     "KPLIB_b_infantry",
     "KPLIB_b_vehLight",
@@ -63,7 +69,9 @@ private _presets = [
 
 {
     private _variable = _x;
-    missionNamespace setVariable [_variable, (missionNamespace getVariable _variable) select {[_x] call KPLIB_fnc_core_checkClass}];
+    private _classes = (missionNamespace getVariable _variable) select {[_x] call KPLIB_fnc_core_checkClass};
+
+    missionNamespace setVariable [_variable, _classes apply {[_x] call KPLIB_fnc_core_getConfigCase}];
 } forEach [
     "KPLIB_b_squadLight",
     "KPLIB_b_squadInf",
@@ -86,6 +94,17 @@ private _presets = [
     "KPLIB_c_units",
     "KPLIB_c_vehicles",
     "KPLIB_aiResupplySources"
+];
+
+{
+    missionNamespace setVariable [_x, [missionNamespace getVariable [_x, ""]] call KPLIB_fnc_core_getConfigCase];
+} forEach [
+    "KPLIB_b_fobBuilding", "KPLIB_b_fobBox", "KPLIB_b_fobTruck", "KPLIB_b_arsenal", "KPLIB_b_mobileRespawn", "KPLIB_b_potato01",
+    "KPLIB_b_smallStorage", "KPLIB_b_largeStorage", "KPLIB_b_logiStation", "KPLIB_b_airControl", "KPLIB_b_slotHeli", "KPLIB_b_slotPlane",
+    "KPLIB_b_crateSupply", "KPLIB_b_crateAmmo", "KPLIB_b_crateFuel",
+    "KPLIB_o_officer", "KPLIB_o_squadLeader", "KPLIB_o_teamLeader", "KPLIB_o_sentry", "KPLIB_o_rifleman", "KPLIB_o_riflemanLAT",
+    "KPLIB_o_grenadier", "KPLIB_o_machinegunner", "KPLIB_o_heavyGunner", "KPLIB_o_marksman", "KPLIB_o_sharpshooter", "KPLIB_o_sniper",
+    "KPLIB_o_atSpecialist", "KPLIB_o_aaSpecialist", "KPLIB_o_medic", "KPLIB_o_engineer"
 ];
 
 [] call KPLIB_fnc_core_buildClassCollections;

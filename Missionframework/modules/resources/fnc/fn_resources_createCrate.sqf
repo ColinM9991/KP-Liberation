@@ -25,7 +25,7 @@ params [
     ["_position", [0, 0, 0], [[]], [2, 3]]
 ];
 
-if !(toLower _class in KPLIB_crates) exitWith {objNull};
+if !(_class in KPLIB_crates) exitWith {objNull};
 
 private _crate = _class createVehicle _position;
 _crate setMass CRATE_MASS;

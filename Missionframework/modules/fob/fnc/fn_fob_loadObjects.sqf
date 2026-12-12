@@ -21,16 +21,19 @@ params [
     ["_data", createHashMap, [createHashMap]]
 ];
 
-private _classes = createHashMapFromArray ((
-    [toLower KPLIB_b_fobBuilding, toLower KPLIB_b_potato01] + KPLIB_b_deco_classes + KPLIB_b_allVeh_classes + KPLIB_o_allVeh_classes + KPLIB_c_vehicles
-) apply {[_x, true]});
+private _classes = createHashMapFromArray (([KPLIB_b_fobBuilding, KPLIB_b_potato01] + KPLIB_c_vehicles) apply {[_x, true]});
+
+{
+    _classes merge _x;
+} forEach [KPLIB_b_deco_classes, KPLIB_b_allVeh_classes, KPLIB_o_allVeh_classes];
+
 SVAR(savedClasses, _classes);
 
 private _objects = [];
 {
     _x params ["_class", "_position", "_vectorDir", "_vectorUp", ["_hasCrew", false]];
 
-    if (toLower _class in _classes) then {
+    if (_class in _classes) then {
         private _object = createVehicle [_class, _position, [], 0, "CAN_COLLIDE"];
         _object allowDamage false;
         _object enableSimulation false;
@@ -40,7 +43,7 @@ private _objects = [];
 
         [_object] call KPLIB_fnc_core_addObjectInit;
 
-        if (toLower _class in KPLIB_o_allVeh_classes) then {
+        if (_class in KPLIB_o_allVeh_classes) then {
             _object setVariable ["KPLIB_captured", true, true];
         };
 

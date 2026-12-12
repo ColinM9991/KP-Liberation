@@ -2,7 +2,7 @@
     File: fn_isVehicleAllowed.sqf
     Author: ColinM https://github.com/ColinM9991/KP-Liberation
     Date: 2022-07-28
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,10 +24,8 @@ params[
     ["_pendingPlanes", 0, [0]]
 ];
 
-private _lowerCaseClassName = toLower _className;
-
 // If it's not an aircraft, return true
-if (!(_lowerCaseClassName in KPLIB_airSlots) && !(_lowerCaseClassName in KPLIB_b_air_classes)) exitWith { true };
+if (!(_className in KPLIB_airSlots) && !(_className in KPLIB_b_air_classes)) exitWith { true };
 
 // It's a UAV, return true
 if ([_className] call KPLIB_fnc_core_isClassUAV) exitWith { true };

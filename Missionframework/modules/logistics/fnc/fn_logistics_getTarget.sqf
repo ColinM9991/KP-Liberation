@@ -40,7 +40,7 @@ if (_isCarrying) then {
 
 if (isNull _object || {_object isEqualTo player} || {(player distance _object) > TARGET_MAX_RANGE}) exitWith {_target};
 
-private _type = toLower typeOf _object;
+private _type = typeOf _object;
 private _distance = player distance _object;
 
 if ([PERMISSION_MISC] call KPLIB_fnc_command_hasPermission) then {

@@ -2,7 +2,7 @@
     File: fn_command_handlePlacedZeusObject.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,7 +21,7 @@ params [
 ];
 
 private _isVehicle = _object in vehicles;
-private _isCrate = (toLower (typeOf _object)) in KPLIB_crates;
+private _isCrate = (typeOf _object) in KPLIB_crates;
 
 if !(_isVehicle || {_isCrate} || {_object in allUnits}) exitWith {false};
 

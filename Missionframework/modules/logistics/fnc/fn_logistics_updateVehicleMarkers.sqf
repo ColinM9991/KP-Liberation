@@ -20,7 +20,7 @@
 private _classes = GVAR(markedVehicleClasses);
 private _vehicles = vehicles select {
     alive _x
-    && {toLower (typeOf _x) in _classes}
+    && {(typeOf _x) in _classes}
     && {crew _x isEqualTo []}
     && {_x distance2D startbase > STARTBASE_RADIUS}
 };

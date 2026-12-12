@@ -21,7 +21,7 @@ params [
     ["_class", "", [""]]
 ];
 
-private _name = UPGRADE_CLASSES getOrDefault [toLower _class, ""];
+private _name = UPGRADE_CLASSES getOrDefault [[_class] call KPLIB_fnc_core_getConfigCase, ""];
 
 if (_name isEqualTo "") exitWith {""};
 

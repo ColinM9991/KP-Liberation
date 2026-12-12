@@ -52,7 +52,7 @@ private _crates = attachedObjects _storage;
 reverse _crates;
 
 {
-    private _crateResource = KPLIB_crates find (toLower typeOf _x);
+    private _crateResource = KPLIB_crates find (typeOf _x);
     private _remaining = if (_crateResource == -1) then {0} else {_cost select _crateResource};
 
     if (_remaining > 0) then {

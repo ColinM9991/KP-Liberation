@@ -70,7 +70,7 @@ private _isDead = {
     ((allUnits inAreaArray [_prisoner, PRISONER_GUARD_RANGE, PRISONER_GUARD_RANGE]) findIf {
         _x distance _prisoner < PRISONER_GUARD_RANGE
         && {_x isNotEqualTo _prisoner}
-        && {!((toLower (typeOf _x)) in KPLIB_o_inf_classes)}
+        && {!((typeOf _x) in KPLIB_o_inf_classes)}
         && {!((typeOf _x) in KPLIB_o_militiaInfantry)}
     }) == -1
 }, {

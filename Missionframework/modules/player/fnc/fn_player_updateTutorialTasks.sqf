@@ -23,7 +23,7 @@ private _completed = _pending select {
     _x params ["", "_object", "_kind"];
 
     switch (_kind) do {
-        case "crate": {isNull _object || {toLower (typeOf (attachedTo _object)) in KPLIB_storageBuildings}};
+        case "crate": {isNull _object || {(typeOf (attachedTo _object)) in KPLIB_storageBuildings}};
         case "prisoner": {!(alive _object && {captive _object})};
         case "wounded": {!(alive _object && {damage _object > TUTORIAL_WOUNDED_DAMAGE})};
         default {true};

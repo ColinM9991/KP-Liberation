@@ -2,7 +2,7 @@
     File: fn_resources_load.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -48,7 +48,7 @@ PSVAR(productionMarkers, _markers);
 {
     _x params ["_class", "_position", "_vectorDir", "_vectorUp", "_supplies", "_ammo", "_fuel"];
 
-    if (toLower _class in KPLIB_storageBuildings) then {
+    if (_class in KPLIB_storageBuildings) then {
         private _storage = createVehicle [_class, _position, [], 0, "CAN_COLLIDE"];
         _storage setPosWorld _position;
         _storage setVectorDirAndUp [_vectorDir, _vectorUp];

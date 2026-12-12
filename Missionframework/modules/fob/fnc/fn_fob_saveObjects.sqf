@@ -38,12 +38,12 @@ private _footGroups = allGroups select {
 
     {
         private _class = typeOf _x;
-        private _hasCrew = ((crew _x) findIf {!isPlayer _x}) isNotEqualTo -1 && {toLower _class in KPLIB_b_allVeh_classes};
+        private _hasCrew = ((crew _x) findIf {!isPlayer _x}) isNotEqualTo -1 && {_class in KPLIB_b_allVeh_classes};
 
         _objects pushBack [_class, getPosWorld _x, vectorDirVisual _x, vectorUpVisual _x, _hasCrew];
     } forEach ((_fob nearObjects _range) select {
         getObjectType _x >= SAVE_MIN_OBJECT_TYPE
-        && {toLower (typeOf _x) in _classes}
+        && {(typeOf _x) in _classes}
         && {[_x] call KPLIB_fnc_fob_isSavedObject}
     });
 

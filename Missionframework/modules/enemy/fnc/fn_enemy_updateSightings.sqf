@@ -21,7 +21,7 @@
     deleteMarkerLocal _x;
 } forEach GVAR(sightingMarkers);
 
-private _offset = [SIGHTING_OFFSETS, SIGHTING_OFFSET_WORLDS find (toLower worldName), 0] call KPLIB_fnc_core_selectOrDefault;
+private _offset = [SIGHTING_OFFSETS, SIGHTING_OFFSET_WORLDS find (toLowerANSI worldName), 0] call KPLIB_fnc_core_selectOrDefault;
 private _halfGrid = SIGHTING_GRID / 2;
 private _markers = [];
 private _posts = ([] call KPLIB_fnc_fob_getFobs) select {["observation", _x] call KPLIB_fnc_fob_hasUpgrade};

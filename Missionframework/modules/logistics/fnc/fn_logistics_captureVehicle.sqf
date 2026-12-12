@@ -2,7 +2,7 @@
     File: fn_logistics_captureVehicle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,7 +21,7 @@ params [
     ["_player", objNull, [objNull]]
 ];
 
-if !((toLower typeOf _vehicle) in KPLIB_o_allVeh_classes) exitWith {false};
+if !((typeOf _vehicle) in KPLIB_o_allVeh_classes) exitWith {false};
 if (_vehicle getVariable ["KPLIB_captured", false]) exitWith {false};
 
 _vehicle setVariable ["KPLIB_captured", true, true];

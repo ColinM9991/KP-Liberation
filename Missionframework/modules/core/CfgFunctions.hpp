@@ -28,6 +28,7 @@ class Core {
     class core_isClassUAV {};
     class core_isRadio {};
     class core_checkClass {};
+    class core_getConfigCase {};
     class core_getLessLoadedHC {};
     class core_initFpsMarker {};
     class core_initGroupCleanup {};

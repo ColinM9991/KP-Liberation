@@ -24,7 +24,7 @@ private _classNames = keys _classes;
 
 private _upgrades = ([] call KPLIB_fnc_fob_getFobs) apply {
     private _buildings = (nearestObjects [_x, _classNames, KPLIB_range_fob]) select {alive _x};
-    private _names = (_buildings apply {_classes getOrDefault [toLower (typeOf _x), ""]}) - [""];
+    private _names = (_buildings apply {_classes getOrDefault [typeOf _x, ""]}) - [""];
 
     _names arrayIntersect _names
 };
