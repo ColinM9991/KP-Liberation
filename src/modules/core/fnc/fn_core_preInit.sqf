@@ -37,6 +37,11 @@ SVAR(diaryRecords, createHashMap);
 SVAR(diaryTexts, createHashMap);
 SVAR(playerActions, createHashMap);
 SVAR(listIndexes, createHashMap);
+SVAR(weatherFront, "");
+SVAR(weatherHoursLeft, 0);
+SVAR(weatherDayTime, 0);
+SVAR(fogDay, []);
+SVAR(foggy, false);
 
 KPLIB_ace = isClass (configFile >> "CfgPatches" >> "ace_common");
 if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberation.", "CORE"] call KPLIB_fnc_core_log;};

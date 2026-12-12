@@ -2,7 +2,7 @@
     File: fn_enemy_spawnAirWing.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-12
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,12 @@ params [
     ["_objective", [], [[]]]
 ];
 
-if (_objective isEqualTo [] || {KPLIB_o_planes isEqualTo []} || {KPLIB_sectors_airSpawn isEqualTo []}) exitWith {};
+if (
+    _objective isEqualTo []
+    || {KPLIB_o_planes isEqualTo []}
+    || {KPLIB_sectors_airSpawn isEqualTo []}
+    || {!([] call KPLIB_fnc_core_isFlyingWeather)}
+) exitWith {};
 
 private _count = ((floor (linearConversion [40, 100, PGVAR(readiness, 0), 1, AIR_WING_MAX])) min AIR_WING_MAX) max 0;
 

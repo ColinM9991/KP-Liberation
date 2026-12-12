@@ -41,7 +41,10 @@ SVAR(reinforcementTarget, _marker);
 
 ["KPLIB_enemy_event_reinforcementsCalled", [_marker]] call CBA_fnc_globalEvent;
 
-if ((random ([] call KPLIB_fnc_enemy_getReadiness)) > REINFORCEMENT_PARATROOPER_BASE + REINFORCEMENT_PARATROOPER_FACTOR / KPLIB_param_aggressivity) then {
+if (
+    (random ([] call KPLIB_fnc_enemy_getReadiness)) > REINFORCEMENT_PARATROOPER_BASE + REINFORCEMENT_PARATROOPER_FACTOR / KPLIB_param_aggressivity
+    && {[] call KPLIB_fnc_core_isFlyingWeather}
+) then {
     [_marker] call KPLIB_fnc_enemy_sendParatroopers;
 };
 

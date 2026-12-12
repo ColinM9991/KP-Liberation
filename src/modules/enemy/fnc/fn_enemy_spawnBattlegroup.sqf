@@ -50,6 +50,10 @@ private _groups = [];
 
 private _vehicles = _data getOrDefault ["vehicles", []];
 
+if !([] call KPLIB_fnc_core_isFlyingWeather) then {
+    _vehicles = _vehicles select {!(_x in KPLIB_o_helicopters)};
+};
+
 if (_vehicles isNotEqualTo []) then {
     [_position, +_vehicles, _groups, _destination, _data getOrDefault ["airWing", false]] call KPLIB_fnc_enemy_spawnBattlegroupVehicle;
     _data set ["airWing", false];

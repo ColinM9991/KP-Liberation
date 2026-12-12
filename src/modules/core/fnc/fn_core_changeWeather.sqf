@@ -6,10 +6,10 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts a transition to a random overcast value allowed by the weather setting.
+        Moves a new weather front in, picked by the weather setting and the season.
 
     Parameter(s):
-        _transitionTime - Seconds the transition takes [NUMBER, defaults to 0]
+        _transitionTime - Seconds the change takes [NUMBER, defaults to 0]
 
     Returns:
         Nothing
@@ -21,8 +21,41 @@ params [
     ["_transitionTime", 0, [0]]
 ];
 
-private _overcast = selectRandom ([WEATHER_FIXED, WEATHER_MILD, WEATHER_FULL] select (KPLIB_param_weather - 1));
+private _allowed = WEATHER_SETTING_FRONTS select (KPLIB_param_weather - 1);
+private _fronts = WEATHER_FRONTS select {(_x select 0) in _allowed};
+private _month = date select 1;
+private _factors = createHashMap;
+
+if (_month in WEATHER_SUMMER_MONTHS) then {
+    _factors = createHashMapFromArray WEATHER_SUMMER_FACTORS;
+};
+if (_month in WEATHER_WINTER_MONTHS) then {
+    _factors = createHashMapFromArray WEATHER_WINTER_FACTORS;
+};
+
+private _current = GVAR(weatherFront);
+private _weights = _fronts apply {
+    (_x select 5) * (_factors getOrDefault [_x select 0, 1]) * ([1, WEATHER_REPEAT_FACTOR] select ((_x select 0) isEqualTo _current))
+};
+private _roll = {
+    params ["_min", "_max"];
+
+    _min + random (_max - _min)
+};
+
+(_fronts selectRandomWeighted _weights) params ["_name", "_overcastRange", "_rainRange", "_windRange", "_hoursRange"];
+
+private _overcast = _overcastRange call _roll;
+private _rain = _rainRange call _roll;
+private _wind = _windRange call _roll;
 
 _transitionTime setOvercast _overcast;
+_transitionTime setRain _rain;
+_transitionTime setWindStr _wind;
+_transitionTime setGusts (_wind * WEATHER_GUST_SHARE);
+_transitionTime setWindDir (WEATHER_WIND_DIRECTION - WEATHER_WIND_SPREAD + random (2 * WEATHER_WIND_SPREAD));
 
-[format ["Overcast changes to %1 over %2 seconds", _overcast, _transitionTime], "WEATHER"] call KPLIB_fnc_core_log;
+SVAR(weatherFront, _name);
+SVAR(weatherHoursLeft, _hoursRange call _roll);
+
+[format ["%1 front moves in over %2 seconds: overcast %3, rain %4, wind %5", _name, _transitionTime, _overcast, _rain, _wind], "WEATHER"] call KPLIB_fnc_core_log;

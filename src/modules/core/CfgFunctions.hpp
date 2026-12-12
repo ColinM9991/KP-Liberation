@@ -67,6 +67,8 @@ class Core {
     class core_startEnvironment {};
     class core_updateTimeMultiplier {};
     class core_changeWeather {};
+    class core_updateWeather {};
+    class core_isFlyingWeather {};
     class core_startRestartTimer {};
     class core_restartServer {};
     class core_getMachineName {};

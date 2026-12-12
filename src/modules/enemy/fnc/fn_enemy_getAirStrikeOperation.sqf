@@ -23,7 +23,10 @@ createHashMapFromArray [
     ["journal", "STR_JOURNAL_AIR_STRIKE"],
     ["getPreparation", {AIR_STRIKE_PREPARATION}],
     ["getTargets", {
-        if (([] call KPLIB_fnc_enemy_getReadiness) < AIR_RESPONSE_READINESS) exitWith {[]};
+        if (
+            ([] call KPLIB_fnc_enemy_getReadiness) < AIR_RESPONSE_READINESS
+            || {!([] call KPLIB_fnc_core_isFlyingWeather)}
+        ) exitWith {[]};
 
         ([] call KPLIB_fnc_enemy_getWeights) params ["", "_armor", "_air"];
 

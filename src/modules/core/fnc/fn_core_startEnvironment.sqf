@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Starts the time multiplier, the optional fog removal and the weather changes on the server.
+        Starts the time multiplier, the optional fog removal and the weather fronts on the server.
 
     Parameter(s):
         None
@@ -25,16 +25,8 @@ if (!KPLIB_param_vanillaFog) then {
     [{FOG_CHANGE_TIME setFog [0, 0, 0];}, FOG_INTERVAL] call CBA_fnc_addPerFrameHandler;
 };
 
+SVAR(weatherDayTime, dayTime);
+
 [0] call KPLIB_fnc_core_changeWeather;
 forceWeatherChange;
-[WEATHER_TRANSITION_TIME * timeMultiplier] call KPLIB_fnc_core_changeWeather;
-
-[{
-    params ["", "_handle"];
-
-    if (KPLIB_endgame isNotEqualTo 0) exitWith {
-        [_handle] call CBA_fnc_removePerFrameHandler;
-    };
-
-    [WEATHER_TRANSITION_TIME * timeMultiplier] call KPLIB_fnc_core_changeWeather;
-}, WEATHER_INTERVAL] call CBA_fnc_addPerFrameHandler;
+[KPLIB_fnc_core_updateWeather, WEATHER_UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;

@@ -42,11 +42,28 @@
 #define NIGHT_TIME_FACTOR 4
 #define FOG_INTERVAL 30
 #define FOG_CHANGE_TIME 5
-#define WEATHER_INTERVAL 3000
+#define WEATHER_UPDATE_INTERVAL 300
 #define WEATHER_TRANSITION_TIME 3600
-#define WEATHER_FIXED [0.25]
-#define WEATHER_MILD [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-#define WEATHER_FULL [0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475, 0.5, 0.525, 0.55, 0.575, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1]
+#define WEATHER_FRONTS [["fixed", [0.25, 0.25], [0, 0], [0.1, 0.2], [24, 24], 1, 0], ["clear", [0, 0.2], [0, 0], [0, 0.25], [6, 18], 3, 0.4], ["fair", [0.2, 0.5], [0, 0], [0.1, 0.4], [6, 18], 3, 0.3], ["overcast", [0.5, 0.7], [0, 0], [0.2, 0.5], [4, 12], 2, 0.25], ["rain", [0.75, 0.9], [0.3, 0.7], [0.35, 0.7], [2, 8], 1.5, 0.5], ["storm", [0.9, 1], [0.7, 1], [0.7, 1], [1, 4], 0.5, 0.1]]
+#define WEATHER_SETTING_FRONTS [["fixed"], ["clear", "fair", "overcast"], ["clear", "fair", "overcast", "rain", "storm"]]
+#define WEATHER_SUMMER_MONTHS [6, 7, 8]
+#define WEATHER_WINTER_MONTHS [11, 12, 1, 2]
+#define WEATHER_SUMMER_FACTORS [["clear", 1.5], ["fair", 1.2], ["overcast", 0.8], ["rain", 0.5], ["storm", 0.8]]
+#define WEATHER_WINTER_FACTORS [["clear", 0.6], ["fair", 0.8], ["overcast", 1.3], ["rain", 1.5], ["storm", 1.2]]
+#define WEATHER_REPEAT_FACTOR 0.5
+#define WEATHER_GUST_SHARE 0.6
+#define WEATHER_WIND_DIRECTION 240
+#define WEATHER_WIND_SPREAD 90
+#define WEATHER_FOG_START 4
+#define WEATHER_FOG_END 6.5
+#define WEATHER_FOG_CLEAR 9
+#define WEATHER_FOG_MIN 0.25
+#define WEATHER_FOG_SPREAD 0.3
+#define WEATHER_FOG_DECAY 0.02
+#define WEATHER_FOG_TRANSITION 900
+#define WEATHER_FLY_MAX_FOG 0.4
+#define WEATHER_FLY_MAX_RAIN 0.6
+#define WEATHER_FLY_MAX_WIND 0.7
 
 #define DIAGNOSTICS_INTERVAL_SERVER 120
 #define DIAGNOSTICS_INTERVAL_CLIENT 300

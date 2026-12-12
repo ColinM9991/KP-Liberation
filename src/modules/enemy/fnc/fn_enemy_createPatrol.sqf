@@ -67,6 +67,7 @@ if (_patrol getVariable "infantry") then {
         ([] call KPLIB_fnc_enemy_getReadiness) > PATROL_HELICOPTER_READINESS
         && {(random 100) > PATROL_HELICOPTER_ROLL}
         && {KPLIB_o_helicopters isNotEqualTo []}
+        && {[] call KPLIB_fnc_core_isFlyingWeather}
     ) then {
         _class = selectRandom KPLIB_o_helicopters;
         _speed = PATROL_SPEED_HELICOPTER;
