@@ -42,6 +42,8 @@ private _amounts = if (_isGlobal) then {
 _amounts params ["_supplies", "_ammo", "_fuel"];
 
 private _readiness = [] call KPLIB_fnc_enemy_getReadiness;
+private _unitCount = [] call KPLIB_fnc_resources_getUnitCount;
+private _unitCap = [] call KPLIB_fnc_resources_getUnitCap;
 private _reputation = [] call KPLIB_fnc_civilian_getReputation;
 
 {
@@ -53,7 +55,7 @@ private _reputation = [] call KPLIB_fnc_civilian_getReputation;
     [IDC_OVERLAY_RSC_LABEL_SUPPLIES, str floor _supplies],
     [IDC_OVERLAY_RSC_LABEL_AMMO, str floor _ammo],
     [IDC_OVERLAY_RSC_LABEL_FUEL, str floor _fuel],
-    [IDC_OVERLAY_RSC_LABEL_UNITCAP, format ["%1/%2", [] call KPLIB_fnc_resources_getUnitCount, [] call KPLIB_fnc_resources_getUnitCap]],
+    [IDC_OVERLAY_RSC_LABEL_UNITCAP, format ["%1/%2", _unitCount, _unitCap]],
     [IDC_OVERLAY_RSC_LABEL_HELIPAD, format ["%1/%2", [] call KPLIB_fnc_resources_getHeliCount, [] call KPLIB_fnc_resources_getHeliSlots]],
     [IDC_OVERLAY_RSC_LABEL_PLANE, format ["%1/%2", [] call KPLIB_fnc_resources_getPlaneCount, [] call KPLIB_fnc_resources_getPlaneSlots]],
     [IDC_OVERLAY_RSC_LABEL_ALERT, format ["%1%2", round _readiness, "%"]],
@@ -68,13 +70,16 @@ private _reputationColor = switch (true) do {
     default {REPUTATION_COLOR_NEUTRAL};
 };
 
+(_overlay displayCtrl IDC_OVERLAY_RSC_BAR_UNITCAP) progressSetPosition (_unitCount / (_unitCap max 1));
+(_overlay displayCtrl IDC_OVERLAY_RSC_BAR_ALERT) progressSetPosition (_readiness / 100);
+
 {
     _x params ["_idc", "_color"];
 
     (_overlay displayCtrl _idc) ctrlSetTextColor _color;
 } forEach [
     [IDC_OVERLAY_RSC_PIC_ALERT, _readinessColor],
-    [IDC_OVERLAY_RSC_LABEL_ALERT, _readinessColor],
+    [IDC_OVERLAY_RSC_BAR_ALERT, _readinessColor],
     [IDC_OVERLAY_RSC_PIC_CIVREP, _reputationColor],
     [IDC_OVERLAY_RSC_LABEL_CIVREP, _reputationColor]
 ];

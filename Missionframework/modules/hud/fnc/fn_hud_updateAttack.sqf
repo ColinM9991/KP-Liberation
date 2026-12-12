@@ -36,10 +36,11 @@ if (_hasAttack) then {
         SVAR(attackName, [_position] call KPLIB_fnc_fob_getLocationName);
     };
 
-    _name = GVAR(attackName);
+    _name = format [localize "STR_HUD_ATTACK", GVAR(attackName)];
     _timer = [_endTime] call KPLIB_fnc_core_getAttackTimerText;
 };
 
 (_overlay displayCtrl IDC_ATTACK_BACKGROUND) ctrlShow _hasAttack;
+(_overlay displayCtrl IDC_ATTACK_EDGE) ctrlShow _hasAttack;
 (_overlay displayCtrl IDC_ATTACK_NAME) ctrlSetText _name;
 (_overlay displayCtrl IDC_ATTACK_TIMER) ctrlSetText _timer;

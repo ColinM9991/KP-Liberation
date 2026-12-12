@@ -26,9 +26,19 @@ private _isOverloaded = ([] call KPLIB_fnc_core_getEnemyCount) >= KPLIB_cap_enem
 private _text = " ";
 
 if (_isOverloaded) then {
-    private _lines = [localize "STR_ACTIVE_SECTORS"] + (([] call KPLIB_fnc_campaign_getActiveSectors) apply {markerText _x});
+    private _playerSectors = [] call KPLIB_fnc_campaign_getPlayerSectors;
+    private _lines = ([] call KPLIB_fnc_campaign_getActiveSectors) apply {
+        private _isPlayer = _x in _playerSectors;
 
-    _text = format ["<t align='right' color='#e0e000'>%1<br/></t>", _lines joinString "<br/>"];
+        format [
+            "<t align='left'><img image='%1'/> %2</t><t align='right' color='#99ffffff'>%3</t>",
+            [SECTOR_SQUARE_ENEMY, SECTOR_SQUARE_PLAYER] select _isPlayer,
+            markerText _x,
+            localize (["STR_HUD_ENEMY", "STR_HUD_HELD"] select _isPlayer)
+        ]
+    };
+
+    _text = _lines joinString "<br/>";
 
     if !(GVAR(overloadHintShown)) then {
         hint localize "STR_OVERLOAD_HINT";
@@ -37,4 +47,5 @@ if (_isOverloaded) then {
 };
 
 (_overlay displayCtrl IDC_ACTIVE_SECTORS_BACKGROUND) ctrlShow _isOverloaded;
+(_overlay displayCtrl IDC_ACTIVE_SECTORS_TITLE) ctrlShow _isOverloaded;
 (_overlay displayCtrl IDC_ACTIVE_SECTORS) ctrlSetStructuredText parseText _text;

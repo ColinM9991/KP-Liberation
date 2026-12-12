@@ -46,11 +46,34 @@ CAPTURE_MARKER setMarkerPosLocal _position;
 CAPTURE_MARKER setMarkerColorLocal _color;
 CAPTURE_MARKER setMarkerSizeLocal [_radius, _radius];
 
+private _ratio = [_sector] call KPLIB_fnc_campaign_getPlayerRatio;
+private _isPlayerSector = _sector in ([] call KPLIB_fnc_campaign_getPlayerSectors);
+private _type = switch (true) do {
+    case (_sector in KPLIB_sectors_capital): {"STR_HUD_CAPITAL"};
+    case (_sector in KPLIB_sectors_factory): {"STR_HUD_FACTORY"};
+    case (_sector in KPLIB_sectors_military): {"STR_HUD_MILITARY"};
+    case (_sector in KPLIB_sectors_tower): {"STR_HUD_TOWER"};
+    default {"STR_HUD_CITY"};
+};
+private _state = switch (true) do {
+    case (_isPlayerSector): {"STR_HUD_HELD"};
+    case (_ratio > 0): {"STR_HUD_CAPTURING"};
+    default {"STR_HUD_ENEMY"};
+};
+private _enemyGroups = {
+    side _x isEqualTo KPLIB_side_enemy && {alive leader _x} && {(leader _x) distance2D _position < _radius}
+} count allGroups;
+
 private _bar = _overlay displayCtrl IDC_CAPTURE_BAR;
 (ctrlPosition _bar) params ["_barX", "_barY", "", "_barHeight"];
-_bar ctrlSetPosition [_barX, _barY, CAPTURE_BAR_WIDTH * ([_sector] call KPLIB_fnc_campaign_getPlayerRatio), _barHeight];
+_bar ctrlSetPosition [_barX, _barY, CAPTURE_BAR_WIDTH * _ratio, _barHeight];
 _bar ctrlCommit CAPTURE_BAR_COMMIT_TIME;
 
-private _name = _overlay displayCtrl IDC_SECTOR_NAME;
-_name ctrlSetText (markerText _sector);
-_name ctrlSetTextColor ([SECTOR_COLOR_ENEMY, SECTOR_COLOR_PLAYER] select (_sector in ([] call KPLIB_fnc_campaign_getPlayerSectors)));
+(_overlay displayCtrl IDC_SECTOR_NAME) ctrlSetText (markerText _sector);
+
+private _stateControl = _overlay displayCtrl IDC_SECTOR_STATE;
+_stateControl ctrlSetText format ["%1 · %2", localize _type, localize _state];
+_stateControl ctrlSetTextColor ([SECTOR_COLOR_ENEMY, SECTOR_COLOR_PLAYER] select _isPlayerSector);
+
+(_overlay displayCtrl IDC_SECTOR_SHARE) ctrlSetText format [localize "STR_HUD_SHARE", round (_ratio * 100), "%", [KPLIB_side_player] call BIS_fnc_sideName];
+(_overlay displayCtrl IDC_SECTOR_ENEMIES) ctrlSetText format [localize "STR_HUD_GROUPS", _enemyGroups];

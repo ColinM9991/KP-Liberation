@@ -79,7 +79,7 @@ class RscBuildDialog
 			y = HEADER_Y;
 			w = MIDDLE_W;
 			h = HEADER_HEIGHT;
-			colorBackground[] = {0, 0, 0, 0.5};
+			colorBackground[] = UI_COLOR_HUD_CARD;
 
 			class Attributes {
 				align = "center";
@@ -92,7 +92,7 @@ class RscBuildDialog
 			y = CONTROLS_Y;
 			w = CONTROLS_W;
 			h = CONTROLS_H;
-			colorBackground[] = {0, 0, 0, 0.5};
+			colorBackground[] = UI_COLOR_HUD_CARD;
 		};
 	};
 
@@ -106,6 +106,10 @@ class RscBuildDialog
 			y = HEADER_Y;
 			w = PANEL_W;
 			h = HEADER_HEIGHT;
+			font = UI_FONT_TITLE;
+			colorBackground[] = UI_COLOR_ACTIVE;
+			colorBackgroundActive[] = UI_COLOR_ACTIVE;
+			colorFocused[] = UI_COLOR_ACTIVE;
 			onButtonClick = "[_this select 0, 3000] call KPLIB_fnc_build_togglePanel;";
 		};
 
@@ -117,6 +121,10 @@ class RscBuildDialog
 			y = HEADER_Y;
 			w = PANEL_W;
 			h = HEADER_HEIGHT;
+			font = UI_FONT_TITLE;
+			colorBackground[] = UI_COLOR_ACTIVE;
+			colorBackgroundActive[] = UI_COLOR_ACTIVE;
+			colorFocused[] = UI_COLOR_ACTIVE;
 			onButtonClick = "[_this select 0, 4000] call KPLIB_fnc_build_togglePanel;";
 		};
 
@@ -136,7 +144,7 @@ class RscBuildDialog
 					y = 0;
 					w = PANEL_W;
 					h = GROUP_H;
-					colorBackground[] = {0, 0, 0, 0.25};
+					colorBackground[] = UI_COLOR_PANEL;
 				};
 
 				class SectorText : RscStructuredText {
@@ -167,6 +175,8 @@ class RscBuildDialog
 					y = BUILD_LIST_Y;
 					w = PANEL_W;
 					h = BUILD_LIST_H;
+					colorSelectBackground[] = UI_COLOR_ACTIVE;
+					colorSelectBackground2[] = UI_COLOR_ACTIVE;
 					idcLeft = 999; // Bug with ListNBox which hides controls if this IDC matches any other control IDC
 					idcRight = 999; // Bug with ListNBox which hides controls if this IDC matches any other control IDC
 					columns[] = {0, 0.65, 0.75, 0.85};
@@ -190,7 +200,7 @@ class RscBuildDialog
 					y = 0;
 					w = PANEL_W;
 					h = GROUP_H;
-					colorBackground[] = {0, 0, 0, 0.25};
+					colorBackground[] = UI_COLOR_PANEL;
 				};
 
 				class CartItemsList : RscListNBox
@@ -200,6 +210,8 @@ class RscBuildDialog
 					y = 0;
 					w = PANEL_W;
 					h = CART_LIST_H;
+					colorSelectBackground[] = UI_COLOR_ACTIVE;
+					colorSelectBackground2[] = UI_COLOR_ACTIVE;
 					idcLeft = 999; // Bug with ListNBox which hides controls if this IDC matches any other control IDC
 					idcRight = 999; // Bug with ListNBox which hides controls if this IDC matches any other control IDC
 					columns[] = {0, 0.65, 0.75, 0.85};
@@ -222,6 +234,8 @@ class RscBuildDialog
 					y = BUTTON_Y;
 					w = BUTTON_WIDTH;
 					h = BUTTON_HEIGHT;
+					colorBackground[] = UI_COLOR_ACTIVE;
+					colorBackgroundFocused[] = UI_COLOR_ACTIVE;
 					text = "$STR_BUILD_CONFIRM";
 					onButtonClick = "[] call KPLIB_fnc_build_confirmBuild;";
 				};
