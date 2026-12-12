@@ -54,7 +54,7 @@ if (_isImported && {_saveData isNotEqualTo []} && {[_data] call KPLIB_fnc_persis
 
 {
     _x setVariable ["KPLIB_edenObject", true];
-} forEach (allMissionObjects "");
+} forEach vehicles;
 
 if ("dateTime" in _data) then {
     setDate (_data get "dateTime");
