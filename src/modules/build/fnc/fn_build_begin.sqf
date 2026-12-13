@@ -2,7 +2,7 @@
     File: fn_build_Begin.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-31
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -95,7 +95,7 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 			["_selectedIndex", -1, [-1]]
 		];
 
-		private _object = GVAR(buildCart) param [_selectedIndex, objNull];
+		private _object = [GVAR(buildCart), _selectedIndex, objNull] call KPLIB_fnc_core_selectOrDefault;
 		if (isNull _object) exitWith {};
 
 		if (GVAR(isBuilding)) then {
@@ -103,6 +103,26 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 			SVAR(isBuilding, false);
 		};
 
+		(GVAR(display) displayCtrl BUILD_EDIT_IDC) lnbSetCurSelRow -1;
+		SVAR(cursorObject, _object);
+		ctrlSetFocus (GVAR(display) displayCtrl BUILD_PANEL_RIGHT_HEADER);
+	}];
+
+	(_display displayCtrl BUILD_EDIT_IDC) ctrlAddEventHandler ["LBSelChanged", {
+		params [
+			["_control", nil, [controlNull]],
+			["_selectedIndex", -1, [-1]]
+		];
+
+		private _object = [GVAR(editCart), _selectedIndex, objNull] call KPLIB_fnc_core_selectOrDefault;
+		if (isNull _object) exitWith {};
+
+		if (GVAR(isBuilding)) then {
+			deleteVehicle GVAR(cursorObject);
+			SVAR(isBuilding, false);
+		};
+
+		(GVAR(display) displayCtrl BUILD_CART_IDC) lnbSetCurSelRow -1;
 		SVAR(cursorObject, _object);
 		ctrlSetFocus (GVAR(display) displayCtrl BUILD_PANEL_RIGHT_HEADER);
 	}];
@@ -136,3 +156,8 @@ private _displayLoadedEventId = ["KPLIB_build_event_displayLoaded", {
 }, _displayLoadedEventId] call CBA_fnc_addEventHandlerArgs;
 
 [_pos, _radius] call KPLIB_fnc_build_beginCore;
+
+private _editable = (nearestObjects [_pos, [], _radius, true]) select {
+	(_x inArea [_pos, _radius, _radius]) && {[_x] call KPLIB_fnc_build_isEditable}
+};
+SVAR(editableObjects, _editable);

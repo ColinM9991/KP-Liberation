@@ -2,7 +2,7 @@
     File: fn_build_end.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-24
-    Last Update: 2026-12-11
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -48,6 +48,15 @@ if (_buildCart isNotEqualTo []) then {
 if (GVAR(isBuilding)) then {
     _objectsToClean pushBack GVAR(cursorObject);
 };
+
+{
+    private _source = _x getVariable ["KPLIB_build_source", objNull];
+    if (!isNull _source) then {
+        _source hideObject false;
+    };
+
+    _objectsToClean pushBack _x;
+} forEach GVAR(editCart);
 
 {
 	deleteVehicle _x;

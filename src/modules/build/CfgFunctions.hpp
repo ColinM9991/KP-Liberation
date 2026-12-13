@@ -34,6 +34,11 @@ class Build {
     class build_togglePanel         {};
     class build_requestFob          {};
     class build_requestSectorBuild  {};
+    class build_isEditable          {};
+    class build_editObject          {};
+    class build_revertEdit          {};
+    class build_refreshEditList     {};
+    class build_confirmEditsServer  {};
     class build_preInit {
         preInit = 1;
     };

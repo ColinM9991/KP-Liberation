@@ -4,7 +4,7 @@
 		* KP Liberation Dev Team - https://github.com/KillahPotatoes
 		* Veteran29
     Date: 2026-01-21
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: GNU General Public License v3.0 - https://www.gnu.org/licenses/gpl-3.0.html
     Public: No
 
@@ -20,7 +20,7 @@
 #include "..\defines.hpp"
 
 private _camera = GVAR(camera);
-private _queue = GVAR(buildCart);
+private _queue = GVAR(buildCart) + GVAR(editCart) + GVAR(editableObjects);
 private _mousePos = GVAR(mousePos);
 
 private _target = objNull;

@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -22,6 +22,7 @@
 #define BUILD_CONTROLS_INFORMATION 1005
 #define BUILD_CONTROLS_LABELS 1006
 #define BUILD_CONTROLS_BACKGROUND 1007
+#define BUILD_EDIT_IDC 1008
 #define BUILD_CONTROLS_PADDING (pixelH * pixelGrid)
 
 #define BUILD_PANEL_LEFT 3000

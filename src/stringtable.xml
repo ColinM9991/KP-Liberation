@@ -1875,6 +1875,18 @@
         <Key ID="STR_BUILD_PANEL_CART">
             <Original>Cart</Original>
         </Key>
+        <Key ID="STR_BUILD_PANEL_EXISTING">
+            <Original>Existing items</Original>
+        </Key>
+        <Key ID="STR_BUILD_EDIT_ACTION">
+            <Original>Change</Original>
+        </Key>
+        <Key ID="STR_BUILD_EDIT_MOVE">
+            <Original>Move</Original>
+        </Key>
+        <Key ID="STR_BUILD_EDIT_REMOVE">
+            <Original>Remove</Original>
+        </Key>
         <Key ID="STR_BUILD_CONFIRM">
             <Original>Confirm</Original>
         </Key>
@@ -1893,11 +1905,17 @@
         <Key ID="STR_BUILD_ITEMS_SKIPPED">
             <Original>%1 item(s) could not be built.</Original>
         </Key>
+        <Key ID="STR_BUILD_EDITS_OUTSIDE_AREA">
+            <Original>%1 moved item(s) outside the build area were left where they were.</Original>
+        </Key>
+        <Key ID="STR_BUILD_EDITS_SKIPPED">
+            <Original>%1 change(s) to existing items could not be made.</Original>
+        </Key>
         <Key ID="STR_BUILD_KEY_LMB">
             <Original>Left Mouse</Original>
         </Key>
         <Key ID="STR_BUILD_CONTROL_PLACE">
-            <Original>Place / select</Original>
+            <Original>Place / select / move</Original>
         </Key>
         <Key ID="STR_BUILD_CONTROL_ROTATE">
             <Original>Rotate</Original>
@@ -1912,7 +1930,7 @@
             <Original>Place and keep building</Original>
         </Key>
         <Key ID="STR_BUILD_CONTROL_REMOVE">
-            <Original>Remove selected</Original>
+            <Original>Remove / undo selected</Original>
         </Key>
         <Key ID="STR_BUILD_CONTROL_CLONE">
             <Original>Clone selected</Original>

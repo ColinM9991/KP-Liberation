@@ -74,6 +74,11 @@ switch _eventType do {
         private _object = GVAR(cursorObject);
         if (isNull _object) exitWith {};
 
+        if (_object in GVAR(editableObjects) || {(_object getVariable ["KPLIB_build_editAction", ""]) isEqualTo "remove"}) then {
+            _object = [_object, "move"] call KPLIB_fnc_build_editObject;
+            SVAR(cursorObject, _object);
+        };
+
         switch (true) do {
             case GVAR(shiftDown): {
                 // Rotating

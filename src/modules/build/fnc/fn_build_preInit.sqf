@@ -2,7 +2,7 @@
     File: fn_build_preInit.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-24
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -18,8 +18,23 @@
 #include "..\ui\defines.hpp"
 #include "..\defines.hpp"
 
+["KPLIB_build_event_objectMoved", {
+	params [
+		["_object", objNull, [objNull]],
+		["_position", [], [[]], 3],
+		["_vectorDirAndUp", [], [[]], 2]
+	];
+
+	if (!local _object || {_position isEqualTo []} || {_vectorDirAndUp isEqualTo []}) exitWith {};
+
+	_object setVectorDirAndUp _vectorDirAndUp;
+	_object setPosWorld _position;
+	_object setVelocity [0, 0, 0];
+}] call CBA_fnc_addEventHandler;
+
 if (isServer) then {
 	["KPLIB_build_event_buildConfirmed", KPLIB_fnc_build_confirmBuildServer] call CBA_fnc_addEventHandler;
+	["KPLIB_build_event_editsConfirmed", KPLIB_fnc_build_confirmEditsServer] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_itemBuilt", {
 		private _vehicle = _this;
@@ -85,6 +100,12 @@ if (hasInterface) then {
 		params [["_skipped", 0, [0]]];
 
 		[format [localize "STR_BUILD_ITEMS_SKIPPED", _skipped]] call CBA_fnc_notify;
+	}] call CBA_fnc_addEventHandler;
+
+	["KPLIB_build_event_editsSkipped", {
+		params [["_skipped", 0, [0]]];
+
+		[format [localize "STR_BUILD_EDITS_SKIPPED", _skipped]] call CBA_fnc_notify;
 	}] call CBA_fnc_addEventHandler;
 
 	["KPLIB_build_event_objectPlaced", {

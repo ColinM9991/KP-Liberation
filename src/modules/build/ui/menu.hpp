@@ -2,7 +2,7 @@
     File: menu.hpp
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -45,7 +45,11 @@
 #define BUILD_LIST_H (GROUP_H - BUILD_LIST_Y - DETAIL_HEIGHT - INSET_Y)
 #define DETAIL_Y (GROUP_H - DETAIL_HEIGHT)
 #define CART_LIST_Y (INSET_Y + ROW_HEIGHT)
-#define CART_LIST_H (GROUP_H - CART_LIST_Y - FOOTER_HEIGHT)
+#define CART_AREA_H (GROUP_H - CART_LIST_Y - FOOTER_HEIGHT - ROW_HEIGHT - 2 * INSET_Y)
+#define CART_LIST_H (CART_AREA_H * 0.6)
+#define EDIT_HEADING_Y (CART_LIST_Y + CART_LIST_H + INSET_Y)
+#define EDIT_LIST_Y (EDIT_HEADING_Y + ROW_HEIGHT)
+#define EDIT_LIST_H (GROUP_H - EDIT_LIST_Y - FOOTER_HEIGHT - INSET_Y)
 #define TOTAL_Y (GROUP_H - 16 * GRID_H)
 #define BUTTON_Y (GROUP_H - BUTTON_HEIGHT - INSET_Y)
 
@@ -354,6 +358,43 @@ class RscBuildDialog
 					idcLeft = 999; // Bug with ListNBox which hides controls if this IDC matches any other control IDC
 					idcRight = 999; // Bug with ListNBox which hides controls if this IDC matches any other control IDC
 					columns[] = {0, 0.61, 0.74, 0.87};
+				};
+
+				class EditLine : KPLIB_ui_line
+				{
+					idc = -1;
+					x = INSET_X;
+					y = EDIT_HEADING_Y;
+					w = INNER_W;
+					h = pixelH;
+				};
+
+				class EditHeading : KPLIB_ui_textSmall
+				{
+					idc = -1;
+					text = "$STR_BUILD_PANEL_EXISTING";
+					x = INSET_X;
+					y = EDIT_HEADING_Y;
+					w = INNER_W * 0.61;
+					h = ROW_HEIGHT;
+				};
+
+				class EditActionHeading : KPLIB_ui_textSmall
+				{
+					idc = -1;
+					text = "$STR_BUILD_EDIT_ACTION";
+					x = COLUMN_X(0.61);
+					y = EDIT_HEADING_Y;
+					w = INNER_W * 0.39;
+					h = ROW_HEIGHT;
+				};
+
+				class EditItemsList : CartItemsList
+				{
+					idc = BUILD_EDIT_IDC;
+					y = EDIT_LIST_Y;
+					h = EDIT_LIST_H;
+					columns[] = {0, 0.61};
 				};
 
 				class TotalLine : KPLIB_ui_line

@@ -2,7 +2,7 @@
     File: fn_buildBegin.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -44,6 +44,14 @@ private _draw3DHandle = addMissionEventHandler["Draw3D",
         [_x] call KPLIB_fnc_build_drawBoundingBox; 
     } forEach _buildCart;
 
+    {
+        [_x] call KPLIB_fnc_build_drawBoundingBox;
+    } forEach GVAR(editCart);
+
+    if (!_isBuilding && {_cursorObject in GVAR(editableObjects)}) then {
+        [_cursorObject] call KPLIB_fnc_build_drawBoundingBox;
+    };
+
     // Bounding box for current build item
     if (_isBuilding) then {
         [_cursorObject, true] call KPLIB_fnc_build_drawBoundingBox;
@@ -54,6 +62,8 @@ KPLIB_buildLogic = [] call CBA_fnc_createNamespace;
 SVAR(camera, _camera);
 SVAR(drawHandler, _draw3DHandle);
 SVAR(buildCart, []);
+SVAR(editCart, []);
+SVAR(editableObjects, []);
 SVAR(buildRadius, _radius);
 SVAR(buildPosition, _pos);
 SVAR(cursorObject, objNull);
