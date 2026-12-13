@@ -2,7 +2,7 @@
     File: fn_enemy_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -186,7 +186,13 @@ if (isServer) then {
     ["KPLIB_persistence_event_save", KPLIB_fnc_enemy_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_enemy_start;}] call CBA_fnc_addEventHandler;
 
-    addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_enemy_handleKill;}];
+    ["EntityKilled", {_this call KPLIB_fnc_enemy_handleKill;}] call KPLIB_fnc_core_addMissionEventHandler;
+
+    ["KPLIB_enemy_event_convoyHit", {
+        params [["_vehicle", objNull, [objNull]]];
+
+        [_vehicle getVariable ["KPLIB_enemy_convoy", locationNull]] call KPLIB_fnc_enemy_alertConvoy;
+    }] call CBA_fnc_addEventHandler;
 
     ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_enemy_requestGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorDeactivated", {
@@ -222,9 +228,18 @@ if (isServer || !hasInterface) then {
     ["KPLIB_enemy_event_garrisonRequested", KPLIB_fnc_enemy_spawnGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_garrisonReleased", KPLIB_fnc_enemy_removeGarrison] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_convoyAlerted", KPLIB_fnc_enemy_dismountConvoy] call CBA_fnc_addEventHandler;
+    ["KPLIB_enemy_event_convoyWatchRequested", KPLIB_fnc_enemy_watchConvoyVehicle] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_started", {
         [KPLIB_fnc_enemy_scanSightings, KNOWLEDGE_INTERVAL] call CBA_fnc_addPerFrameHandler;
     }] call CBA_fnc_addEventHandler;
+
+    ["GroupCreated", {
+        params ["_group"];
+
+        if ((side _group) isEqualTo KPLIB_side_enemy) then {
+            [_group] call KPLIB_fnc_enemy_watchGroupDetection;
+        };
+    }] call KPLIB_fnc_core_addMissionEventHandler;
 };
 
 if (hasInterface) then {

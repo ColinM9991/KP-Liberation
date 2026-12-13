@@ -19,5 +19,4 @@
 
 private _potato = [KPLIB_b_potato01, huronspawn] call KPLIB_fnc_logistics_placeVehicle;
 
-[_potato] call KPLIB_fnc_core_addObjectInit;
 [_potato] call KPLIB_fnc_logistics_registerPotato;

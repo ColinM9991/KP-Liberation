@@ -26,6 +26,7 @@ params [
 private _fobs = PGVAR(fobs, []) + [_position];
 
 PSVAR(fobs, _fobs);
+["KPLIB_fob_event_fobsChanged", [_fobs]] call CBA_fnc_globalEvent;
 [_position] call KPLIB_fnc_fob_addSite;
 
 if (_createBuilding) then {
@@ -37,7 +38,6 @@ if (_createBuilding) then {
     private _building = createVehicle [KPLIB_b_fobBuilding, _buildingPosition, [], 0, "CAN_COLLIDE"];
     _building setPos _buildingPosition;
     _building setVectorUp [0, 0, 1];
-    [_building] call KPLIB_fnc_core_addObjectInit;
     [_building] call KPLIB_fnc_fob_trackObject;
 };
 

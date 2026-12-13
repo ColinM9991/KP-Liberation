@@ -26,6 +26,8 @@ private _attacks = PGVAR(attacks, []) select {(_x select 0) isNotEqualTo _positi
 
 PSVAR(fobs, _fobs);
 PSVAR(attacks, _attacks);
+["KPLIB_fob_event_fobsChanged", [_fobs]] call CBA_fnc_globalEvent;
+["KPLIB_fob_event_attacksChanged", [_attacks]] call CBA_fnc_globalEvent;
 
 private _sites = GVAR(sites);
 private _siteIndex = _sites findIf {SITE_POSITION(_x) isEqualTo _position};

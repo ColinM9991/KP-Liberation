@@ -2,7 +2,7 @@
     File: fn_player_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,18 +24,13 @@ if (isServer) then {
     SVAR(records, createHashMap);
     SVAR(respawnLoadouts, createHashMap);
 
-    addMissionEventHandler ["EntityKilled", {
+    ["EntityKilled", {
         params ["_unit"];
 
         if (isPlayer _unit) then {
             [getPlayerUID _unit, side group _unit] call KPLIB_fnc_player_deleteRecord;
-            _unit connectTerminalToUAV objNull;
-
-            if (!isNull objectParent _unit) then {
-                moveOut _unit;
-            };
         };
-    }];
+    }] call KPLIB_fnc_core_addMissionEventHandler;
 
     ["KPLIB_player_event_gearRemoved", {
         params ["_unit", "_items"];
@@ -43,7 +38,7 @@ if (isServer) then {
         [format ["Found %1 at player %2", _items, name _unit], "BLACKLIST"] call KPLIB_fnc_core_log;
     }] call CBA_fnc_addEventHandler;
 
-    addMissionEventHandler ["HandleDisconnect", {_this call KPLIB_fnc_player_handleDisconnect}];
+    ["HandleDisconnect", {_this call KPLIB_fnc_player_handleDisconnect}] call KPLIB_fnc_core_addMissionEventHandler;
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_player_loadRecords] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_player_saveRecords] call CBA_fnc_addEventHandler;

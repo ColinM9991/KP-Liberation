@@ -38,7 +38,7 @@ isNil {
     [_unit] joinSilent _group;
     deleteGroup _groupTemp;
 
-    [_unit] call KPLIB_fnc_core_addObjectInit;
+    [_unit] call KPLIB_fnc_core_initUnitBehaviour;
 };
 
 _unit

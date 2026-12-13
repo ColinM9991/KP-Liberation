@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the vehicle unlock markers, colours the sector markers and keeps the attack markers up to date.
+        Creates the vehicle unlock markers, colours the sector markers and shows the attack markers, updating them when the server reports a change.
 
     Parameter(s):
         None
@@ -31,8 +31,6 @@ SVAR(unlockMarkers, _unlockMarkers);
 
 [] call KPLIB_fnc_campaign_updateSectorMarkers;
 
-[{
-    private _attacks = PGVAR(attacks, []) apply {[markerPos (_x select 0), _x select 1]};
+[PGVAR(attacks, [])] call KPLIB_fnc_campaign_showAttackMarkers;
 
-    [ATTACK_MARKER_PREFIX, _attacks] call KPLIB_fnc_core_updateAttackMarkers;
-}, MARKER_UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;
+["KPLIB_campaign_event_attacksChanged", KPLIB_fnc_campaign_showAttackMarkers] call CBA_fnc_addEventHandler;

@@ -42,8 +42,6 @@ private _objects = [];
         _objects pushBack [_object, _state];
         [_object] call KPLIB_fnc_fob_trackObject;
 
-        [_object] call KPLIB_fnc_core_addObjectInit;
-
         if (_class in KPLIB_o_allVeh_classes) then {
             _object setVariable ["KPLIB_captured", true, true];
         };

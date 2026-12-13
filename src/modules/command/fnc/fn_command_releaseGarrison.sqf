@@ -43,7 +43,6 @@ private _position = getPosATL _player;
     };
 
     private _vehicle = createVehicle [_x, _vehiclePosition, [], 0, "NONE"];
-    [_vehicle] call KPLIB_fnc_core_addObjectInit;
 } forEach _vehicles;
 
 private _joinsPlayer = (count units group _player + count _infantry) <= KPLIB_param_maxSquadSize;

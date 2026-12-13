@@ -40,13 +40,8 @@ private _vehicles = [];
     if (!isNull _vehicle) then {
         _vehicle setDir _direction;
         _vehicle setVariable ["KPLIB_enemy_convoy", _profile];
-        _vehicle addMPEventHandler ["MPHit", {
-            params ["_vehicle", "_source"];
-
-            if (!isServer || {(side group _source) isNotEqualTo KPLIB_side_player}) exitWith {};
-
-            [_vehicle getVariable ["KPLIB_enemy_convoy", locationNull]] call KPLIB_fnc_enemy_alertConvoy;
-        }];
+        [_vehicle] call KPLIB_fnc_enemy_watchConvoyVehicle;
+        ["KPLIB_enemy_event_convoyWatchRequested", [_vehicle], entities "HeadlessClient_F"] call CBA_fnc_targetEvent;
         (units (_vehicle getVariable ["KPLIB_enemy_crewGroup", grpNull])) joinSilent _convoy;
         _vehicles pushBack _vehicle;
     };

@@ -8,6 +8,8 @@
         Allow inheritance <BOOL> (default false)
     ]
     _this is the reference to the object with the classname
+    The code runs on every machine when an object of the class initializes, including for players who join later,
+    so wrap commands with a global effect in a local or isServer check
 
     Example:
         KPLIB_objectInits = [
@@ -27,13 +29,13 @@ KPLIB_objectInits = [
     // Set KP logo on white flag
     [
         ["Flag_White_F"],
-        {_this setFlagTexture "res\flag_kp_co.paa";}
+        {if (local _this) then {_this setFlagTexture "res\flag_kp_co.paa";};}
     ],
 
     // Add helipads to zeus, as they can't be recycled after built
     [
         ["Helipad_base_F", "LAND_uns_Heli_pad", "Helipad", "LAND_uns_evac_pad", "LAND_uns_Heli_H"],
-        {{[_x, [[_this], true]] remoteExecCall ["addCuratorEditableObjects", 2]} forEach allCurators;},
+        {if (isServer) then {{_x addCuratorEditableObjects [[_this], true]} forEach allCurators;};},
         true
     ],
 
@@ -41,27 +43,32 @@ KPLIB_objectInits = [
     [
         [KPLIB_b_fobBox, KPLIB_b_fobTruck],
         {
-            [_this] spawn {
-                params ["_fobBox"];
-                waitUntil {sleep 0.1; time > 0};
-                if ((typeOf _fobBox) isEqualTo KPLIB_b_fobBox) then {
-                    [_fobBox] call KPLIB_fnc_fob_setBoxMass;
-                    [_fobBox] remoteExecCall ["KPLIB_fnc_logistics_addViVActions", 0, _fobBox];
+            private _isBox = (typeOf _this) isEqualTo KPLIB_b_fobBox;
+
+            if (_isBox && {local _this}) then {
+                [_this] call KPLIB_fnc_fob_setBoxMass;
+            };
+
+            if (hasInterface) then {
+                if (_isBox) then {
+                    [_this] call KPLIB_fnc_logistics_addViVActions;
                 };
-                [_fobBox] remoteExecCall ["KPLIB_fnc_build_addFobDeployAction", 0, _fobBox];
+
+                [_this] call KPLIB_fnc_build_addFobDeployAction;
             };
         }
     ],
 
-    // Add FOB building damage handler override and repack action
+    // Add FOB building damage override and repack action
     [
         [KPLIB_b_fobBuilding],
         {
-            _this addEventHandler ["HandleDamage", {0}];
-            [_this] spawn {
-                params ["_fob"];
-                waitUntil {sleep 0.1; time > 0};
-                [_fob] remoteExecCall ["KPLIB_fnc_fob_addRepackageAction", 0, _fob];
+            if (local _this) then {
+                _this allowDamage false;
+            };
+
+            if (hasInterface) then {
+                [_this] call KPLIB_fnc_fob_addRepackageAction;
             };
         }
     ],
@@ -69,73 +76,49 @@ KPLIB_objectInits = [
     // Add ViV action to Arsenal crate
     [
         [KPLIB_b_arsenal],
-        {
-            [_this] spawn {
-                params ["_arsenal"];
-                waitUntil {sleep 0.1; time > 0};
-                [_arsenal] remoteExecCall ["KPLIB_fnc_logistics_addViVActions", 0, _arsenal];
-            };
-        }
-    ],
-
-    // Add storage type variable to built storage areas (only for FOB built/loaded ones)
-    [
-        [KPLIB_b_smallStorage, KPLIB_b_largeStorage],
-        {_this setVariable ["KPLIB_storage_type", 0, true];}
+        {if (hasInterface) then {[_this] call KPLIB_fnc_logistics_addViVActions;};}
     ],
 
     // Add ACE variables to corresponding building types
     [
         [KPLIB_b_logiStation],
-        {_this setVariable ["ace_isRepairFacility", 1, true];}
+        {_this setVariable ["ace_isRepairFacility", 1];}
     ],
     [
         KPLIB_medical_facilities,
-        {_this setVariable ["ace_medical_isMedicalFacility", true, true];}
+        {_this setVariable ["ace_medical_isMedicalFacility", true];}
     ],
     [
         KPLIB_medical_vehicles,
-        {_this setVariable ["ace_medical_isMedicalVehicle", true, true];}
+        {_this setVariable ["ace_medical_isMedicalVehicle", true];}
     ],
-    
+
     // Switch on AA radars
     [
         ["B_Radar_System_01_F"],
-        {
-            _this setVehicleRadar 1;
-        }
+        {if (local _this) then {_this setVehicleRadar 1;};}
     ],
 
     // Lock SAM allSites
     [
         ["B_Radar_System_01_F", "B_SAM_System_03_F"],
         {
-            _this setVehicleLock "LOCKED";
-            _this lockDriver true;
+            if (local _this) then {
+                _this setVehicleLock "LOCKED";
+                _this lockDriver true;
+            };
         }
     ],
 
     // Hide Cover on big GM trucks
     [
         ["gm_ge_army_kat1_454_cargo", "gm_ge_army_kat1_454_cargo_win"],
-        {_this animateSource ["cover_unhide", 0, true];}
+        {if (local _this) then {_this animateSource ["cover_unhide", 0, true];};}
     ],
 
     // Add valid vehicles to support module, if system is enabled
     [
         KPLIB_param_supportModule_artyVeh,
-        {if (KPLIB_param_supportModule > 0) then {KPLIB_param_supportModule_arty synchronizeObjectsAdd [_this];};}
-    ],
-
-    // Disable autocombat (if set in parameters) and fleeing
-    [
-        ["Man"],
-        {
-            if (!(KPLIB_param_autodanger) && {(side _this) isEqualTo KPLIB_side_player}) then {
-                _this disableAI "AUTOCOMBAT";
-            };
-            _this allowFleeing 0;
-        },
-        true
+        {if (isServer && {KPLIB_param_supportModule > 0}) then {KPLIB_param_supportModule_arty synchronizeObjectsAdd [_this];};}
     ]
 ];

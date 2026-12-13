@@ -31,7 +31,6 @@ private _crate = createVehicle [_class, _position, [], 0, "NONE"];
 _crate setMass CRATE_MASS;
 _crate setVariable ["KPLIB_crate_value", _amount, true];
 [_crate, true] call KPLIB_fnc_core_clearCargo;
-[_crate] call KPLIB_fnc_core_addObjectInit;
 
 ["KPLIB_resources_event_crateLooseChanged", [_crate, true]] call CBA_fnc_globalEvent;
 

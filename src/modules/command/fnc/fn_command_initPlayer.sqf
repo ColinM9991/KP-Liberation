@@ -21,17 +21,17 @@
 
 ["KPLIB_command_event_playerJoined", [getPlayerUID player, name player]] call CBA_fnc_serverEvent;
 
-if (KPLIB_param_permissions) then {
-    [{
-        params ["", "_handle"];
+if (KPLIB_param_permissions && {PGVAR(permissions, []) isEqualTo []}) then {
+    hint localize "STR_PERMISSION_WARNING";
 
-        if (PGVAR(permissions, []) isNotEqualTo []) exitWith {
-            hintSilent "";
-            [_handle] call CBA_fnc_removePerFrameHandler;
-        };
+    ["KPLIB_command_event_permissionsChanged", {
+        params [["_permissions", [], [[]]]];
 
-        hint localize "STR_PERMISSION_WARNING";
-    }, PERMISSION_WARNING_INTERVAL] call CBA_fnc_addPerFrameHandler;
+        if (_permissions isEqualTo []) exitWith {};
+
+        hintSilent "";
+        [_thisType, _thisId] call CBA_fnc_removeEventHandler;
+    }, []] call CBA_fnc_addEventHandlerArgs;
 };
 
 if (KPLIB_param_cmdrWhitelist) then {

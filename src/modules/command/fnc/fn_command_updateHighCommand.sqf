@@ -9,8 +9,7 @@
         Hands high command to the current commander and keeps the commanded groups up to date.
 
     Parameter(s):
-        _arguments - Unused [ANY]
-        _handle - Handle of the per frame handler [NUMBER]
+        None
 
     Returns:
         Nothing
@@ -18,11 +17,7 @@
 
 #include "..\defines.hpp"
 
-params ["", "_handle"];
-
-if (KPLIB_endgame > 0) exitWith {
-    [_handle] call CBA_fnc_removePerFrameHandler;
-};
+if (KPLIB_endgame > 0) exitWith {};
 
 private _commander = [] call KPLIB_fnc_command_getCommander;
 

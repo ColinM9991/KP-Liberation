@@ -19,6 +19,8 @@ class Resources {
     class resources_save {};
     class resources_start {};
     class resources_update {};
+    class resources_requestUpdate {};
+    class resources_handleObjectRemoved {};
     class resources_updateCounts {};
     class resources_updateProduction {};
     class resources_produce {};

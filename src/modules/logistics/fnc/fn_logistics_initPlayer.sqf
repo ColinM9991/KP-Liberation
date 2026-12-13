@@ -53,5 +53,14 @@ player addEventHandler ["GetInMan", {
 [KPLIB_fnc_logistics_consumeFuel, FUEL_TICK_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
 if (!KPLIB_ace) then {
-    [KPLIB_fnc_logistics_resupply, RESUPPLY_INTERVAL] call CBA_fnc_addPerFrameHandler;
+    SVAR(resupplyRunning, false);
+
+    ["vehicle", {
+        params ["_unit", "_vehicle"];
+
+        if (_vehicle isEqualTo _unit || {GVAR(resupplyRunning)}) exitWith {};
+
+        SVAR(resupplyRunning, true);
+        [KPLIB_fnc_logistics_resupply, RESUPPLY_INTERVAL] call CBA_fnc_addPerFrameHandler;
+    }, true] call CBA_fnc_addPlayerEventHandler;
 };

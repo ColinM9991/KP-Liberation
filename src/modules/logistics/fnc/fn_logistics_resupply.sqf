@@ -7,16 +7,19 @@
 
     Description:
         Repairs, rearms and refuels the vehicle the local player commands while it stands near a
-        matching support vehicle or building. Used when ACE is not loaded.
+        matching support vehicle or building. Used when ACE is not loaded and stops once the player is on foot.
 
     Parameter(s):
-        None
+        _arguments - Unused [ANY]
+        _handle - Handle of the per frame handler [NUMBER]
 
     Returns:
         Nothing
 */
 
 #include "..\defines.hpp"
+
+params ["", "_handle"];
 
 private _vehicle = objectParent player;
 private _messages = [];
@@ -63,3 +66,8 @@ if (_text isNotEqualTo "" || {GVAR(resupplyShown)}) then {
 };
 
 SVAR(resupplyShown, _text isNotEqualTo "");
+
+if (isNull _vehicle) then {
+    [_handle] call CBA_fnc_removePerFrameHandler;
+    SVAR(resupplyRunning, false);
+};

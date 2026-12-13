@@ -72,7 +72,6 @@ if (_class in KPLIB_o_helicopters) then {
 };
 
 [_vehicle] call KPLIB_fnc_core_clearCargo;
-[_vehicle] call KPLIB_fnc_core_addObjectInit;
 
 private _isMilitia = _class in KPLIB_o_militiaVehicles;
 private _group = grpNull;

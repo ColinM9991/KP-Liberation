@@ -56,4 +56,6 @@ if (isNull _zeus || {(_zeus getVariable ["KPLIB_limited", false]) isNotEqualTo _
 
 _player assignCurator _zeus;
 
+[KPLIB_fnc_command_syncZeusObjects] call CBA_fnc_execNextFrame;
+
 ["KPLIB_command_event_zeusAssigned", [_zeus, _limited], _player] call CBA_fnc_targetEvent;

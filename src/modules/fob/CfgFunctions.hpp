@@ -40,6 +40,7 @@ class Fob {
     class fob_repackage {};
     class fob_startFirstFob {};
     class fob_spawnBox {};
+    class fob_handleStartBoxRemoved {};
     class fob_setBoxMass {};
     class fob_getLocationName {};
     class fob_addClearance {};

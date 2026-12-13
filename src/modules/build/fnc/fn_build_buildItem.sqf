@@ -27,7 +27,10 @@ isNil {
     _vehicle setPosWorld _position;
 };
 
-[_vehicle] call KPLIB_fnc_core_addObjectInit;
+if (_className in KPLIB_storageBuildings) then {
+    _vehicle setVariable ["KPLIB_storage_type", 0, true];
+};
+
 [_vehicle] call KPLIB_fnc_core_clearCargo;
 
 if(unitIsUAV _vehicle) then {

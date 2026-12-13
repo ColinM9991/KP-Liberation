@@ -2,7 +2,7 @@
     File: fn_command_startHighCommand.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -40,7 +40,27 @@
         ], true];
     }] call CBA_fnc_waitUntilAndExecute;
 
-    [KPLIB_fnc_command_updateHighCommand, HIGHCOMMAND_INTERVAL] call CBA_fnc_addPerFrameHandler;
+    {
+        [_x, {[] call KPLIB_fnc_command_requestHighCommandUpdate;}] call KPLIB_fnc_core_addMissionEventHandler;
+    } forEach ["GroupCreated", "GroupDeleted", "EntityRespawned", "OnUserSelectedPlayer", "HandleDisconnect"];
+
+    ["EntityKilled", {
+        params ["_unit"];
+
+        if ((side group _unit) isEqualTo KPLIB_side_player) then {
+            [] call KPLIB_fnc_command_requestHighCommandUpdate;
+        };
+    }] call KPLIB_fnc_core_addMissionEventHandler;
+
+    [{
+        params ["", "_handle"];
+
+        if (KPLIB_endgame > 0) exitWith {
+            [_handle] call CBA_fnc_removePerFrameHandler;
+        };
+
+        [] call KPLIB_fnc_command_updateHighCommand;
+    }, HIGHCOMMAND_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
     ["High Command started", "HIGHCOMMAND"] call KPLIB_fnc_core_log;
 }] call CBA_fnc_waitUntilAndExecute;

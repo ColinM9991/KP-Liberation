@@ -285,7 +285,6 @@
 #define NAME_TAG_ICON_COMMANDER "\A3\Ui_f\data\GUI\Cfg\Ranks\general_gs.paa"
 #define NAME_TAG_ICON_WOUNDED "\A3\ui_f\data\map\vehicleicons\pictureHeal_ca.paa"
 
-#define COMMS_INTERVAL 10
 #define COMMS_RECORD "comms"
 #define COMMS_GROUP_VARIABLE "KPLIB_player_channel"
 #define COMMS_BASE_FREQUENCY 50

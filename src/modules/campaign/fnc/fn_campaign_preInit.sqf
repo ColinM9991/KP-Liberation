@@ -2,7 +2,7 @@
     File: fn_campaign_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -42,7 +42,7 @@ if (isServer) then {
     ["KPLIB_campaign_event_journalRequested", KPLIB_fnc_campaign_sendJournal] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_objectiveSecureRequested", KPLIB_fnc_campaign_secureObjective] call CBA_fnc_addEventHandler;
 
-    addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_campaign_recordKill;}];
+    ["EntityKilled", {_this call KPLIB_fnc_campaign_recordKill;}] call KPLIB_fnc_core_addMissionEventHandler;
 
     ["KPLIB_core_event_diagnosticsCollected", {
         params ["_entries"];

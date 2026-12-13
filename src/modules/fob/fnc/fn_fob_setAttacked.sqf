@@ -31,6 +31,7 @@ if (_attacked) then {
 };
 
 PSVAR(attacks, _attacks);
+["KPLIB_fob_event_attacksChanged", [_attacks]] call CBA_fnc_globalEvent;
 
 if (_attacked) then {
     ["KPLIB_fob_event_attacked", [_position, [_position] call KPLIB_fnc_fob_getName]] call CBA_fnc_globalEvent;

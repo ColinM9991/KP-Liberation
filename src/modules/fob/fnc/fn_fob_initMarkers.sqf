@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Keeps the map markers of attacked FOBs up to date. Runs on every machine with an interface.
+        Shows the FOB and FOB attack map markers and updates them when the server reports a change. Runs on every machine with an interface.
 
     Parameter(s):
         None
@@ -20,12 +20,17 @@
 SVAR(fobMarkers, []);
 SVAR(markedFobs, []);
 
-[{
-    private _fobs = PGVAR(fobs, []);
+[PGVAR(fobs, [])] call KPLIB_fnc_fob_updateMarkers;
+[ATTACK_MARKER_PREFIX, PGVAR(attacks, [])] call KPLIB_fnc_core_showAttackMarkers;
 
-    if (_fobs isNotEqualTo GVAR(markedFobs)) then {
-        [_fobs] call KPLIB_fnc_fob_updateMarkers;
-    };
+["KPLIB_fob_event_fobsChanged", {
+    params [["_fobs", [], [[]]]];
 
-    [ATTACK_MARKER_PREFIX, PGVAR(attacks, [])] call KPLIB_fnc_core_updateAttackMarkers;
-}, MARKER_UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;
+    [_fobs] call KPLIB_fnc_fob_updateMarkers;
+}] call CBA_fnc_addEventHandler;
+
+["KPLIB_fob_event_attacksChanged", {
+    params [["_attacks", [], [[]]]];
+
+    [ATTACK_MARKER_PREFIX, _attacks] call KPLIB_fnc_core_showAttackMarkers;
+}] call CBA_fnc_addEventHandler;

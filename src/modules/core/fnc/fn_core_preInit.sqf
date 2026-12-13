@@ -2,7 +2,7 @@
     File: fn_core_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -19,6 +19,8 @@
 
 KPLIB_coreLogic = createHashMap;
 
+SVAR(missionEvents, createHashMap);
+
 KPLIB_init = false;
 KPLIB_endgame = 0;
 KPLIB_respawn_marker = "respawn";
@@ -28,6 +30,8 @@ enableSaving [false, false];
 
 SVAR(objectInitsCache, createHashMap);
 SVAR(attackMarkerCounts, createHashMap);
+SVAR(shownAttacks, createHashMap);
+SVAR(attackTimers, createHashMap);
 SVAR(attackSlotOwner, locationNull);
 SVAR(attackSlotFreeTime, 0);
 SVAR(discordState, "");
@@ -76,11 +80,8 @@ if (KPLIB_ace) then {["ACE detected. Deactivating resupply script from Liberatio
 
     _vehicle setVehicleAmmo _ammo;
 }] call CBA_fnc_addEventHandler;
-["KPLIB_core_event_groupCleanupRequested", {
-    params [["_group", grpNull, [grpNull]]];
 
-    _group deleteGroupWhenEmpty true;
-}] call CBA_fnc_addEventHandler;
+[] call KPLIB_fnc_core_initGroupCleanup;
 
 if (hasInterface) then {
     ["KPLIB_core_event_notificationRequested", {
@@ -95,7 +96,7 @@ if (hasInterface) then {
 };
 
 if (isServer) then {
-    addMissionEventHandler ["EntityKilled", {_this call KPLIB_fnc_core_handleKill;}];
+    ["EntityKilled", {_this call KPLIB_fnc_core_handleKill;}] call KPLIB_fnc_core_addMissionEventHandler;
 
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_core_startServer;}] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_logRequested", KPLIB_fnc_core_log] call CBA_fnc_addEventHandler;

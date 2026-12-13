@@ -6,10 +6,10 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Replaces Potato 01 a short time after it was destroyed. A wreck at the start base is removed.
+        Replaces Potato 01 a short time after it was destroyed or deleted. A wreck at the start base is removed.
 
     Parameter(s):
-        None
+        _removed - Object that is being deleted [OBJECT, defaults to objNull]
 
     Returns:
         Nothing
@@ -17,9 +17,13 @@
 
 #include "..\defines.hpp"
 
+params [
+    ["_removed", objNull, [objNull]]
+];
+
 private _potato = PGVAR(potato, objNull);
 
-if (alive _potato || {GVAR(potatoRespawning)}) exitWith {};
+if ((alive _potato && {_potato isNotEqualTo _removed}) || {GVAR(potatoRespawning)}) exitWith {};
 
 SVAR(potatoRespawning, true);
 ["stats_potato_respawns"] call KPLIB_fnc_campaign_addStat;

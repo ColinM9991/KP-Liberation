@@ -19,7 +19,6 @@
 
 [] call KPLIB_fnc_core_startEnvironment;
 [] call KPLIB_fnc_core_initFpsMarker;
-[] call KPLIB_fnc_core_initGroupCleanup;
 
 {
     deleteVehicle _x;

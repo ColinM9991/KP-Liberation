@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Shows the other groups of the player side on the map.
+        Shows the other groups of the player side on the map. Runs while the map is open.
 
     Parameter(s):
         None

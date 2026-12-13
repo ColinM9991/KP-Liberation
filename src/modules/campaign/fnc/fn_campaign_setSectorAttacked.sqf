@@ -31,6 +31,7 @@ if (_attacked) then {
 };
 
 PSVAR(attacks, _attacks);
+["KPLIB_campaign_event_attacksChanged", [_attacks]] call CBA_fnc_globalEvent;
 
 if (_attacked) then {
     ["KPLIB_campaign_event_sectorAttacked", [_marker]] call CBA_fnc_globalEvent;

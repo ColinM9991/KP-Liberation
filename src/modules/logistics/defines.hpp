@@ -152,7 +152,6 @@
 #define PLACEMENT_SETTLE_DELAY 0.5
 #define START_VEHICLES [["littlebird_", KPLIB_b_addHeli], ["boat_", KPLIB_b_addBoat]]
 
-#define POTATO_CHECK_INTERVAL 5
 #define POTATO_RESPAWN_DELAY 10
 #define POTATO_MARKER "huronmarker"
 

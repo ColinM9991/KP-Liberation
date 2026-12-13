@@ -63,4 +63,6 @@ private _remaining = +_resources;
     if (_remaining isEqualTo [0, 0, 0]) then {break};
 } forEach _storages;
 
+[] call KPLIB_fnc_resources_requestUpdate;
+
 _remaining

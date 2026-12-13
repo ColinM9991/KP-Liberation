@@ -2,11 +2,11 @@
     File: fn_core_initGroupCleanup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Periodically marks every group to be deleted once it is empty.
+        Marks every group that becomes local to this machine to be deleted once it is empty.
 
     Parameter(s):
         None
@@ -15,12 +15,18 @@
         Nothing
 */
 
-#include "..\defines.hpp"
+["GroupCreated", {
+    params ["_group"];
 
-if (!isServer) exitWith {};
+    _group addEventHandler ["Local", {
+        params ["_group", "_isLocal"];
 
-[{
-    {
-        ["KPLIB_core_event_groupCleanupRequested", [_x], _x] call CBA_fnc_targetEvent;
-    } forEach (allGroups select {!isGroupDeletedWhenEmpty _x});
-}, GROUP_CLEANUP_INTERVAL] call CBA_fnc_addPerFrameHandler;
+        if (_isLocal) then {
+            [_group] call KPLIB_fnc_core_flagGroupCleanup;
+        };
+    }];
+
+    if (local _group) then {
+        [_group] call KPLIB_fnc_core_flagGroupCleanup;
+    };
+}] call KPLIB_fnc_core_addMissionEventHandler;

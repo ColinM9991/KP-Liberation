@@ -2,7 +2,7 @@
     File: fn_resources_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -51,8 +51,28 @@ if (isServer) then {
         if !(missionNamespace getVariable ["KPLIB_saveLoaded", false]) exitWith {};
 
         [] call KPLIB_fnc_resources_updateProduction;
-        [] call KPLIB_fnc_resources_update;
+        [] call KPLIB_fnc_resources_requestUpdate;
     }] call CBA_fnc_addEventHandler;
+
+    {
+        [_x, {[] call KPLIB_fnc_resources_requestUpdate;}] call CBA_fnc_addEventHandler;
+    } forEach [
+        "KPLIB_build_event_itemBuilt",
+        "KPLIB_fob_event_removed",
+        "KPLIB_campaign_event_sectorCaptured",
+        "KPLIB_campaign_event_sectorLost"
+    ];
+
+    ["EntityKilled", {
+        params ["_object"];
+
+        [_object] call KPLIB_fnc_resources_handleObjectRemoved;
+    }] call KPLIB_fnc_core_addMissionEventHandler;
+    ["EntityDeleted", {
+        params ["_object"];
+
+        [_object] call KPLIB_fnc_resources_handleObjectRemoved;
+    }] call KPLIB_fnc_core_addMissionEventHandler;
 
     ["KPLIB_fob_event_built", KPLIB_fnc_resources_scheduleStartCrates] call CBA_fnc_addEventHandler;
     ["KPLIB_fob_event_built", KPLIB_fnc_resources_refresh] call CBA_fnc_addEventHandler;

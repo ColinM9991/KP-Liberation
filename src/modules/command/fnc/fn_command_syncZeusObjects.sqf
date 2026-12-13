@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Keeps the objects every Zeus may edit up to date.
+        Brings the objects every Zeus may edit fully up to date, as a safety net for the event driven updates.
 
     Parameter(s):
         None
@@ -21,40 +21,10 @@ private _curators = allCurators select {!isNull (getAssignedCuratorUnit _x)};
 
 if (_curators isEqualTo []) exitWith {};
 
-private _classes = GVAR(zeusClasses);
-
-if (isNil "_classes") then {
-    _classes = createHashMapFromArray (([KPLIB_b_potato01] + KPLIB_crates) apply {[_x, true]});
-    _classes merge KPLIB_b_allVeh_classes;
-
-    if (KPLIB_param_zeusAddEnemies) then {
-        _classes merge KPLIB_o_allVeh_classes;
-    };
-
-    SVAR(zeusClasses, _classes);
-};
-
-private _editable = allUnits select {
-    alive _x
-    && {
-        side group _x isEqualTo KPLIB_side_player
-        || {KPLIB_param_zeusAddEnemies && {side group _x isNotEqualTo KPLIB_side_civilian}}
-    }
-    && {!(ZEUS_SUPPORT_HQ_NAME in (vehicleVarName _x))}
-};
-
-_editable append (vehicles select {
-    alive _x
-    && {isNull (attachedTo _x)}
-    && {
-        (typeOf _x) in _classes
-        || {_x getVariable ["KPLIB_captured", false]}
-        || {_x getVariable ["KPLIB_seized", false]}
-    }
-});
+private _candidates = allUnits + vehicles + allPlayers;
+private _editable = (_candidates arrayIntersect _candidates) select {[_x] call KPLIB_fnc_command_isZeusEditable};
 
 _editable append switchableUnits;
-_editable append (allPlayers - (entities "HeadlessClient_F"));
 
 {
     private _current = curatorEditableObjects _x;

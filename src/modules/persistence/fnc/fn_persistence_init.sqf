@@ -2,7 +2,7 @@
     File: fn_persistence_init.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -30,16 +30,15 @@ if (hasInterface) then {
         }];
     }] call CBA_fnc_waitUntilAndExecute;
 } else {
-    addMissionEventHandler ["HandleDisconnect", {
+    ["HandleDisconnect", {
         params ["_unit"];
 
-        if ((allPlayers - (entities "HeadlessClient_F") - [_unit]) isNotEqualTo []) exitWith {false};
+        if ((allPlayers - (entities "HeadlessClient_F") - [_unit]) isNotEqualTo []) exitWith {};
 
         deleteVehicle _unit;
         ["Last player disconnected. Saving mission data.", "SAVE"] call KPLIB_fnc_core_log;
         [] call KPLIB_fnc_persistence_save;
-        false
-    }];
+    }] call KPLIB_fnc_core_addMissionEventHandler;
 };
 
 [] call KPLIB_fnc_persistence_load;

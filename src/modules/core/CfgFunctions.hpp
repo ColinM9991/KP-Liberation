@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -33,8 +33,13 @@ class Core {
     class core_getLessLoadedHC {};
     class core_offloadGroup {};
     class core_initFpsMarker {};
+    class core_addMissionEventHandler {};
     class core_initGroupCleanup {};
-    class core_addObjectInit {};
+    class core_flagGroupCleanup {};
+    class core_applyObjectInits {};
+    class core_registerObjectInits {};
+    class core_initUnitBehaviour {};
+    class core_showAttackMarkers {};
     class core_createManagedUnit {};
     class core_protectObject {};
     class core_clearCargo {};

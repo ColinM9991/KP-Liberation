@@ -2,7 +2,7 @@
     File: fn_player_handleDisconnect.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-13
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -14,7 +14,7 @@
         _uid - Steam id of the player [STRING, defaults to ""]
 
     Returns:
-        false, so the unit is not kept as AI [BOOL]
+        Nothing
 */
 
 params [
@@ -26,5 +26,3 @@ params [
 if (KPLIB_param_playerPersistence > 0) then {
     [_unit, _uid, true] call KPLIB_fnc_player_saveRecord;
 };
-
-false

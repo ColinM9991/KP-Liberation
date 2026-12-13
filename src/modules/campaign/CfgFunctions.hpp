@@ -46,6 +46,7 @@ class Campaign {
     class campaign_getActiveSectors {};
     class campaign_getAttacks {};
     class campaign_initMarkers {};
+    class campaign_showAttackMarkers {};
     class campaign_updateSectorMarkers {};
     class campaign_recordKill {};
     class campaign_isCapitalActive {};

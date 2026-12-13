@@ -25,5 +25,5 @@ private _towers = GVAR(towers);
     private _tower = createVehicle [_towers getOrDefaultCall [_x, {selectRandom KPLIB_radioTowerClassnames}, true], _position, [], 0, "CAN_COLLIDE"];
     _tower setPos _position;
     _tower setVectorUp [0, 0, 1];
-    _tower addEventHandler ["HandleDamage", {0}];
+    _tower allowDamage false;
 } forEach KPLIB_sectors_tower;

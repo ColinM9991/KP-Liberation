@@ -45,7 +45,6 @@ for "_plane" from 1 to _count do {
 
     createVehicleCrew _vehicle;
     _vehicle flyInHeight (120 + random 180);
-    [_vehicle] call KPLIB_fnc_core_addObjectInit;
     (crew _vehicle) joinSilent _group;
 };
 

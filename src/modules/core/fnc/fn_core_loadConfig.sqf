@@ -28,3 +28,4 @@
 [] call KPLIB_fnc_core_loadPresets;
 
 [] call compileScript ["KPLIB_objectInits.sqf"];
+[] call KPLIB_fnc_core_registerObjectInits;

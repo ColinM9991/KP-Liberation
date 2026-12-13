@@ -41,7 +41,6 @@ private _spawnedVehicles = [];
     };
 
     private _vehicle = createVehicle [_x, _vehiclePosition, [], 0, "NONE"];
-    [_vehicle] call KPLIB_fnc_core_addObjectInit;
     _spawnedVehicles pushBack _vehicle;
 } forEach _vehicles;
 

@@ -27,7 +27,6 @@
         private _vehicle = [_class, _placeholder] call KPLIB_fnc_logistics_placeVehicle;
         [_vehicle] call KPLIB_fnc_core_clearCargo;
         _vehicle setVariable ["KPLIB_preplaced", true, true];
-        [_vehicle] call KPLIB_fnc_core_addObjectInit;
 
         _index = _index + 1;
         _placeholder = missionNamespace getVariable [format ["%1%2", _prefix, _index], objNull];

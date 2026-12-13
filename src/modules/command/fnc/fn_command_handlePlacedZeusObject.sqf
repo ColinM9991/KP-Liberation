@@ -31,7 +31,7 @@ if (_isVehicle) then {
     [_object] call KPLIB_fnc_core_clearCargo;
 
     {
-        [_x] call KPLIB_fnc_core_addObjectInit;
+        [_x] call KPLIB_fnc_core_initUnitBehaviour;
     } forEach (crew _object);
 };
 
@@ -42,6 +42,8 @@ if (_isCrate) then {
     ["KPLIB_resources_event_crateLooseChanged", [_object, true]] call CBA_fnc_globalEvent;
 };
 
-[_object] call KPLIB_fnc_core_addObjectInit;
+if (_object in allUnits) then {
+    [_object] call KPLIB_fnc_core_initUnitBehaviour;
+};
 
 true

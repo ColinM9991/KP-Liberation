@@ -63,6 +63,9 @@ class Command {
     class command_initAssignedZeus {};
     class command_handlePlacedZeusObject {};
     class command_syncZeusObjects {};
+    class command_requestHighCommandUpdate {};
+    class command_isZeusEditable {};
+    class command_addZeusObjects {};
     class command_startHighCommand {};
     class command_updateHighCommand {};
     class command_linkSupportModule {};

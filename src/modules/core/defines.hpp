@@ -19,9 +19,10 @@
 
 #define FPS_MARKER_INTERVAL 15
 #define WORK_FRAME_BUDGET 0.002
-#define GROUP_CLEANUP_INTERVAL 600
+#define GROUP_CLEANUP_TIMEOUT 60
 #define DEFENDER_COMBAT_DELAY 3
 #define ATTACK_MARKER_TYPE "mil_objective"
+#define ATTACK_TIMER_INTERVAL 1
 #define HINT_DURATION 3
 #define CAPTIVE_SURRENDER_ANIMATION "AmovPercMstpSnonWnonDnon_AmovPercMstpSsurWnonDnon"
 #define CAPTIVE_STAND_ANIMATION "AmovPercMstpSsurWnonDnon_AmovPercMstpSnonWnonDnon"

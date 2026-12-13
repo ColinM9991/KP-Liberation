@@ -22,12 +22,11 @@
 #define PERMISSION_DEFAULT_UID "Default"
 #define PERMISSION_LEGACY_KEYS ["light", "armored", "air", "construction", "recycling", "misc"]
 #define PERMISSION_EXPORT_KEY "KPLIB_command_permissionsExport"
-#define PERMISSION_WARNING_INTERVAL 5
 #define WHITELIST_CHECK_DELAY 2
 
 #define VEHICLE_PERMISSIONS [["Car", "light", "STR_PERMISSION_NO_LIGHT"], ["Tank", "armored", "STR_PERMISSION_NO_ARMOR"], ["Air", "air", "STR_PERMISSION_NO_AIR"]]
 
-#define ZEUS_SYNC_INTERVAL 10
+#define ZEUS_SYNC_INTERVAL 120
 #define ZEUS_REQUEST_DELAY 5
 #define ZEUS_MODULE_POSITION [-7580, -7580, 0]
 #define ZEUS_COEF_BLOCKED -1e8
@@ -35,7 +34,8 @@
 #define ZEUS_LIMITED_RADIUS 1000
 #define ZEUS_LIMITED_CEILING 250
 
-#define HIGHCOMMAND_INTERVAL 5
+#define HIGHCOMMAND_INTERVAL 30
+#define HIGHCOMMAND_UPDATE_DELAY 1
 #define HIGHCOMMAND_START_DELAY 5
 #define MARTA_COLOR_WEST [0, 0.3, 0.6, 1]
 #define MARTA_COLOR_EAST [0.5, 0, 0, 1]

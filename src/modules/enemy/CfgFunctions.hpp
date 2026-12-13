@@ -26,6 +26,8 @@ class Enemy {
     class enemy_completeTransfer {};
     class enemy_getTransferOperation {};
     class enemy_isConvoyAlive {};
+    class enemy_watchConvoyVehicle {};
+    class enemy_watchGroupDetection {};
     class enemy_deleteGarrison {};
     class enemy_reactToCapture {};
     class enemy_surrenderUnits {};

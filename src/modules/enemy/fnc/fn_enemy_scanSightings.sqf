@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reports the players that the enemy groups of this machine know about to the server.
+        Reports the players that the enemy groups of this machine have detected and still know about to the server.
 
     Parameter(s):
         None
@@ -17,7 +17,11 @@
 
 #include "..\defines.hpp"
 
-private _groups = allGroups select {local _x && {(side _x) isEqualTo KPLIB_side_enemy}};
+private _groups = allGroups select {
+    local _x
+    && {(side _x) isEqualTo KPLIB_side_enemy}
+    && {_x getVariable ["KPLIB_enemy_hasDetected", false]}
+};
 
 if (_groups isEqualTo []) exitWith {};
 
