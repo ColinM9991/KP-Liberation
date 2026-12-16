@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Validates a server build request and collects the full payment before creating the accepted items.
+        Fulfils the build orders a player can afford and is allowed to place.
 
     Parameter(s):
         _items - Requested placements [ARRAY, defaults to []]
@@ -23,7 +23,16 @@ params [
     ["_singleBuildEvent", [], [[]]]
 ];
 
-if (!isServer || {!isPlayer _player} || {!alive _player} || {_items isEqualTo []}) exitWith {};
+if (!isServer || {!isPlayer _player} || {_items isEqualTo []}) exitWith {};
+
+if !([_player] call KPLIB_fnc_build_canConstruct) exitWith {
+    if ((_singleBuildEvent param [0, ""]) isEqualTo "KPLIB_build_event_fobCreated") then {
+        FOB_build_in_progress = false;
+        publicVariable "FOB_build_in_progress";
+    };
+
+    ["KPLIB_build_event_itemsSkipped", [count _items], _player] call CBA_fnc_targetEvent;
+};
 
 if (_singleBuildEvent isNotEqualTo []) exitWith {
     [_items select 0, _player, _singleBuildEvent] call KPLIB_fnc_build_confirmSingle;

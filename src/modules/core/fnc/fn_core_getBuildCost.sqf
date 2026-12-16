@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Looks up a preset price. Callers validating a purchase can distinguish an unknown item from a free one.
+        Gets the cost of an item or squad in the selected preset.
 
     Parameter(s):
         _class - Class name or squad [STRING or ARRAY, defaults to ""]

@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates an individual recruit or a placed object on the server and announces successful creation.
+        Creates a recruit, vehicle or structure for the player side.
 
     Parameter(s):
         _className - Preset class [STRING, defaults to ""]

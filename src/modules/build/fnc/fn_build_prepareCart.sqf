@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Prices valid placements in order and allocates empty groups so unavailable squads are excluded before payment.
+        Determines which requested items can be built and how much they cost.
 
     Parameter(s):
         _items - Requested placements [ARRAY, defaults to []]

@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reserves the squad slots before queuing recruits. Each completed step releases its slot, including failed spawns.
+        Recruits a squad for the player side.
 
     Parameter(s):
         _group - Empty squad group [GROUP, defaults to grpNull]

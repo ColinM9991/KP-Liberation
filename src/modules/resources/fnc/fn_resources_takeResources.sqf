@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Removes the given resources from the crates stored in the given storage areas, newest crates
-        first. Plans deductions before changing any crate so a build can require full payment.
+        Withdraws supplies, ammo and fuel from storage, optionally requiring the full amount.
 
     Parameter(s):
         _storages - Storage areas [ARRAY, defaults to []]

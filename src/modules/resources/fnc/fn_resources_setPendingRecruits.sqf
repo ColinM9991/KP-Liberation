@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Reserves unit capacity for the recruits still waiting in a group's spawn queue.
+        Reserves capacity for recruits who have yet to join their group.
 
     Parameter(s):
         _group - Recruiting group [GROUP, defaults to grpNull]

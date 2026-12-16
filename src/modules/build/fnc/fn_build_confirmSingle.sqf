@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Checks a special placement against its allowed class before raising the corresponding build event.
+        Places a new FOB or sector storage building.
 
     Parameter(s):
         _item - Class, position and orientation [ARRAY, defaults to []]

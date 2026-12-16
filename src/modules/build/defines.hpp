@@ -17,6 +17,7 @@
 #define SVAR(var, val) (KPLIB_buildLogic setVariable [#var, val])
 #define GVAR(var) (KPLIB_buildLogic getVariable #var)
 
+#define BUILD_PERMISSION_CONSTRUCTION "construction"
 #define BUILD_EMPTY_CART_TOTALS [0, 0, 0, 0, 0, 0, 0]
 #define BUILD_KEY_CONFIRM DIK_RETURN
 #define BUILD_KEY_CONFIRM_ALT DIK_NUMPADENTER

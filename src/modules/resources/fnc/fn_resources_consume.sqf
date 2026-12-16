@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Checks the entire build cost against live FOB storage and takes payment in the same
-        unscheduled server call. A shortfall leaves every crate untouched.
+        Pays a build order in full from FOB storage or leaves the balance unchanged.
 
     Parameter(s):
         _fob - FOB position [ARRAY, defaults to []]

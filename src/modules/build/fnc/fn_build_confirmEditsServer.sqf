@@ -23,17 +23,21 @@ params [
     ["_player", objNull, [objNull]]
 ];
 
-if (isNull _player) exitWith {};
+if (!isServer || {!isPlayer _player}) exitWith {};
+
+if !([_player] call KPLIB_fnc_build_canConstruct) exitWith {
+    ["KPLIB_build_event_editsSkipped", [count _moves + count _removals], _player] call CBA_fnc_targetEvent;
+};
 
 private _fob = [getPosATL _player] call KPLIB_fnc_fob_getNearest;
+
 if (_fob isEqualTo [] || {(_player distance2D _fob) > KPLIB_range_fob}) exitWith {};
 
 private _isInFob = {
     _this inArea [_fob, KPLIB_range_fob, KPLIB_range_fob]
 };
 
-private _skipped = 0;
-private _applied = 0;
+private _moved = 0;
 
 {
     _x params [
@@ -49,13 +53,14 @@ private _applied = 0;
         || {!((getPosWorld _object) call _isInFob)}
         || {!(_position call _isInFob)}
     ) then {
-        _skipped = _skipped + 1;
         continue;
     };
 
     ["KPLIB_build_event_objectMoved", [_object, _position, _vectorDirAndUp], _object] call CBA_fnc_targetEvent;
-    _applied = _applied + 1;
+    _moved = _moved + 1;
 } forEach _moves;
+
+private _removed = [];
 
 {
     if (
@@ -63,19 +68,14 @@ private _applied = 0;
         || {!([_x] call KPLIB_fnc_build_isEditable)}
         || {!((getPosWorld _x) call _isInFob)}
     ) then {
-        _skipped = _skipped + 1;
         continue;
     };
 
-    private _removed = ["KPLIB_build_event_removalRequested", [_x, _player]] call CBA_fnc_localEvent;
-
-    if (isNil "_removed" || {_removed isNotEqualTo true}) then {
-        _skipped = _skipped + 1;
-        continue;
-    };
-
-    _applied = _applied + 1;
+    ["KPLIB_build_event_removalRequested", [_x, _player, _removed]] call CBA_fnc_localEvent;
 } forEach _removals;
+
+private _applied = _moved + count _removed;
+private _skipped = count _moves + count _removals - _applied;
 
 if (_applied > 0) then {
     [] call KPLIB_fnc_persistence_requestSave;

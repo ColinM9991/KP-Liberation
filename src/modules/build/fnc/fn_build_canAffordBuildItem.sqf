@@ -6,7 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Checks the cart cost against the published FOB balance before payment.
+        Checks whether a FOB can cover the cost of a build order.
 
     Parameter(s):
         _fob - FOB position [ARRAY, defaults to []]

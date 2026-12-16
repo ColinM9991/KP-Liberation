@@ -33,8 +33,7 @@ private _fob = [getPosATL _player] call KPLIB_fnc_fob_getNearest;
 if !([_object, _player, _fob] call KPLIB_fnc_logistics_canRecycle) exitWith {false};
 
 private _allowed = if (_buildEdit) then [{
-    [_object] call KPLIB_fnc_build_isEditable
-    && {[_player] call KPLIB_fnc_command_hasDirectAccess || {[_player, "construction"] call KPLIB_fnc_command_playerHasPermission}}
+    [_player] call KPLIB_fnc_build_canConstruct && {[_object] call KPLIB_fnc_build_isEditable}
 }, {
     (_player distance2D _object) < VEHICLE_ACTION_RADIUS
 }];

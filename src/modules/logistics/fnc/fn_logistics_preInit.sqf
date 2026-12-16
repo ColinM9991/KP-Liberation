@@ -6,8 +6,7 @@
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the replicated logistics state on the server and registers the module's event handlers.
-        Runs on every machine before mission objects are initialized.
+        Initializes the logistics module.
 
     Parameter(s):
         None
@@ -70,10 +69,13 @@ if (isServer) then {
     ["KPLIB_build_event_removalRequested", {
         params [
             ["_object", objNull, [objNull]],
-            ["_player", objNull, [objNull]]
+            ["_player", objNull, [objNull]],
+            ["_removed", [], [[]]]
         ];
 
-        [_object, _player, true] call KPLIB_fnc_logistics_recycle
+        if ([_object, _player, true] call KPLIB_fnc_logistics_recycle) then {
+            _removed pushBack _object;
+        };
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_logistics_event_vehicleSeized", {
         params [
