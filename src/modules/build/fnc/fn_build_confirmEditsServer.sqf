@@ -2,7 +2,7 @@
     File: fn_build_confirmEditsServer.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-13
-    Last Update: 2026-12-13
+    Last Update: 2026-12-16
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -67,7 +67,13 @@ private _applied = 0;
         continue;
     };
 
-    ["KPLIB_logistics_event_recycleRequested", [_x, _player]] call CBA_fnc_localEvent;
+    private _removed = ["KPLIB_build_event_removalRequested", [_x, _player]] call CBA_fnc_localEvent;
+
+    if (isNil "_removed" || {_removed isNotEqualTo true}) then {
+        _skipped = _skipped + 1;
+        continue;
+    };
+
     _applied = _applied + 1;
 } forEach _removals;
 

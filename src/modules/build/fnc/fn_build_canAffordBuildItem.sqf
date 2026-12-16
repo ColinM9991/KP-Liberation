@@ -1,30 +1,26 @@
 /*
-    File: fn_canAffordBuildItem.sqf
-    Author: ColinM https://github.com/ColinM9991/KP-Liberation
+    File: fn_build_canAffordBuildItem.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2022-07-28
-    Last Update: 2026-12-12
+    Last Update: 2026-12-16
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Determines whether an item can be afforded
+        Checks the cart cost against the published FOB balance before payment.
 
     Parameter(s):
-		_buildMode		- Numberical value representing the build mode
+        _fob - FOB position [ARRAY, defaults to []]
+        _cost - Supplies, ammo and fuel [ARRAY, defaults to [0, 0, 0]]
 
     Returns:
-        Boolean			- True if the item is affordable, otherwise false
+        True if the balance covers the cost [BOOL]
 */
-params[
+
+params [
     ["_fob", [], [[]]],
-	["_suppliesCost", 0, [0]],
-	["_ammoCost", 0, [0]],
-	["_fuelCost", 0, [0]]
+    ["_cost", [0, 0, 0], [[]], 3]
 ];
 
-([_fob] call KPLIB_fnc_resources_getFobResources) params ["", "_actualSupplies", "_actualAmmo", "_actualFuel"];
+([_fob] call KPLIB_fnc_resources_getFobResources) params ["", "_supplies", "_ammo", "_fuel"];
 
-private _isAffordable = !((_suppliesCost > 0 && {_suppliesCost > _actualSupplies})
-	|| {_ammoCost > 0 && {_ammoCost > _actualAmmo}}
-	|| {_fuelCost > 0 && {_fuelCost > _actualFuel}});
-
-_isAffordable
+((_cost vectorDiff [_supplies, _ammo, _fuel]) findIf {_x > 0}) isEqualTo -1

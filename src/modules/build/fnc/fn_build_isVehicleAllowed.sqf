@@ -1,41 +1,43 @@
 /*
-    File: fn_isVehicleAllowed.sqf
-    Author: ColinM https://github.com/ColinM9991/KP-Liberation
+    File: fn_build_isVehicleAllowed.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2022-07-28
-    Last Update: 2026-12-12
+    Last Update: 2026-12-16
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Determines whether the vehicle can be built based on the type of vehicle.
-        Example:
-        Ground vehicle, true.
-        UAV, true.
-        Jet, without the required resources, hangers and air building
-        Helicopter, without the required helipads and air building
+        Checks the air control upgrade and remaining aircraft slots at the requested FOB.
 
     Parameter(s):
+        _className - Vehicle class [STRING, defaults to ""]
+        _pendingHelis - Helicopters in the cart [NUMBER, defaults to 0]
+        _pendingPlanes - Planes in the cart [NUMBER, defaults to 0]
+        _fob - FOB position [ARRAY, defaults to []]
 
     Returns:
-        Boolean
+        True if the vehicle can be built [BOOL]
 */
-params[
+
+params [
     ["_className", "", [""]],
     ["_pendingHelis", 0, [0]],
-    ["_pendingPlanes", 0, [0]]
+    ["_pendingPlanes", 0, [0]],
+    ["_fob", [], [[]]]
 ];
 
-// If it's not an aircraft, return true
-if (!(_className in KPLIB_airSlots) && {!(_className in KPLIB_b_air_classes)}) exitWith { true };
+if !(_className in KPLIB_airSlots || {_className in KPLIB_b_air_classes}) exitWith {true};
+if ([_className] call KPLIB_fnc_core_isClassUAV) exitWith {true};
 
-// It's a UAV, return true
-if ([_className] call KPLIB_fnc_core_isClassUAV) exitWith { true };
+([_fob] call KPLIB_fnc_resources_getFobResources) params ["", "", "", "", "_hasAirControl"];
 
-// If it's a plane or helicopter and doesn't have the relevant resource requirements, return false
-if (((_className isKindOf "Plane") && {(([] call KPLIB_fnc_resources_getPlaneCount) + _pendingPlanes) >= ([] call KPLIB_fnc_resources_getPlaneSlots)})
-    || {(_className isKindOf "Helicopter") && {(([] call KPLIB_fnc_resources_getHeliCount) + _pendingHelis) >= ([] call KPLIB_fnc_resources_getHeliSlots)}}) exitWith { false };
+if (!_hasAirControl) exitWith {false};
 
-// Is there an air vehicle building nearby
-([player getVariable ["KPLIB_fobPos", [0, 0, 0]]] call KPLIB_fnc_resources_getFobResources) params ["", "", "", "", ["_hasAirControl", false]];
-if (!_hasAirControl || {(player getVariable ["KPLIB_fobName", ""]) isEqualTo ""}) exitWith { false };
-
-true
+switch (true) do {
+    case (_className isKindOf "Plane"): {
+        ([] call KPLIB_fnc_resources_getPlaneCount) + _pendingPlanes < ([] call KPLIB_fnc_resources_getPlaneSlots)
+    };
+    case (_className isKindOf "Helicopter"): {
+        ([] call KPLIB_fnc_resources_getHeliCount) + _pendingHelis < ([] call KPLIB_fnc_resources_getHeliSlots)
+    };
+    default {true};
+}

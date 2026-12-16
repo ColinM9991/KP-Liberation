@@ -2,7 +2,7 @@
     File: fn_logistics_getTarget.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-16
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -68,7 +68,7 @@ if ([PERMISSION_MISC] call KPLIB_fnc_command_hasPermission) then {
 if (
     (player distance2D _object) < VEHICLE_ACTION_RADIUS
     && {[PERMISSION_RECYCLE] call KPLIB_fnc_command_hasPermission}
-    && {[_object] call KPLIB_fnc_logistics_canRecycle}
+    && {[_object, player, [getPosATL player] call KPLIB_fnc_fob_getNearest] call KPLIB_fnc_logistics_canRecycle}
 ) then {
     _actions pushBack ACTION_RECYCLE;
 };
