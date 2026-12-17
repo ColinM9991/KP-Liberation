@@ -2,7 +2,7 @@
     File: fn_civilian_updateHvtTask.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,7 +23,7 @@ params ["_arguments", "_handle"];
 _arguments params ["_officer", "_group", "_vehicle", "_remaining"];
 
 if (alive _officer && {_remaining > 0}) exitWith {
-    if (([_vehicle, HVT_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []) then {
+    if (!([_vehicle, HVT_PLAYER_RANGE] call KPLIB_fnc_core_isPlayerNear)) then {
         _arguments set [3, _remaining - 1];
     };
 };

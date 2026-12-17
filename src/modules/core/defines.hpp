@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -12,6 +12,7 @@
 #define SVAR(var, val) (KPLIB_coreLogic set [#var, val])
 #define GVAR(var) (KPLIB_coreLogic get #var)
 
+#define CORE_CONFIG_SIDES [east, west, resistance, civilian]
 #define UNIT_COUNT_MAX_ALTITUDE 500
 #define ALTITUDE(object) (((getPosATL object) select 2) min ((getPosASL object) select 2))
 

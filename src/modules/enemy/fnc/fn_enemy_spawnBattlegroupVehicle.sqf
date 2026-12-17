@@ -2,7 +2,7 @@
     File: fn_enemy_spawnBattlegroupVehicle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -39,11 +39,7 @@ if (_classes isEqualTo []) exitWith {
     };
 
     {
-        private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-        if (!isNull _headlessClient) then {
-            _x setGroupOwner (owner _headlessClient);
-        };
+        [_x] call KPLIB_fnc_core_offloadGroup;
     } forEach (_groups select {local _x});
 };
 

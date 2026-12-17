@@ -2,7 +2,7 @@
     File: fn_civilian_createIedMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -32,7 +32,7 @@ private _stateMachine = [{
 }, {}, "spent"] call CBA_statemachine_fnc_addState;
 
 [_stateMachine, "virtual", "real", {
-    ([_this getVariable "position", IED_SITE_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isNotEqualTo []
+    [_this getVariable ["position", [0, 0, 0]], IED_SITE_RANGE] call KPLIB_fnc_core_isPlayerNear
 }, {
     [_this] call KPLIB_fnc_civilian_spawnIedSite;
 }, "playersNear"] call CBA_statemachine_fnc_addTransition;
@@ -47,7 +47,7 @@ private _stateMachine = [{
 }, {}, "spent"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "real", "virtual", {
-    ([_this getVariable "position", IED_SITE_RANGE + IED_SITE_MARGIN] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []
+    !([_this getVariable ["position", [0, 0, 0]], IED_SITE_RANGE + IED_SITE_MARGIN] call KPLIB_fnc_core_isPlayerNear)
 }, {
     [_this] call KPLIB_fnc_civilian_despawnIedSite;
 }, "playersGone"] call CBA_statemachine_fnc_addTransition;

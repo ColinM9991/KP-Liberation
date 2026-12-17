@@ -2,7 +2,7 @@
     File: fn_logistics_loadConvoy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -65,7 +65,7 @@ if (_picked < _crates) exitWith {
 };
 
 [_storages, _taken] call KPLIB_fnc_resources_takeResources;
-[] call KPLIB_fnc_resources_update;
+[_storages] call KPLIB_fnc_resources_update;
 
 _convoy set [_cargoIndex, _wanted vectorDiff _taken];
 _convoy set [CONVOY_LOADED, (_convoy select CONVOY_LOADED) vectorAdd _taken];

@@ -2,7 +2,7 @@
     File: fn_resources_start.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -25,11 +25,11 @@ if (PGVAR(productionMarkers, []) isEqualTo []) then {
     PSVAR(productionMarkers, _markers);
 };
 
-[] call KPLIB_fnc_resources_update;
+[[], true] call KPLIB_fnc_resources_update;
 [] call KPLIB_fnc_resources_updateCounts;
 [] call KPLIB_fnc_resources_updateProduction;
 
-[{[] call KPLIB_fnc_resources_update;}, UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;
+[{[[], true] call KPLIB_fnc_resources_update;}, UPDATE_INTERVAL] call CBA_fnc_addPerFrameHandler;
 [{[] call KPLIB_fnc_resources_updateCounts;}, COUNT_INTERVAL] call CBA_fnc_addPerFrameHandler;
 [{[true] call KPLIB_fnc_resources_updateProduction;}, PRODUCTION_TICK_INTERVAL] call CBA_fnc_addPerFrameHandler;
 

@@ -2,7 +2,7 @@
     File: fn_core_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-13
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,6 +28,8 @@ KPLIB_version = [0, 96, 8];
 
 enableSaving [false, false];
 
+SVAR(playerFrame, -1);
+SVAR(loadFrame, -1);
 SVAR(objectInitsCache, createHashMap);
 SVAR(attackMarkerCounts, createHashMap);
 SVAR(shownAttacks, createHashMap);

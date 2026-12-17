@@ -2,7 +2,7 @@
     File: fn_core_createManagedUnit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -16,8 +16,10 @@
         _placement - Placement radius [NUMBER, defaults to 0]
 
     Returns:
-        Created unit [OBJECT]
+        Created unit or objNull on failure [OBJECT]
 */
+
+#include "..\defines.hpp"
 
 params [
     ["_type", "", [""]],
@@ -27,16 +29,31 @@ params [
     ["_placement", 0, [0]]
 ];
 
+if (isNull _group || {_type isEqualTo ""}) exitWith {objNull};
+
 private _unit = objNull;
 
 isNil {
-    private _groupTemp = createGroup [civilian, true];
+    private _classSide = getNumber (configFile >> "CfgVehicles" >> _type >> "side");
+    private _direct = local _group && {_classSide isEqualTo (CORE_CONFIG_SIDES find (side _group))};
+    private _spawnGroup = if (_direct) then [{_group}, {createGroup [civilian, true]}];
 
-    _unit = _groupTemp createUnit [_type, _spawnPos, [], _placement, "FORM"];
+    if (isNull _spawnGroup) exitWith {};
+
+    _unit = _spawnGroup createUnit [_type, _spawnPos, [], _placement, "FORM"];
+
+    if (isNull _unit) exitWith {
+        if (!_direct) then {
+            deleteGroup _spawnGroup;
+        };
+    };
+
     _unit setRank _rank;
 
-    [_unit] joinSilent _group;
-    deleteGroup _groupTemp;
+    if (!_direct) then {
+        [_unit] joinSilent _group;
+        deleteGroup _spawnGroup;
+    };
 
     [_unit] call KPLIB_fnc_core_initUnitBehaviour;
 };

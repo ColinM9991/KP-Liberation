@@ -48,7 +48,7 @@ if !([_fob, _cost] call KPLIB_fnc_resources_consume) exitWith {
         };
     } forEach _accepted;
 
-    [] call KPLIB_fnc_resources_update;
+    [[_fob]] call KPLIB_fnc_resources_update;
     ["KPLIB_build_event_itemsSkipped", [count _items], _player] call CBA_fnc_targetEvent;
 };
 
@@ -69,7 +69,7 @@ private _skipped = count _items - count _accepted;
     };
 } forEach _accepted;
 
-[] call KPLIB_fnc_resources_refresh;
+[_fob] call KPLIB_fnc_resources_refresh;
 
 if (_skipped > 0) then {
     ["KPLIB_build_event_itemsSkipped", [_skipped], _player] call CBA_fnc_targetEvent;

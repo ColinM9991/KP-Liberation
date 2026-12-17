@@ -2,7 +2,7 @@
     File: fn_resources_takeResources.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-16
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -85,7 +85,5 @@ if (_requireFull && {_remaining isNotEqualTo [0, 0, 0]}) exitWith {_resources};
         _x attachTo [_storage, [_posX, _posY, [typeOf _x] call KPLIB_fnc_resources_getCrateHeight]];
     } forEach attachedObjects _storage;
 } forEach _repack;
-
-[] call KPLIB_fnc_resources_requestUpdate;
 
 _remaining

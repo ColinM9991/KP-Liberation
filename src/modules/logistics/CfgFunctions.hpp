@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -79,4 +79,6 @@ class Logistics {
     class logistics_updateVehicleMarkers {};
     class logistics_updateRespawnMarkers {};
     class logistics_updateMarkers {};
+    class logistics_syncVehicleMarkers {};
+    class logistics_isMobileRespawn {};
 };

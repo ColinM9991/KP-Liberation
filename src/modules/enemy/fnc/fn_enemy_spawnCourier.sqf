@@ -2,7 +2,7 @@
     File: fn_enemy_spawnCourier.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -43,10 +43,6 @@ _data set ["vehicle", _vehicle];
 [_group] call KPLIB_fnc_core_resetWaypoints;
 [_group, _data getOrDefault ["destination", _position], 0, ["MOVE"], ["NORMAL", "SAFE", "YELLOW", 50]] call KPLIB_fnc_core_addWaypoints;
 
-private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-if (!isNull _headlessClient) then {
-    _group setGroupOwner (owner _headlessClient);
-};
+[_group] call KPLIB_fnc_core_offloadGroup;
 
 _group

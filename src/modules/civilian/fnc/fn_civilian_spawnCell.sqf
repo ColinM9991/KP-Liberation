@@ -2,7 +2,7 @@
     File: fn_civilian_spawnCell.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -27,10 +27,6 @@ private _group = [_position, _data getOrDefault ["count", 0]] call KPLIB_fnc_civ
 
 [_group, _position, CELL_PATROL_RADIUS, ["MOVE", "MOVE", "MOVE", "CYCLE"], ["LIMITED", "SAFE", "YELLOW"]] call KPLIB_fnc_core_addWaypoints;
 
-private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-if (!isNull _headlessClient) then {
-    _group setGroupOwner (owner _headlessClient);
-};
+[_group] call KPLIB_fnc_core_offloadGroup;
 
 _group

@@ -2,7 +2,7 @@
     File: fn_intel_spawnRoadblockCar.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,7 +28,7 @@ if (_roads isEqualTo [] || {KPLIB_c_vehicles isEqualTo []} || {KPLIB_c_units isE
 
 private _start = getPosATL (selectRandom _roads);
 
-if (([_start, ROADBLOCK_CAR_DISTANCE * 0.5] call KPLIB_fnc_core_getNearbyPlayers) isNotEqualTo []) exitWith {};
+if ([_start, ROADBLOCK_CAR_DISTANCE * 0.5] call KPLIB_fnc_core_isPlayerNear) exitWith {};
 
 private _car = createVehicle [selectRandom KPLIB_c_vehicles, _start, [], 0, "NONE"];
 private _group = createGroup [KPLIB_side_civilian, true];

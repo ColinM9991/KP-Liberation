@@ -2,7 +2,7 @@
     File: fn_core_getNearbyPlayers.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-16
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -23,4 +23,4 @@ params [
 
 if (_pos isEqualType objNull && {isNull _pos}) exitWith {[]};
 
-(allPlayers - (entities "HeadlessClient_F")) select {alive _x && {(_x distance2D _pos) < _radius}}
+([] call KPLIB_fnc_core_getAlivePlayers) select {_x distance2D _pos < _radius}

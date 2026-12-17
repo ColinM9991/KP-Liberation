@@ -2,7 +2,7 @@
     File: fn_resources_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-13
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -42,6 +42,9 @@ if (isServer) then {
     publicVariable "KPLIB_resourcesLogic";
 
     SVAR(startCratesPending, false);
+    SVAR(fobBalances, createHashMap);
+    SVAR(updatePositions, []);
+    SVAR(updatePending, false);
 
     ["KPLIB_persistence_event_load", KPLIB_fnc_resources_load] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_save", KPLIB_fnc_resources_save] call CBA_fnc_addEventHandler;
@@ -50,15 +53,24 @@ if (isServer) then {
     ["KPLIB_resources_event_storageChanged", {
         if !(missionNamespace getVariable ["KPLIB_saveLoaded", false]) exitWith {};
 
+        params [
+            ["_storage", objNull, [objNull]]
+        ];
+
+        if (isNull _storage) exitWith {
+            [] call KPLIB_fnc_resources_updateProduction;
+        };
+
+        if ((_storage getVariable ["KPLIB_storage_type", -1]) isEqualTo STORAGE_TYPE_FOB) exitWith {
+            [getPosATL _storage] call KPLIB_fnc_resources_requestUpdate;
+        };
+
         [] call KPLIB_fnc_resources_updateProduction;
-        [] call KPLIB_fnc_resources_requestUpdate;
     }] call CBA_fnc_addEventHandler;
 
     {
         [_x, {[] call KPLIB_fnc_resources_requestUpdate;}] call CBA_fnc_addEventHandler;
     } forEach [
-        "KPLIB_build_event_itemBuilt",
-        "KPLIB_fob_event_removed",
         "KPLIB_campaign_event_sectorCaptured",
         "KPLIB_campaign_event_sectorLost"
     ];
@@ -76,7 +88,7 @@ if (isServer) then {
 
     ["KPLIB_fob_event_built", KPLIB_fnc_resources_scheduleStartCrates] call CBA_fnc_addEventHandler;
     ["KPLIB_fob_event_built", KPLIB_fnc_resources_refresh] call CBA_fnc_addEventHandler;
-    ["KPLIB_fob_event_lost", KPLIB_fnc_resources_refresh] call CBA_fnc_addEventHandler;
+    ["KPLIB_fob_event_removed", KPLIB_fnc_resources_refresh] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorActivated", KPLIB_fnc_resources_spawnSectorCrates] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorCaptured", KPLIB_fnc_resources_addProductionSite] call CBA_fnc_addEventHandler;
     ["KPLIB_campaign_event_sectorLost", KPLIB_fnc_resources_removeProductionSite] call CBA_fnc_addEventHandler;

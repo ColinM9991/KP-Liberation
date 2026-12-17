@@ -25,8 +25,8 @@ UPGRADE_CLASSES = createHashMap;
 ["airControl", "KPLIB_b_airControl", "STR_HELI_BUILDING"] call KPLIB_fnc_fob_registerUpgrade;
 
 ["KPLIB_core_event_presetsLoaded", {[] call KPLIB_fnc_fob_initUpgrades;}] call CBA_fnc_addEventHandler;
-["KPLIB_core_event_started", {
-    KPLIB_upgradeBuildings = KPLIB_upgradeBuildings + ((keys UPGRADE_CLASSES) - KPLIB_upgradeBuildings);
+["KPLIB_core_event_configLoaded", {
+    KPLIB_upgradeBuildings append ((keys UPGRADE_CLASSES) - KPLIB_upgradeBuildings);
 }] call CBA_fnc_addEventHandler;
 
 if (isServer) then {
@@ -39,6 +39,7 @@ if (isServer) then {
     SVAR(placementId, 0);
     PSVAR(attacks, []);
     PSVAR(upgrades, []);
+    SVAR(upgradesByFob, createHashMap);
     SVAR(sites, []);
     SVAR(clearances, createHashMap);
     SVAR(savedClasses, createHashMap);

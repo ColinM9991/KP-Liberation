@@ -2,7 +2,7 @@
     File: fn_enemy_spawnConvoy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -79,12 +79,13 @@ private _troops = createGroup [KPLIB_side_enemy, true];
 }, {
     params ["_troops", "_arguments"];
 
-    private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
+    private _convoy = _arguments select 1;
+    private _headlessClient = [count units _convoy + count units _troops] call KPLIB_fnc_core_getLessLoadedHC;
 
     if (!isNull _headlessClient) then {
         {
             _x setGroupOwner (owner _headlessClient);
-        } forEach [_arguments select 1, _troops];
+        } forEach [_convoy, _troops];
     };
 }, [_troopTruck, _convoy]] call KPLIB_fnc_core_spawnUnits;
 

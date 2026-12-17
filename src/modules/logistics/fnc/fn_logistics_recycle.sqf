@@ -2,7 +2,7 @@
     File: fn_logistics_recycle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-16
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -58,7 +58,7 @@ _object setVariable ["KPLIB_logistics_recycled", true];
 deleteVehicle _object;
 
 [_storages, _value] call KPLIB_fnc_resources_storeResources;
-[] call KPLIB_fnc_resources_refresh;
+[_fob] call KPLIB_fnc_resources_refresh;
 
 ["stats_vehicles_recycled"] call KPLIB_fnc_campaign_addStat;
 

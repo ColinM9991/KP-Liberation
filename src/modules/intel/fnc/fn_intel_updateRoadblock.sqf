@@ -2,7 +2,7 @@
     File: fn_intel_updateRoadblock.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,7 +28,7 @@ if (!([MISSION_ROADBLOCK] call KPLIB_fnc_intel_isTaskRunning) || {_roadblock isE
 
 private _checkpoint = _roadblock get "position";
 private _cars = _roadblock get "cars";
-private _isManned = ([_checkpoint, ROADBLOCK_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isNotEqualTo [];
+private _isManned = [_checkpoint, ROADBLOCK_PLAYER_RANGE] call KPLIB_fnc_core_isPlayerNear;
 
 {
     _x params ["_car", "_state", "_since"];
