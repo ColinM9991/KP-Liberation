@@ -25,4 +25,6 @@ private _headlessClient = [(count units _group) max 1] call KPLIB_fnc_core_getLe
 
 if (isNull _headlessClient) exitWith {false};
 
+_group setVariable ["KPLIB_core_offloaded", true];
+
 _group setGroupOwner (owner _headlessClient)

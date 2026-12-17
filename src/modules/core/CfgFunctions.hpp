@@ -34,6 +34,8 @@ class Core {
     class core_getBuildCost {};
     class core_getLessLoadedHC {};
     class core_offloadGroup {};
+    class core_handleHcDisconnect {};
+    class core_updateOrphanGroups {};
     class core_initFpsMarker {};
     class core_addMissionEventHandler {};
     class core_initGroupCleanup {};

@@ -2,7 +2,7 @@
     File: fn_core_loadPresets.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -105,6 +105,19 @@ private _presets = [
     "KPLIB_o_officer", "KPLIB_o_squadLeader", "KPLIB_o_teamLeader", "KPLIB_o_sentry", "KPLIB_o_rifleman", "KPLIB_o_riflemanLAT",
     "KPLIB_o_grenadier", "KPLIB_o_machinegunner", "KPLIB_o_heavyGunner", "KPLIB_o_marksman", "KPLIB_o_sharpshooter", "KPLIB_o_sniper",
     "KPLIB_o_atSpecialist", "KPLIB_o_aaSpecialist", "KPLIB_o_medic", "KPLIB_o_engineer"
+];
+
+{
+    _x params ["_variable", "_fallback"];
+
+    if ((missionNamespace getVariable [_variable, []]) isEqualTo []) then {
+        missionNamespace setVariable [_variable, _fallback];
+        [format ["%1 is empty, using %2", _variable, _fallback], "PRESETS"] call KPLIB_fnc_core_log;
+    };
+} forEach [
+    ["KPLIB_o_armyVehiclesLight", KPLIB_o_armyVehicles],
+    ["KPLIB_o_militiaVehicles", KPLIB_o_armyVehiclesLight],
+    ["KPLIB_o_militiaInfantry", [KPLIB_o_rifleman, KPLIB_o_riflemanLAT, KPLIB_o_grenadier, KPLIB_o_machinegunner] select {_x isNotEqualTo ""}]
 ];
 
 [] call KPLIB_fnc_core_buildClassCollections;

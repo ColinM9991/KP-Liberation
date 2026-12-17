@@ -22,7 +22,7 @@ params [
     ["_sector", "", [""]]
 ];
 
-if !(([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"]) exitWith {};
+if (KPLIB_c_units isEqualTo [] || {!(([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"])}) exitWith {};
 
 private _center = markerPos _sector;
 private _group = createGroup [KPLIB_side_civilian, true];

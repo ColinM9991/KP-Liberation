@@ -2,7 +2,7 @@
     File: fn_civilian_updateIedSite.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -46,17 +46,9 @@ if ((_site getVariable "variant") isEqualTo "bomber") exitWith {
     _bomber doMove (getPosATL _target);
 };
 
-{
-    if (!mineActive _x) then {
-        private _mine = _x;
+private _mines = _site getVariable ["mines", []];
 
-        (_site getVariable "mines") deleteAt ((_site getVariable "mines") find _mine);
-
-        if (((_mine nearEntities [["Man", "Car", "Tank"], IED_BLAST_CHECK_RADIUS]) findIf {damage _x > 0.1 || {!alive _x}}) > -1) then {
-            [_site, _position] call KPLIB_fnc_civilian_handleIedBlast;
-        };
-    };
-} forEach +(_site getVariable ["mines", []]);
+_site setVariable ["mines", _mines select {mineActive _x}];
 
 private _charges = _site getVariable ["charges", []];
 private _triggerman = _site getVariable ["triggerman", objNull];
@@ -66,9 +58,13 @@ if (_charges isNotEqualTo [] && {!alive _triggerman || {captive _triggerman}}) e
 };
 
 if (_charges isEqualTo []) exitWith {
-    if ((_site getVariable ["mines", []]) isEqualTo []) then {
+    if ((_site getVariable ["mines", []]) isNotEqualTo []) exitWith {};
+
+    if (_site getVariable ["isTriggered", false]) exitWith {
         _site setVariable ["isSpent", true];
     };
+
+    [_site] call KPLIB_fnc_civilian_clearIedSite;
 };
 
 private _armed = _charges select {_x getVariable ["KPLIB_civilian_iedProp", false]};

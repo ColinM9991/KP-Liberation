@@ -2,7 +2,7 @@
     File: fn_civilian_spawnInformant.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,9 +24,12 @@ params [
 
 _informant setVariable ["unit", objNull];
 
-if ((random 100) > KPLIB_civinfo_chance || {KPLIB_endgame != 0}) exitWith {};
+if ((random 100) > KPLIB_civinfo_chance || {KPLIB_endgame != 0} || {KPLIB_c_units isEqualTo []}) exitWith {};
 
 private _towns = ([] call KPLIB_fnc_campaign_getPlayerSectors) select {([_x] call KPLIB_fnc_campaign_getSectorType) in ["city", "capital"]};
+
+if (_towns isEqualTo []) exitWith {};
+
 private _center = markerPos (selectRandom _towns);
 private _searchCenter = _center vectorAdd [(random (2 * INFORMANT_HOUSE_RADIUS)) - INFORMANT_HOUSE_RADIUS, (random (2 * INFORMANT_HOUSE_RADIUS)) - INFORMANT_HOUSE_RADIUS, 0];
 private _houses = _searchCenter nearObjects ["Building", INFORMANT_HOUSE_RADIUS];

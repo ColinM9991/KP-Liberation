@@ -2,7 +2,7 @@
     File: fn_intel_searchRoadblockCar.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -46,6 +46,17 @@ if (_cargo in ["suspect", "bomber"]) then {
     moveOut _driver;
     _driver setCaptive true;
     ["KPLIB_core_event_animationRequested", [_driver, "AmovPercMstpSsurWnonDnon"]] call CBA_fnc_globalEvent;
+
+    [{
+        [{
+            !([_this select 0, ROADBLOCK_PLAYER_RANGE] call KPLIB_fnc_core_isPlayerNear)
+        }, {
+            params ["_car", "_driver"];
+
+            deleteVehicle _driver;
+            deleteVehicle _car;
+        }, _this] call CBA_fnc_waitUntilAndExecute;
+    }, [_car, _driver], ROADBLOCK_DETAIN_TIME] call CBA_fnc_waitAndExecute;
 } else {
     [_car] call KPLIB_fnc_intel_releaseRoadblockCar;
 };

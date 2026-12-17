@@ -33,6 +33,18 @@ if (_trigger isEqualTo "pressure") then {
     _charge setVariable ["KPLIB_civilian_iedSite", _site];
     KPLIB_side_enemy revealMine _charge;
     KPLIB_side_resistance revealMine _charge;
+    _charge addEventHandler ["Explode", {
+        params ["_mine", "_position"];
+
+        private _site = _mine getVariable ["KPLIB_civilian_iedSite", locationNull];
+
+        if (isNull _site) exitWith {};
+
+        private _mines = _site getVariable ["mines", []];
+
+        _mines deleteAt (_mines find _mine);
+        [_site, ASLToAGL _position] call KPLIB_fnc_civilian_handleIedBlast;
+    }];
     (_site getVariable "mines") pushBack _charge;
 } else {
     _charge = createVehicle [selectRandom IED_DISGUISE_CLASSES, _position, [], 0, "CAN_COLLIDE"];
