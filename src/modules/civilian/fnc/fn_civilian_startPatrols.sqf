@@ -2,7 +2,7 @@
     File: fn_civilian_startPatrols.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -56,7 +56,7 @@ private _stateMachine = [{
     private _profile = _this getVariable "profile";
 
     !([_profile] call KPLIB_fnc_profile_exists)
-    || {([[_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get, PATROL_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []}
+    || {!([[_profile, "position", [0, 0, 0]] call KPLIB_fnc_profile_get, PATROL_PLAYER_RANGE] call KPLIB_fnc_core_isPlayerNear)}
 }, {
     [_this] call KPLIB_fnc_civilian_retirePatrol;
 }, "gone"] call CBA_statemachine_fnc_addTransition;

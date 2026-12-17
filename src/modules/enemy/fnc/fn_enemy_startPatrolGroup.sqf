@@ -2,7 +2,7 @@
     File: fn_enemy_startPatrolGroup.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -27,8 +27,4 @@ if (isNull _group) exitWith {};
 
 [_group, _job] call KPLIB_fnc_enemy_routePatrol;
 
-private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-if (!isNull _headlessClient) then {
-    _group setGroupOwner (owner _headlessClient);
-};
+[_group] call KPLIB_fnc_core_offloadGroup;

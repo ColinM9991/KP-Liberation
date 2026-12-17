@@ -2,12 +2,11 @@
     File: fn_logistics_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-11
+    Last Update: 2026-12-16
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Creates the replicated logistics state on the server and registers the module's event handlers.
-        Runs on every machine before mission objects are initialized.
+        Initializes the logistics module.
 
     Parameter(s):
         None
@@ -26,7 +25,10 @@ if (isServer) then {
         ["sectorTypes", ["military", "factory"]],
         ["outdoors", true],
         ["create", {
-            params ["", "_spot"];
+            params [
+                "",
+                ["_spot", [0, 0, 0], [[]]]
+            ];
 
             if (KPLIB_o_armyVehiclesLight isEqualTo []) exitWith {objNull};
 
@@ -37,7 +39,9 @@ if (isServer) then {
             _vehicle
         }],
         ["isOpen", {
-            params ["_vehicle"];
+            params [
+                ["_vehicle", objNull, [objNull]]
+            ];
 
             alive _vehicle && {!(_vehicle getVariable ["KPLIB_captured", false])}
         }]
@@ -54,14 +58,38 @@ if (isServer) then {
     ["KPLIB_persistence_event_save", KPLIB_fnc_logistics_save] call CBA_fnc_addEventHandler;
     ["KPLIB_persistence_event_loaded", KPLIB_fnc_logistics_start] call CBA_fnc_addEventHandler;
 
-    ["KPLIB_logistics_event_recycleRequested", KPLIB_fnc_logistics_recycle] call CBA_fnc_addEventHandler;
+    ["KPLIB_logistics_event_recycleRequested", {
+        params [
+            ["_object", objNull, [objNull]],
+            ["_player", objNull, [objNull]]
+        ];
+
+        [_object, _player, false] call KPLIB_fnc_logistics_recycle
+    }] call CBA_fnc_addEventHandler;
+    ["KPLIB_build_event_removalRequested", {
+        params [
+            ["_object", objNull, [objNull]],
+            ["_player", objNull, [objNull]],
+            ["_removed", [], [[]]]
+        ];
+
+        if ([_object, _player, true] call KPLIB_fnc_logistics_recycle) then {
+            _removed pushBack _object;
+        };
+    }] call CBA_fnc_addEventHandler;
     ["KPLIB_logistics_event_vehicleSeized", {
-        params ["_vehicle", "_player"];
+        params [
+            ["_vehicle", objNull, [objNull]],
+            ["_player", objNull, [objNull]]
+        ];
 
         [_vehicle, _player, "%1 seized a civilian %2 (%3)"] call KPLIB_fnc_logistics_logVehicleTaken;
     }] call CBA_fnc_addEventHandler;
     ["KPLIB_logistics_event_vehicleCaptured", {
-        params ["_vehicle", "_player"];
+        params [
+            ["_vehicle", objNull, [objNull]],
+            ["_player", objNull, [objNull]]
+        ];
 
         [_vehicle, _player, "%1 captured an enemy %2 (%3)"] call KPLIB_fnc_logistics_logVehicleTaken;
     }] call CBA_fnc_addEventHandler;
@@ -77,7 +105,11 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
 
     ["Helicopter", "RopeAttach", {
-        params ["_helicopter", "", "_cargo"];
+        params [
+            ["_helicopter", objNull, [objNull]],
+            "",
+            ["_cargo", objNull, [objNull]]
+        ];
 
         if (owner _helicopter isNotEqualTo owner _cargo) then {
             _cargo setOwner owner _helicopter;
@@ -90,7 +122,9 @@ if (isServer) then {
 if (hasInterface) then {
     ["KPLIB_core_event_playerReady", {[] call KPLIB_fnc_logistics_initPlayer;}] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_playerSpawned", {
-        params ["_player"];
+        params [
+            ["_player", objNull, [objNull]]
+        ];
 
         [_player] call KPLIB_fnc_logistics_addPlayerActions;
     }] call CBA_fnc_addEventHandler;

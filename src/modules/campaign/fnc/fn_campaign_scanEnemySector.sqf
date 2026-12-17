@@ -2,7 +2,7 @@
     File: fn_campaign_scanEnemySector.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
     ["_sector", locationNull, [locationNull]]
 ];
 
-private _range = [[] call KPLIB_fnc_core_getEnemyCount] call KPLIB_fnc_campaign_getActivationRange;
+private _range = GVAR(scanActivationRange);
 private _bluforNear = [SECTOR_POSITION(_sector), _range, KPLIB_side_player] call KPLIB_fnc_core_getUnitsCount;
 
 _sector setVariable ["KPLIB_campaign_bluforNear", _bluforNear];

@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -69,8 +69,8 @@
 #define WOUNDED_BANDAGES ["ACE_elasticBandage", "ACE_fieldDressing", "ACE_packingBandage", "ACE_quikclot"]
 
 #define IED_INTERVAL 1
-#define IED_CLASSES ["IEDLandBig_F", "IEDLandSmall_F", "IEDUrbanBig_F", "IEDUrbanSmall_F"]
-#define IED_DISGUISE_CLASSES ["Land_GarbageBags_F", "Land_GarbagePallet_F", "Land_Garbage_square3_F", "Land_JunkPile_F", "Land_Tyre_F", "Land_GarbageHeap_01_F", "Land_Sacks_heap_F", "Land_CratesWooden_F"]
+#define IED_CLASSES ["IEDLandBig_F", "IEDLandSmall_F"]
+#define IED_DISGUISE_CLASSES ["Land_GarbageBags_F", "Land_GarbagePallet_F", "Land_Garbage_square3_F", "Land_JunkPile_F", "Land_Tyre_F", "Land_GarbageHeap_01_F", "Land_Sacks_heap_F"]
 #define IED_COMMAND_AMMO "IEDUrbanBig_Remote_Ammo"
 #define IED_VBIED_AMMO "IEDLandBig_Remote_Ammo"
 #define IED_BOMBER_AMMO "IEDUrbanSmall_Remote_Ammo"
@@ -78,25 +78,28 @@
 #define IED_AMBUSH_LIFETIME 1800
 #define IED_SITE_RANGE 800
 #define IED_SITE_MARGIN 200
-#define IED_SITE_SPACING 60
-#define IED_MAX_SITES 40
-#define IED_ROAD_OFFSET_MIN 2
-#define IED_ROAD_OFFSET_MAX 8
-#define IED_ROAD_SEARCH 250
+#define IED_SITE_SPACING 200
+#define IED_MAX_SITES 24
+#define IED_ROAD_SEARCH 100
+#define IED_ROAD_MIN_WIDTH 4
+#define IED_ROAD_LATERAL 1.5
+#define IED_ROADSIDE_MIN 1
+#define IED_ROADSIDE_MAX 4
 #define IED_TRIGGERS [["pressure", 1], ["command", 1]]
 #define IED_VARIANTS [["single", 6], ["chain", 1.5], ["secondary", 1.5], ["vbied", 1]]
 #define IED_CHAIN_SPACING 20
+#define IED_CHAIN_ROAD_SEARCH 15
 #define IED_SECONDARY_DISTANCE 25
-#define IED_DECOYS_MIN 2
-#define IED_DECOYS_RANDOM 3
+#define IED_DECOYS_MIN 1
+#define IED_DECOYS_RANDOM 2
 #define IED_DECOY_RANGE 60
 #define IED_KILL_RADIUS 12
+#define IED_SHOT_THRESHOLD 60
 #define IED_VBIED_RADIUS 18
 #define IED_DETONATION_DELAY 1.5
 #define IED_TRIGGERMAN_MIN 80
 #define IED_TRIGGERMAN_MAX 220
 #define IED_TRIGGERMAN_ATTEMPTS 10
-#define IED_BLAST_CHECK_RADIUS 15
 #define IED_BLAST_REPUTATION 3
 #define IED_BLAST_BUILDING_RADIUS 40
 #define IED_BLAST_SETTLE 3

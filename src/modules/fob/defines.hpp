@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -18,6 +18,9 @@
 #define SITE_OWNER(site) (site getVariable ["KPLIB_fob_owner", sideUnknown])
 #define SITE_ELAPSED(site) (time - (site getVariable ["KPLIB_fob_stateTime", time]))
 #define SITE_DEFENDERS(site) (site getVariable ["KPLIB_fob_defenders", grpNull])
+
+#define FOB_MIN_DISTANCE 1000
+#define FOB_STARTBASE_DISTANCE 1000
 
 #define SITE_SCAN_INTERVAL 1
 

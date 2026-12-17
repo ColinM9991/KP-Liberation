@@ -2,7 +2,7 @@
     File: fn_intel_updateRoadblock.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,7 +28,7 @@ if (!([MISSION_ROADBLOCK] call KPLIB_fnc_intel_isTaskRunning) || {_roadblock isE
 
 private _checkpoint = _roadblock get "position";
 private _cars = _roadblock get "cars";
-private _isManned = ([_checkpoint, ROADBLOCK_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isNotEqualTo [];
+private _isManned = [_checkpoint, ROADBLOCK_PLAYER_RANGE] call KPLIB_fnc_core_isPlayerNear;
 
 {
     _x params ["_car", "_state", "_since"];
@@ -44,7 +44,7 @@ private _isManned = ([_checkpoint, ROADBLOCK_PLAYER_RANGE] call KPLIB_fnc_core_g
             _x set [2, CBA_missionTime];
         };
         case (_state isEqualTo "waiting" && {(_car getVariable ["KPLIB_intel_cargo", ""]) isEqualTo "bomber"} && {CBA_missionTime - _since > ROADBLOCK_BOMB_DELAY}): {
-            createVehicle [ROADBLOCK_BOMB_AMMO, getPosATL _car, [], 0, "CAN_COLLIDE"];
+            triggerAmmo (createVehicle [ROADBLOCK_BOMB_AMMO, getPosATL _car, [], 0, "CAN_COLLIDE"]);
             _car setDamage 1;
             _x set [1, "gone"];
         };
@@ -66,14 +66,29 @@ private _isManned = ([_checkpoint, ROADBLOCK_PLAYER_RANGE] call KPLIB_fnc_core_g
 _cars = _cars select {(_x select 1) isNotEqualTo "gone"};
 _roadblock set ["cars", _cars];
 
-if (!_isManned) exitWith {};
+private _isOver = CBA_missionTime > (_roadblock get "endsAt");
+
+if (!_isManned) exitWith {
+    if (!_isOver) exitWith {};
+
+    {
+        _x params ["_car"];
+
+        deleteVehicleCrew _car;
+        deleteVehicle _car;
+    } forEach _cars;
+
+    [_handle] call CBA_fnc_removePerFrameHandler;
+    SVAR(roadblock, createHashMap);
+
+    [MISSION_ROADBLOCK] call KPLIB_fnc_intel_finishMission;
+    ["KPLIB_intel_event_warningIssued", ["STR_SECONDARY_ROADBLOCK_ABANDONED", []]] call CBA_fnc_globalEvent;
+};
 
 if ((_roadblock get "attackAt") > 0 && {CBA_missionTime > (_roadblock get "attackAt")}) then {
     _roadblock set ["attackAt", -1];
     [_roadblock] call KPLIB_fnc_intel_attackRoadblock;
 };
-
-private _isOver = CBA_missionTime > (_roadblock get "endsAt");
 
 if (!_isOver && {CBA_missionTime > (_roadblock get "nextCarAt")} && {count _cars < ROADBLOCK_MAX_CARS}) then {
     _roadblock set ["nextCarAt", CBA_missionTime + ROADBLOCK_CAR_INTERVAL + random ROADBLOCK_CAR_RANDOM];

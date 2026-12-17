@@ -2,7 +2,7 @@
     File: fn_civilian_spawnTriggerman.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -50,10 +50,6 @@ _group setBehaviour "STEALTH";
 _group setCombatMode "GREEN";
 (_site getVariable "objects") pushBack _triggerman;
 
-private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-if (!isNull _headlessClient) then {
-    _group setGroupOwner (owner _headlessClient);
-};
+[_group] call KPLIB_fnc_core_offloadGroup;
 
 _triggerman

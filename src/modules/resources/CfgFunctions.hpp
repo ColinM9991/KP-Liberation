@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-16
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,6 +22,7 @@ class Resources {
     class resources_requestUpdate {};
     class resources_handleObjectRemoved {};
     class resources_updateCounts {};
+    class resources_setPendingRecruits {};
     class resources_updateProduction {};
     class resources_produce {};
     class resources_setProduction {};

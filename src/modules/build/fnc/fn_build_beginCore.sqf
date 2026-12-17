@@ -2,7 +2,7 @@
     File: fn_buildBegin.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2026-01-20
-    Last Update: 2026-12-13
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
     
     Description:
@@ -79,11 +79,9 @@ SVAR(isBuilding, false);
 SVAR(isVectorMode, true);
 
 // Keys
-SVAR(ctrlDown, false);
 SVAR(shiftDown, false);
 SVAR(altDown, false);
 SVAR(mouseDown, false);
-SVAR(repeatBuild, false);
 
 KPLIB_isBuilding = true;
 

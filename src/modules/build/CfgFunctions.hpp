@@ -1,14 +1,30 @@
+/*
+    File: CfgFunctions.hpp
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
+    Date: 2026-12-12
+    Last Update: 2026-12-17
+    License: MIT License - http://www.opensource.org/licenses/MIT
+
+    Description:
+        Registers the build menu and server construction functions.
+*/
+
 class Build {
     file = "modules\build\fnc";
 
-    // Functions
     class build_begin               {};
     class build_beginCore           {};
     class build_beginSingle         {};
     class build_end                 {};
     class build_buildItem           {};
     class build_confirmBuild        {};
+    class build_canConstruct        {};
     class build_confirmBuildServer  {};
+    class build_confirmSingle       {};
+    class build_prepareCart         {};
+    class build_checkCartItem       {};
+    class build_recruitSquad        {};
+    class build_addCartItem         {};
     class build_cameraRangeLimiter  {};
     class build_createCamera        {};
     class build_createBorder        {};
@@ -32,6 +48,7 @@ class Build {
     class build_refreshControls     {};
     class build_isVehicleAllowed    {};
     class build_togglePanel         {};
+    class build_beginFob            {};
     class build_requestFob          {};
     class build_requestSectorBuild  {};
     class build_isEditable          {};
@@ -42,6 +59,6 @@ class Build {
     class build_preInit {
         preInit = 1;
     };
-    class build_addFobDeployAction {};
-    class build_isBuilding {};
+    class build_addFobDeployAction  {};
+    class build_isBuilding          {};
 };

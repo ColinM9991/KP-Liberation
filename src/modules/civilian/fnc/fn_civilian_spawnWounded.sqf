@@ -2,7 +2,7 @@
     File: fn_civilian_spawnWounded.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,7 @@ params [
     ["_sector", "", [""]]
 ];
 
-if !(([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"]) exitWith {};
+if (KPLIB_c_units isEqualTo [] || {!(([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"])}) exitWith {};
 
 private _center = markerPos _sector;
 private _group = createGroup [KPLIB_side_civilian, true];
@@ -33,7 +33,7 @@ for "_index" from 1 to (WOUNDED_MIN + ceil (random WOUNDED_RANDOM)) do {
     for "_attempt" from 1 to WOUNDED_POSITION_ATTEMPTS do {
         private _candidate = _center getPos [50 + random 150, random 360];
 
-        if (!surfaceIsWater _candidate && {([_candidate, WOUNDED_PLAYER_CLEARANCE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []}) exitWith {
+        if (!surfaceIsWater _candidate && {!([_candidate, WOUNDED_PLAYER_CLEARANCE] call KPLIB_fnc_core_isPlayerNear)}) exitWith {
             _specs pushBack [selectRandom KPLIB_c_units, _candidate];
         };
     };

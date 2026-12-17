@@ -2,7 +2,7 @@
     File: fn_civilian_addIedSite.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -32,6 +32,7 @@ params [
 if (
     count GVAR(iedSites) >= IED_MAX_SITES
     || {(GVAR(iedSites) findIf {((_x getVariable ["position", [0, 0, 0]]) distance2D _position) < IED_SITE_SPACING}) > -1}
+    || {({((_x getVariable ["position", [0, 0, 0]]) distance2D _position) < KPLIB_param_iedAreaRadius} count GVAR(iedSites)) >= KPLIB_param_iedAreaLimit}
 ) exitWith {locationNull};
 
 private _site = [] call CBA_fnc_createNamespace;

@@ -2,7 +2,7 @@
     File: fn_civilian_requestIedSites.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -13,6 +13,7 @@
         _count - Number of sites [NUMBER, defaults to 0]
         _radius - Distance from the sector [NUMBER, defaults to 100]
         _isAmbush - Sites belong to an ambush [BOOL, defaults to false]
+        _minRadius - Closest distance to the sector [NUMBER, defaults to 0]
 
     Returns:
         Nothing
@@ -24,7 +25,8 @@ params [
     ["_sector", "", [""]],
     ["_count", 0, [0]],
     ["_radius", 100, [0]],
-    ["_isAmbush", false, [false]]
+    ["_isAmbush", false, [false]],
+    ["_minRadius", 0, [0]]
 ];
 
 private _center = markerPos _sector;
@@ -35,7 +37,7 @@ if (_isAmbush) exitWith {
 
 private _existing = {((_x getVariable ["position", [0, 0, 0]]) distance2D _center) < _radius} count GVAR(iedSites);
 
-[_center, _count - _existing, _radius] call KPLIB_fnc_civilian_planIedSites;
+[_center, _count - _existing, _radius, sideUnknown, -1, _minRadius] call KPLIB_fnc_civilian_planIedSites;
 
 if (
     KPLIB_param_suicideBombers

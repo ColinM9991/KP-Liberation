@@ -2,7 +2,7 @@
     File: fn_campaign_createSectorMachine.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -25,7 +25,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 
 [_stateMachine, KPLIB_fnc_campaign_scanEnemySector, {
     [_this] call KPLIB_fnc_campaign_enterState;
-    _this setVariable ["KPLIB_campaign_opforCount", [] call KPLIB_fnc_core_getEnemyCount];
+    _this setVariable ["KPLIB_campaign_opforCount", GVAR(scanEnemyCount)];
     [_this, true] call KPLIB_fnc_campaign_setSectorActive;
 }, {}, "activating"] call CBA_statemachine_fnc_addState;
 
@@ -95,7 +95,7 @@ private _stateMachine = [KPLIB_fnc_campaign_getScanSectors, true] call CBA_state
 [_stateMachine, "enemy", "activating", {
     KPLIB_endgame isEqualTo 0
     && {SECTOR_BLUFOR_NEAR(_this) > 0}
-    && {([] call KPLIB_fnc_core_getEnemyCount) < KPLIB_cap_enemySide}
+    && {GVAR(scanEnemyCount) < KPLIB_cap_enemySide}
 }, {}, "playersApproached"] call CBA_statemachine_fnc_addTransition;
 
 [_stateMachine, "activating", "spawning", {

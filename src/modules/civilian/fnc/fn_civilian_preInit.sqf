@@ -2,7 +2,7 @@
     File: fn_civilian_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-13
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -116,12 +116,15 @@ if (isServer) then {
     ["KPLIB_civilian_event_guerillaStrengthChangeRequested", KPLIB_fnc_civilian_addGuerillaStrength] call CBA_fnc_addEventHandler;
     ["KPLIB_civilian_event_iedSitesRequested", KPLIB_fnc_civilian_requestIedSites] call CBA_fnc_addEventHandler;
     ["KPLIB_civilian_event_iedSearchRequested", KPLIB_fnc_civilian_searchIedProp] call CBA_fnc_addEventHandler;
+    ["KPLIB_civilian_event_iedHit", KPLIB_fnc_civilian_handleIedHit] call CBA_fnc_addEventHandler;
     ["KPLIB_enemy_event_iedsPlanted", {
         params [["_position", [0, 0, 0], [[]]]];
 
         [_position, IED_PLANT_COUNT, IED_PLANT_RADIUS, KPLIB_side_enemy] call KPLIB_fnc_civilian_planIedSites;
     }] call CBA_fnc_addEventHandler;
 };
+
+["KPLIB_civilian_event_iedArmed", KPLIB_fnc_civilian_addIedHitHandler] call CBA_fnc_addEventHandler;
 
 if (isServer || !hasInterface) then {
     SVAR(ignoredBuildings, [] call KPLIB_fnc_civilian_getIgnoredBuildings);

@@ -2,7 +2,7 @@
     File: fn_logistics_buyTruck.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -40,7 +40,7 @@ if (_storages isEqualTo [] || {((TRUCK_PRICE vectorDiff _available) findIf {_x >
 };
 
 [_storages, TRUCK_PRICE] call KPLIB_fnc_resources_takeResources;
-[] call KPLIB_fnc_resources_update;
+[_storages] call KPLIB_fnc_resources_update;
 
 _convoy set [CONVOY_TRUCKS, (_convoy select CONVOY_TRUCKS) + 1];
 

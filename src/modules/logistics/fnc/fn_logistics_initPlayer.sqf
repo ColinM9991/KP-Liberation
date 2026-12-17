@@ -2,7 +2,7 @@
     File: fn_logistics_initPlayer.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -21,8 +21,9 @@
 SVAR(fuelVehicles, []);
 SVAR(rearmTicker, 0);
 SVAR(resupplyShown, false);
-SVAR(vehicleMarkers, []);
-SVAR(respawnMarkers, []);
+SVAR(vehicleMarkers, createHashMap);
+SVAR(respawnMarkers, createHashMap);
+SVAR(nextMarkerId, 0);
 
 private _markedClasses = createHashMap;
 

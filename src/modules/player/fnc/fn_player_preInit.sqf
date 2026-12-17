@@ -2,7 +2,7 @@
     File: fn_player_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-13
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -75,7 +75,6 @@ if (!hasInterface) exitWith {};
 private _teamColors = createHashMapFromArray NAME_TAG_TEAM_COLORS;
 private _radioMod = [] call KPLIB_fnc_player_getRadioMod;
 
-SVAR(introDone, false);
 SVAR(showHowToPlay, false);
 SVAR(howToPlay, false);
 SVAR(forceRedeploy, false);

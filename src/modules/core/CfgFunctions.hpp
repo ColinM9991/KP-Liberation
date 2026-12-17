@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-13
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,7 +22,9 @@ class Core {
     class core_loadPresets {};
     class core_buildClassCollections {};
     class core_getUnitsCount {};
+    class core_getAlivePlayers {};
     class core_getNearbyPlayers {};
+    class core_isPlayerNear {};
     class core_getPlayerCount {};
     class core_secondsToTimer {};
     class core_isClassUAV {};
@@ -32,6 +34,8 @@ class Core {
     class core_getBuildCost {};
     class core_getLessLoadedHC {};
     class core_offloadGroup {};
+    class core_handleHcDisconnect {};
+    class core_updateOrphanGroups {};
     class core_initFpsMarker {};
     class core_addMissionEventHandler {};
     class core_initGroupCleanup {};

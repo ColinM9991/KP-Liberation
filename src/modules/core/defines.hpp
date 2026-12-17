@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -12,6 +12,7 @@
 #define SVAR(var, val) (KPLIB_coreLogic set [#var, val])
 #define GVAR(var) (KPLIB_coreLogic get #var)
 
+#define CORE_CONFIG_SIDES [east, west, resistance, civilian]
 #define UNIT_COUNT_MAX_ALTITUDE 500
 #define ALTITUDE(object) (((getPosATL object) select 2) min ((getPosASL object) select 2))
 
@@ -20,6 +21,9 @@
 #define FPS_MARKER_INTERVAL 15
 #define WORK_FRAME_BUDGET 0.002
 #define GROUP_CLEANUP_TIMEOUT 60
+#define HC_REOFFLOAD_DELAY 10
+#define ORPHAN_CHECK_INTERVAL 10
+#define ORPHAN_PLAYER_RANGE 1200
 #define DEFENDER_COMBAT_DELAY 3
 #define ATTACK_MARKER_TYPE "mil_objective"
 #define ATTACK_TIMER_INTERVAL 1

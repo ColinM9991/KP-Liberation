@@ -1,31 +1,31 @@
 /*
-    File: fn_isSectorLocked.sqf
-    Author: ColinM https://github.com/ColinM9991/KP-Liberation
+    File: fn_build_isSectorLocked.sqf
+    Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2022-07-28
-    Last Update: 2026-12-12
+    Last Update: 2026-12-16
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
-        Determines whether the classname is linked to a sector, and locked by that sector.
+        Checks which sector unlocks a vehicle and whether the player side holds it.
 
     Parameter(s):
-		STRING	- Classname
+        _className - Class name or squad [STRING or ARRAY, defaults to ""]
 
     Returns:
-        ARRAY	- [Sector Marker, Is Locked]
+        Sector marker and lock status [ARRAY]
 */
-params[
-	["_className", "", ["", []]]
+
+params [
+    ["_className", "", ["", []]]
 ];
 
 if (_className isEqualType []) exitWith {["", false]};
 
-if(isNil "BUILD_cache_vehicleBaseLinks") then {BUILD_cache_vehicleBaseLinks = createHashMapFromArray ([] call KPLIB_fnc_campaign_getVehicleUnlocks)};
+private _unlocks = [] call KPLIB_fnc_campaign_getVehicleUnlocks;
+private _index = (["vehicleUnlocks", _unlocks] call KPLIB_fnc_core_indexList) getOrDefault [_className, -1];
 
-// Check if the vehicle is sector locked
-if(!(_className in BUILD_cache_vehicleBaseLinks)) exitWith{["", false]};
-// Retrieve the sector corresponding to the classname
-private _sector = BUILD_cache_vehicleBaseLinks get _className;
+if (_index isEqualTo -1) exitWith {["", false]};
 
-// Sector marker, and is the sector unlocked by BLUFOR
+([_unlocks, _index, []] call KPLIB_fnc_core_selectOrDefault) params ["", "_sector"];
+
 [_sector, !([_sector] call KPLIB_fnc_campaign_isPlayerSector)]

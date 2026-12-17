@@ -2,7 +2,7 @@
     File: fn_civilian_spawnPatrol.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -58,11 +58,7 @@ private _group = createGroup [KPLIB_side_civilian, true];
 
     [_group, _position, 100, ["CYCLE"]] call KPLIB_fnc_core_addWaypoints;
 
-    private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-    if (!isNull _headlessClient) then {
-        _group setGroupOwner (owner _headlessClient);
-    };
+    [_group] call KPLIB_fnc_core_offloadGroup;
 }, [_position, _data, _route, _routeIndex]] call KPLIB_fnc_core_spawnUnits;
 
 _group

@@ -2,7 +2,7 @@
     File: fn_civilian_startInformant.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -45,7 +45,7 @@ private _lose = {
     [_this] call KPLIB_fnc_civilian_spawnInformant;
 }, {}, "arriving"] call CBA_statemachine_fnc_addState;
 [_stateMachine, {
-    if (([_this getVariable "unit", INFORMANT_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []) then {
+    if (!([_this getVariable ["unit", objNull], INFORMANT_PLAYER_RANGE] call KPLIB_fnc_core_isPlayerNear)) then {
         _this setVariable ["remaining", (_this getVariable "remaining") - INFORMANT_INTERVAL];
     };
 }, {}, {}, "hiding"] call CBA_statemachine_fnc_addState;

@@ -126,6 +126,7 @@
 #define ROADBLOCK_CARGO_INTEL [["contraband", 5], ["suspect", 8], ["bomber", 10]]
 #define ROADBLOCK_BOMB_DELAY 25
 #define ROADBLOCK_BOMB_AMMO "IEDUrbanBig_Remote_Ammo"
+#define ROADBLOCK_DETAIN_TIME 120
 #define ROADBLOCK_ATTACK_CHANCE 60
 #define ROADBLOCK_ATTACK_DISTANCE 400
 #define ROADBLOCK_INTEL 15

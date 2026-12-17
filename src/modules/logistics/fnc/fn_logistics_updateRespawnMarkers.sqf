@@ -2,14 +2,14 @@
     File: fn_logistics_updateRespawnMarkers.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Marks the mobile respawn vehicles players can deploy at on the local map.
 
     Parameter(s):
-        None
+        _vehicles - Vehicles to mark [ARRAY of OBJECTs, defaults to []]
 
     Returns:
         Nothing
@@ -17,27 +17,30 @@
 
 #include "..\defines.hpp"
 
-private _vehicles = [] call KPLIB_fnc_logistics_getMobileRespawns;
-private _markers = GVAR(respawnMarkers);
+params [
+    ["_vehicles", [], [[]]]
+];
 
-if (count _vehicles isNotEqualTo count _markers) then {
+private _markers = [
+    _vehicles,
+    GVAR(respawnMarkers),
+    RESPAWN_MARKER_PREFIX,
     {
-        deleteMarkerLocal _x;
-    } forEach _markers;
+        params [
+            ["_marker", "", [""]]
+        ];
 
-    _markers = [];
-    {
-        private _marker = createMarkerLocal [format ["%1%2", RESPAWN_MARKER_PREFIX, _forEachIndex], markers_reset];
         _marker setMarkerTypeLocal "mil_end";
         _marker setMarkerColorLocal "ColorYellow";
-        _markers pushBack _marker;
-    } forEach _vehicles;
+    },
+    {
+        params [
+            ["_marker", "", [""]],
+            ["_vehicle", objNull, [objNull]]
+        ];
 
-    SVAR(respawnMarkers, _markers);
-};
+        _marker setMarkerTextLocal format ["%1 %2", localize "STR_RESPAWN_TRUCK", mapGridPosition _vehicle];
+    }
+] call KPLIB_fnc_logistics_syncVehicleMarkers;
 
-{
-    private _marker = _markers select _forEachIndex;
-    _marker setMarkerPosLocal (getPosATL _x);
-    _marker setMarkerTextLocal format ["%1 %2", localize "STR_RESPAWN_TRUCK", mapGridPosition _x];
-} forEach _vehicles;
+SVAR(respawnMarkers, _markers);

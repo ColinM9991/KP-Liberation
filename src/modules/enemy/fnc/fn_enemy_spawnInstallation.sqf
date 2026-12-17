@@ -2,7 +2,7 @@
     File: fn_enemy_spawnInstallation.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -67,11 +67,7 @@ if (_statics isNotEqualTo []) then {
         _objects pushBack _static;
     } forEach _statics;
 
-    private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-    if (!isNull _headlessClient) then {
-        _crew setGroupOwner (owner _headlessClient);
-    };
+    [_crew] call KPLIB_fnc_core_offloadGroup;
 
     _groups pushBack _crew;
 };
@@ -88,11 +84,7 @@ if (_guards isNotEqualTo []) then {
 
         [_group, _position, INSTALLATION_PATROL_RADIUS, ["MOVE", "MOVE", "MOVE", "CYCLE"], ["LIMITED", "SAFE", "YELLOW"]] call KPLIB_fnc_core_addWaypoints;
 
-        private _headlessClient = [] call KPLIB_fnc_core_getLessLoadedHC;
-
-        if (!isNull _headlessClient) then {
-            _group setGroupOwner (owner _headlessClient);
-        };
+        [_group] call KPLIB_fnc_core_offloadGroup;
     }, _position] call KPLIB_fnc_core_spawnUnits;
 
     _groups pushBack _group;

@@ -2,7 +2,7 @@
     File: fn_civilian_updateConvoyAmbush.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -24,7 +24,7 @@ _arguments params ["_group", "_crates", "_position", "_remaining"];
 private _guerillas = (units _group) select {alive _x};
 
 if (_guerillas isNotEqualTo [] && {_remaining > 0}) exitWith {
-    if (([_position, CONVOY_AMBUSH_PLAYER_RANGE] call KPLIB_fnc_core_getNearbyPlayers) isEqualTo []) then {
+    if (!([_position, CONVOY_AMBUSH_PLAYER_RANGE] call KPLIB_fnc_core_isPlayerNear)) then {
         _arguments set [3, _remaining - 1];
     };
 };

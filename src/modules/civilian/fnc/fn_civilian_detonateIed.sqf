@@ -2,7 +2,7 @@
     File: fn_civilian_detonateIed.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -42,6 +42,8 @@ if (_charge isKindOf "Man") then {
     deleteVehicle _charge;
 };
 
-createVehicle [_ammo, _position, [], 0, "CAN_COLLIDE"];
+private _blast = createVehicle [_ammo, _position, [], 0, "CAN_COLLIDE"];
+
+triggerAmmo _blast;
 
 [_site, _position] call KPLIB_fnc_civilian_handleIedBlast;

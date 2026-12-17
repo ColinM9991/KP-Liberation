@@ -2,7 +2,7 @@
     File: fn_logistics_unloadConvoy.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -49,7 +49,7 @@ while {_crates > 0} do {
 };
 
 [_storages, _unloaded] call KPLIB_fnc_resources_storeResources;
-[] call KPLIB_fnc_resources_update;
+[_storages] call KPLIB_fnc_resources_update;
 
 _convoy set [CONVOY_LOADED, _loaded];
 _convoy set [CONVOY_TIME, (_convoy select CONVOY_TIME) - 1];

@@ -7239,6 +7239,12 @@
         <Key ID="STR_PARAMS_IEDDENSITY_HIGH">
             <Original>High</Original>
         </Key>
+        <Key ID="STR_PARAMS_IEDAREALIMIT">
+            <Original>Max IEDs per area</Original>
+        </Key>
+        <Key ID="STR_PARAMS_IEDAREARADIUS">
+            <Original>IED area radius</Original>
+        </Key>
         <Key ID="STR_PARAMS_SUICIDEBOMBERS">
             <Original>Suicide bombers</Original>
         </Key>
@@ -7274,6 +7280,9 @@
         </Key>
         <Key ID="STR_SECONDARY_ROADBLOCK_DONE">
             <Original>Roadblock duty is over. Intel +%1.</Original>
+        </Key>
+        <Key ID="STR_SECONDARY_ROADBLOCK_ABANDONED">
+            <Original>The checkpoint was left unmanned. Roadblock duty is over.</Original>
         </Key>
         <Key ID="STR_OBJECTIVE_LAPTOP_TASK">
             <Original>Take the intel from the laptop.</Original>

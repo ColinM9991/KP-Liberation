@@ -2,7 +2,7 @@
     File: fn_resources_storeCrate.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -46,7 +46,7 @@ _crate attachTo [_storage, [_offsetX, _offsetY, [typeOf _crate] call KPLIB_fnc_r
 ["KPLIB_resources_event_crateLooseChanged", [_crate, false]] call CBA_fnc_globalEvent;
 
 if (_update) then {
-    ["KPLIB_resources_event_storageChanged", []] call CBA_fnc_serverEvent;
+    ["KPLIB_resources_event_storageChanged", [_storage]] call CBA_fnc_serverEvent;
 };
 
 true

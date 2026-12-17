@@ -2,7 +2,7 @@
     File: fn_intel_startMission.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -22,6 +22,11 @@ params [
     ["_name", MISSION_NONE, [""]],
     ["_player", objNull, [objNull]]
 ];
+
+if (
+    isNull _player
+    || {!([_player] call KPLIB_fnc_command_hasDirectAccess) && {!([_player, "misc"] call KPLIB_fnc_command_playerHasPermission)}}
+) exitWith {};
 
 private _running = PGVAR(running, []);
 

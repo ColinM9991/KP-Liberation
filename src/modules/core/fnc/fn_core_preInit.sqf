@@ -2,7 +2,7 @@
     File: fn_core_preInit.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-13
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -28,6 +28,10 @@ KPLIB_version = [0, 96, 8];
 
 enableSaving [false, false];
 
+SVAR(playerFrame, -1);
+SVAR(loadFrame, -1);
+SVAR(orphanGroups, []);
+SVAR(orphanHandler, -1);
 SVAR(objectInitsCache, createHashMap);
 SVAR(attackMarkerCounts, createHashMap);
 SVAR(shownAttacks, createHashMap);
@@ -97,6 +101,7 @@ if (hasInterface) then {
 
 if (isServer) then {
     ["EntityKilled", {_this call KPLIB_fnc_core_handleKill;}] call KPLIB_fnc_core_addMissionEventHandler;
+    ["HandleDisconnect", {_this call KPLIB_fnc_core_handleHcDisconnect;}] call KPLIB_fnc_core_addMissionEventHandler;
 
     ["KPLIB_persistence_event_loaded", {[] call KPLIB_fnc_core_startServer;}] call CBA_fnc_addEventHandler;
     ["KPLIB_core_event_logRequested", KPLIB_fnc_core_log] call CBA_fnc_addEventHandler;

@@ -14,7 +14,6 @@ switch _eventType do {
         if (_button isEqualTo 1) exitWith {};
         
         SVAR(mouseDown, true);
-        SVAR(ctrlDown, _ctrl);
         SVAR(shiftDown, _shift);
         SVAR(altDown, _alt);
 
@@ -54,7 +53,6 @@ switch _eventType do {
         if (_button isEqualTo 1) exitWith {};
 
         SVAR(mouseDown, false);
-        SVAR(ctrlDown, false);
         SVAR(shiftDown, false);
         SVAR(altDown, false);
         SVAR(originalMouseYPosition, []);
