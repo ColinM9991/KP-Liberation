@@ -2,7 +2,7 @@
     File: fn_civilian_planIedSites.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -14,6 +14,7 @@
         _radius - Distance from the center [NUMBER, defaults to 100]
         _side - Side that plants them, sideUnknown to decide by the reputation [SIDE, defaults to sideUnknown]
         _expiresAt - Mission time they are given up at, -1 to keep them [NUMBER, defaults to -1]
+        _minRadius - Closest distance to the center [NUMBER, defaults to 0]
 
     Returns:
         Nothing
@@ -26,7 +27,8 @@ params [
     ["_count", 0, [0]],
     ["_radius", 100, [0]],
     ["_side", sideUnknown, [sideUnknown]],
-    ["_expiresAt", -1, [0]]
+    ["_expiresAt", -1, [0]],
+    ["_minRadius", 0, [0]]
 ];
 
 if (_side isEqualTo sideUnknown) then {
@@ -39,19 +41,22 @@ private _variants = IED_VARIANTS apply {_x select 0};
 private _variantWeights = IED_VARIANTS apply {_x select 1};
 
 for "_index" from 1 to (round (_count * KPLIB_param_iedDensity)) do {
-    private _roads = (_center getPos [random _radius, random 360]) nearRoads IED_ROAD_SEARCH;
+    private _roads = (_center getPos [_minRadius + random ((_radius - _minRadius) max 0), random 360]) nearRoads IED_ROAD_SEARCH;
 
-    if (_roads isNotEqualTo []) then {
-        private _road = selectRandom _roads;
-        private _position = (getPosATL _road) getPos [IED_ROAD_OFFSET_MIN + random (IED_ROAD_OFFSET_MAX - IED_ROAD_OFFSET_MIN), random 360];
-        private _variant = _variants selectRandomWeighted _variantWeights;
+    if (_roads isEqualTo []) then {
+        continue;
+    };
 
-        if (_variant isEqualTo "vbied" && {KPLIB_c_vehicles isEqualTo []}) then {
-            _variant = "single";
-        };
+    private _variant = _variants selectRandomWeighted _variantWeights;
 
-        private _trigger = ["command", _triggers selectRandomWeighted _triggerWeights] select (_variant isNotEqualTo "vbied");
+    if (_variant isEqualTo "vbied" && {KPLIB_c_vehicles isEqualTo []}) then {
+        _variant = "single";
+    };
 
+    private _trigger = ["command", _triggers selectRandomWeighted _triggerWeights] select (_variant isNotEqualTo "vbied");
+    private _position = [selectRandom _roads, _trigger isEqualTo "command"] call KPLIB_fnc_civilian_getIedPosition;
+
+    if (_position isNotEqualTo []) then {
         [_position, _trigger, _variant, _side, _expiresAt] call KPLIB_fnc_civilian_addIedSite;
     };
 };

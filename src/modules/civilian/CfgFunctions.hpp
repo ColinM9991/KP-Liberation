@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -47,6 +47,7 @@ class Civilian {
     class civilian_getIedSide {};
     class civilian_addIedSite {};
     class civilian_planIedSites {};
+    class civilian_getIedPosition {};
     class civilian_requestIedSites {};
     class civilian_removeIedSite {};
     class civilian_placeIedCharge {};
@@ -54,6 +55,8 @@ class Civilian {
     class civilian_spawnIedSite {};
     class civilian_despawnIedSite {};
     class civilian_detonateIed {};
+    class civilian_addIedHitHandler {};
+    class civilian_handleIedHit {};
     class civilian_protectBlastBuildings {};
     class civilian_handleIedBlast {};
     class civilian_clearIedSite {};

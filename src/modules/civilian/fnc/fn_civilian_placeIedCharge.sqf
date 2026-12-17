@@ -2,7 +2,7 @@
     File: fn_civilian_placeIedCharge.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -39,6 +39,7 @@ if (_trigger isEqualTo "pressure") then {
     _charge setDir (random 360);
     _charge setVariable ["KPLIB_civilian_iedProp", true, true];
     _charge setVariable ["KPLIB_civilian_iedSite", _site];
+    ["KPLIB_civilian_event_iedArmed", [_charge], _charge] call CBA_fnc_globalEventJIP;
     (_site getVariable "charges") pushBack _charge;
 };
 

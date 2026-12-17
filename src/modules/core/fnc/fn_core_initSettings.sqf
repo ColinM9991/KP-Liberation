@@ -2,7 +2,7 @@
     File: fn_core_initSettings.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -54,6 +54,16 @@ private _addList = {
     [0, 0.5, 1, 2],
     [_disabled, localize "STR_PARAMS_IEDDENSITY_LOW", localize "STR_PARAMS_IEDDENSITY_NORMAL", localize "STR_PARAMS_IEDDENSITY_HIGH"],
     1
+] call _addList;
+["KPLIB_param_iedAreaLimit", "STR_PARAMS_IEDAREALIMIT", _mission,
+    [1, 2, 3, 4, 5, 6],
+    ["1", "2", "3", "4", "5", "6"],
+    3
+] call _addList;
+["KPLIB_param_iedAreaRadius", "STR_PARAMS_IEDAREARADIUS", _mission,
+    [250, 500, 750, 1000, 1500],
+    ["250 m", "500 m", "750 m", "1000 m", "1500 m"],
+    500
 ] call _addList;
 ["KPLIB_param_suicideBombers", "STR_PARAMS_SUICIDEBOMBERS", _mission, true] call _addCheckbox;
 ["KPLIB_param_difficulty", "STR_PARAMS_DIFFICULTY", _mission,

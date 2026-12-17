@@ -2,7 +2,7 @@
     File: fn_civilian_populateSector.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -36,9 +36,9 @@ if (KPLIB_use_liberation_civilians && {KPLIB_param_civActivity > 0}) then {
 };
 
 if (([_sector] call KPLIB_fnc_campaign_getSectorType) in ["capital", "city", "factory"]) then {
-    ([_sector, _reputation] call KPLIB_fnc_civilian_getSectorIedPlan) params ["_iedCount", "_iedRadius"];
+    ([_sector, _reputation] call KPLIB_fnc_civilian_getSectorIedPlan) params ["_iedCount", "_iedMinRadius", "_iedRadius"];
 
-    ["KPLIB_civilian_event_iedSitesRequested", [_sector, _iedCount, _iedRadius, false]] call CBA_fnc_serverEvent;
+    ["KPLIB_civilian_event_iedSitesRequested", [_sector, _iedCount, _iedRadius, false, _iedMinRadius]] call CBA_fnc_serverEvent;
 
     if ((random 100) <= KPLIB_resistance_sector_chance && {([] call KPLIB_fnc_civilian_getReputationTier) > 0}) then {
         _steps pushBack [KPLIB_fnc_civilian_spawnSectorGuerilla, [_sector]];
