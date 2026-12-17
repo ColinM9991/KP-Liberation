@@ -2,7 +2,7 @@
     File: defines.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-01-20
-    Last Update: 2026-12-16
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -25,5 +25,6 @@
 #define BUILD_KEY_REMOVE DIK_C
 #define BUILD_KEY_VECTOR DIK_V
 #define BUILD_KEY_CANCEL DIK_ESCAPE
-#define BUILD_FOB_MIN_FOB_DISTANCE 1000
+#define BUILD_FOB_ACTION_RADIUS 10
+#define BUILD_FOB_ACTION_PRIORITY -752
 #define BUILD_EDIT_UNHIDE_TIMEOUT 5

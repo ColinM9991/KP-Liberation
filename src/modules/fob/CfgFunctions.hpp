@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-11
-    Last Update: 2026-12-12
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -20,6 +20,12 @@ class Fob {
     class fob_getVehicleState {};
     class fob_applyVehicleState {};
     class fob_start {};
+    class fob_isPlacing {};
+    class fob_getPlacement {};
+    class fob_checkPlacement {};
+    class fob_beginPlacement {};
+    class fob_endPlacement {};
+    class fob_confirmPlacement {};
     class fob_addSite {};
     class fob_createAttackMachine {};
     class fob_enterState {};

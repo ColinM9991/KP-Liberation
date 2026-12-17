@@ -2,7 +2,7 @@
     File: fn_build_confirmBuildServer.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-01-25
-    Last Update: 2026-12-16
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -26,11 +26,6 @@ params [
 if (!isServer || {!isPlayer _player} || {_items isEqualTo []}) exitWith {};
 
 if !([_player] call KPLIB_fnc_build_canConstruct) exitWith {
-    if ((_singleBuildEvent param [0, ""]) isEqualTo "KPLIB_build_event_fobCreated") then {
-        FOB_build_in_progress = false;
-        publicVariable "FOB_build_in_progress";
-    };
-
     ["KPLIB_build_event_itemsSkipped", [count _items], _player] call CBA_fnc_targetEvent;
 };
 

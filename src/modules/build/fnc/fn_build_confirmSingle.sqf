@@ -2,7 +2,7 @@
     File: fn_build_confirmSingle.sqf
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-16
-    Last Update: 2026-12-16
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -11,7 +11,7 @@
     Parameter(s):
         _item - Class, position and orientation [ARRAY, defaults to []]
         _player - Requesting player [OBJECT, defaults to objNull]
-        _event - Event name and optional FOB box [ARRAY, defaults to []]
+        _event - Event name and optional placement ID [ARRAY, defaults to []]
 
     Returns:
         Nothing
@@ -25,7 +25,7 @@ params [
 
 _event params [
     ["_eventName", "", [""]],
-    ["_arguments", [], [[], objNull]]
+    ["_arguments", [], [[], 0]]
 ];
 
 _item params [
@@ -36,10 +36,18 @@ _item params [
 
 if (_className isEqualTo "" || {_position isEqualTo []} || {_orientation isEqualTo []}) exitWith {};
 
-if (_eventName isEqualTo "KPLIB_build_event_fobCreated" && {!(_arguments isEqualType objNull)}) exitWith {};
-
 private _expected = switch (_eventName) do {
-    case "KPLIB_build_event_fobCreated": {KPLIB_b_fobBuilding};
+    case "KPLIB_build_event_fobCreated": {
+        if !(_arguments isEqualType 0) exitWith {""};
+
+        private _placement = [_player, _arguments] call KPLIB_fnc_fob_getPlacement;
+
+        if (_placement isEqualTo []) exitWith {""};
+
+        _placement params ["", "_source"];
+
+        if (alive _source) then [{KPLIB_b_fobBuilding}, {""}]
+    };
     case "KPLIB_build_event_sectorStorageCreated": {KPLIB_b_smallStorage};
     default {""};
 };

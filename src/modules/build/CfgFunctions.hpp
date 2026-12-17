@@ -2,7 +2,7 @@
     File: CfgFunctions.hpp
     Author: ColinM - https://github.com/ColinM9991/KP-Liberation
     Date: 2026-12-12
-    Last Update: 2026-12-16
+    Last Update: 2026-12-17
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -48,6 +48,7 @@ class Build {
     class build_refreshControls     {};
     class build_isVehicleAllowed    {};
     class build_togglePanel         {};
+    class build_beginFob            {};
     class build_requestFob          {};
     class build_requestSectorBuild  {};
     class build_isEditable          {};
