@@ -2,7 +2,7 @@
     File: rhs_usaf_wdl.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2017-12-09
-    Last Update: 2020-05-25
+    Last Update: 2026-12-18
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -29,7 +29,7 @@ KPLIB_b_fobBuilding = "Land_Cargo_HQ_V1_F";                                    /
 KPLIB_b_fobBox = "B_Slingload_01_Cargo_F";                            // This is the FOB as a container.
 KPLIB_b_fobTruck = "rhsusf_M1078A1P2_B_WD_CP_fmtv_usarmy";            // This is the FOB as a vehicle.
 KPLIB_b_arsenal = "B_supplyCrate_F";                                   // This is the virtual arsenal as portable supply crates.
-KPLIB_b_mobileRespawn = "rhsusf_M1085A1P2_B_WD_Medical_fmtv_usarmy";   // This is the mobile respawn (and medical) truck.
+KPLIB_b_mobileRespawn = "rhsusf_M1230a1_usarmy_wd";   // This is the mobile respawn (and medical) truck.
 KPLIB_b_potato01 = "RHS_CH_47F";                                          // This is Potato 01, a multipurpose mobile respawn as a helicopter.
 KPLIB_b_crewUnit = "rhsusf_army_ocp_combatcrewman";                    // This defines the crew for vehicles.
 KPLIB_b_heliPilotUnit = "rhsusf_army_ocp_helipilot";                          // This defines the pilot for helicopters.
@@ -39,7 +39,7 @@ KPLIB_b_logiTruck = "rhsusf_M977A4_BKIT_usarmy_wd";                 // These are
 KPLIB_b_smallStorage = "ContainmentArea_02_sand_F";             // A small storage area for resources.
 KPLIB_b_largeStorage = "ContainmentArea_01_sand_F";             // A large storage area for resources.
 KPLIB_b_logiStation = "Land_RepairDepot_01_tan_F";                   // The building defined to unlock FOB recycling functionality.
-KPLIB_b_airControl = "B_Radar_System_01_F";                     // The building defined to unlock FOB air vehicle functionality.
+KPLIB_b_airControl = "Land_Radar_Small_F";                     // The building defined to unlock FOB air vehicle functionality.
 KPLIB_b_slotHeli = "Land_HelipadSquare_F";                      // The helipad used to increase the GLOBAL rotary-wing cap.
 KPLIB_b_slotPlane = "Land_TentHangar_V1_F";                     // The hangar used to increase the GLOBAL fixed-wing cap.
 KPLIB_b_crateSupply = "CargoNet_01_box_F";                               // This defines the supply crates, as in resources.
@@ -98,7 +98,6 @@ KPLIB_b_vehLight = [
     ["rhsusf_M1232_usarmy_wd",140,0,60],                                // M1232
     ["rhsusf_M1232_M2_usarmy_wd",140,40,60],                            // M1232 (M2)
     ["rhsusf_M1232_MK19_usarmy_wd",140,60,60],                          // M1232 (Mk19)
-    ["rhsusf_M1230a1_usarmy_wd",120,0,60],                              // M1230A1 (MEDEVAC)
     ["rhsusf_M1083A1P2_wd_open_fmtv_usarmy",125,0,75],                  // M1083A1P2 Transport
     ["rhsusf_M1083A1P2_wd_fmtv_usarmy",125,0,75],                       // M1083A1P2 Transport (Covered)
     ["rhsusf_M1083A1P2_WD_flatbed_fmtv_usarmy",100,0,50],               // M1083A1P2
@@ -178,7 +177,8 @@ KPLIB_b_vehStatic = [
     ["RHS_Stinger_AA_pod_WD",50,100,0],                                 // Stinger (AA)
     ["RHS_M252_WD",80,150,0],                                           // Mk6 Mortar
     ["RHS_M119_WD",100,200,0],                                          // M119A2
-    ["B_SAM_System_03_F",250,500,0]                                     // MIM-145 Defender
+    ["B_SAM_System_03_F",250,500,0],                                    // MIM-145 Defender
+    ["B_Radar_System_01_F",500,0,0]                                     // Radar
 ];
 
 KPLIB_b_objectsDeco = [

@@ -108,11 +108,11 @@
         "map": "Malden",
         "configFile": "KPLIB_config.sqf",
         "variables": {
-            "KPLIB_presetPlayer": 0,
-            "KPLIB_presetEnemy": 0,
-            "KPLIB_presetResistance": 0,
-            "KPLIB_presetCivilians": 0,
-            "KPLIB_presetArsenal": 0
+            "KPLIB_presetPlayer": 6,
+            "KPLIB_presetEnemy": 16,
+            "KPLIB_presetResistance": 8,
+            "KPLIB_presetCivilians": 1,
+            "KPLIB_presetArsenal": 2
         },
         "workshopId": "1737370963"
     },
